@@ -7,7 +7,6 @@ import { seededRandom } from './trail.js'
 const lanes = [-1, 0, 1]
 const gates = { jump: jumpDuration, slide: slideDuration }
 const lead = move => gates[move] ? gates[move] / 2 + gateGrace : .12
-const authoredFrom = 300
 const lastTreatDistance = distanceAtTime(masteryStart, masteryDirector) - 1
 const phases = [
   [450, 'Into the Endless'], [540, 'Master’s Trial'], [720, 'Beyond the Trail'],
@@ -36,15 +35,14 @@ const regionalBlockers = [
 export function challengePressure(seconds) {
   const age = Math.max(0, seconds - masteryStart)
   const pressure = age / (age + 380)
-  const lateMigration = Math.max(0, Math.min(1, (seconds - authoredFrom) / (masteryStart - authoredFrom)))
   return {
     phase: phases.findLast(([start]) => seconds >= start)?.[1] ?? 'Great Migration',
     pressure,
-    stringLength: 4 + Math.floor(2 * lateMigration + 11 * pressure),
-    relief: .94 - .21 * lateMigration - .52 * pressure,
-    decisionGap: 1.13 - .11 * lateMigration - .17 * pressure,
-    gateGap: 1.43 - .14 * lateMigration - .15 * pressure,
-    twoLaneRecovery: .9 - .28 * lateMigration - .58 * pressure,
+    stringLength: 6 + Math.floor(11 * pressure),
+    relief: .73 - .52 * pressure,
+    decisionGap: 1.02 - .17 * pressure,
+    gateGap: 1.29 - .15 * pressure,
+    twoLaneRecovery: .62 - .58 * pressure,
   }
 }
 
@@ -70,7 +68,7 @@ export function createChallengeCourse(seed) {
   }
 
   function generate() {
-    const from = Math.max(birdUntil, previous.time, authoredFrom)
+    const from = Math.max(birdUntil,previous.time,masteryStart)
     const demand = challengePressure(from)
     const recovery = sequence >= demand.stringLength
     if (!family || recovery) selectFamily(from)
@@ -128,10 +126,6 @@ export function createChallengeCourse(seed) {
       birdUntil = time + 3.7
       nextBird = time + 62 + random() * 16
     }
-    if (time < masteryStart && at + 5 < lastTreatDistance) {
-      add('treat',lane,at + (row.gate ? 4.2 : 1.4),false)
-      if (!row.gate) add('treat',lane,at+3.2,false)
-    }
     if (!row.gate && !bird && time >= nextRetrieve && row.entities.some(item => item.hazard)) {
       add('mallard',lane,at+4.7,false)
       nextRetrieve = time + 12 + random() * 9
@@ -143,7 +137,11 @@ export function createChallengeCourse(seed) {
   return () => {
     if (family) return generate()
     const row = migration()
-    if (row.time >= authoredFrom) return generate()
+    if (row.time >= masteryStart) return generate()
+    if (row.at + 8 >= lastTreatDistance) {
+      row.entities = row.entities.filter(item => item.type !== 'treat' || item.distance < lastTreatDistance)
+    }
+    if (row.pattern === 'swoop') birdUntil = row.time + 3.7
     previous = row
     index = row.id + 1
     return row
