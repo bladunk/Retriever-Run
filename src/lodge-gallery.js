@@ -249,21 +249,25 @@ function history(player, lodge) {
   if (!timeline.dated.length && !timeline.undated.length)
     room.append(node('p', 'Your first completed hunt starts this story.','room-note'))
   if (timeline.dated.length) {
-    const list = chapter(timeline.dated.slice(0,12))
-    room.append(list)
-    if (timeline.dated.length > 12) {
-      let shown = 12
-      const more = action('More milestones', () => {
-        list.append(...chapter(timeline.dated.slice(shown,shown+12)).children)
-        shown += 12
-        more.hidden = shown >= timeline.dated.length
+    const principal = timeline.dated.filter(item => ['Career','Rank','Lodge','Migration','Field record'].includes(item.kind))
+    const featured = [...new Set([...principal,...timeline.dated])].slice(0,8)
+    room.append(chapter(featured))
+    const more = timeline.dated.filter(item => !featured.includes(item))
+    if (more.length) {
+      const activity = node('details',null,'career-ledger')
+      activity.append(node('summary','Activity archive · ' + more.length + ' milestones'))
+      activity.addEventListener('toggle',() => {
+        if (activity.open && activity.children.length === 1) activity.append(chapter(more))
       })
-      room.append(more)
+      room.append(activity)
     }
   }
   if (timeline.undated.length) {
     const archive = node('details',null,'career-ledger')
-    archive.append(node('summary','Accomplishments without recorded dates'),chapter(timeline.undated))
+    archive.append(node('summary','Accomplishments without recorded dates'))
+    archive.addEventListener('toggle',() => {
+      if (archive.open && archive.children.length === 1) archive.append(chapter(timeline.undated))
+    })
     room.append(archive)
   }
   return [room]
@@ -307,7 +311,9 @@ function recordPanels(player, lodge, nickname) {
       () => huntShareModel(selected[0], nickname, true))))
     books.append(book)
   }
-  room.append(heading('Field records'),node('h4','Personal bests'),section,node('h4','Tracked career totals'),totals,books)
+  const ledger = node('details',null,'career-ledger')
+  ledger.append(node('summary','Lifetime totals'),totals)
+  room.append(heading('Field records'),section,books,ledger)
   return [room]
 }
 

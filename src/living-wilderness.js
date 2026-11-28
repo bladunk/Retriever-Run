@@ -32,6 +32,7 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
   let fallbackEncounters = 0
   let proceduralEncounters = 0
   const fallbackReasons = {}
+  const rigBySpecies = {}
 
   function retire(slot) {
     if (!slot) return
@@ -108,9 +109,11 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
         prepared = undefined
         active.model = allowRigs ? models.ready(upcoming.species) : undefined
         if (livingModels[upcoming.species]) {
-          if (active.model) rigEncounters++
+          const total = rigBySpecies[upcoming.species] ??= { rig:0, fallback:0 }
+          if (active.model) { rigEncounters++; total.rig++ }
           else {
             fallbackEncounters++
+            total.fallback++
             const reason = allowRigs ? models.fallbackReason(upcoming.species) : 'battery saver'
             fallbackReasons[reason] = (fallbackReasons[reason] ?? 0) + 1
             active.fallbackReason = reason
@@ -254,7 +257,7 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
     if (departing?.model && keys.length < 2 && !keys.includes(departing.event.species)) keys.push(departing.event.species)
     if (mode === 'studio' && keys.length < 2 && events[0] && livingModels[events[0].species] && !keys.includes(events[0].species))
       keys.push(events[0].species)
-    if (mode === 'paused') {
+    if (mode === 'paused' || mode === 'title') {
       let nearest
       for (const event of events) {
         if (event.distance <= distance || event.id === active?.event.id || !livingModels[event.species]) continue
@@ -271,7 +274,7 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
   update.invalidateGPU = models.invalidateGPU
   update.active = () => count
   update.migration = () => migration ? { drawn:migration.drawn, visible:migration.leaderInFrame, recorded:migration.recorded } : null
-  update.metrics = () => ({ ...models.metrics(), rigEncounters, fallbackEncounters, proceduralEncounters, fallbackReasons:{ ...fallbackReasons } })
+  update.metrics = () => ({ ...models.metrics(), rigEncounters, fallbackEncounters, proceduralEncounters, fallbackReasons:{ ...fallbackReasons }, rigBySpecies:structuredClone(rigBySpecies) })
   update.stamp = () => active ? { ...active.event, drawn: active.drawn, model: Boolean(active.model),
     seen: active.seen, leaderInFrame: active.leaderInFrame, fallbackReason:active.model ? null : active.fallbackReason ?? 'no authored rig' } : null
   return update

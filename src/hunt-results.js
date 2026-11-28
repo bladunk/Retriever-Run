@@ -1,4 +1,5 @@
 import { fieldMedal } from './honor-ui.js'
+import { resultTreatment } from './hunt-presentation.js'
 import { xpTransitions } from './career.js'
 import { gearIllustration } from './kennel-illustration.js'
 import { checkLabel, honorById } from './field-honors.js'
@@ -74,16 +75,6 @@ function exhibits(report, player) {
   if (report.boyd) cards.unshift({ title: 'Boyd and his field kit', label: 'Master Hunter qualification',
     image: exhibitImage({ art: 'legend' }), room: 'career' })
   return cards
-}
-
-export function resultTreatment(report) {
-  const career = report.career
-  const previous = report.presentation?.previousRecords?.score ?? report.previousBest ?? 0
-  const record = report.duration >= 180 && previous > 0 && report.improved?.includes('score') &&
-    report.score >= previous * 1.1
-  if (record || report.boyd || report.presentation?.migrationCompleted || report.lodge?.tier ||
-      career && career.before.rank.id !== career.after.rank.id) return 'milestone'
-  return report.duration < 20 ? 'short' : 'standard'
 }
 
 export function renderHuntResults(ui, report, { player, motion, openRoom } = {}) {
@@ -172,7 +163,8 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
       records.append(node('p', recordLabels[key] + ' · ' + (previous > 0 ? formatRecord(key, previous) + ' → ' : '') +
         formatRecord(key, report[key])))
     }
-    ;(exceptional ? panel : details).append(records)
+    const recordPanel = exceptional ? panel : details
+    recordPanel.append(records)
   }
   if (report.newHonors?.length) {
     const display = node('div',null,'result-medals')

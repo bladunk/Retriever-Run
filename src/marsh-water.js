@@ -63,16 +63,18 @@ export const marshWater = new T.ShaderMaterial({
       if (edge > margin) discard;
       float water = 1.-smoothstep(-.012,.026+.013*fringe,edge);
       float graze = pow(1.-max(0.,normalize(cameraPosition-waterPoint).y),2.);
-      float bands = sin(p.y*15.+p.x*8.3+waterClock*2.6+sin(p.x*9.)*.48);
+      float swell = sin(p.x*4.7+p.y*6.1+sin(p.y*5.3)*1.3+waterClock*.64);
+      float bands = swell * cos(p.x*9.1 - p.y*4.2 + waterClock*1.27);
       float textureFade = 1.-smoothstep(.025,.16,length(fwidth(p)));
       vec3 wetGravel = mix(vec3(.066,.058,.041),vec3(.139,.122,.091),smoothstep(.0,margin, edge));
       wetGravel = mix(wetGravel,mix(wetGravel,waterTint,.22),waterWeather*.45);
       wetGravel *= 1. + variation*.31*textureFade;
       vec3 skyImage = mix(waterSky,waterHorizon, .35 + .20*bands*textureFade);
       skyImage = mix(skyImage,max(skyImage,vec3(.185,.242,.251)),twilight*.88);
-      vec3 silt = mix(vec3(.066,.077,.067),waterTint*.58, .46);
-      vec3 reflected = mix(silt,skyImage * vec3(.47,.61,.65), .43 + graze*.36);
-      reflected *= .92 + .10*bands*textureFade;
+      float shallow = smoothstep(.035,.26,-edge + variation*.036);
+      vec3 silt = mix(vec3(.114,.095,.067),mix(vec3(.042,.059,.049),waterTint*.49,.42),shallow);
+      vec3 reflected = mix(silt,skyImage * vec3(.37,.43,.45),(.18 + graze*.30) * (1. - waterWeather*.39));
+      reflected *= .98 + .038*bands*textureFade;
       reflected += (1.-smoothstep(.014,.059,abs(edge+.027))) * vec3(.023,.019,.010);
       return mix(wetGravel,reflected,water);
     }
@@ -137,7 +139,7 @@ export const marshWater = new T.ShaderMaterial({
       mud *= 1. + sediment * .15 * (1. - smoothstep(.18,.55,length(fwidth(p))));
       vec3 lake = mix(mud, waterTint, deep);
       lake = mix(lake, mix(vec3(.055,.042,.023), vec3(.012,.025,.018),deep), swamp * .63);
-      lake = mix(lake, mix(vec3(.105,.093,.052),vec3(.026,.119,.108),deep),coast * .74);
+      lake = mix(lake, mix(vec3(.105,.093,.052),vec3(.029,.080,.069),deep),coast * .74);
       float stream = max(braid,smoothstep(.52,.78,waterProfile.y) * southernWater);
       vec3 bankBed = mix(vec3(.116,.097,.057), vec3(.181,.159,.111), stream);
       vec3 basin = mix(waterTint*.81, vec3(.031,.077,.062),coast*.65);
@@ -164,8 +166,8 @@ export const marshWater = new T.ShaderMaterial({
       vec3 mirrored = mix(waterHorizon, waterSky, skyGradient) * mix(.27, .55, skyGradient) * vec3(.68,.83,.90)
         * waterLightness * (1.0 - waterProfile.x * .24);
       float facingSun = max(0., dot(reflected, waterSun));
-      float shine = pow(facingSun, 51.) * (.06 + .34 * smoothstep(.14,.91, crossWave + .32 * ripple));
-      float shimmer = pow(facingSun, 170.) * .28;
+      float shine = pow(facingSun, 44.) * (.045 + .19 * smoothstep(.14,.91, crossWave + .32 * ripple));
+      float shimmer = pow(facingSun, 170.) * .12;
       float seam = sin(p.x * 1.23 + ripple*.27) * cos(p.x * .60 - .8 + sin(p.y * .32) * .44);
       float foliage = smoothstep(-.15,.60, seam + .23*crossWave) * clamp(bankCanopy,0.,1.);
       float bankReflection = mix(.19, .88, min(1., bankCanopy)) * (.55 + graze * .45);
@@ -183,7 +185,7 @@ export const marshWater = new T.ShaderMaterial({
       }
       vec3 reflectedLight = mirrored + waterLight * (shine + shimmer) * (1. - waterWeather * .76) *
         (1. - coast * .28) * (1. - swamp * .81);
-      float reflectivity = fresnel * mix(.50, .92, deep) * mix(1., .64, crossing) * (.58 + waterProfile.z * .67);
+      float reflectivity = fresnel * mix(.38, .77, deep) * mix(1., .64, crossing) * (.58 + waterProfile.z * .67);
       vec3 color = mix(lake, reflectedLight, reflectivity);
       color += alpine * twilight * graze * deep * (1.-crossing) * vec3(.012,.039,.025) * (.39+.36*broad);
       color += braid*(1.-crossing)*graze*(.021+.027*smoothstep(.37,.88,crossWave))*waterSky;
@@ -209,7 +211,7 @@ export const marshWater = new T.ShaderMaterial({
         color += ribbons * waterProfile.y * vec3(.17,.16,.12);
         float driftLine = sin(dot(p, vec2(.43,.83))*3.4 + waterClock*1.9 + sediment*.64);
         float surfaceStreak = smoothstep(.78, .97, driftLine) * smoothstep(.25,.73, sediment);
-        color += stream * surfaceStreak * fade * (.009 + rim*.024) * vec3(1.,1.04,.93);
+        color += stream * surfaceStreak * fade * (.004 + rim*.013) * vec3(1.,1.04,.93);
       }
       if (waterDetail > .5 && waterWeather > .40) {
         vec2 grid = p * 1.8;

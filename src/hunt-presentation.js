@@ -25,3 +25,13 @@ export function hapticFeedback(device, enabled, cue) {
   if (!enabled || typeof device?.vibrate !== 'function' || !patterns[cue]) return false
   try { return device.vibrate(patterns[cue]) } catch { return false }
 }
+
+export function resultTreatment(report) {
+  const career = report.career
+  const previous = report.presentation?.previousRecords?.score ?? report.previousBest ?? 0
+  const record = report.duration >= 180 && previous > 0 && report.improved?.includes('score') &&
+    report.score >= previous * 1.1
+  if (record || report.boyd || report.presentation?.migrationCompleted || report.lodge?.tier ||
+      career && career.before.rank.id !== career.after.rank.id) return 'milestone'
+  return report.duration < 20 ? 'short' : 'standard'
+}

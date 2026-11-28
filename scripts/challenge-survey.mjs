@@ -20,6 +20,9 @@ function survey(rows, start, end, rules) {
   let adjacentGateChanges = 0
   let immediateRepeats = 0
   let longestInterval = 0
+  let longestStandingWindow = 0
+  const standingSince = [start,start,start]
+  const authoredFamilies = new Set()
   let forced = 0
   let previousMask
   const reserves = []
@@ -46,18 +49,25 @@ function survey(rows, start, end, rules) {
     }
     if (previousMask?.length === 1 && exits.length === 1 && previousMask[0] !== exits[0]) forced++
     previousMask = exits
-    const signature = row.family ?? row.pattern
+    for (const lane of lanes) {
+      if (standing.includes(lane)) continue
+      longestStandingWindow = Math.max(longestStandingWindow,row.time-standingSince[lane+1])
+      standingSince[lane+1] = row.time
+    }
+    if (row.family) authoredFamilies.add(row.family)
+    const signature = row.pattern
     types.add(signature)
     if (prior) {
       const gap = row.time - prior.time
       intervals.push(gap)
       longestInterval = Math.max(longestInterval, gap)
-      if (signature === (prior.family ?? prior.pattern)) immediateRepeats++
+      if (signature === prior.pattern) immediateRepeats++
       if (prior.gate && row.gate && prior.gate.action !== row.gate.action) adjacentGateChanges++
     }
     if (Number.isFinite(row.decisionReserve)) reserves.push(row.decisionReserve)
     prior = row
   }
+  longestStandingWindow = Math.max(longestStandingWindow,...standingSince.map(since => end-since))
   intervals.sort((a,b) => a-b)
   return {
     speed: round(speedAtTime(end, rules)),
@@ -66,10 +76,10 @@ function survey(rows, start, end, rules) {
       new Set(row.entities.filter(item => item.hazard).flatMap(item => item.wide ? lanes : [item.lane])).size, 0) / hazards.length : 0),
     minActions: Math.min(...cost), referenceActions: typical, rewardRouteActions: rewardActions,
     scheduleChoicesUpperBound: ways, forcedSingleExitChanges: forced,
-    adjacentJumpSlide: adjacentGateChanges, familyCount: types.size, adjacentSameFamily: immediateRepeats,
+    adjacentJumpSlide: adjacentGateChanges, patternCount: types.size, authoredFamilies:authoredFamilies.size, adjacentSameFamily: immediateRepeats,
     medianHazardInterval: round(intervals[Math.floor(intervals.length / 2)]),
     minimumHazardInterval: round(intervals[0]), longestHazardInterval: round(longestInterval),
-    longestReferenceCoast: round(maxCoast), minimumModeledReserve: reserves.length ? round(Math.min(...reserves)) : null,
+    longestReferenceCoast: round(maxCoast), longestStandingWindow:round(longestStandingWindow), minimumModeledReserve: reserves.length ? round(Math.min(...reserves)) : null,
     maxSequence: Math.max(0, ...hazards.map(row => row.sequence ?? 0)),
     treatCount: rows.reduce((total,row) => total + row.entities.filter(item => item.type === 'treat').length,0),
   }

@@ -1243,6 +1243,7 @@ function setMode(value, options = {}) {
   let rewardCue
   const example = studioRequested && options.exampleReport
   if (over && example) {
+    ui['report-course'].textContent = 'Art Studio · practice example'
     fillReport(ui, example, { heckle: 'Gulf to the Rockies, with a good dog along for the whole ride.' })
     ui['report-career'].hidden = true
     finishResults = renderHuntResults(ui, example, { motion: !reduceMotion() })

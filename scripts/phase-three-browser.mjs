@@ -729,10 +729,22 @@ try {
     if (args.includes('offline')) await context.setOffline(true)
     const before = await page.evaluate(() => localStorage.getItem('retriever-run.record'))
     const samples = []
+    const medium = args.includes('medium')
+    const duration = medium ? 105 : 12
+    let inputs = []
+    if (medium) {
+      assert.ok(mastery)
+      const { simulateMastery } = await import('./mastery-survey.mjs')
+      const run = simulateMastery(7,duration,{challenge,coastAt:65})
+      assert.ok(run.contact && run.elapsed >= 65)
+      inputs = run.trace.actions.map(action => ({
+        at:Math.floor(action/4)*tickSeconds,key:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action%4],
+      }))
+    }
     for (let cycle = 0; cycle < cycles; cycle++) {
-      await page.evaluate(() => {
-        window.phaseThreeQA.soak = { inputs: [], duration: 12, fast: true, precise: true, next: 0, nextSample: 0, samples: [] }
-      })
+      await page.evaluate(({inputs,duration}) => {
+        window.phaseThreeQA.soak = { inputs, duration, fast:true, precise:true, next:0, nextSample:0, samples:[] }
+      },{inputs,duration})
       await page.locator(cycle ? '#run-again' : '#primary').click()
       await page.locator('#field-report').waitFor({ timeout: 120_000 }).catch(async error => {
         console.error(await page.evaluate(() => ({ mode:window.retrieverDebug?.mode, elapsed:window.retrieverDebug?.elapsed,
@@ -752,7 +764,7 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem('retriever-run.record')),before)
     assert.equal(samples.at(-1).hunt.id,cycles)
     assert.ok(samples.every(sample => sample.final.tiles <= 7 && sample.final.wildlife <= 2))
-    await writeFile(resolve(output, 'restart-cycles.json'), JSON.stringify({ seed:7, quality, cycles, samples }, null, 2))
+    await writeFile(resolve(output, 'restart-cycles.json'), JSON.stringify({ seed:7, quality, cycles, medium, samples }, null, 2))
   } else if (args.includes('clarity-views')) {
     const { signDistance } = await fromSource('sign-placement')
     const points = [['opening',distanceAtTime(args.includes('raptor') ? 4.15 : 5)],['notice',signDistance(0)-5.8],
