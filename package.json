@@ -1,6 +1,6 @@
 {
   "name": "retriever-run",
-  "version": "1.0.0-rc.12.1a",
+  "version": "1.0.0-rc.12.1b",
   "private": true,
   "type": "module",
   "scripts": {

@@ -104,7 +104,7 @@ function recordAudio(page, milliseconds) {
 }
 
 try {
-  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival','challenge-diagnostics','challenge-studio'].some(mode => process.argv.includes(mode))
+  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival','challenge-diagnostics','challenge-studio','gauntlet-diagnostics','gauntlet-studio'].some(mode => process.argv.includes(mode))
   const editions = process.argv.includes('after-only') ? ['after'] : ['before','after']
   for (const version of audition ? [] : editions) await review(version, async ({page,url,shot,context}) => {
     if (process.argv.includes('report-only')) {
@@ -263,17 +263,29 @@ try {
     }
   })
   if (process.argv.includes('challenge-studio')) await review('studio',async ({page,url,shot}) => {
-    await page.goto(url+'?studio=1&view=endless&minute=15&seed=7&quality=low')
+    await page.goto(url+'?studio=1&view=endless&minute=15&seed=7&quality=low&course=challenge')
     await page.locator('#content-online').click()
-    const inspector = page.getByText('Inspect Challenge sequence',{exact:true})
-    await inspector.click()
+    const inspector = page.getByText('Inspect generated course',{exact:true})
     const details = inspector.locator('..')
     assert.match(await details.textContent(), /Legendary Pursuit/)
-    assert.equal(await details.locator('ol li').count(), 8)
+    assert.equal(await details.locator('ol li').count(), 12)
     await inspector.scrollIntoViewIfNeeded()
     await shot('difficulty-inspector')
   })
-  if (process.argv.includes('challenge-diagnostics')) for (const version of editions) await review(version,async ({page,url,context,shot}) => {
+  if (process.argv.includes('gauntlet-studio')) await review('studio',async ({page,url,shot}) => {
+    await page.goto(url+'?studio=1&view=endless&at-seconds=450&seed=7&quality=low')
+    await page.locator('#content-online').click()
+    const inspector = page.getByText('Inspect generated course',{exact:true})
+    const details = inspector.locator('..')
+    await details.locator('ol li').last().waitFor()
+    assert.match(await details.textContent(),/The Gauntlet.*Seed 7/)
+    assert.equal(await details.locator('ol li').count(),12)
+    assert.match(await details.locator('ol li').first().textContent(),/45[01].*modeled latest/)
+    await inspector.scrollIntoViewIfNeeded()
+    await shot('gauntlet-opening')
+  })
+  const gauntletReview = process.argv.includes('gauntlet-diagnostics')
+  if (gauntletReview || process.argv.includes('challenge-diagnostics')) for (const version of editions) await review(version,async ({page,url,context,shot}) => {
     await page.addInitScript(() => { Math.random = () => 7 / 0x100000000 })
     await page.goto(url + '?perf=1')
     await page.locator('#content-download').click()
@@ -282,20 +294,23 @@ try {
     await page.locator('#primary').click()
     const read = () => page.evaluate(() => window.retrieverPerformance())
     const local = (await read()).activeHunt?.ruleset ?? (await read()).fairness.ruleset
-    assert.equal(local,version === 'before' ? 'migration-30-mastery-1' : 'migration-30-challenge-1')
+    const expected = gauntletReview ? (version === 'before' ? 'migration-30-challenge-1' : 'migration-30-gauntlet-1')
+      : version === 'before' ? 'migration-30-mastery-1' : 'migration-30-challenge-1'
+    assert.equal(local,expected)
     await page.locator('#run-again').waitFor({timeout:100000})
     await shot('short-hunt-over')
     const complete = (await read()).lastCompletedHunt
     if (version === 'after') {
       assert.equal(complete.ruleset,local)
       await page.locator('#report-details-toggle').click()
-      assert.match(await page.locator('#report-course').textContent(),/challenge-1/)
+      assert.ok((await page.locator('#report-course').textContent()).includes(expected))
       await page.locator('#report-details-title').scrollIntoViewIfNeeded()
       await shot('full-field-report')
     }
     await page.locator('#main-menu').click()
     const idle = await read()
-    if (version === 'before') assert.equal(idle.fairness.ruleset,'migration-30-raptor')
+    if (gauntletReview && version === 'after') assert.equal(idle.idlePreviewRuleset,'migration-30-raptor')
+    if (version === 'before' && !gauntletReview) assert.equal(idle.fairness.ruleset,'migration-30-raptor')
     else assert.deepEqual(idle.lastCompletedHunt,complete)
     await page.locator('#primary').click()
     assert.equal((await read()).activeHunt?.ruleset ?? (await read()).fairness.ruleset,local)

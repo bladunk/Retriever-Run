@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { createChallengeCourse } from '../src/challenge-course.js'
+import { createGauntletCourse } from '../src/gauntlet-course.js'
 import { createMasteryCourse } from '../src/mastery-course.js'
 import { challengeDirector, localDirector, masteryDirector, speedAtTime } from '../src/difficulty.js'
 import { endlessPressure } from '../src/mastery-pace.js'
@@ -10,15 +11,15 @@ import { firstContact } from '../src/collision.js'
 import { diveAge, diveExit } from '../src/dive.js'
 import { collectMastery, createSkillTracker, sweptPickup } from '../src/mastery-events.js'
 import { samplePose, tickSeconds } from '../src/timing.js'
-import { challengeCourseRuleset, challengeReplayVersion, masteryCourseRuleset } from '../src/ruleset.js'
+import { challengeCourseRuleset, challengeReplayVersion, gauntletCourseRuleset, gauntletReplayVersion, masteryCourseRuleset } from '../src/ruleset.js'
 import { masteryReplayVersion, rankedMoves, verifyMasteryReplay } from '../src/ranked-replay.js'
 
 export const checkpoints = [600, 900, 1200, 1800, 3600]
 
-export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false } = {}) {
-  const rules = challenge ? challengeDirector : masteryDirector
+export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false, gauntlet = false } = {}) {
+  const rules = challenge || gauntlet ? challengeDirector : masteryDirector
   const run = newRun(rules)
-  const next = (challenge ? createChallengeCourse : createMasteryCourse)(seed)
+  const next = (gauntlet ? createGauntletCourse : challenge ? createChallengeCourse : createMasteryCourse)(seed)
   const controls = createRunControls()
   const skills = createSkillTracker()
   const before = {}
@@ -95,7 +96,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
   const metrics = { score:score(run), distance:Math.floor(run.distance), duration:Math.round(run.elapsed*1000),
     retrieves:run.retrieves, combo:run.bestStreak, nearMisses:run.nearMisses, cleanStreak:run.bestCleanStreak }
   return { seed, ticks, peak, spawns, style, results, metrics, elapsed: run.elapsed,
-    contact: collision ? { ...contact, row: collision.rowId, pattern: collision.pattern } : null, trace: { course:challenge ? challengeCourseRuleset : masteryCourseRuleset, season:challenge ? challengeReplayVersion : masteryReplayVersion, ticks, actions } }
+    contact: collision ? { ...contact, row: collision.rowId, pattern: collision.pattern } : null, trace: { course:gauntlet ? gauntletCourseRuleset : challenge ? challengeCourseRuleset : masteryCourseRuleset, season:gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion : masteryReplayVersion, ticks, actions } }
 }
 
 export function measures(seed, at, mastery) {

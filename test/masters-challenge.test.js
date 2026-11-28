@@ -11,12 +11,13 @@ import { equipmentFamilies } from '../src/kennel-ui.js'
 import { createMasteryCourse } from '../src/mastery-course.js'
 import { verifyChallengeReplay, verifyMasteryReplay } from '../src/ranked-replay.js'
 import { advance, collect, createCourse, newRun, reactionWindow } from '../src/runner.js'
-import { challengeCourseRuleset, courseRuleset, localCourseRuleset, masteryCourseRuleset,
+import { challengeCourseRuleset, gauntletCourseRuleset, courseRuleset, localCourseRuleset, masteryCourseRuleset,
   personalCourseScore, selectHuntCourse } from '../src/ruleset.js'
 
-test('solo hunts select Challenge while tickets and explicit practice retain their edition', () => {
-  assert.equal(selectHuntCourse(),challengeCourseRuleset)
-  assert.equal(selectHuntCourse({preset:'phase05'}),challengeCourseRuleset)
+test('solo hunts select Gauntlet while tickets and explicit practice retain their edition', () => {
+  assert.equal(selectHuntCourse(),gauntletCourseRuleset)
+  assert.equal(selectHuntCourse({preset:'phase05'}),gauntletCourseRuleset)
+  assert.equal(selectHuntCourse({preview:true,preset:'challenge'}),challengeCourseRuleset)
   assert.equal(selectHuntCourse({preview:true,preset:'mastery'}),masteryCourseRuleset)
   assert.equal(selectHuntCourse({preview:true,preset:'phase05'}),courseRuleset)
   assert.equal(selectHuntCourse({preview:true}),localCourseRuleset)

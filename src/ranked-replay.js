@@ -1,8 +1,9 @@
 import { firstContact } from './collision.js'
 import { diveAge, diveExit } from './dive.js'
 import { act, advance, collect, createCourse, newRun, score, touchesPickup } from './runner.js'
-import { challengeCourseRuleset, challengeReplayVersion, courseRuleset, masteryCourseRuleset, usesMasteryMovement } from './ruleset.js'
+import { challengeCourseRuleset, challengeReplayVersion, gauntletCourseRuleset, gauntletReplayVersion, courseRuleset, masteryCourseRuleset, usesMasteryMovement } from './ruleset.js'
 import { challengeDirector, masteryDirector } from './difficulty.js'
+import { createGauntletCourse } from './gauntlet-course.js'
 import { createChallengeCourse } from './challenge-course.js'
 import { createMasteryCourse } from './mastery-course.js'
 import { collectMastery, createSkillTracker, sweptPickup } from './mastery-events.js'
@@ -83,17 +84,27 @@ export function verifyChallengeReplay(seed, trace) {
   return verifyTrace(seed, trace, challengeCourseRuleset)
 }
 
+export function validGauntletTrace(trace) {
+  return trace?.course === gauntletCourseRuleset && trace.season === gauntletReplayVersion &&
+    validTrace(trace,maxMasteryTicks,maxMasteryActions,2)
+}
+
+export function verifyGauntletReplay(seed,trace) {
+  return verifyTrace(seed,trace,gauntletCourseRuleset)
+}
+
 function verifyTrace(seed, trace, course) {
   const mastery = usesMasteryMovement(course)
-  const challenge = course === challengeCourseRuleset
-  const valid = challenge ? validChallengeTrace : mastery ? validMasteryTrace : validRankedTrace
+  const gauntlet = course === gauntletCourseRuleset
+  const challenge = course === challengeCourseRuleset || gauntlet
+  const valid = gauntlet ? validGauntletTrace : challenge ? validChallengeTrace : mastery ? validMasteryTrace : validRankedTrace
   if (!valid(trace) || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) return null
   const rules = challenge ? challengeDirector : mastery ? masteryDirector : undefined
   const run = newRun(rules)
   const skill = mastery ? createSkillTracker() : undefined
   const previous = {}
   const hit = {}
-  const next = challenge ? createChallengeCourse(seed) : mastery ? createMasteryCourse(seed) : createCourse(seed)
+  const next = gauntlet ? createGauntletCourse(seed) : challenge ? createChallengeCourse(seed) : mastery ? createMasteryCourse(seed) : createCourse(seed)
   const entities = []
   let row = next()
   let action = 0

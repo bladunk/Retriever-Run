@@ -4,17 +4,22 @@ export const localCourseRuleset = 'migration-30-raptor'
 export const masteryCourseRuleset = 'migration-30-mastery-1'
 export const challengeCourseRuleset = 'migration-30-challenge-1'
 export const challengeReplayVersion = 'masters-challenge-1'
-export const usesMasteryMovement = course => course === masteryCourseRuleset || course === challengeCourseRuleset
+export const gauntletCourseRuleset = 'migration-30-gauntlet-1'
+export const gauntletReplayVersion = 'the-gauntlet-1'
+export const usesMasteryMovement = course => course === masteryCourseRuleset ||
+  course === challengeCourseRuleset || course === gauntletCourseRuleset
 
 export function selectHuntCourse({ ticket, preview = false, preset } = {}) {
   if (ticket) return ticket.course
   if (preview && preset === 'phase05') return courseRuleset
   if (preview && preset === 'mastery') return masteryCourseRuleset
-  if (preview && preset !== 'challenge') return localCourseRuleset
-  return challengeCourseRuleset
+  if (preview && preset === 'challenge') return challengeCourseRuleset
+  if (preview && preset !== 'gauntlet') return localCourseRuleset
+  return gauntletCourseRuleset
 }
 
-export const courseScoreKey = course => course === challengeCourseRuleset ? 'challengeBest'
+export const courseScoreKey = course => course === gauntletCourseRuleset ? 'gauntletBest'
+  : course === challengeCourseRuleset ? 'challengeBest'
   : course === masteryCourseRuleset ? 'masteryBest' : null
 export function personalCourseScore(player, course) {
   const key = courseScoreKey(course)
@@ -22,7 +27,7 @@ export function personalCourseScore(player, course) {
 }
 
 export const migrationCourse = value =>
-  [challengeCourseRuleset, masteryCourseRuleset, localCourseRuleset, courseRuleset, legacyMigrationRuleset].includes(value)
+  [gauntletCourseRuleset, challengeCourseRuleset, masteryCourseRuleset, localCourseRuleset, courseRuleset, legacyMigrationRuleset].includes(value)
 // Last deployed Camp season predates lane-bound slides and alternate scoring.
 // Switch only when the backend isolates and authorizes the new gameplay rules.
 export const campRuleset = 'phase-01'

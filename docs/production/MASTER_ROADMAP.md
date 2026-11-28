@@ -158,7 +158,13 @@ The implementation is in [draft PR #52](https://github.com/bladunk/Retriever-Run
 
 ## RC.12.1a · The Master’s Challenge
 
-Draft PR #53 introduces a separate solo course and diagnoses the original Mastery Endless treats and idle Raptor label. It preserves the migration through 7:30 and adds longer, more varied Endless strings, a compact destination bar, browsable award and equipment collections, and context-sensitive Hunt Over. Water and the Labrador rig receive targeted refinements. In-person fairness and performance, five new Lodge architectural treatments, a visual tutorial and new alpine setting variants remain open. Hosted competition and archived scoring keep their prior rules. Review the implemented scope, measurements and outstanding checks in the [release report](MASTERS_CHALLENGE_REPORT.md).
+Merged PR #53 introduced a separate solo course and diagnoses the original Mastery Endless treats and idle Raptor label. It preserves the migration through 7:30 and adds longer, more varied Endless strings, a compact destination bar, browsable award and equipment collections, and context-sensitive Hunt Over. Water and the Labrador rig receive targeted refinements. In-person fairness and performance, five new Lodge architectural treatments, a visual tutorial and new alpine setting variants remain open. Hosted competition and archived scoring keep their prior rules. Review the implemented scope, measurements and outstanding checks in the [release report](MASTERS_CHALLENGE_REPORT.md).
+
+## RC.12.1b · The Gauntlet
+
+Gauntlet is a separate local ruleset. It increases the required moves in Canada and opens Endless immediately with timed gates and full lane sweeps. Existing scores and signed replays stay with their editions. Human readability and the first 10–15 seconds of Endless remain physical-device acceptance gates. [Release report](GAUNTLET_REPORT.md)
+
+Carry forward five architecturally distinct Lodge interiors, applicable fifth-tier Master Hunter awards, more alpine Endless landscapes, visual tutorials, mountain and regional scenery refinements, rare discovery artwork, native performance and wildlife residency improvements, and final hosted competitive integration. Preserve the earlier artistic and competitive approval gates.
 
 ## RC.12.2 · The Great Migration
 
