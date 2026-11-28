@@ -3,7 +3,7 @@
 ## Release identity
 
 - Starting main and merge for PR #53 are `401e4ea08167cc4e26189765a281ef022c71f3ac`. The published manifest returned RC.12.1a, build `0345c76`, manifest `c955f5219653f10aa850`. [Production](https://bladunk.github.io/Retriever-Run/)
-- Implementation commit is `b2ad90741d490fbdc07ba22c1327c98ff4972208`. The following evidence commit records review results. [Draft PR #54](https://github.com/bladunk/Retriever-Run/pull/54)
+- Implementation commit is `b2ad90741d490fbdc07ba22c1327c98ff4972208`. The subsequent commits contain the release report and evidence. [Draft PR #54](https://github.com/bladunk/Retriever-Run/pull/54)
 - Ordinary Hunt, installed offline Hunt and Play Again select `migration-30-gauntlet-1`. Its replay contract is `the-gauntlet-1`. The title retains an explicitly labeled idle Raptor preview. The underlying track still enters Endless at 7:30.
 - The candidate targets an immediate step in difficulty. The first 15 seconds of Endless require 28 modeled actions across each of the six measured seeds, versus 13 on average under Challenge. The longest fixed-lane opening averages 1.55 seconds, down from 4.48. Owner and independent human acceptance are pending.
 
@@ -92,6 +92,8 @@ The table uses recording timestamps for controls, then pairs each moment with th
 | First 30 seconds · 8:00 | 5:32 | [Gate layout](evidence/gauntlet/endless-30.jpg) |
 | First minute · 8:30 | 5:47 | [Later combination](evidence/gauntlet/endless-60.jpg) |
 | Advanced Endless · 10:00 | 6:42 | [Alpine sequence](evidence/gauntlet/endless-150.jpg) |
+
+Ten short guided offline software WebKit hunts kept the post-hunt renderer at 46 geometries, 12 textures and 19 programs every time. The first hunt peaked at 50 geometries and later hunts at 49. This checks the repeated short path with the same seed and graphics quality. Repeated long native hunts remain an owner gate. [Restart measurements](evidence/gauntlet/restarts-webkit.json)
 
 ## Regression and acceptance
 
