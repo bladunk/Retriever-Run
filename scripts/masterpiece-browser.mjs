@@ -311,7 +311,9 @@ try {
       const request = requestAnimationFrame.bind(window)
       window.requestAnimationFrame = callback => callback.name === 'tick' ? 0 : request(callback)
     })
-    const cases = ['ordinary','record','partial','level','multi','rank','equipment','trophy','lodge','rare','migration','master']
+    const allCases = ['ordinary','record','partial','level','multi','rank','equipment','trophy','lodge','rare','migration','master']
+    const fixture = process.argv.find(arg => arg.startsWith('fixture='))?.slice(8)
+    const cases = allCases.includes(fixture) ? [fixture] : allCases
     const build = key => url+'?studio=1&view=report&quality=low&result='+key
     await page.goto(build(cases[0]))
     await page.locator('#content-download').click()

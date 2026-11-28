@@ -24,13 +24,7 @@ const families = [
   ['ridgeline', ['slide', 'jump', 'cross', 'slide', 'turn', 'jump', 'cross', 'turn'], .52],
   ['timberline', ['cross', 'slide', 'jump', 'turn', 'slide', 'cross', 'jump', 'slide'], .62],
 ]
-const regionalBlockers = [
-  ['puddle','root','fallen'], ['root','tree','fallen'], ['fallen','puddle','root'],
-  ['tree','root','fallen'], ['rock','log','root'], ['fence','fallen','tractor'],
-  ['puddle','log','fallen'], ['root','log','fallen'], ['puddle','fallen','root'],
-  ['puddle','fallen','tree'], ['puddle','root','tree'], ['fallen','root','tree'],
-  ['tree','root','log'], ['rock','drift','tree'], ['drift','tree','rock','snowmobile'],
-]
+const alpineBlockers = ['drift','tree','rock','snowmobile']
 
 export function challengePressure(seconds) {
   const age = Math.max(0, seconds - masteryStart)
@@ -91,8 +85,6 @@ export function createChallengeCourse(seed) {
       exits: move === 'jump' ? [...lanes] : [lane], entities:[], sequence, recovery,
       decisionReserve:time - from - reserve }
     const add = (type, slot, distance, hazard, wide = false) => row.entities.push({type,lane:slot,distance,hazard,wide,rowId:row.id,pattern:row.pattern})
-    const territory = Math.min(14,Math.floor(time / 30))
-    const blockers = regionalBlockers[territory]
     if (bird) {
       const flank = pick(available)
       add('goose', flank, at, true)
@@ -104,12 +96,12 @@ export function createChallengeCourse(seed) {
       }
       if (move !== 'jump') {
         if (openRecovery) row.exits.push(available.shift())
-        const first = pick(blockers)
+        const first = pick(alpineBlockers)
         for (const [i, slot] of available.entries()) {
-          const type = i ? pick(blockers.filter(blocker => blocker !== first)) : first
+          const type = i ? pick(alpineBlockers.filter(blocker => blocker !== first)) : first
           add(type,slot,at,true)
           if (type === 'rock') Object.assign(row.entities.at(-1), {
-            variant:chooseRock(territory,random), turn:Math.floor(random() * rockTurns.length),
+            variant:chooseRock(14,random), turn:Math.floor(random() * rockTurns.length),
           })
         }
       }
