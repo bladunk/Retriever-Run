@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url'
 import { chromium, devices, webkit } from 'playwright'
 
 const args = process.argv.slice(2)
-const mastery = args.includes('mastery')
+const challenge = args.includes('challenge')
+const mastery = challenge || args.includes('mastery')
 
 function checkTextureReplays(samples, reuse) {
   const first = samples[0].retired
@@ -272,7 +273,7 @@ try {
 
   async function openAt(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    await page.goto(origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : ''),
+    await page.goto(origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : ''),
       { waitUntil: 'domcontentloaded' })
     if (await page.locator('#content-screen').isVisible()) {
       if (args.includes('offline')) {
@@ -832,7 +833,7 @@ try {
     if (mastery) {
       assert.equal(from, 0, 'the Mastery reference replay starts at the Gulf')
       const { simulateMastery } = await import('./mastery-survey.mjs')
-      const reference = simulateMastery(seed, duration + 1)
+      const reference = simulateMastery(seed, duration + 1,{challenge})
       assert.equal(reference.contact, null, JSON.stringify(reference.contact))
       inputs = reference.trace.actions.map(action => ({
         at: Math.floor(action / 4) * tickSeconds, key: ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action % 4],

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
+import { createChallengeCourse } from '../src/challenge-course.js'
 import { createMasteryCourse } from '../src/mastery-course.js'
-import { localDirector, masteryDirector, speedAtTime } from '../src/difficulty.js'
+import { challengeDirector, localDirector, masteryDirector, speedAtTime } from '../src/difficulty.js'
 import { endlessPressure } from '../src/mastery-pace.js'
 import { createCourse, newRun, advance, collect, score } from '../src/runner.js'
 import { createRunControls } from '../src/run-controls.js'
@@ -9,14 +10,15 @@ import { firstContact } from '../src/collision.js'
 import { diveAge, diveExit } from '../src/dive.js'
 import { collectMastery, createSkillTracker, sweptPickup } from '../src/mastery-events.js'
 import { samplePose, tickSeconds } from '../src/timing.js'
-import { masteryCourseRuleset } from '../src/ruleset.js'
+import { challengeCourseRuleset, challengeReplayVersion, masteryCourseRuleset } from '../src/ruleset.js'
 import { masteryReplayVersion, rankedMoves, verifyMasteryReplay } from '../src/ranked-replay.js'
 
 export const checkpoints = [600, 900, 1200, 1800, 3600]
 
-export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0 } = {}) {
-  const run = newRun(masteryDirector)
-  const next = createMasteryCourse(seed)
+export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false } = {}) {
+  const rules = challenge ? challengeDirector : masteryDirector
+  const run = newRun(rules)
+  const next = (challenge ? createChallengeCourse : createMasteryCourse)(seed)
   const controls = createRunControls()
   const skills = createSkillTracker()
   const before = {}
@@ -58,7 +60,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
     }
     controls.apply(run, move => actions.push(ticks * 4 + rankedMoves.indexOf(move)))
     samplePose(before, run, run, 1)
-    advance(run, tickSeconds, masteryDirector)
+    advance(run, tickSeconds, rules)
     ticks++
     collision = firstContact(before, run, entities, contact)
     if (collision) {
@@ -80,7 +82,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
         entities.splice(i--, 1)
       }
     }
-    if (target && run.distance > (target.end ?? target.at) + (target.pattern === 'endless-goose' ? run.speed * .85 : 1.58)) {
+    if (target && run.distance > (target.end ?? target.at) + (target.pattern.endsWith('-goose') ? run.speed * .85 : 1.58)) {
       rows.shift()
       released = run.elapsed
       usedGate = false
@@ -93,7 +95,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
   const metrics = { score:score(run), distance:Math.floor(run.distance), duration:Math.round(run.elapsed*1000),
     retrieves:run.retrieves, combo:run.bestStreak, nearMisses:run.nearMisses, cleanStreak:run.bestCleanStreak }
   return { seed, ticks, peak, spawns, style, results, metrics, elapsed: run.elapsed,
-    contact: collision ? { ...contact, row: collision.rowId, pattern: collision.pattern } : null, trace: { course:masteryCourseRuleset, season:masteryReplayVersion, ticks, actions } }
+    contact: collision ? { ...contact, row: collision.rowId, pattern: collision.pattern } : null, trace: { course:challenge ? challengeCourseRuleset : masteryCourseRuleset, season:challenge ? challengeReplayVersion : masteryReplayVersion, ticks, actions } }
 }
 
 export function measures(seed, at, mastery) {

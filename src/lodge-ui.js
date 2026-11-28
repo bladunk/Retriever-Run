@@ -15,7 +15,7 @@ import { rankedRoom } from './ranked-ui.js'
 import { node, number, meters, date, duration, rows, cards } from './lodge-elements.js'
 import { careerLine, careerRoom, nearbyHonor } from './career-ui.js'
 import { kennelRoom } from './kennel-ui.js'
-import { courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
+import { challengeCourseRuleset, courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
 import { fieldHonorsRoom } from './honor-ui.js'
 import { checkLabel, localHonors } from './field-honors.js'
 import { kennelItems } from './kennel-catalog.js'
@@ -326,9 +326,9 @@ function leaderboard(lodge, metric, selectMetric) {
     })
     return list
   }
-  const entries = lodge.board(metric, masteryCourseRuleset)
+  const entries = lodge.board(metric, challengeCourseRuleset)
   const empty = node('p', 'Finish a run to post the first score.', 'empty-board')
-  const archived = [[localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Previous Great Migration'], ['legacy-10', 'Earlier ten-territory course']]
+  const archived = [[masteryCourseRuleset, 'Original Mastery'], [localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Previous Great Migration'], ['legacy-10', 'Earlier ten-territory course']]
     .flatMap(([course, label]) => {
       const past = lodge.board(metric, course)
       return past.length ? [node('h3', label, 'section-title section-break'), board(past)] : []
@@ -443,7 +443,7 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
   rooms.setAttribute('aria-label','Lodge rooms')
   panel.before(rooms)
   const areas = { overview:['overview','collection','career'], worldwide:['worldwide','friends','private-camps','camp-profile','camp-history'],
-    kennel:['kennel','equipment'] }
+    kennel:[] }
   const details = { overview:['migration'], collection:['trophies','shame'], career:['history','records'],
     history:['history','records'], records:['history','records'], trophies:['trophies','shame'], shame:['trophies','shame'],
     'camp-history':['camp-archives','board'], 'camp-archives':['camp-history','board'], board:['camp-history','camp-archives'] }
@@ -470,7 +470,7 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
 
   function selectRoom(value, detail) {
     positions.set(room, scroll.scrollTop)
-    room = value
+    room = value === 'equipment' ? 'kennel' : value
     target = typeof detail === 'string' ? detail : undefined
     renderRoom()
     if (detail === true) tabs.find(tab => tab.dataset.room === value)?.focus({ preventScroll: true })
@@ -541,7 +541,7 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
       if (isWorldwide) metric = rivalMetric
       content = isWorldwide ? [worldwideBoard(camp, player, metric, selectMetric, { onJoin, onStart })]
         : leaderboard(lodge, metric, selectMetric)
-    } else if (group === 'board' || group === 'worldwide') {
+    } else if (group === 'worldwide') {
       content = [rankedRoom(room, rankedCamp, camp, player, { start: onStart, navigate: selectRoom, onJoin, onErase })]
     } else if (room === 'kennel') {
       ({ content, stage } = kennelRoom(reading, onAppearance, inspectDogs, breed => {

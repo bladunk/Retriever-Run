@@ -15,6 +15,21 @@ export function equipmentOrder(items, equipped, available) {
   return items.slice().sort((a,b) => priority(a)-priority(b))
 }
 
+export function equipmentFamilies(items, equipped, available, category) {
+  const groups = new Map()
+  for (const item of items) {
+    const name = item.family ?? (item.breed === 'boyd' ? 'Boyd’s field kit' :
+      category === 'coat' ? 'Labrador coats' : item.rarity === 'Legendary' ? 'Distinguished field gear' : 'Classic field gear')
+    if (!groups.has(name)) groups.set(name,[])
+    groups.get(name).push(item)
+  }
+  return [...groups].map(([name, variants]) => {
+    const ordered = equipmentOrder(variants,equipped,available)
+    const owned = ordered.filter(available).length
+    return {name,variants:ordered,owned,priority:ordered[0].id === equipped ? 0 : owned ? 1 : 2}
+  }).sort((a,b) => a.priority-b.priority)
+}
+
 export function kennelRoom(lodge, showAppearance, inspectDogs, changeDog, previewId, onPortrait) {
   const player = lodge.current()
   const standing = careerStanding(player.career)
@@ -38,7 +53,7 @@ export function kennelRoom(lodge, showAppearance, inspectDogs, changeDog, previe
   view.setAttribute('role', 'group')
   view.setAttribute('aria-label', 'Equipment ownership filter')
   let ownership = 'All'
-  for (const label of ['All', 'Owned', 'Locked', 'Favorites']) {
+  for (const label of ['All', 'Owned', 'Favorites']) {
     const button = node('button', label)
     button.type = 'button'
     button.setAttribute('aria-pressed', String(label === ownership))
@@ -81,11 +96,10 @@ export function kennelRoom(lodge, showAppearance, inspectDogs, changeDog, previe
 
   const feedback = node('div', null, 'kennel-selection')
   const equip = node('button', 'Equip', 'kennel-equip')
-  const peek = node('button', 'View preview')
   const reset = node('button', 'Reset to Classic')
   const favorite = node('button', 'Save favorite')
-  equip.type = peek.type = reset.type = favorite.type = 'button'
-  feedback.append(equip, peek, favorite)
+  equip.type = reset.type = favorite.type = 'button'
+  feedback.append(equip,favorite)
   fitting.append(heading, stage, angles, description, threshold, feedback, filters, view)
 
   let category = 'vest'
@@ -124,23 +138,54 @@ export function kennelRoom(lodge, showAppearance, inspectDogs, changeDog, previe
     const items = kennelCatalog[slot(category)].filter(item => {
       if (slot(category) === 'collar' && Boolean(item.bandana) !== (category === 'bandana')) return false
       if (ownership === 'Owned') return available(item)
-      if (ownership === 'Locked') return !available(item)
       return ownership !== 'Favorites' || player.kennel.favorites.includes(item.id)
     })
     if (!items.some(item => item.id === selected)) selected = items[0]?.id
-    cards = equipmentOrder(items,equipped(),available).map(item => {
-        const button = node('button', null, 'gear-option')
-        button.type = 'button'
-        button.dataset.gear = item.id
-        const label = node('small')
-        button.append(gearIllustration(item), node('strong', item.name), label)
-        button.addEventListener('click', () => {
-          selected = item.id
-          update()
+    cards = []
+    const families = equipmentFamilies(items,equipped(),available,value)
+    function variant(item) {
+      const row = node('div',null,'gear-variant')
+      const button = node('button',null,'gear-option')
+      button.type = 'button'
+      button.dataset.gear = item.id
+      const label = node('small')
+      button.append(gearIllustration(item),node('strong',item.variantLabel ?? item.name),label)
+      button.addEventListener('click',() => { selected = item.id; update() })
+      row.append(button)
+      if (item.id !== equipped() && available(item)) {
+        const quick = node('button','Equip','gear-quick-equip')
+        quick.type = 'button'
+        quick.setAttribute('aria-label','Equip ' + item.name)
+        quick.addEventListener('click',() => {
+          if (!lodge.equip(slot(category),item.id)) return
+          switchCategory(category,item.id)
+          options.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})
         })
-        return { item, button, label }
-      })
-    options.replaceChildren(...(cards.length ? cards.map(card => card.button) : [node('p', 'No equipment in this view.', 'room-note')]))
+        row.append(quick)
+      }
+      cards.push({item,button,label})
+      return row
+    }
+    options.replaceChildren(...(families.length ? families.map(family => {
+      const group = node('details',null,'gear-family')
+      group.dataset.priority = family.priority
+      const heading = node('summary')
+      const caption = node('span',null,'gear-family-label')
+      caption.append(node('strong',family.name),node('small',
+        (family.priority === 0 ? 'Equipped · ' : '') + family.owned + ' of ' + family.variants.length + ' owned'))
+      heading.append(gearIllustration(family.variants[0]),caption)
+      const draw = () => {
+        if (!group.open || group.children.length > 1) return
+        const list = node('div',null,'gear-variants')
+        list.append(...family.variants.map(variant))
+        group.append(list)
+        update()
+      }
+      group.append(heading)
+      group.addEventListener('toggle',draw)
+      if (preview && family.variants.some(item => item.id === preview)) { group.open = true; draw() }
+      return group
+    }) : [node('p',ownership === 'Favorites' ? 'Save gear as a favorite to find it here.' : 'No owned gear in this category yet.','room-note')]))
     update()
   }
 
@@ -160,10 +205,6 @@ export function kennelRoom(lodge, showAppearance, inspectDogs, changeDog, previe
     lodge.favorite(selected)
     if (ownership === 'Favorites') switchCategory(category)
     else update()
-  })
-  peek.addEventListener('click', () => {
-    stage.scrollIntoView({ block: 'start' })
-    stage.focus({ preventScroll: true })
   })
   reset.addEventListener('click', () => {
     lodge.resetGear()
@@ -234,8 +275,7 @@ export function kennelRoom(lodge, showAppearance, inspectDogs, changeDog, previe
     details.append(dog)
   }
   master.append(portrait, details)
-  breeds.append(node('summary', 'Working dogs'), node('p', 'Labrador Retriever'),
-    node('p', 'German Shorthaired Pointer · Career unlock pending'), master)
+  breeds.append(node('summary', 'Boyd · Master Hunter showcase'),master)
   const checklist = node('details', null, 'career-ledger')
   checklist.append(node('summary', 'Master Hunter requirements'), qualificationCard(player))
   breeds.append(checklist)
@@ -265,5 +305,5 @@ export function kennelRoom(lodge, showAppearance, inspectDogs, changeDog, previe
     breeds.append(chooser)
   }
   breeds.append(reset)
-  return { content: [fitting, ...(nameDetails.children.length ? [nameDetails] : []), options, breeds], stage }
+  return { content: [fitting, breeds, options, ...(nameDetails.children.length ? [nameDetails] : [])], stage }
 }

@@ -1,3 +1,4 @@
+import { fieldMedal } from './honor-ui.js'
 import { xpTransitions } from './career.js'
 import { gearIllustration } from './kennel-illustration.js'
 import { checkLabel, honorById } from './field-honors.js'
@@ -75,12 +76,26 @@ function exhibits(report, player) {
   return cards
 }
 
+export function resultTreatment(report) {
+  const career = report.career
+  const previous = report.presentation?.previousRecords?.score ?? report.previousBest ?? 0
+  const record = report.duration >= 180 && previous > 0 && report.improved?.includes('score') &&
+    report.score >= previous * 1.1
+  if (record || report.boyd || report.presentation?.migrationCompleted || report.lodge?.tier ||
+      career && career.before.rank.id !== career.after.rank.id) return 'milestone'
+  return report.duration < 20 ? 'short' : 'standard'
+}
+
 export function renderHuntResults(ui, report, { player, motion, openRoom } = {}) {
-  const celebration = report.boyd || report.presentation?.migrationCompleted || report.lodge?.tier ||
-    report.gear?.length || report.improved?.includes('score')
-  ui['field-report'].toggleAttribute('data-celebration',Boolean(celebration))
+  const treatment = resultTreatment(report)
+  const exceptional = treatment === 'milestone'
+  ui['field-report'].dataset.treatment = treatment
+  ui['field-report'].toggleAttribute('data-celebration',exceptional || Boolean(report.gear?.length))
   const panel = ui['report-journey']
   panel.replaceChildren()
+  const details = ui['report-more-progress']
+  details.replaceChildren()
+  const progressPanel = treatment === 'short' ? details : panel
   const awards = ui['report-earned']
   awards.replaceChildren()
   ui['report-outcome'].textContent = 'Hunt ended at ' + hazardName(report.hazard).toLowerCase()
@@ -105,7 +120,7 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
     if (extra || !career.after.maxed)
       section.append(node('p', extra ? 'Next rank · ' + extra.name : 'Next · Level ' + (career.after.level + 1), 'room-note'))
     if (report.saved === false) section.append(node('p', 'Save pending. The game will retry when it can.', 'room-note'))
-    panel.append(section)
+    progressPanel.append(section)
     const legs = xpTransitions(career.before, career.after)
     careerAt = fraction => {
       if (fraction >= 1) {
@@ -145,7 +160,7 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
         value.textContent = fraction === 1 && mark.completed ? 'Earned' : number(shown) + ' / ' + number(mark.target)
       })
     }
-    panel.append(field)
+    details.append(field)
   }
   const prior = report.presentation?.previousRecords
   if (prior && report.improved.length) {
@@ -157,7 +172,17 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
       records.append(node('p', recordLabels[key] + ' · ' + (previous > 0 ? formatRecord(key, previous) + ' → ' : '') +
         formatRecord(key, report[key])))
     }
-    panel.append(records)
+    ;(exceptional ? panel : details).append(records)
+  }
+  if (report.newHonors?.length) {
+    const display = node('div',null,'result-medals')
+    display.setAttribute('aria-label','Earned Field Honors')
+    for (const honor of report.newHonors.slice(0,6)) {
+      const medal = node('span',null,'result-medal')
+      medal.append(fieldMedal(honor.tier),node('small',honor.name))
+      display.append(medal)
+    }
+    panel.append(display)
   }
   const cards = exhibits(report, player)
   if (cards.length) {
@@ -166,11 +191,9 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
   }
   awards.hidden = !cards.length
   ui['report-reward-summary'].hidden = Boolean(cards.length)
-  ui['report-xp-summary'].hidden = Boolean(career)
+  ui['report-xp-summary'].hidden = Boolean(career) && treatment !== 'short'
   panel.hidden = !panel.children.length
   const skip = ui['report-skip']
-  const exceptional = Boolean(report.boyd || report.presentation?.migrationCompleted || report.lodge?.tier ||
-    career && career.before.rank.id !== career.after.rank.id)
   ui['field-report'].toggleAttribute('data-exceptional', exceptional)
   let frame
   const render = fraction => {
@@ -187,7 +210,7 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
     skip.onclick = null
     render(1)
   }
-  if (!motion || !career && !report.score) finish()
+  if (!motion || treatment === 'short' || !career && !report.score) finish()
   else {
     const clock = performance.now()
     const length = exceptional ? 1900 : 1350

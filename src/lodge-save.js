@@ -7,7 +7,7 @@ import { careerStanding as oldStanding, legacyLevel, normalizeCareer as normaliz
 import { journalIssues, reviewSavedRank } from './career-integrity.js'
 import { expeditionRegions, migrationSecondsByTerritory, regionAt, territorySeconds } from './expedition.js'
 import { commitWildlife, normalizeWildlife } from './wildlife-journal.js'
-import { masteryCourseRuleset, migrationCourse } from './ruleset.js'
+import { courseScoreKey, migrationCourse, personalCourseScore } from './ruleset.js'
 import { validatedDogName } from './dog-name.js'
 import { defaultGear, kennelCatalog, legacyGear, ownedGear, normalizeKennel, unlocked } from './kennel-catalog.js'
 import { advanceFieldwork, awardFieldHonors, masterHunterChecks, normalizeProgression, progressionMetrics, qualifyBoyd } from './progression.js'
@@ -43,6 +43,7 @@ function normalizePlayer(raw, id, schema, practice) {
     nickname: nickname(raw?.nickname, id === 1 ? 'Marsh Runner' : 'Runner ' + id),
     profile: normalizeProfile(raw?.profile),
     masteryBest: count(raw?.masteryBest),
+    challengeBest: count(raw?.challengeBest),
     stats: {
       ...Object.fromEntries(counters.map(key => [key, count(base[key])])),
       runs: count(base.runs), distance: measure(base.distance), playtime: measure(base.playtime),
@@ -373,8 +374,8 @@ export function openLodge(storage = () => globalThis.localStorage, now = () => n
       const date = now().toISOString()
       const firstHunt = !player.stats.runs && !player.profile.best && !player.profile.farthest && !player.profile.retrieves
       const hadMigration = completeMigrations(player)
-      const mastery = result.course === masteryCourseRuleset
-      const previousBest = mastery ? player.masteryBest : player.profile.best
+      const scoreKey = courseScoreKey(result.course)
+      const previousBest = personalCourseScore(player,result.course)
       const previousRecords = { ...player.records, score: previousBest, distance: player.profile.farthest }
       const priorMetrics = practice ? null : progressionMetrics(player)
       const priorDiscoveries = new Set(Object.keys(player.discoveries.entries))
@@ -418,8 +419,8 @@ export function openLodge(storage = () => globalThis.localStorage, now = () => n
       }
       const previousScore = player.profile.score
       player.profile = completeRun(player.profile, { ...result, elapsed: result.duration },
-        mastery ? previousScore : result.score)
-      if (mastery) player.masteryBest = Math.max(previousBest, result.score)
+        scoreKey ? previousScore : result.score)
+      if (scoreKey) player[scoreKey] = Math.max(previousBest,result.score)
       const plausible = !journalIssues(player).length
       player.progression.paused = !plausible
       const earned = plausible || practice ? awardPatches(player, date) : []
