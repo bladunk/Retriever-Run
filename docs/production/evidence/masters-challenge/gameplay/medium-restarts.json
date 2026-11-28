@@ -1,0 +1,1180 @@
+{
+  "seed": 7,
+  "quality": "low",
+  "cycles": 10,
+  "medium": true,
+  "samples": [
+    {
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 13,
+        "peakGeometries": 86,
+        "presentation": {
+          "samples": 279,
+          "maxMs": 605,
+          "over20": 279,
+          "over33_3": 279,
+          "over50": 279,
+          "averageMs": 214.25
+        },
+        "cpu": {
+          "samples": 280,
+          "maxMs": 783,
+          "over20": 279,
+          "over33_3": 276,
+          "over50": 273,
+          "averageMs": 136.11
+        },
+        "averageFPS": 4.7
+      },
+      "restart": 902,
+      "restartTrace": {
+        "inputAt": 10088,
+        "handlerAt": 10094,
+        "before": {
+          "geometries": 30,
+          "textures": 11,
+          "programs": 13
+        },
+        "firstFrameSubmittedMs": 908,
+        "firstFrameCpuMs": 783,
+        "firstRenderMs": 731,
+        "after": {
+          "geometries": 44,
+          "textures": 12,
+          "programs": 18
+        },
+        "firstOperations": [
+          {
+            "at": 10095,
+            "hunt": 1,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 1
+          },
+          {
+            "at": 10114,
+            "hunt": 1,
+            "name": "audio-initialize",
+            "detail": "Web Audio",
+            "durationMs": 18
+          },
+          {
+            "at": 10146,
+            "hunt": 1,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 51
+          },
+          {
+            "at": 10156,
+            "hunt": 1,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 10
+          },
+          {
+            "at": 10160,
+            "hunt": 1,
+            "name": "audio-decode-start",
+            "detail": "instruments"
+          },
+          {
+            "at": 10246,
+            "hunt": 1,
+            "name": "wildlife-art",
+            "detail": "mallard",
+            "durationMs": 1
+          },
+          {
+            "at": 10246,
+            "hunt": 1,
+            "name": "wildlife-fallback",
+            "detail": {
+              "species": "mallard",
+              "reason": "battery saver"
+            }
+          },
+          {
+            "at": 10246,
+            "hunt": 1,
+            "name": "wildlife-visible",
+            "detail": "mallard"
+          },
+          {
+            "at": 10265,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 0"
+          },
+          {
+            "at": 10265,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 1"
+          },
+          {
+            "at": 10265,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 2"
+          },
+          {
+            "at": 10265,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / -1"
+          }
+        ],
+        "nextAnimationCallbackMs": 1103,
+        "firstPresentationIntervalMs": 357
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 2,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 350,
+          "over20": 283,
+          "over33_3": 283,
+          "over50": 280,
+          "averageMs": 172.76
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 167,
+          "over20": 211,
+          "over33_3": 125,
+          "over50": 72,
+          "averageMs": 39.56
+        },
+        "averageFPS": 5.8
+      },
+      "restart": 33,
+      "restartTrace": {
+        "inputAt": 71625,
+        "handlerAt": 71628,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 36,
+        "firstFrameCpuMs": 15,
+        "firstRenderMs": 11,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 71629,
+            "hunt": 2,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 1
+          },
+          {
+            "at": 71632,
+            "hunt": 2,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 3
+          },
+          {
+            "at": 71633,
+            "hunt": 2,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 1
+          },
+          {
+            "at": 71647,
+            "hunt": 2,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 76,
+        "firstPresentationIntervalMs": 139
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 3,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 587,
+          "over20": 283,
+          "over33_3": 283,
+          "over50": 281,
+          "averageMs": 248.27
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 352,
+          "over20": 262,
+          "over33_3": 188,
+          "over50": 137,
+          "averageMs": 59.6
+        },
+        "averageFPS": 4
+      },
+      "restart": 21,
+      "restartTrace": {
+        "inputAt": 121085,
+        "handlerAt": 121087,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 23,
+        "firstFrameCpuMs": 8,
+        "firstRenderMs": 7,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 121087,
+            "hunt": 3,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0
+          },
+          {
+            "at": 121088,
+            "hunt": 3,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 1
+          },
+          {
+            "at": 121089,
+            "hunt": 3,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 1
+          },
+          {
+            "at": 121100,
+            "hunt": 3,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 176,
+        "firstPresentationIntervalMs": 265
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 4,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 579,
+          "over20": 283,
+          "over33_3": 283,
+          "over50": 282,
+          "averageMs": 161.72
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 373,
+          "over20": 179,
+          "over33_3": 124,
+          "over50": 80,
+          "averageMs": 40.19
+        },
+        "averageFPS": 6.2
+      },
+      "restart": 150,
+      "restartTrace": {
+        "inputAt": 191917,
+        "handlerAt": 191955,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 188,
+        "firstFrameCpuMs": 19,
+        "firstRenderMs": 18,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 191956,
+            "hunt": 4,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 1
+          },
+          {
+            "at": 191958,
+            "hunt": 4,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 2
+          },
+          {
+            "at": 191959,
+            "hunt": 4,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 1
+          },
+          {
+            "at": 192087,
+            "hunt": 4,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 273,
+        "firstPresentationIntervalMs": 458
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 5,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 181,
+          "over20": 283,
+          "over33_3": 278,
+          "over50": 267,
+          "averageMs": 79.62
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 84,
+          "over20": 47,
+          "over33_3": 11,
+          "over50": 6,
+          "averageMs": 17.06
+        },
+        "averageFPS": 12.6
+      },
+      "restart": 16,
+      "restartTrace": {
+        "inputAt": 238404,
+        "handlerAt": 238406,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 18,
+        "firstFrameCpuMs": 5,
+        "firstRenderMs": 5,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 238407,
+            "hunt": 5,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 1
+          },
+          {
+            "at": 238408,
+            "hunt": 5,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 1
+          },
+          {
+            "at": 238409,
+            "hunt": 5,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 1
+          },
+          {
+            "at": 238417,
+            "hunt": 5,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 38,
+        "firstPresentationIntervalMs": 84
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 6,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 143,
+          "over20": 283,
+          "over33_3": 276,
+          "over50": 264,
+          "averageMs": 78.37
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 85,
+          "over20": 45,
+          "over33_3": 16,
+          "over50": 3,
+          "averageMs": 16.59
+        },
+        "averageFPS": 12.8
+      },
+      "restart": 15,
+      "restartTrace": {
+        "inputAt": 261129,
+        "handlerAt": 261131,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 17,
+        "firstFrameCpuMs": 4,
+        "firstRenderMs": 3,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 261131,
+            "hunt": 6,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0
+          },
+          {
+            "at": 261132,
+            "hunt": 6,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 1
+          },
+          {
+            "at": 261133,
+            "hunt": 6,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 1
+          },
+          {
+            "at": 261142,
+            "hunt": 6,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 39,
+        "firstPresentationIntervalMs": 79
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 7,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 259,
+          "over20": 281,
+          "over33_3": 274,
+          "over50": 267,
+          "averageMs": 76.59
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 86,
+          "over20": 23,
+          "over33_3": 5,
+          "over50": 3,
+          "averageMs": 15.13
+        },
+        "averageFPS": 13.1
+      },
+      "restart": 15,
+      "restartTrace": {
+        "inputAt": 283598,
+        "handlerAt": 283600,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 17,
+        "firstFrameCpuMs": 5,
+        "firstRenderMs": 4,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 283600,
+            "hunt": 7,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0
+          },
+          {
+            "at": 283602,
+            "hunt": 7,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 2
+          },
+          {
+            "at": 283602,
+            "hunt": 7,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 0
+          },
+          {
+            "at": 283611,
+            "hunt": 7,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 37,
+        "firstPresentationIntervalMs": 94
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 8,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 363,
+          "over20": 283,
+          "over33_3": 277,
+          "over50": 269,
+          "averageMs": 159.11
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 208,
+          "over20": 203,
+          "over33_3": 101,
+          "over50": 58,
+          "averageMs": 34.15
+        },
+        "averageFPS": 6.3
+      },
+      "restart": 16,
+      "restartTrace": {
+        "inputAt": 305822,
+        "handlerAt": 305824,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 18,
+        "firstFrameCpuMs": 5,
+        "firstRenderMs": 5,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 305824,
+            "hunt": 8,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0
+          },
+          {
+            "at": 305826,
+            "hunt": 8,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 2
+          },
+          {
+            "at": 305826,
+            "hunt": 8,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 0
+          },
+          {
+            "at": 305835,
+            "hunt": 8,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 38,
+        "firstPresentationIntervalMs": 77
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 9,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 282,
+          "over20": 283,
+          "over33_3": 283,
+          "over50": 281,
+          "averageMs": 148.49
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 162,
+          "over20": 199,
+          "over33_3": 96,
+          "over50": 48,
+          "averageMs": 32.48
+        },
+        "averageFPS": 6.7
+      },
+      "restart": 46,
+      "restartTrace": {
+        "inputAt": 351210,
+        "handlerAt": 351213,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 49,
+        "firstFrameCpuMs": 9,
+        "firstRenderMs": 9,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 351213,
+            "hunt": 9,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0
+          },
+          {
+            "at": 351214,
+            "hunt": 9,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 1
+          },
+          {
+            "at": 351214,
+            "hunt": 9,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 0
+          },
+          {
+            "at": 351250,
+            "hunt": 9,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 83,
+        "firstPresentationIntervalMs": 153
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 10,
+        "discarded": 0,
+        "peakTextures": 15,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 319,
+          "over20": 283,
+          "over33_3": 282,
+          "over50": 280,
+          "averageMs": 152.77
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 158,
+          "over20": 193,
+          "over33_3": 107,
+          "over50": 46,
+          "averageMs": 33.55
+        },
+        "averageFPS": 6.5
+      },
+      "restart": 14,
+      "restartTrace": {
+        "inputAt": 393697,
+        "handlerAt": 393701,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 18,
+        "firstFrameCpuMs": 6,
+        "firstRenderMs": 5,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 393701,
+            "hunt": 10,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0
+          },
+          {
+            "at": 393703,
+            "hunt": 10,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 2
+          },
+          {
+            "at": 393703,
+            "hunt": 10,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 0
+          },
+          {
+            "at": 393710,
+            "hunt": 10,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 48,
+        "firstPresentationIntervalMs": 146
+      },
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-challenge-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    }
+  ]
+}

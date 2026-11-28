@@ -104,7 +104,7 @@ function recordAudio(page, milliseconds) {
 }
 
 try {
-  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival','challenge-diagnostics'].some(mode => process.argv.includes(mode))
+  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival','challenge-diagnostics','challenge-studio'].some(mode => process.argv.includes(mode))
   const editions = process.argv.includes('after-only') ? ['after'] : ['before','after']
   for (const version of audition ? [] : editions) await review(version, async ({page,url,shot,context}) => {
     if (process.argv.includes('report-only')) {
@@ -261,6 +261,17 @@ try {
       }, minute,{timeout:55000})
       await shot('minute-'+minute)
     }
+  })
+  if (process.argv.includes('challenge-studio')) await review('studio',async ({page,url,shot}) => {
+    await page.goto(url+'?studio=1&view=endless&minute=15&seed=7&quality=low')
+    await page.locator('#content-online').click()
+    const inspector = page.getByText('Inspect Challenge sequence',{exact:true})
+    await inspector.click()
+    const details = inspector.locator('..')
+    assert.match(await details.textContent(), /Legendary Pursuit/)
+    assert.equal(await details.locator('ol li').count(), 8)
+    await inspector.scrollIntoViewIfNeeded()
+    await shot('difficulty-inspector')
   })
   if (process.argv.includes('challenge-diagnostics')) for (const version of editions) await review(version,async ({page,url,context,shot}) => {
     await page.addInitScript(() => { Math.random = () => 7 / 0x100000000 })

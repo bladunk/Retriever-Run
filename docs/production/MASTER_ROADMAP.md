@@ -156,6 +156,10 @@ The implementation is in [draft PR #52](https://github.com/bladunk/Retriever-Run
 - Refine Labrador and equipment art and menu presentation. Replace repetitive vest thumbnails with clearly differentiated materials, stitching, construction, camouflage and hardware. Master Gun Dog equipment should look and feel more prestigious. Improve Hunt Over celebrations and the website-like feedback and competitive screens.
 - Preserve prior video-review findings in their existing evidence and review them when deciding the redesign priorities. Larger optimized offline assets are acceptable when they improve quality. Measure runtime memory, keep download progress transparent and retain interrupted-download recovery.
 
+## RC.12.1a · The Master’s Challenge
+
+Draft PR #53 introduces a separate solo course and diagnoses the original Mastery Endless treats and idle Raptor label. It preserves the migration through 7:30 and adds longer, more varied Endless strings, a compact destination bar, browsable award and equipment collections, and context-sensitive Hunt Over. Water and the Labrador rig receive targeted refinements. In-person fairness and performance, five new Lodge architectural treatments, a visual tutorial and new alpine setting variants remain open. Hosted competition and archived scoring keep their prior rules. Review the implemented scope, measurements and outstanding checks in the [release report](MASTERS_CHALLENGE_REPORT.md).
+
 ## RC.12.2 · The Great Migration
 
 Build an approximately 30-second skippable and replayable first-launch cinematic after Wild Heritage. Introduce the animated North American migration map, all 15 territories, wildlife discoveries, the actual Labrador and earned equipment, the evolving Lodge, escalating challenge, Canadian wilderness and a dramatic title reveal. Use upgraded in-game environments and original or licensed music. Make the trailer available offline after download and plan staged downloads with transparent recovery. The feature remains planned.

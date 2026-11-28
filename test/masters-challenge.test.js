@@ -109,3 +109,20 @@ test('idle rock uploads stay bounded without retiring a shared active geometry',
   bank.trim()
   assert.deepEqual(disposed,['second'])
 })
+
+test('an older profile keeps its original scores and receives exactly one separate Challenge record', async () => {
+  const { openLodge, saveKey } = await import('../src/lodge-save.js')
+  const disk = new Map([[saveKey,JSON.stringify({version:7,active:1,players:[
+    {id:1,masteryBest:28000,profile:{best:8100}},{id:2,masteryBest:6300},
+  ]})]])
+  const store = () => ({ getItem:key=>disk.get(key) ?? null, setItem:(key,value)=>disk.set(key,value) })
+  const lodge = openLodge(store)
+  const tracker = lodge.beginRun(undefined,challengeCourseRuleset)
+  const run = Object.assign(newRun(challengeDirector),{elapsed:11,distance:145,scoreBonus:137})
+  assert.ok(lodge.finalize(1,tracker,run,'log').saved)
+  assert.equal(lodge.finalize(1,tracker,run,'log'),null)
+  const saved = openLodge(store)
+  assert.deepEqual(saved.players().map(player => [player.challengeBest,player.masteryBest,player.stats.runs]),[[282,28000,1],[0,6300,0]])
+  assert.equal(saved.players()[0].profile.best,8100)
+  assert.equal(saved.board('score',challengeCourseRuleset)[0].score,282)
+})
