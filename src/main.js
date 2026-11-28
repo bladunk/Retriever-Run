@@ -55,7 +55,7 @@ import { endlessPressure, masteryStart } from './mastery-pace.js'
 import { placeOnTrail, trailHeight } from './trail.js'
 import { createTerrain } from './terrain.js'
 import { createTrailSigns } from './sign-scenery.js'
-import { setRockWeather } from './rock-art.js'
+import { createRockResidency, setRockWeather } from './rock-art.js'
 import { createDriftingLeaves } from './drifting-leaves.js'
 import { fallenVariant } from './fallen-timber.js'
 import { createDivingFlocks } from './wildlife.js'
@@ -94,6 +94,7 @@ scene.add(scenery)
 const entities = []
 const effects = []
 const pool = new Map()
+const rockResidency = createRockResidency()
 const dogPosition = {}
 const obstaclePosition = {}
 const cuePosition = {}
@@ -365,6 +366,7 @@ function initialize() {
       preset:profile.quality === 'auto' ? autoPreset : profile.quality },
     signs: signs.clarity(), foliage: terrain.foliage(),
     tileTimings: terrain.measurements(), wildlife: wildlife.active(), wildlifeModels: wildlife.metrics(),
+    rockResidency: rockResidency.metrics(),
     trailPool: { keys: pool.size, idle: [...pool.values()].reduce((sum, bucket) => sum + bucket.length, 0) },
   }))
   const observeWildlife = event => {
@@ -808,6 +810,7 @@ function initialize() {
       performanceProbe?.stage('firstSceneSubmitMs')
       needsRedraw = false
     }
+    if (!navigator.scheduling?.isInputPending?.()) rockResidency.trim()
     if (mode !== 'title' || diagnosticsRequested) warmSafe(ms)
   }
 
@@ -856,6 +859,7 @@ function acquire(entity) {
     object.visible = true
     scenery.add(object)
   }
+  if (entity.type === 'rock') rockResidency.acquire(object.children[0].geometry)
   if (entity.span) prepareWashout(object, entity)
   if (entity.type === 'puddle') preparePuddle(object.children[0], entity)
   return object
@@ -864,6 +868,7 @@ function acquire(entity) {
 function release(entity) {
   if (!entity.model) return
   entity.model.removeFromParent()
+  if (entity.type === 'rock') rockResidency.retire(entity.model.children[0].geometry)
   const key = entity.modelKey
   if (!entity.hazard) entity.model.scale.setScalar(1)
   if (!pool.has(key)) pool.set(key, [])
