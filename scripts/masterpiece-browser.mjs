@@ -34,7 +34,7 @@ const browser = await engine.launch(engine === webkit ? {} : { executablePath: p
 const results = []
 const modern = process.argv.includes('large')
 async function review(version, callback) {
-  const viewport = modern ? {width:430,height:932} : {width:320,height:568}
+  const viewport = modern ? {width:430,height:932} : process.argv.includes("mid") ? {width:390,height:844} : {width:320,height:568}
   const options = { ...devices['iPhone 13'], viewport, deviceScaleFactor: 1 }
   if (version !== 'before' && process.argv.includes('video')) options.recordVideo = { dir:output, size:viewport }
   const context = await browser.newContext(options)

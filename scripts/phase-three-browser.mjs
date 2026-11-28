@@ -742,9 +742,10 @@ try {
       }))
     }
     for (let cycle = 0; cycle < cycles; cycle++) {
-      await page.evaluate(({inputs,duration}) => {
-        window.phaseThreeQA.soak = { inputs, duration, fast:true, precise:true, next:0, nextSample:0, samples:[] }
-      },{inputs,duration})
+      await page.evaluate(({inputs,duration,medium}) => {
+        window.phaseThreeQA.soak = { inputs, duration, fast:true, precise:true, ticksPerCallback:medium ? 29 : 15,
+          next:0, nextSample:0, samples:[] }
+      },{inputs,duration,medium})
       await page.locator(cycle ? '#run-again' : '#primary').click()
       await page.locator('#field-report').waitFor({ timeout: 120_000 }).catch(async error => {
         console.error(await page.evaluate(() => ({ mode:window.retrieverDebug?.mode, elapsed:window.retrieverDebug?.elapsed,

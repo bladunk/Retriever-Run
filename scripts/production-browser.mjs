@@ -309,7 +309,12 @@ try {
         await page.screenshot({ path: resolve(output, 'offline-wildlife-journal.png'), scale: 'css' })
       }
       await page.locator('#tab-kennel').tap()
-      const bottom = page.locator('.kennel-items button').last()
+      const families = page.locator('.kennel-items .gear-family')
+      if (await families.count()) {
+        await families.last().locator('summary').tap()
+        await families.last().locator('.gear-option').first().waitFor()
+      }
+      const bottom = page.locator('.kennel-items .gear-option').last()
       await bottom.scrollIntoViewIfNeeded()
       await bottom.tap()
       assert.ok(await page.locator('.kennel-selection').isVisible())

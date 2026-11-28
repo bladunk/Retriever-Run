@@ -166,10 +166,11 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
     const recordPanel = exceptional ? panel : details
     recordPanel.append(records)
   }
-  if (report.newHonors?.length) {
+  if (report.newHonors?.length || report.boyd) {
     const display = node('div',null,'result-medals')
     display.setAttribute('aria-label','Earned Field Honors')
-    for (const honor of report.newHonors.slice(0,6)) {
+    const honors = [...(report.boyd ? [{tier:'Master Hunter',name:'Master Hunter qualification'}] : []),...(report.newHonors ?? [])]
+    for (const honor of honors.slice(0,6)) {
       const medal = node('span',null,'result-medal')
       medal.append(fieldMedal(honor.tier),node('small',honor.name))
       display.append(medal)
