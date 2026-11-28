@@ -1,0 +1,236 @@
+[
+  {
+    "version": "after",
+    "name": "install",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "title",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "settings",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "lodge",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "migration",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "records",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "collection",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 8,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "trophies",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 6,
+      "awardCategories": 6,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "honor-family",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 1,
+      "awardCategories": 6,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "journal",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "journal-entry",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "worldwide",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "kennel",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 13,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "kennel-gear",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 13,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "gear-variants",
+    "layout": {
+      "width": 390,
+      "documentWidth": 390,
+      "lodgeWidth": 372,
+      "lodgeClient": 372,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 13,
+      "individualGear": 7
+    }
+  }
+]

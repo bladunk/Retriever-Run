@@ -238,9 +238,27 @@ try {
   await page.locator('#tab-kennel').click()
   await page.locator('.kennel-stage canvas').waitFor()
   for (const selector of ['#tab-kennel','.kennel-categories']) assert.equal(await page.locator(selector).isVisible(),true)
-  const order=await page.locator('.gear-option small').allTextContents()
-  assert.deepEqual(order,order.slice().sort((a,b)=>['Equipped','Owned','Locked'].indexOf(a)-['Equipped','Owned','Locked'].indexOf(b)))
-  assert.ok(order.includes('Equipped') && order.includes('Locked'))
+  const stateOrder = ['Equipped','Owned','Locked']
+  const families = page.locator('.gear-family')
+  if (await families.count()) {
+    const priorities = await families.evaluateAll(groups => groups.map(group => Number(group.dataset.priority)))
+    assert.deepEqual(priorities,priorities.toSorted((a,b)=>a-b))
+    const statuses = new Set()
+    for (const family of await families.all()) {
+      const summary = family.locator('summary')
+      await summary.click()
+      await family.locator('.gear-option').first().waitFor()
+      const order = await family.locator('.gear-option small').allTextContents()
+      assert.deepEqual(order,order.toSorted((a,b)=>stateOrder.indexOf(a)-stateOrder.indexOf(b)))
+      order.forEach(value=>statuses.add(value))
+      await summary.click()
+    }
+    assert.ok(statuses.has('Equipped') && statuses.has('Locked'))
+  } else {
+    const order=await page.locator('.gear-option small').allTextContents()
+    assert.deepEqual(order,order.slice().sort((a,b)=>stateOrder.indexOf(a)-stateOrder.indexOf(b)))
+    assert.ok(order.includes('Equipped') && order.includes('Locked'))
+  }
   await page.locator('.kennel-items').scrollIntoViewIfNeeded()
   await shot('owned-first')
   await preview('Share portrait','labrador-share',{ square:true })

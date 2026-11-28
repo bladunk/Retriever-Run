@@ -113,3 +113,34 @@ export function rockMesh(variant, turn) {
   mesh.name = rocks[variant].name
   return mesh
 }
+
+// BufferGeometry keeps its authored attributes after dispose. Retire the GPU
+// allocation of cold idle variants while preserving the fitted mesh and hull.
+export function createRockResidency(warmLimit = 6) {
+  const active = new Map()
+  const idle = new Set()
+  let evictions = 0
+  return {
+    acquire(geometry) {
+      idle.delete(geometry)
+      active.set(geometry,(active.get(geometry) ?? 0) + 1)
+    },
+    retire(geometry) {
+      const uses = active.get(geometry)
+      if (!uses) return
+      if (uses > 1) active.set(geometry,uses - 1)
+      else {
+        active.delete(geometry)
+        idle.add(geometry)
+      }
+    },
+    trim() {
+      if (idle.size <= warmLimit) return
+      const geometry = idle.values().next().value
+      idle.delete(geometry)
+      geometry.dispose()
+      evictions++
+    },
+    metrics: () => ({ active:active.size,idle:idle.size,evictions,limit:warmLimit }),
+  }
+}

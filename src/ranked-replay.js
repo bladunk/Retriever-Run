@@ -1,8 +1,9 @@
 import { firstContact } from './collision.js'
 import { diveAge, diveExit } from './dive.js'
 import { act, advance, collect, createCourse, newRun, score, touchesPickup } from './runner.js'
-import { courseRuleset, masteryCourseRuleset } from './ruleset.js'
-import { masteryDirector } from './difficulty.js'
+import { challengeCourseRuleset, challengeReplayVersion, courseRuleset, masteryCourseRuleset, usesMasteryMovement } from './ruleset.js'
+import { challengeDirector, masteryDirector } from './difficulty.js'
+import { createChallengeCourse } from './challenge-course.js'
 import { createMasteryCourse } from './mastery-course.js'
 import { collectMastery, createSkillTracker, sweptPickup } from './mastery-events.js'
 import { samplePose, tickSeconds } from './timing.js'
@@ -17,7 +18,7 @@ export const rankedMoves = Object.freeze(['left', 'right', 'jump', 'slide'])
 // input buffer's accepted action. The server neither trusts client stats
 // nor needs device timestamps, rendering events or unaccepted gestures.
 export function recordRankedActions(course = rankedCourse) {
-  const mastery = course === masteryCourseRuleset
+  const mastery = usesMasteryMovement(course)
   const ticksLimit = mastery ? maxMasteryTicks : lastRankedTick
   const actionsLimit = mastery ? maxMasteryActions : maxRankedActions
   const actions = []
@@ -65,22 +66,34 @@ function validTrace(trace, maxTicks, maxActions, simultaneous) {
 // Course objects, collision, pickup order and scoring are the same code used
 // by the runner. Assets, render time and graphics options are outside this path.
 export function verifyRankedReplay(seed, trace) {
-  return verifyTrace(seed, trace, false)
+  return verifyTrace(seed, trace, courseRuleset)
 }
 
 export function verifyMasteryReplay(seed, trace) {
-  return verifyTrace(seed, trace, true)
+  return verifyTrace(seed, trace, masteryCourseRuleset)
 }
 
-function verifyTrace(seed, trace, mastery) {
-  const valid = mastery ? validMasteryTrace : validRankedTrace
+// The upcoming course can be verified locally. Hosted ticket and commit authority remain separate.
+export function validChallengeTrace(trace) {
+  return trace?.course === challengeCourseRuleset && trace.season === challengeReplayVersion &&
+    validTrace(trace, maxMasteryTicks, maxMasteryActions, 2)
+}
+
+export function verifyChallengeReplay(seed, trace) {
+  return verifyTrace(seed, trace, challengeCourseRuleset)
+}
+
+function verifyTrace(seed, trace, course) {
+  const mastery = usesMasteryMovement(course)
+  const challenge = course === challengeCourseRuleset
+  const valid = challenge ? validChallengeTrace : mastery ? validMasteryTrace : validRankedTrace
   if (!valid(trace) || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) return null
-  const rules = mastery ? masteryDirector : undefined
+  const rules = challenge ? challengeDirector : mastery ? masteryDirector : undefined
   const run = newRun(rules)
   const skill = mastery ? createSkillTracker() : undefined
   const previous = {}
   const hit = {}
-  const next = mastery ? createMasteryCourse(seed) : createCourse(seed)
+  const next = challenge ? createChallengeCourse(seed) : mastery ? createMasteryCourse(seed) : createCourse(seed)
   const entities = []
   let row = next()
   let action = 0

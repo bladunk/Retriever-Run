@@ -95,6 +95,7 @@ export const director = {
 // archived replays. Local Raptor hunts have their own record namespace.
 export const localDirector = { ...director, hostileGooseSpacing: 1.57, hostileGooseCooldown: 8 }
 export const masteryDirector = { ...localDirector, endless: true }
+export const challengeDirector = { ...masteryDirector, challenge: true }
 
 // The shipped stages have uniform 15-second segments. Select the same
 // left-hand segment used by the original inclusive-end loop at boundaries.
@@ -145,7 +146,7 @@ for (let index = 1; index < difficultyCurve.length; index++) {
 
 export function distanceAtTime(seconds, rules = director) {
   let distance = 0
-  if (rules === director || rules === localDirector || rules === masteryDirector) {
+  if (rules === director || rules === localDirector || rules === masteryDirector || rules === challengeDirector) {
     const index = paceSegment(seconds)
     if (index < rules.curve.length) return segmentStarts[index - 1] + segmentDistance(seconds, rules, index)
     distance = segmentStarts.at(-1)

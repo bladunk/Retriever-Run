@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
-import { chromium, devices } from 'playwright'
+import { chromium, devices, webkit } from 'playwright'
 import { createLegacyPreview } from '../src/legacy-preview.js'
 import { saveKey } from '../src/lodge-save.js'
 
@@ -28,17 +28,18 @@ const server = createServer(async (request,response) => {
 await new Promise(done => server.listen(0,'127.0.0.1',done))
 await mkdir(output,{ recursive:true })
 const origin = 'http://127.0.0.1:' + server.address().port
-const browser = await chromium.launch({ executablePath: process.env.FIELD_CHROMIUM,
+const engine = process.argv.includes('webkit') ? webkit : chromium
+const browser = await engine.launch(engine === webkit ? {} : { executablePath: process.env.FIELD_CHROMIUM,
   args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader'] })
 const results = []
 const modern = process.argv.includes('large')
 async function review(version, callback) {
-  const viewport = modern ? {width:430,height:932} : {width:320,height:568}
+  const viewport = modern ? {width:430,height:932} : process.argv.includes("mid") ? {width:390,height:844} : {width:320,height:568}
   const options = { ...devices['iPhone 13'], viewport, deviceScaleFactor: 1 }
   if (version !== 'before' && process.argv.includes('video')) options.recordVideo = { dir:output, size:viewport }
   const context = await browser.newContext(options)
   const page = await context.newPage()
-  page.setDefaultTimeout(50000)
+  page.setDefaultTimeout(95000)
   const errors = []
   page.on('pageerror',error => errors.push(error.message))
   await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort())
@@ -50,6 +51,12 @@ async function review(version, callback) {
       width:innerWidth, documentWidth:document.documentElement.scrollWidth,
       lodgeWidth:document.querySelector('#lodge[open] .lodge-scroll')?.scrollWidth,
       lodgeClient:document.querySelector('#lodge[open] .lodge-scroll')?.clientWidth,
+      primaryNav:document.querySelectorAll('#lodge[open] .lodge-tabs button').length,
+      trophyEntries:document.querySelectorAll('.lodge-trophy').length,
+      awardEntries:document.querySelectorAll('.challenge-honors .award-family, .patch-grid > details').length,
+      awardCategories:document.querySelectorAll('.award-shelf').length,
+      gearFamilies:document.querySelectorAll('.gear-family').length,
+      individualGear:document.querySelectorAll('.gear-option').length,
     }))
     assert.equal(layout.width,layout.documentWidth)
     if (layout.lodgeClient) assert.ok(layout.lodgeWidth <= layout.lodgeClient + 1,JSON.stringify(layout))
@@ -97,7 +104,7 @@ function recordAudio(page, milliseconds) {
 }
 
 try {
-  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival'].some(mode => process.argv.includes(mode))
+  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival','challenge-diagnostics','challenge-studio'].some(mode => process.argv.includes(mode))
   const editions = process.argv.includes('after-only') ? ['after'] : ['before','after']
   for (const version of audition ? [] : editions) await review(version, async ({page,url,shot,context}) => {
     if (process.argv.includes('report-only')) {
@@ -117,7 +124,7 @@ try {
     await download.waitFor()
     await page.waitForFunction(() => !document.querySelector('#content-download').disabled)
     await shot('install')
-    await download.click()
+    await (process.argv.includes('menus-only') ? page.locator('#content-online') : download).click()
     await page.waitForFunction(() => !document.querySelector('#primary').disabled)
     await shot('title')
     await page.locator('#settings').click()
@@ -126,12 +133,20 @@ try {
     await page.locator('#open-lodge').click()
     await page.locator('.lodge-interior img').first().evaluate(image => image.decode())
     await shot('lodge')
-    for (const name of ['migration','records','trophies']) {
+    for (const name of ['migration','records','collection','trophies']) {
       const destination = page.locator('[data-lodge-room="'+name+'"]')
       const parent = { records:'career', trophies:'collection' }[name]
       if (parent && !await destination.isVisible()) await page.locator('[data-lodge-room="'+parent+'"]').click()
       await destination.click()
       await shot(name)
+      if (name === 'trophies' && await page.locator('.award-shelf').count()) {
+        const search = page.getByRole('searchbox',{name:'Search Field Honors'})
+        await search.fill('Mallard Watch')
+        const award = page.locator('.award-family').first()
+        await award.locator('summary').click()
+        await award.scrollIntoViewIfNeeded()
+        await shot('honor-family')
+      }
     }
     await page.locator('#tab-journal').click()
     await page.locator('.wildlife-card img').first().evaluate(image => image.decode())
@@ -149,6 +164,13 @@ try {
       await gear.scrollIntoViewIfNeeded()
       await gear.evaluate(image => image.decode())
       await shot('kennel-gear')
+      const family = page.locator('.gear-family').first()
+      if (await family.count()) {
+        await family.locator('summary').click()
+        await family.locator('.gear-option').first().waitFor()
+        await family.scrollIntoViewIfNeeded()
+        await shot('gear-variants')
+      }
     }
     await page.locator('#close-lodge').click()
     if (process.argv.includes('menus-only')) return
@@ -240,6 +262,48 @@ try {
       await shot('minute-'+minute)
     }
   })
+  if (process.argv.includes('challenge-studio')) await review('studio',async ({page,url,shot}) => {
+    await page.goto(url+'?studio=1&view=endless&minute=15&seed=7&quality=low')
+    await page.locator('#content-online').click()
+    const inspector = page.getByText('Inspect Challenge sequence',{exact:true})
+    await inspector.click()
+    const details = inspector.locator('..')
+    assert.match(await details.textContent(), /Legendary Pursuit/)
+    assert.equal(await details.locator('ol li').count(), 8)
+    await inspector.scrollIntoViewIfNeeded()
+    await shot('difficulty-inspector')
+  })
+  if (process.argv.includes('challenge-diagnostics')) for (const version of editions) await review(version,async ({page,url,context,shot}) => {
+    await page.addInitScript(() => { Math.random = () => 7 / 0x100000000 })
+    await page.goto(url + '?perf=1')
+    await page.locator('#content-download').click()
+    await page.waitForFunction(() => !document.querySelector('#primary').disabled)
+    await context.setOffline(true)
+    await page.locator('#primary').click()
+    const read = () => page.evaluate(() => window.retrieverPerformance())
+    const local = (await read()).activeHunt?.ruleset ?? (await read()).fairness.ruleset
+    assert.equal(local,version === 'before' ? 'migration-30-mastery-1' : 'migration-30-challenge-1')
+    await page.locator('#run-again').waitFor({timeout:100000})
+    await shot('short-hunt-over')
+    const complete = (await read()).lastCompletedHunt
+    if (version === 'after') {
+      assert.equal(complete.ruleset,local)
+      await page.locator('#report-details-toggle').click()
+      assert.match(await page.locator('#report-course').textContent(),/challenge-1/)
+      await page.locator('#report-details-title').scrollIntoViewIfNeeded()
+      await shot('full-field-report')
+    }
+    await page.locator('#main-menu').click()
+    const idle = await read()
+    if (version === 'before') assert.equal(idle.fairness.ruleset,'migration-30-raptor')
+    else assert.deepEqual(idle.lastCompletedHunt,complete)
+    await page.locator('#primary').click()
+    assert.equal((await read()).activeHunt?.ruleset ?? (await read()).fairness.ruleset,local)
+    await page.locator('#run-again').waitFor({timeout:100000})
+    await page.locator('#run-again').click()
+    assert.equal((await read()).activeHunt?.ruleset ?? (await read()).fairness.ruleset,local)
+    results.push({version,ordinaryAndReplay:local,closedHunt:complete ?? null,title:idle.fairness.ruleset,offline:true})
+  })
   if (process.argv.includes('heritage-arrival')) await review('studio',async ({page,url,shot}) => {
     await page.goto(url+'?studio=1&territory=11&offset=0.15&arrival=first&quality=low&seed=7')
     await page.locator('#content-download').click()
@@ -258,7 +322,9 @@ try {
       const request = requestAnimationFrame.bind(window)
       window.requestAnimationFrame = callback => callback.name === 'tick' ? 0 : request(callback)
     })
-    const cases = ['ordinary','record','partial','level','multi','rank','equipment','trophy','lodge','rare','migration','master']
+    const allCases = ['ordinary','record','partial','level','multi','rank','equipment','trophy','lodge','rare','migration','master']
+    const fixture = process.argv.find(arg => arg.startsWith('fixture='))?.slice(8)
+    const cases = allCases.includes(fixture) ? [fixture] : allCases
     const build = key => url+'?studio=1&view=report&quality=low&result='+key
     await page.goto(build(cases[0]))
     await page.locator('#content-download').click()

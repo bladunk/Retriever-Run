@@ -1,5 +1,5 @@
-import { collectionSearch, collectionSelect, matchesCollection, recentlyEarned } from './collection-browser.js'
-import { checkLabel, honorCategories, honors, localHonors } from './field-honors.js'
+import { collectionSearch, matchesCollection, recentlyEarned } from './collection-browser.js'
+import { checkLabel, honors, localHonors } from './field-honors.js'
 import { progressionMetrics } from './progression.js'
 import { node, number } from './lodge-elements.js'
 import { kennelItems } from './kennel-catalog.js'
@@ -17,115 +17,119 @@ export function honorFamilies(items) {
   return [...families.values()]
 }
 
+export const honorShelves = {
+  'Waterfowl': ['Retrieval & Waterfowl'],
+  'Wildlife & Upland': ['Wildlife & Upland'],
+  'Great Migration': ['Exploration','Regional'],
+  'Fieldwork': ['Obstacle Mastery'],
+  'Survival & Mastery': ['Skill & Survival','Secrets','Hall of Shame'],
+  'Career & Legacy': ['Lifetime','Legendary','Worldwide Camp'],
+}
+
+const order = ['Bronze','Silver','Gold','Platinum','Master Hunter']
+
+export function fieldMedal(tier, earned = true) {
+  const medal = node('span',tier === 'Master Hunter' ? '★' : ['I','II','III','IV'][order.indexOf(tier)] ?? '✦','field-medal')
+  medal.dataset.medal = tier.toLowerCase().replaceAll(' ','-')
+  medal.toggleAttribute('data-earned',earned)
+  medal.setAttribute('role','img')
+  medal.setAttribute('aria-label',tier + (earned ? ' earned' : ' locked'))
+  return medal
+}
+
 export function fieldHonorsRoom(player, insignia, legacyPanels, category, competitive = []) {
   const earned = player.progression.honors
   const verified = new Set(competitive)
-  const owns = honor => Object.hasOwn(earned, honor.id) || verified.has(honor.id)
+  const owns = honor => Object.hasOwn(earned,honor.id) || verified.has(honor.id)
   const values = progressionMetrics(player)
-  const root = node('section', null, 'patch-section')
-  const filters = node('div', null, 'board-filters')
-  const section = node('select')
-  section.setAttribute('aria-label', 'Field Honor category')
-  for (const name of ['All local honors', ...honorCategories]) section.append(node('option', name))
-  if (honorCategories.includes(category)) section.value = category
-  const status = node('select')
-  status.setAttribute('aria-label', 'Field Honor status')
-  for (const name of ['All statuses','Earned','Locked']) status.append(node('option', name))
+  const root = node('section',null,'patch-section challenge-honors')
   const search = collectionSearch('Search Field Honors')
-  const rarity = collectionSelect('Honor rarity', { all: 'All tiers', Bronze: 'Bronze', Silver: 'Silver', Gold: 'Gold', Platinum: 'Platinum' })
-  const sort = collectionSelect('Order Field Honors', { catalog: 'Catalog order', recent: 'Recently earned', name: 'Name' })
-  const tools = node('div', null, 'collection-tools')
-  const preferences = node('details',null,'heritage-honor-filters')
-  preferences.append(node('summary','Filter Field Honors'),filters)
-  tools.replaceChildren(search,preferences)
-  filters.append(section,status,rarity,sort)
-  const grid = node('div', null, 'patch-grid')
-  const pageControls = node('div', null, 'board-filters')
-  const back = node('button', 'Previous')
-  const next = node('button', 'Next')
-  const pageLabel = node('span', null, 'room-note')
-  pageLabel.setAttribute('aria-live', 'polite')
-  back.type = next.type = 'button'
-  pageControls.append(back, pageLabel, next)
-  const size = 16
-  let page = 0
+  const shelves = node('div',null,'award-shelves')
+  shelves.setAttribute('aria-label','Field Honor collections')
+  const grid = node('div',null,'award-families')
+  const heading = node('h3','Field Honors','section-title')
+  const label = node('h4')
+  const all = honorFamilies(honors)
+  const individualLegacy = node('details',null,'career-ledger')
+  individualLegacy.append(node('summary','Earlier patches and Hall of Shame'),...legacyPanels)
+  let current = Object.keys(honorShelves).find(key => honorShelves[key].includes(category))
 
-  function render() {
-    const pool = section.value === 'All local honors' ? localHonors : honors.filter(honor => honor.category === section.value)
-    const filtered = pool.filter(honor => {
-      const owned = owns(honor)
-      return (status.value === 'All statuses' || owned === (status.value === 'Earned')) &&
-        (rarity.value === 'all' || honor.tier === rarity.value) &&
-        matchesCollection(search.value, honor.secret && !owned ? 'Secret Field Honor' : honor.name, honor.category)
-    })
-    if (sort.value === 'recent') filtered.sort((a, b) => recentlyEarned(earned[a.id], earned[b.id]) ||
-      Number(owns(b)) - Number(owns(a)))
-    if (sort.value === 'name') filtered.sort((a, b) => (a.secret && !owns(a) ? 'Secret Field Honor' : a.name)
-      .localeCompare(b.secret && !owns(b) ? 'Secret Field Honor' : b.name))
-    const families = honorFamilies(filtered)
-    function card(honor) {
-      const owned = owns(honor)
-      const hidden = honor.secret && !owned
-      const isLegend = honor.category === 'Legendary'
-      const details = node('details', null, 'patch-card')
-      details.dataset.tier = owned ? honor.tier.toLowerCase() : 'locked'
-      details.dataset.honor = honor.id
-      const title = node('summary', hidden ? 'Secret Field Honor' : honor.name)
-      const badge = node('div', null, 'patch-badge')
-      badge.append(insignia(isLegend ? 'star' : honor.category === 'Hall of Shame' ? 'timber' :
-        honor.category.includes('Waterfowl') ? 'bird' : 'paw'))
-      const onlineRequirement = verifiedHonorRequirements[honor.id]
-      details.append(title, badge, node('p', verified.has(honor.id) ? 'Verified · ' + honor.tier :
-        honor.pending && !onlineRequirement ? 'Pending · verified Camp play' :
-        owned ? 'Earned · ' + honor.tier : 'Locked · ' + honor.tier, 'patch-state'))
-      if (onlineRequirement) details.append(node('p', onlineRequirement))
-      else if (honor.pending) details.append(node('p', 'This Honor is unavailable until its requirement can be verified.'))
-      else if (hidden) details.append(node('p', 'Discover this combination on a hunt.'))
-      else {
-        const list = node('ul', null, 'career-requirements')
-        for (const check of honor.checks) {
-          const item = node('li', checkLabel(check))
-          if (values.has(check.key) && !owned) item.append(node('small', number(Math.floor(values.get(check.key))) + ' recorded'))
-          list.append(item)
-        }
-        details.append(list)
-        const rewards = kennelItems.filter(item => item.honor === honor.id)
-        if (rewards.length) details.append(node('small', 'Equipment · ' + number(rewards.length) + ' options in the Kennel'))
-        if (owned) details.append(node('small', earned[honor.id] ? earned[honor.id].slice(0, 10) : 'Recognized from field records'))
+  function requirement(honor) {
+    const owned = owns(honor)
+    const secret = honor.secret && !owned
+    const entry = node('section',null,'award-requirement')
+    entry.dataset.honor = honor.id
+    entry.append(fieldMedal(honor.tier,owned),node('strong',secret ? 'Secret Field Honor' : honor.name))
+    const onlineRequirement = verifiedHonorRequirements[honor.id]
+    if (onlineRequirement || honor.pending || secret) {
+      entry.append(node('p',onlineRequirement ?? (secret ? 'Discover this combination on a hunt.' : 'Pending verified Camp play.')))
+    } else {
+      const list = node('ul',null,'career-requirements')
+      for (const check of honor.checks) {
+        const item = node('li',checkLabel(check))
+        if (values.has(check.key) && !owned) item.append(node('small',number(Math.floor(values.get(check.key))) + ' recorded'))
+        list.append(item)
       }
-      return details
+      entry.append(list)
+      const gear = kennelItems.filter(item => item.honor === honor.id)
+      if (gear.length) entry.append(node('small',gear.length + ' gear options'))
     }
-    const articles = families.slice(page*size,page*size+size).map(family => {
-      if (family.tiers.length === 1) return card(family.tiers[0])
-      const group = node('details',null,'heritage-honor-family')
-      const tiers = [...family.tiers].sort((a,b) => a.id.localeCompare(b.id))
-      const earned = tiers.filter(owns)
-      const next = tiers.find(tier => !owns(tier))
-      const label = node('summary',family.label)
-      label.append(node('small', (earned.at(-1)?.tier ?? 'Unstarted') + ' · ' + earned.length + '/' + tiers.length +
-        (next ? ' · Next ' + next.tier : ' · Complete')))
-      const content = node('div',null,'heritage-honor-tiers')
-      content.append(...tiers.map(card))
-      group.append(label,content)
-      return group
-    })
-    grid.replaceChildren(...(articles.length ? articles : [node('p', 'No honors in this view.', 'room-note')]))
-    back.disabled = page === 0
-    next.disabled = (page + 1) * size >= families.length
-    pageLabel.textContent = (families.length ? page * size + 1 : 0) + '–' +
-      Math.min((page+1)*size,families.length) + ' of ' + families.length
+    return entry
   }
 
-  search.addEventListener('input', () => { page = 0; render() })
-  for (const filter of [section, status, rarity, sort]) filter.addEventListener('change', () => { page = 0; render() })
-  back.addEventListener('click', () => { page--; render() })
-  next.addEventListener('click', () => { page++; render() })
-  const archive = node('details', null, 'career-ledger')
-  archive.append(node('summary', 'Earlier patches and Hall of Shame'), ...legacyPanels)
-  root.append(node('h3', 'Field Honors', 'section-title'),
-    node('p', number(Object.keys(earned).length) + ' of ' + number(localHonors.length) + ' local honors earned', 'room-note'),
-    ...(verified.size ? [node('p', number(verified.size) + ' competitive Honors recorded by Camp', 'room-note')] : []),
-    tools, pageControls, grid, archive)
+  function familyEntry(family) {
+    const tiers = family.tiers.toSorted((a,b) => order.indexOf(a.tier) - order.indexOf(b.tier))
+    const hidden = tiers[0].secret && !owns(tiers[0])
+    const disclosure = node('details',null,'award-family')
+    const title = node('summary')
+    const medals = node('span',null,'medal-row')
+    medals.append(...tiers.map(honor => fieldMedal(honor.tier,owns(honor))))
+    const next = tiers.find(honor => !owns(honor))
+    title.append(node('strong',hidden ? 'Secret Field Honor' : family.label),medals,
+      node('small',next ? hidden ? 'Undiscovered' : 'Next ' + next.tier : 'Complete'))
+    disclosure.append(title)
+    disclosure.addEventListener('toggle',() => {
+      if (disclosure.open && disclosure.children.length === 1) disclosure.append(...tiers.map(requirement))
+    })
+    return disclosure
+  }
+
+  function render() {
+    for (const button of shelves.children) button.setAttribute('aria-pressed',String(button.dataset.shelf === current && !search.value))
+    const query = search.value.trim()
+    let families
+    if (query) families = all.filter(group => group.tiers.some(honor =>
+      matchesCollection(query,honor.secret && !owns(honor) ? 'Secret Field Honor' : honor.name,honor.category)))
+    else if (current) families = all.filter(group => honorShelves[current].includes(group.tiers[0].category))
+    else {
+      const recent = all.filter(group => group.tiers.some(owns)).toSorted((a,b) =>
+        recentlyEarned(earned[a.tiers.findLast(owns).id],earned[b.tiers.findLast(owns).id])).slice(0,3)
+      const near = all.filter(group => !recent.includes(group)).flatMap(group => {
+        const honor = group.tiers.find(item => !owns(item))
+        const check = honor?.checks[0]
+        if (!check || honor.secret || honor.pending || honor.checks.length !== 1 || !values.has(check.key)) return []
+        const fraction = values.get(check.key) / check.target
+        return fraction > .55 && fraction < 1 ? [{group,fraction}] : []
+      }).toSorted((a,b) => b.fraction-a.fraction).slice(0,3).map(({group}) => group)
+      families = [...recent,...near]
+    }
+    label.textContent = query ? 'Search results' : current ?? 'Recent and within reach'
+    grid.replaceChildren(...(families.length ? families.map(familyEntry) :
+      [node('p',query ? 'No honors match that search.' : 'Choose a collection to see its requirements.', 'room-note')]))
+  }
+
+  for (const [name,categories] of Object.entries(honorShelves)) {
+    const catalog = honors.filter(honor => categories.includes(honor.category))
+    const chip = node('button',null,'award-shelf')
+    chip.type = 'button'
+    chip.dataset.shelf = name
+    chip.append(node('strong',name),node('small',catalog.filter(owns).length + ' / ' + catalog.length))
+    chip.addEventListener('click',() => { current = current === name ? undefined : name; search.value = ''; render() })
+    shelves.append(chip)
+  }
+  search.addEventListener('input',render)
+  root.append(heading,node('p',number(Object.keys(earned).length) + ' of ' + number(localHonors.length) + ' local honors earned','room-note'),
+    shelves,search,label,grid,individualLegacy)
   render()
   return [root]
 }

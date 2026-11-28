@@ -159,7 +159,7 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       idle += (Number(resting) - idle) * blend
       air += (Number(airborne) - air) * -Math.expm1(-34 * dt)
       sit += (Number(kennel && sitting && resting) - sit) * -Math.expm1(-5.5 * dt)
-      const low = sliding
+      const low = T.MathUtils.smoothstep(sliding,0,1)
       compression = Math.max(landing, compression * Math.exp(-18 * dt))
       const grounded = (1 - idle) * (1 - air)
       banking += (T.MathUtils.clamp(turn * .025 + lateralSpeed * .010, -.16, .16) * (1 - .45 * low) - banking) * blend
@@ -203,7 +203,7 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       // joints lower into the crouch, and the rig child may receive upward support.
       body.position.y += breath * .012 - low * .88 - compression * .065 - .47 * sit
       const takeoff = Math.sin(2 * Math.PI * jumpPhase)
-      const jumpPitch = -.127 * air * takeoff
+      const jumpPitch = -.156 * air * takeoff
       const gaitNod = Math.sin(stride * 2 - .96) * grounded * (1 - low) * .022
       body.quaternion.premultiply(lean.setFromAxisAngle(pitchAxis, low * .105 + jumpPitch - .26 * sit + (.028 + .026 * effort) * gather * driving))
       body.quaternion.premultiply(lean.setFromAxisAngle(bankAxis, banking))
@@ -232,9 +232,9 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       const tailSway = idle * .045 * Math.sin(time * 2.6) + grounded * (1 - low) * (.051 * Math.sin(stride - .7) - .42 * banking)
       secondaryMotion[2].bone.quaternion.multiply(lean.setFromAxisAngle(up, tailSway))
       secondaryMotion[3].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
-        driving * (.041 + .025 * effort) * Math.sin(stride + .32) - sit * .14))
+        driving * (.046 + .029 * effort) * Math.sin(stride + .40) - .034 * air * takeoff - sit * .14))
       secondaryMotion[4].bone.quaternion.multiply(lean.setFromAxisAngle(up,
-        banking * -.24 + driving * .024 * Math.sin(stride + .4)))
+        banking * -.32 + driving * .031 * Math.sin(stride + .4)))
       secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, sit * -.13))
       bandana.pose(time, stride, driving, banking)
       root.position.y = restingFloor

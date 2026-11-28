@@ -11,7 +11,7 @@ import { verifiedHonorRequirements } from './ranked-camp.js'
 import { causes, causeNames } from './field-stats.js'
 import { duration, rows, cards, node, number, meters, date } from './lodge-elements.js'
 import { completeMigrations, displayEquipment, earnedTrophies, migrationStop, trophyLimit } from './lodge-progress.js'
-import { courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
+import { challengeCourseRuleset, courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
 import { ownedGear } from './kennel-catalog.js'
 
 const categoryOrder = { discovery: 1, legend: 0, competitive: 1, regional: 2, retrieves: 3, wildlife: 4, career: 5, honors: 6, hall: 7 }
@@ -45,21 +45,16 @@ function trophyRoom(player, { lodge, target, navigate, competitive = [] }) {
   chips.setAttribute('role','group')
   chips.setAttribute('aria-label','Trophy category')
   const groups = {
-    'All':null, 'On display':['pinned'], 'Field finds':['discovery','wildlife','retrieves','regional'],
-    'Medals & milestones':['honors','career','legend','competitive'], 'Camp humor':['hall'],
+    'Featured':null, 'On display':['pinned'], 'Field finds':['discovery','wildlife','retrieves','regional'],
+    'Prestige':['legend','competitive'], 'Medals & milestones':['honors','career'], 'Camp humor':['hall'],
   }
   const list = node('div',null,'lodge-trophy-list')
   const status = node('p',null,'room-note')
   status.setAttribute('role','status')
-  const paging = node('div',null,'lodge-paging')
-  const range = node('span',null,'room-note')
-  const previous = action('Previous',() => { page--; render(true) })
-  const next = action('Next',() => { page++; render(true) })
-  paging.append(previous,range,next)
-  let page = 0
+  let visible = 24
   let highlight = target
-  let category = 'All'
-  const pageSize = 10
+  let category = 'Featured'
+  const more = action('Show more trophies',() => { visible += 24; render() })
   const ownedDisplay = () => lodge.players().find(item => item.id === player.id)?.lodgeDisplay.pins ?? []
   function changeDisplay(item, replacement) {
     const wasPinned = ownedDisplay().includes(item.key)
@@ -70,14 +65,17 @@ function trophyRoom(player, { lodge, target, navigate, competitive = [] }) {
     render()
     list.querySelector('[open] summary')?.focus({preventScroll:true})
   }
-  function render(scroll = false) {
+  function render() {
     const pins = ownedDisplay()
     const displayed = new Set(chooseExhibits(player,pins).map(item => item.key))
-    const choices = trophies.filter(item => (category === 'All' || category === 'On display' && displayed.has(item.key) ||
-      groups[category]?.includes(item.category)) && matchesCollection(search.value,item.name,item.badge))
-    page = Math.max(0,Math.min(page,Math.ceil(choices.length / pageSize)-1))
-    const start = page * pageSize
-    list.replaceChildren(...choices.slice(start,start+pageSize).map(item => {
+    const query = search.value.trim()
+    const matches = trophies.filter(item => query ? matchesCollection(query,item.name,item.badge) :
+      category === 'Featured' || category === 'On display' && displayed.has(item.key) || groups[category]?.includes(item.category))
+    const spotlight = category === 'Featured' && !query &&
+      [...new Set([trophies.find(item => item.key === highlight),
+        ...matches.filter(item => displayed.has(item.key)),...matches.slice(0,6)])].filter(Boolean).slice(0,9)
+    const choices = spotlight || matches
+    list.replaceChildren(...choices.slice(0,visible).map(item => {
       const detail = node('details',null,'lodge-trophy')
       detail.dataset.trophy = item.key
       if (item.category === 'legend' || item.badge === 'Platinum') detail.dataset.prestige = 'true'
@@ -104,26 +102,21 @@ function trophyRoom(player, { lodge, target, navigate, competitive = [] }) {
       return detail
     }))
     if (!choices.length) list.append(node('p','No earned trophies in this view.','room-note'))
-    range.textContent = choices.length ? (start+1)+'–'+Math.min(choices.length,start+pageSize)+' of '+choices.length : '0 trophies'
-    previous.disabled = page === 0
-    next.disabled = start+pageSize >= choices.length
-    paging.hidden = choices.length <= pageSize
-    if (scroll) paging.scrollIntoView({block:'start'})
+    more.hidden = choices.length <= visible
   }
   for (const label of Object.keys(groups)) {
     const chip = action(label,() => {
       category = label
       for (const other of chips.children) other.setAttribute('aria-pressed',String(other === chip))
-      page = 0
+      visible = 24
       highlight = undefined
       render()
     },{'aria-pressed':String(category === label)})
     chips.append(chip)
   }
-  search.addEventListener('input',() => { page = 0; highlight = undefined; render() })
+  search.addEventListener('input',() => { visible = 24; highlight = undefined; render() })
   room.append(heading('Trophy room',number(trophies.length) + ' earned displays'),
-    search,chips,status,paging,list,action('Field Honors',() => navigate('trophies')))
-  if (target) page = Math.floor(Math.max(0,trophies.findIndex(item => item.key === target)) / pageSize)
+    search,chips,status,action('Field Honors',() => navigate('trophies')),list,more)
   render()
   if (target) requestAnimationFrame(() => list.querySelector('[open]')?.scrollIntoView({block:'start'}))
   return [room]
@@ -256,21 +249,25 @@ function history(player, lodge) {
   if (!timeline.dated.length && !timeline.undated.length)
     room.append(node('p', 'Your first completed hunt starts this story.','room-note'))
   if (timeline.dated.length) {
-    const list = chapter(timeline.dated.slice(0,12))
-    room.append(list)
-    if (timeline.dated.length > 12) {
-      let shown = 12
-      const more = action('More milestones', () => {
-        list.append(...chapter(timeline.dated.slice(shown,shown+12)).children)
-        shown += 12
-        more.hidden = shown >= timeline.dated.length
+    const principal = timeline.dated.filter(item => ['Career','Rank','Lodge','Migration','Field record'].includes(item.kind))
+    const featured = [...new Set([...principal,...timeline.dated])].slice(0,8)
+    room.append(chapter(featured))
+    const more = timeline.dated.filter(item => !featured.includes(item))
+    if (more.length) {
+      const activity = node('details',null,'career-ledger')
+      activity.append(node('summary','Activity archive · ' + more.length + ' milestones'))
+      activity.addEventListener('toggle',() => {
+        if (activity.open && activity.children.length === 1) activity.append(chapter(more))
       })
-      room.append(more)
+      room.append(activity)
     }
   }
   if (timeline.undated.length) {
     const archive = node('details',null,'career-ledger')
-    archive.append(node('summary','Accomplishments without recorded dates'),chapter(timeline.undated))
+    archive.append(node('summary','Accomplishments without recorded dates'))
+    archive.addEventListener('toggle',() => {
+      if (archive.open && archive.children.length === 1) archive.append(chapter(timeline.undated))
+    })
     room.append(archive)
   }
   return [room]
@@ -281,7 +278,8 @@ function recordPanels(player, lodge, nickname) {
   const room = node('section',null,'legacy-records')
   const section = node('div', null, 'record-grid')
   section.append(...cards([
-    ['Mastery score', player.masteryBest ? number(player.masteryBest) : '—'],
+    ['Master’s Challenge score', player.challengeBest ? number(player.challengeBest) : '—'],
+    ['Earlier Mastery score', player.masteryBest ? number(player.masteryBest) : '—'],
     ['Earlier course score', profile.best ? number(profile.best) : '—'], ['Greatest distance', profile.farthest ? meters(profile.farthest) : '—'],
     ['Longest hunt', records.duration ? duration(records.duration) : '—'], ['Most retrieves in a hunt', records.retrieves ? number(records.retrieves) : '—'],
     ['Best treat streak', profile.streak ? number(profile.streak) : '—'], ['Longest verified clear chain', player.progression.best.chain || '—'],
@@ -298,7 +296,7 @@ function recordPanels(player, lodge, nickname) {
     ['Equipment owned',number(ownedGear(player,careerStanding(player.career)).length)],
   ]))
   const all = lodge.personalEntries(player.id)
-  const grouped = [[masteryCourseRuleset, 'Current Great Migration'], [localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Earlier Great Migration'], ['legacy-10', 'Original route']]
+  const grouped = [[challengeCourseRuleset, 'Master’s Challenge'], [masteryCourseRuleset, 'Original Mastery'], [localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Earlier Great Migration'], ['legacy-10', 'Original route']]
   const books = node('section', null, 'lodge-record-books')
   for (const [course, title] of grouped) {
     const selected = all.filter(entry => (entry.course ?? 'legacy-10') === course).sort((a,b) => b.score-a.score || a.id-b.id)
@@ -313,7 +311,9 @@ function recordPanels(player, lodge, nickname) {
       () => huntShareModel(selected[0], nickname, true))))
     books.append(book)
   }
-  room.append(heading('Field records'),node('h4','Personal bests'),section,node('h4','Tracked career totals'),totals,books)
+  const ledger = node('details',null,'career-ledger')
+  ledger.append(node('summary','Lifetime totals'),totals)
+  room.append(heading('Field records'),section,books,ledger)
   return [room]
 }
 

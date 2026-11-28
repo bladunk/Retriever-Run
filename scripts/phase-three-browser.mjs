@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url'
 import { chromium, devices, webkit } from 'playwright'
 
 const args = process.argv.slice(2)
-const mastery = args.includes('mastery')
+const challenge = args.includes('challenge')
+const mastery = challenge || args.includes('mastery')
 
 function checkTextureReplays(samples, reuse) {
   const first = samples[0].retired
@@ -272,7 +273,7 @@ try {
 
   async function openAt(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    await page.goto(origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : ''),
+    await page.goto(origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : ''),
       { waitUntil: 'domcontentloaded' })
     if (await page.locator('#content-screen').isVisible()) {
       if (args.includes('offline')) {
@@ -728,10 +729,23 @@ try {
     if (args.includes('offline')) await context.setOffline(true)
     const before = await page.evaluate(() => localStorage.getItem('retriever-run.record'))
     const samples = []
+    const medium = args.includes('medium')
+    const duration = medium ? 105 : 12
+    let inputs = []
+    if (medium) {
+      assert.ok(mastery)
+      const { simulateMastery } = await import('./mastery-survey.mjs')
+      const run = simulateMastery(7,duration,{challenge,coastAt:65})
+      assert.ok(run.contact && run.elapsed >= 65)
+      inputs = run.trace.actions.map(action => ({
+        at:Math.floor(action/4)*tickSeconds,key:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action%4],
+      }))
+    }
     for (let cycle = 0; cycle < cycles; cycle++) {
-      await page.evaluate(() => {
-        window.phaseThreeQA.soak = { inputs: [], duration: 12, fast: true, precise: true, next: 0, nextSample: 0, samples: [] }
-      })
+      await page.evaluate(({inputs,duration,medium}) => {
+        window.phaseThreeQA.soak = { inputs, duration, fast:true, precise:true, ticksPerCallback:medium ? 29 : 15,
+          next:0, nextSample:0, samples:[] }
+      },{inputs,duration,medium})
       await page.locator(cycle ? '#run-again' : '#primary').click()
       await page.locator('#field-report').waitFor({ timeout: 120_000 }).catch(async error => {
         console.error(await page.evaluate(() => ({ mode:window.retrieverDebug?.mode, elapsed:window.retrieverDebug?.elapsed,
@@ -751,7 +765,7 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem('retriever-run.record')),before)
     assert.equal(samples.at(-1).hunt.id,cycles)
     assert.ok(samples.every(sample => sample.final.tiles <= 7 && sample.final.wildlife <= 2))
-    await writeFile(resolve(output, 'restart-cycles.json'), JSON.stringify({ seed:7, quality, cycles, samples }, null, 2))
+    await writeFile(resolve(output, 'restart-cycles.json'), JSON.stringify({ seed:7, quality, cycles, medium, samples }, null, 2))
   } else if (args.includes('clarity-views')) {
     const { signDistance } = await fromSource('sign-placement')
     const points = [['opening',distanceAtTime(args.includes('raptor') ? 4.15 : 5)],['notice',signDistance(0)-5.8],
@@ -832,7 +846,7 @@ try {
     if (mastery) {
       assert.equal(from, 0, 'the Mastery reference replay starts at the Gulf')
       const { simulateMastery } = await import('./mastery-survey.mjs')
-      const reference = simulateMastery(seed, duration + 1)
+      const reference = simulateMastery(seed, duration + 1,{challenge})
       assert.equal(reference.contact, null, JSON.stringify(reference.contact))
       inputs = reference.trace.actions.map(action => ({
         at: Math.floor(action / 4) * tickSeconds, key: ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action % 4],

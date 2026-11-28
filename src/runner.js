@@ -1,6 +1,7 @@
 import { seededRandom } from './trail.js'
 import { director, distanceAtTime, speedAtTime, stageAt, stageSeconds } from './difficulty.js'
 import { fallTreeRoutes, obstacles, obstaclePool } from './obstacles.js'
+import { masteryStart } from './mastery-pace.js'
 import { tickSeconds } from './timing.js'
 import { chooseRock, rocks, rockTurns } from './rocks.js'
 export { difficultyAt, difficultyCurve, director, distanceAtTime, speedAt, speedAtTime } from './difficulty.js'
@@ -25,7 +26,7 @@ export const pickupNames = {
 export function newRun(rules = director) {
   const mastery = rules.endless ? { mastery: true, lastLaneAt: -Infinity, lastLaneFrom: 0,
     nearMisses: 0, cleanStreak: 0, bestCleanStreak: 0 } : {}
-  return { ...mastery, distance: 0, elapsed: 0, scoreBonus: 0, lane: 0, x: 0, lateralSpeed: 0, jump: 0, slide: 0, power: 0,
+  return { ...mastery, ...(rules.challenge && { challenge:true }), distance: 0, elapsed: 0, scoreBonus: 0, lane: 0, x: 0, lateralSpeed: 0, jump: 0, slide: 0, power: 0,
     meter: 0, speed: rules.startingSpeed, streak: 0, bestStreak: 0, retrieves: 0 }
 }
 
@@ -75,6 +76,9 @@ export function advance(run, dt, rules = director) {
   run.jump = Math.max(0, run.jump - dt)
   run.slide = Math.max(0, run.slide - dt)
   run.power = Math.max(0, run.power - dt)
+  if (run.challenge && elapsed >= masteryStart && (run.meter || run.power || run.streak)) {
+    run.meter = run.power = run.streak = 0
+  }
   return previous
 }
 
@@ -107,6 +111,8 @@ export function multiplier(streak) {
 
 export function collect(run, type) {
   const treat = type === 'treat'
+  const endless = run.challenge && run.elapsed >= masteryStart
+  if (endless && treat) return { points:0, activated:false }
   if (treat) {
     run.streak++
     run.bestStreak = Math.max(run.bestStreak, run.streak)
@@ -117,7 +123,7 @@ export function collect(run, type) {
     : treat ? 10 * multiplier(run.streak) : 75
   const points = base * (run.power ? 2 : 1)
   run.scoreBonus += points
-  if (run.power) return { points, activated: false }
+  if (run.power || endless) return { points, activated:false }
   run.meter += treat ? 10 : 35
   if (run.meter < 100) return { points, activated: false }
   run.meter = 0

@@ -1,4 +1,5 @@
 import { masteryDirector, speedAtTime } from './difficulty.js'
+import { challengePressure, createChallengeCourse } from './challenge-course.js'
 import { endlessPressure } from './mastery-pace.js'
 import { careerStanding, xpAt } from './career.js'
 import { honorById } from './field-honors.js'
@@ -237,13 +238,42 @@ export function openArtStudio(game, flags, api) {
     })
   if (minutes.includes(minute)) {
     const seconds = minute * 60
-    const demand = endlessPressure(seconds)
+    const demand = flags.get('course') === 'mastery' ? endlessPressure(seconds) : challengePressure(seconds)
     const readout = document.createElement('output')
     readout.textContent = speedAtTime(seconds,masteryDirector).toFixed(2) + ' m/s · ' +
       (seconds >= 450 ? demand.stringLength + ' decisions per sequence · ' + demand.relief.toFixed(2) + ' s recovery addition'
         : 'Great Migration')
     form.append(readout)
   }
+  const courseNotes = document.createElement('details')
+  const courseHeading = document.createElement('summary')
+  courseHeading.textContent = 'Inspect Challenge sequence'
+  courseNotes.append(courseHeading)
+  courseNotes.addEventListener('toggle',() => {
+    if (!courseNotes.open || courseNotes.children.length > 1) return
+    const elapsed = minutes.includes(minute) ? minute * 60 : expeditionRegions[api.region].seconds
+    const pressure = challengePressure(elapsed)
+    const params = document.createElement('p')
+    params.textContent = pressure.phase + ' · ' + speedAtTime(elapsed,masteryDirector).toFixed(2) +
+      ' m/s · Stage ' + Math.min(30,1 + Math.floor(elapsed / 15)) + ' · Seed ' + api.seed
+    const table = document.createElement('ol')
+    const next = createChallengeCourse(api.seed)
+    let row = next()
+    while (row.time < elapsed) row = next()
+    const descriptions = { '-1':'left',0:'middle',1:'right' }
+    for (let i=0; i<8; i++, row=next()) {
+      const item = document.createElement('li')
+      const exits = (row.exits ?? [row.lane]).map(lane => descriptions[lane]).join(' / ')
+      item.textContent = row.time.toFixed(2) + ' s · ' + (row.family ?? row.pattern) +
+        ' · ' + row.entities.filter(item => item.hazard).length + ' hazards · ' + exits +
+        (row.gate ? ' · ' + row.gate.action + ' (' + row.gate.duration + ' s)' : '') +
+        (row.decisionReserve ? ' · ' + row.decisionReserve.toFixed(2) + ' s modeled reserve' : '') +
+        (row.recovery ? ' · recovery' : '')
+      table.append(item)
+    }
+    courseNotes.append(params,table)
+  })
+  form.append(courseNotes)
   const effects = select('Feedback preview', [['pickup','Treat'],['combo','Retrieve combo'],['near','Near miss'],
     ['clean','Clean obstacle run'],['water','Water splash'],['mud','Mud']],flags.get('effect') ?? 'pickup',() => {})
   const feedback = button('Show feedback', () => api.feedback(effects.value))

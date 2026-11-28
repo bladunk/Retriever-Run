@@ -1,0 +1,53 @@
+#lodge[open] { display: flex; flex-direction: column; }
+#lodge .lodge-scroll {
+  max-block-size: min(770px, calc(var(--lodge-viewport, 100dvh) - var(--lodge-top) - var(--lodge-bottom) - 61px));
+  scroll-padding-bottom: 18px;
+}
+#lodge .lodge-tabs {
+  flex: none;
+  margin: 0;
+  padding: 4px 6px max(4px, env(safe-area-inset-bottom));
+  border-block-start: 1px solid #a5895d65;
+  background: #19251f;
+}
+#lodge .lodge-tabs button { min-height: 45px; }
+#lodge .camp-profile { margin-block: .3rem; }
+#lodge .camp-profile > summary { font-size: .72rem; padding-block: .38rem; }
+#current-runner { font-size: .68rem; }
+.award-shelves { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .38rem; margin-block: .7rem; }
+.award-shelf { display: grid; min-height: 55px; gap: .14rem; text-align: start; padding: .42rem .56rem; }
+.award-shelf small, .award-family small, .gear-family-label small { color: #d5c39f; }
+.award-shelf[aria-pressed="true"] { background: #443926; border-color: #c09d64; }
+.award-family > summary {
+  min-height: 48px; padding: .4rem .2rem; border-block-end: 1px solid #b69b654d;
+  cursor: pointer; display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto; gap: .24rem .5rem;
+}
+.award-requirement { padding: .55rem .7rem; margin-block: .25rem; background: #171f1b; }
+.award-requirement strong { margin-inline-start: .5rem; font-size: .86rem; }
+.medal-row { display: inline-flex; gap: 3px; }
+.field-medal {
+  --metal: #c68358; --dark-metal: #694321;
+  display: inline-grid; place-items: center; width: 18px; height: 20px; font: 720 .55rem/1 system-ui;
+  color: #231b11; background: linear-gradient(148deg,#f8ebe0,var(--metal) 46%,var(--dark-metal));
+  border: 1px solid #f2cab095; border-radius: 47% 47% 40% 40%; box-shadow: inset 0 0 0 1px #38251c71;
+}
+.field-medal[data-medal="silver"] { --metal:#b4c2c6; --dark-metal:#637781; border-radius: 3px 3px 50% 50%; }
+.field-medal[data-medal="gold"] { --metal:#e1b554; --dark-metal:#a8742c; border-radius: 50%; }
+.field-medal[data-medal="platinum"] { --metal:#c6d5ce; --dark-metal:#637b74; border-radius: 2px 2px 40% 40%; }
+.field-medal[data-medal="master-hunter"] { --metal:#f2ce77; --dark-metal:#916131; border-radius: 54% 10% 54% 10%; }
+.field-medal:not([data-earned]) { filter: grayscale(1); opacity: .57; }
+#lodge .kennel-items { display: block; }
+.gear-family { border-block-end: 1px solid #b69b654d; padding: .32rem 0; }
+.gear-family > summary { display: flex; gap: .6rem; align-items: center; min-height: 45px; cursor: pointer; }
+.gear-family > summary img { width: 58px; height: 40px; }
+.gear-family-label { display: grid; gap: .18rem; }
+.gear-family-label small { font-size: .7rem; }
+.gear-variants { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; padding: .45rem 0; }
+.gear-variant { display:flex; flex-direction: column; }
+.gear-variant .gear-option { flex: 1; }
+.gear-quick-equip { min-height: 44px; font-size: .75rem; margin-top: .25rem; }
+.result-medals { display: flex; gap: .55rem; flex-wrap: wrap; padding: .55rem .15rem; }
+.result-medal { display: grid; justify-items: center; gap: .35rem; width: min(30%, 9rem); text-align: center; }
+.result-medal .field-medal { width: 32px; height: 37px; font-size: .75rem; }
+#field-report[data-treatment="short"] .report-field-note { display: none; }
+#field-report[data-treatment="milestone"] #report-record { color: #ffe1a2; font-size: 1.26rem; }

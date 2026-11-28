@@ -31,15 +31,15 @@ const scarves = [
 const vest = [], collar = []
 for (const [id, name, color, binding, panel, honor, level] of themes) {
   vests.forEach(([fit, label, pattern, rough], i) => vest.push({
-    id: id + '-' + fit + '-vest', name: name + ' ' + label, color: i === 1 ? binding : color,
+    id: id + '-' + fit + '-vest', name: name + ' ' + label, family:name, variantLabel:label, color: i === 1 ? binding : color,
     binding, panel, pattern, rough, honor, level: level + i * 3, rarity: [uncommon, rare, rare, epic][i],
   }))
   collars.forEach(([type, label, pattern, buckle], i) => collar.push({
-    id: id + '-' + type + '-collar', name: name + ' ' + label, color: [color, binding, panel][i],
+    id: id + '-' + type + '-collar', name: name + ' ' + label, family:name, variantLabel:label, color: [color, binding, panel][i],
     panel, pattern, buckle, honor, level: Math.max(2, level - 2 + i * 4), rarity: [common, uncommon, rare][i],
   }))
   scarves.forEach(([type, label, pattern], i) => collar.push({
-    id: id + '-' + type + '-bandana', name: name + ' ' + label, color: [panel, color, binding, color, panel][i],
+    id: id + '-' + type + '-bandana', name: name + ' ' + label, family:name, variantLabel:label, color: [panel, color, binding, color, panel][i],
     panel: i === 2 ? panel : binding, pattern, bandana: true, honor, level: Math.max(2, level - 3 + 2 * i),
     rarity: [common, uncommon, uncommon, rare, epic][i],
   }))

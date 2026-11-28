@@ -252,6 +252,8 @@
         <section id="report-earned" class="report-earned" hidden aria-label="Earned this hunt"></section>
         <div id="report-details" class="report-notes" hidden>
           <h3 id="report-details-title" tabindex="-1">Full Field Report</h3>
+          <p id="report-course" class="room-note"></p>
+          <div id="report-more-progress"></div>
           <p id="report-best" class="report-comparison"></p>
           <section id="report-career" class="report-career" aria-label="Career progress" hidden></section>
           <p id="report-next-honor" class="room-note"></p>
@@ -295,16 +297,15 @@
           </form>
         </div>
       </details>
-      <nav class="lodge-tabs" aria-label="Primary destinations">
+      <div id="lodge-panel" class="lodge-panel" role="region" aria-labelledby="tab-overview" tabindex="0"></div>
+    </div>
+    <nav class="lodge-tabs" aria-label="Primary destinations">
         <button id="camp-hunt" type="button">Hunt</button>
         <button id="tab-overview" type="button" data-room="overview">Lodge</button>
         <button id="tab-kennel" type="button" data-room="kennel">Kennel</button>
         <button id="tab-journal" type="button" data-room="journal">Journal</button>
         <button id="tab-worldwide" type="button" data-room="worldwide">Worldwide Camp</button>
       </nav>
-
-      <div id="lodge-panel" class="lodge-panel" role="region" aria-labelledby="tab-overview" tabindex="0"></div>
-    </div>
     </dialog>
   <script type="module" src="/src/production-entry.js"></script>
 </body>

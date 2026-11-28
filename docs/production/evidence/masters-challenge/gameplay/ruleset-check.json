@@ -1,0 +1,84 @@
+[
+  {
+    "version": "before",
+    "name": "short-hunt-over",
+    "layout": {
+      "width": 320,
+      "documentWidth": 320,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "before",
+    "ordinaryAndReplay": "migration-30-mastery-1",
+    "closedHunt": null,
+    "title": "migration-30-raptor",
+    "offline": true
+  },
+  {
+    "version": "after",
+    "name": "short-hunt-over",
+    "layout": {
+      "width": 320,
+      "documentWidth": 320,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "full-field-report",
+    "layout": {
+      "width": 320,
+      "documentWidth": 320,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "ordinaryAndReplay": "migration-30-challenge-1",
+    "closedHunt": {
+      "ruleset": "migration-30-challenge-1",
+      "course": "migration-30-challenge-1",
+      "difficultyVersion": "migration-30-challenge-1",
+      "replayVersion": "masters-challenge-1",
+      "rankedEligible": false,
+      "seed": 7,
+      "elapsed": 3.1606069009927467,
+      "speed": 11.696176346725336,
+      "stage": 1,
+      "endlessPhase": null,
+      "pressure": {
+        "phase": "Great Migration",
+        "pressure": 0,
+        "stringLength": 4,
+        "relief": 0.94,
+        "decisionGap": 1.13,
+        "gateGap": 1.43,
+        "twoLaneRecovery": 0.9
+      },
+      "pickupRules": "treats and retrieves",
+      "score": 77,
+      "distance": 35.866847311142806,
+      "retrieves": 0,
+      "combo": 5,
+      "cause": "stream"
+    },
+    "title": null,
+    "offline": true
+  }
+]

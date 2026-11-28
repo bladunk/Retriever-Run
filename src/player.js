@@ -75,7 +75,7 @@ export function createPlayer(scene, breed = 'lab', createPickup, kit, maySwap = 
       shadow.position.set(pose.x, pose.ground + .039, pose.z)
       shadow.rotation.set(-Math.PI / 2, pose.heading, 0)
       shadow.scale.set(1.63 + height * .32, 2.86 + height * .29, 1)
-      shadow.material.opacity = .68 / (1 + height * 1.8)
+      shadow.material.opacity = .58 / (1 + height * 2.2)
       if (!rig) {
         fallback.pose(pose)
         return

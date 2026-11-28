@@ -34,7 +34,7 @@ import { openLodge } from './lodge-save.js'
 import { createCampTransport } from './camp-transport.js'
 import { createWorldwideCamp } from './worldwide-camp.js'
 import { createRankedCamp, rankedMetrics, verifiedHonorNames } from './ranked-camp.js'
-import { recordRankedActions } from './ranked-replay.js'
+import { masteryReplayVersion, rankedVersion, recordRankedActions } from './ranked-replay.js'
 import { createLodgeUI, fillReport } from './lodge-ui.js'
 import { createRunStatistics, deathCause } from './field-stats.js'
 import { careerStanding, xpAt } from './career.js'
@@ -46,15 +46,16 @@ import {
   jumpDuration, pickupNames, powerDuration, score,
 } from './runner.js'
 import { expeditionRegions, regionAt } from './expedition.js'
-import { courseStages, director, distanceAtTime, localDirector, masteryDirector, speedAtTime, stageAt } from './difficulty.js'
-import { localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
+import { challengeDirector, courseStages, director, distanceAtTime, localDirector, masteryDirector, speedAtTime, stageAt } from './difficulty.js'
+import { challengeCourseRuleset, challengeReplayVersion, localCourseRuleset, masteryCourseRuleset, personalCourseScore, selectHuntCourse } from './ruleset.js'
+import { challengePressure, createChallengeCourse } from './challenge-course.js'
 import { createMasteryCourse } from './mastery-course.js'
 import { collectMastery, createSkillTracker, sweptPickup } from './mastery-events.js'
 import { endlessPressure, masteryStart } from './mastery-pace.js'
 import { placeOnTrail, trailHeight } from './trail.js'
 import { createTerrain } from './terrain.js'
 import { createTrailSigns } from './sign-scenery.js'
-import { setRockWeather } from './rock-art.js'
+import { createRockResidency, setRockWeather } from './rock-art.js'
 import { createDriftingLeaves } from './drifting-leaves.js'
 import { fallenVariant } from './fallen-timber.js'
 import { createDivingFlocks } from './wildlife.js'
@@ -72,6 +73,7 @@ import './top-dog.css'
 import './masterpiece.css'
 import './mastery.css'
 import './wild-heritage.css'
+import './masters-challenge.css'
 
 const ui = Object.fromEntries([...document.querySelectorAll('[id]')].map((element) => [element.id, element]))
 addDestinationIcons(ui)
@@ -92,6 +94,7 @@ scene.add(scenery)
 const entities = []
 const effects = []
 const pool = new Map()
+const rockResidency = createRockResidency()
 const dogPosition = {}
 const obstaclePosition = {}
 const cuePosition = {}
@@ -127,11 +130,26 @@ const performanceProbe = localPerformance ? createPerformanceProbe(undefined, fl
 const sound = createSound(background, performanceProbe)
 const acceptedInputs = []
 const pendingInputTimes = new Map()
+let lastCompletedHunt
+function huntDiagnostics() {
+  const course = runCourse
+  const challenge = course === challengeCourseRuleset
+  const stage = stageAt(run.elapsed)
+  const endless = run.mastery && run.elapsed >= masteryStart
+  return { ruleset:course, course, difficultyVersion:course, replayVersion:challenge ? challengeReplayVersion :
+    course === masteryCourseRuleset ? masteryReplayVersion : course === courseRuleset ? rankedVersion : null,
+    rankedEligible:Boolean(runPermit), seed:signSeed, elapsed:run.elapsed, speed:run.speed, stage:stage.level,
+    endlessPhase:endless ? challenge ? challengePressure(run.elapsed).phase : 'Original Mastery Endless' : null,
+    pressure:challenge ? challengePressure(run.elapsed) : run.mastery ? endlessPressure(run.elapsed) : null,
+    pickupRules:endless && challenge ? 'wildlife-only · Good Boy retired' : 'treats and retrieves' }
+}
 if (performanceProbe) {
   const readPerformance = () => ({
     ...performanceProbe.read(), audio: sound.resources(), build: runningBuild,
-    fairness: { ruleset: runCourse, seed: signSeed, elapsed: run.elapsed, speed: run.speed, lane: run.lane,
-      movement: { x:run.x, jump:run.jump, slide:run.slide }, pressure: run.mastery ? endlessPressure(run.elapsed) : null,
+    activeHunt: mode === 'running' || mode === 'paused' ? huntDiagnostics() : null,
+    lastCompletedHunt: lastCompletedHunt ?? null,
+    fairness: { ...huntDiagnostics(), ruleset:mode === 'title' ? null : runCourse, lane:run.lane,
+      movement: { x:run.x, jump:run.jump, slide:run.slide },
       recentInputs: acceptedInputs.map(input => ({ ...input })),
       fatal: mode === 'over' && ticks ? { ...contact } : null,
       nearbyHazards: entities.filter(item => item.hazard).slice(0,12).map(({type,lane,distance,pattern,rowId}) =>
@@ -348,6 +366,7 @@ function initialize() {
       preset:profile.quality === 'auto' ? autoPreset : profile.quality },
     signs: signs.clarity(), foliage: terrain.foliage(),
     tileTimings: terrain.measurements(), wildlife: wildlife.active(), wildlifeModels: wildlife.metrics(),
+    rockResidency: rockResidency.metrics(),
     trailPool: { keys: pool.size, idle: [...pool.values()].reduce((sum, bucket) => sum + bucket.length, 0) },
   }))
   const observeWildlife = event => {
@@ -466,7 +485,7 @@ function initialize() {
     }
   }
 
-  if (studioRequested) runCourse = masteryCourseRuleset
+  if (studioRequested) runCourse = flags.get('course') === 'mastery' ? masteryCourseRuleset : challengeCourseRuleset
   if (studioRequested) import('./art-studio.js').then(({ openArtStudio }) => {
     studio = openArtStudio(ui.game, flags, {
       seed: studioSeed, region: previewRegion.index, breed,
@@ -791,6 +810,7 @@ function initialize() {
       performanceProbe?.stage('firstSceneSubmitMs')
       needsRedraw = false
     }
+    if (!navigator.scheduling?.isInputPending?.()) rockResidency.trim()
     if (mode !== 'title' || diagnosticsRequested) warmSafe(ms)
   }
 
@@ -839,6 +859,7 @@ function acquire(entity) {
     object.visible = true
     scenery.add(object)
   }
+  if (entity.type === 'rock') rockResidency.acquire(object.children[0].geometry)
   if (entity.span) prepareWashout(object, entity)
   if (entity.type === 'puddle') preparePuddle(object.children[0], entity)
   return object
@@ -847,6 +868,7 @@ function acquire(entity) {
 function release(entity) {
   if (!entity.model) return
   entity.model.removeFromParent()
+  if (entity.type === 'rock') rockResidency.retire(entity.model.children[0].geometry)
   const key = entity.modelKey
   if (!entity.hazard) entity.model.scale.setScalar(1)
   if (!pool.has(key)) pool.set(key, [])
@@ -928,7 +950,7 @@ function step(dt) {
   if (impacted) {
     if (!studioRequested) incidentCapture.fatal({ seed: signSeed, ruleset: runCourse, territory: regionAt(contact.elapsed).key,
       stage: stageAt(contact.elapsed).level, tick: ticks, before: previous, after: run, contact, entities,
-      pressure: run.mastery ? endlessPressure(contact.elapsed) : undefined })
+      pressure: run.challenge ? challengePressure(contact.elapsed) : run.mastery ? endlessPressure(contact.elapsed) : undefined })
     samplePose(run, previous, run, contact.fraction)
     for (const entity of entities) {
       if (entity.hazard && entity !== impacted) runStatistics.passed(previous, run, entity)
@@ -1117,15 +1139,16 @@ function updateHud() {
   const charge = run.power ? Math.ceil(run.power / powerDuration * 100) : run.meter
   const stage = stageAt(run.elapsed)
   const endless = run.mastery && run.elapsed >= masteryStart
-  const stageLabel = endless ? 'Endless' : stage.level
+  const stageLabel = endless && run.challenge ? challengePressure(run.elapsed).phase : endless ? 'Endless' : stage.level
   if (hudCache.stage !== stageLabel) {
     const display = ui['difficulty-stage']
     display.textContent = endless ? 'Endless' : stage.level + ' / ' + courseStages.length
-    display.title = endless ? 'Endless survival' : stage.group
+    display.title = endless ? run.challenge ? challengePressure(run.elapsed).phase : 'Endless survival' : stage.group
     display.setAttribute('aria-label', endless ? 'Endless survival' : 'Stage ' + stage.level + ' of ' + courseStages.length + ', ' + stage.group)
     if (hudCache.stage && stage.level > hudCache.stage && !reduceMotion()) {
       display.animate([{ color: '#fff0cd' }, { color: '#efca91' }], 650)
     }
+    ui.charge.closest('.meter').hidden = Boolean(endless && run.challenge)
     hudCache.stage = stageLabel
   }
   if (hudCache.points !== points) ui.score.textContent = format.format(points)
@@ -1157,9 +1180,9 @@ function showTitleRecord() {
   ui['title-rank'].textContent = careerLine(player)
   ui['title-xp'].max = career.span
   ui['title-xp'].value = career.within
-  ui.record.hidden = !player.masteryBest && !profile.best && !profile.farthest
-  const record = player.masteryBest ? 'Best ' + format.format(player.masteryBest)
-    : profile.best ? 'Earlier best ' + format.format(profile.best) : ''
+  ui.record.hidden = !player.challengeBest && !player.masteryBest && !profile.best && !profile.farthest
+  const record = player.challengeBest ? 'Challenge best ' + format.format(player.challengeBest)
+    : player.masteryBest || profile.best ? 'Earlier best ' + format.format(player.masteryBest || profile.best) : ''
   ui.record.textContent = [record, 'Longest run ' + format.format(profile.farthest) + ' m'].filter(Boolean).join('  ·  ')
   const next = career.nextRank
   const remaining = next ? xpAt(next.level) - career.xp : Infinity
@@ -1225,12 +1248,17 @@ function setMode(value, options = {}) {
   let rewardCue
   const example = studioRequested && options.exampleReport
   if (over && example) {
+    ui['report-course'].textContent = 'Art Studio · practice example'
     fillReport(ui, example, { heckle: 'Gulf to the Rockies, with a good dog along for the whole ride.' })
     ui['report-career'].hidden = true
     finishResults = renderHuntResults(ui, example, { motion: !reduceMotion() })
   } else if (over && oldMode !== 'over') {
     const runner = lodge.current()
-    const previousBest = run.mastery ? runner.masteryBest : runner.profile.best
+    const previousBest = personalCourseScore(runner,runCourse)
+    const completed = huntDiagnostics()
+    if (!diagnosticsRequested) lastCompletedHunt = { ...completed, score:score(run), distance:run.distance,
+      retrieves:run.retrieves, combo:run.bestStreak, cause:contact.type }
+    ui['report-course'].textContent = completed.course + (completed.rankedEligible ? ' · Ranked entry' : ' · Local hunt')
     const priorRuns = runner.stats.runs
     const repeated = runner.stats.lastHazard === contact.type
     const report = previewRegion
@@ -1327,7 +1355,7 @@ function resetTrail(seed) {
   for (const effect of effects) release(effect)
   entities.length = 0
   effects.length = 0
-  runRules = runCourse === masteryCourseRuleset ? masteryDirector : runCourse === courseRuleset ? director : localDirector
+  runRules = runCourse === challengeCourseRuleset ? challengeDirector : runCourse === masteryCourseRuleset ? masteryDirector : runCourse === courseRuleset ? director : localDirector
   run = newRun(runRules)
   skill = run.mastery ? createSkillTracker() : undefined
   recap.reset()
@@ -1341,7 +1369,7 @@ function resetTrail(seed) {
   setTerrainSeed(seed)
   currentTerritory = null
   chapter.reset()
-  nextRow = run.mastery ? createMasteryCourse(seed) : createCourse(seed, runRules)
+  nextRow = run.challenge ? createChallengeCourse(seed) : run.mastery ? createMasteryCourse(seed) : createCourse(seed, runRules)
   row = nextRow()
   if (previewRegion) {
     run.elapsed = previewElapsed
@@ -1388,10 +1416,8 @@ function start(ticket, inputAt) {
   runPermit = !diagnosticsRequested && ticket?.profile === runPlayer &&
     ticket.owner === camp.member(runPlayer)?.identity ? ticket : null
   runTrace = runPermit ? recordRankedActions(runPermit.course) : null
-  if (runPermit) runCourse = runPermit.course
-  else if (collisionRequested && flags.get('course') === 'phase05') runCourse = courseRuleset
-  else if (collisionRequested && flags.get('course') !== 'mastery') runCourse = localCourseRuleset
-  else runCourse = masteryCourseRuleset
+  runCourse = selectHuntCourse({ ticket:runPermit, preview:collisionRequested || studioRequested && flags.has('course'),
+    preset:flags.get('course') })
   const trailStart = performanceProbe?.stamp()
   resetTrail(runPermit?.seed ?? debug?.seed ?? (studioRequested ? studioSeed : Math.floor(Math.random() * 0x100000000)))
   performanceProbe?.operation('hunt-trail-reset', 'state and replay setup', trailStart)

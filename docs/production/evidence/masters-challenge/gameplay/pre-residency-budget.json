@@ -1,0 +1,96 @@
+{
+  "build": "b607079",
+  "elapsed": 635.1666666666666,
+  "failedGeometryGate": true,
+  "hunt": {
+    "id": 1,
+    "discarded": 2565,
+    "peakTextures": 13,
+    "peakGeometries": 133,
+    "presentation": {
+      "samples": 2652,
+      "maxMs": 1339,
+      "over20": 2652,
+      "over33_3": 2642,
+      "over50": 2167,
+      "averageMs": 133.71
+    },
+    "cpu": {
+      "samples": 2653,
+      "maxMs": 1240,
+      "over20": 2647,
+      "over33_3": 2137,
+      "over50": 1674,
+      "averageMs": 86
+    },
+    "averageFPS": 7.5
+  },
+  "witnesses": [
+    {
+      "elapsed": 510.73333333333267,
+      "distance": 13351.332856965464,
+      "draws": 62,
+      "triangles": 134901,
+      "geometries": 131,
+      "textures": 13,
+      "tiles": 7,
+      "packs": 0,
+      "tileSliceMs": 2
+    },
+    {
+      "elapsed": 530.6333333333328,
+      "distance": 13929.367074928698,
+      "draws": 58,
+      "triangles": 130409,
+      "geometries": 131,
+      "textures": 13,
+      "tiles": 7,
+      "packs": 0,
+      "tileSliceMs": 1
+    },
+    {
+      "elapsed": 571.6333333333328,
+      "distance": 15121.046112619188,
+      "draws": 58,
+      "triangles": 130617,
+      "geometries": 131,
+      "textures": 13,
+      "tiles": 7,
+      "packs": 0,
+      "tileSliceMs": 1
+    },
+    {
+      "elapsed": 600.6416666666661,
+      "distance": 15964.73688647384,
+      "draws": 59,
+      "triangles": 127584,
+      "geometries": 132,
+      "textures": 13,
+      "tiles": 7,
+      "packs": 0,
+      "tileSliceMs": 1
+    },
+    {
+      "elapsed": 625.5833333333328,
+      "distance": 16690.48157606661,
+      "draws": 55,
+      "triangles": 132929,
+      "geometries": 131,
+      "textures": 13,
+      "tiles": 7,
+      "packs": 0,
+      "tileSliceMs": 3
+    },
+    {
+      "elapsed": 629.6666666666661,
+      "distance": 16809.324501289342,
+      "draws": 55,
+      "triangles": 128587,
+      "geometries": 132,
+      "textures": 13,
+      "tiles": 6,
+      "packs": 0,
+      "tileSliceMs": 3
+    }
+  ]
+}

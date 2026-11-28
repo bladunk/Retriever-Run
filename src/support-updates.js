@@ -1,6 +1,6 @@
 export const releaseHealth = {
-  merged: '673311caef599f57b5cd001cdf415c77d71a080f',
-  lastReadBuild: '78c86e3',
+  merged: '69f44232d2f12c7bfd6315ca750d9561d361930e',
+  lastReadBuild: 'ea2b3a4',
   gates: ['Physical iPhone input responsiveness and hazard readability',
     'Independent human Endless balancing', 'Hosted Mastery submission verification'],
 }
@@ -22,6 +22,7 @@ export function openFieldUpdates(source) {
   header.append(heading, close)
   dialog.append(header)
   for (const [title, note] of [
+    ['The Master’s Challenge · RC.12.1a', 'Endless survival uses a separately scored Challenge course. The Lodge, Field Honors and Kennel now start with collections.'],
     ['Wild Heritage · RC.12.1', 'New woodland silhouettes, softer water and trail edges, clearer territory arrivals and equipment cards pictured on the Labrador.'],
     ['Connected · RC.12', 'Worldwide Camp brings verified standings, Friends and private Camps together. You can export a record card, Labrador portrait or earned Lodge image.'],
     ['Developer Command Center · RC.11', 'Send optional feedback or attach technical details after an unfair death. Delivery depends on the feedback service being configured.'],
