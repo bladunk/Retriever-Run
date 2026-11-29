@@ -11,7 +11,7 @@ import { verifiedHonorRequirements } from './ranked-camp.js'
 import { causes, causeNames } from './field-stats.js'
 import { duration, rows, cards, node, number, meters, date } from './lodge-elements.js'
 import { completeMigrations, displayEquipment, earnedTrophies, migrationStop, trophyLimit } from './lodge-progress.js'
-import { challengeCourseRuleset, courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
+import { gauntletCourseRuleset, challengeCourseRuleset, courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
 import { ownedGear } from './kennel-catalog.js'
 
 const categoryOrder = { discovery: 1, legend: 0, competitive: 1, regional: 2, retrieves: 3, wildlife: 4, career: 5, honors: 6, hall: 7 }
@@ -278,6 +278,7 @@ function recordPanels(player, lodge, nickname) {
   const room = node('section',null,'legacy-records')
   const section = node('div', null, 'record-grid')
   section.append(...cards([
+    ['Gauntlet score', player.gauntletBest ? number(player.gauntletBest) : '—'],
     ['Master’s Challenge score', player.challengeBest ? number(player.challengeBest) : '—'],
     ['Earlier Mastery score', player.masteryBest ? number(player.masteryBest) : '—'],
     ['Earlier course score', profile.best ? number(profile.best) : '—'], ['Greatest distance', profile.farthest ? meters(profile.farthest) : '—'],
@@ -296,7 +297,7 @@ function recordPanels(player, lodge, nickname) {
     ['Equipment owned',number(ownedGear(player,careerStanding(player.career)).length)],
   ]))
   const all = lodge.personalEntries(player.id)
-  const grouped = [[challengeCourseRuleset, 'Master’s Challenge'], [masteryCourseRuleset, 'Original Mastery'], [localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Earlier Great Migration'], ['legacy-10', 'Original route']]
+  const grouped = [[gauntletCourseRuleset, 'The Gauntlet'], [challengeCourseRuleset, 'Master’s Challenge'], [masteryCourseRuleset, 'Original Mastery'], [localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Earlier Great Migration'], ['legacy-10', 'Original route']]
   const books = node('section', null, 'lodge-record-books')
   for (const [course, title] of grouped) {
     const selected = all.filter(entry => (entry.course ?? 'legacy-10') === course).sort((a,b) => b.score-a.score || a.id-b.id)

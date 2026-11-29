@@ -47,8 +47,9 @@ import {
 } from './runner.js'
 import { expeditionRegions, regionAt } from './expedition.js'
 import { challengeDirector, courseStages, director, distanceAtTime, localDirector, masteryDirector, speedAtTime, stageAt } from './difficulty.js'
-import { challengeCourseRuleset, challengeReplayVersion, localCourseRuleset, masteryCourseRuleset, personalCourseScore, selectHuntCourse } from './ruleset.js'
+import { challengeCourseRuleset, challengeReplayVersion, gauntletCourseRuleset, gauntletReplayVersion, localCourseRuleset, masteryCourseRuleset, personalCourseScore, selectHuntCourse } from './ruleset.js'
 import { challengePressure, createChallengeCourse } from './challenge-course.js'
+import { createGauntletCourse, gauntletPressure, gauntletPreviewTimes } from './gauntlet-course.js'
 import { createMasteryCourse } from './mastery-course.js'
 import { collectMastery, createSkillTracker, sweptPickup } from './mastery-events.js'
 import { endlessPressure, masteryStart } from './mastery-pace.js'
@@ -131,16 +132,22 @@ const sound = createSound(background, performanceProbe)
 const acceptedInputs = []
 const pendingInputTimes = new Map()
 let lastCompletedHunt
+function activeChallengePressure(seconds) {
+  return runCourse === gauntletCourseRuleset ? gauntletPressure(seconds) : challengePressure(seconds)
+}
 function huntDiagnostics() {
   const course = runCourse
-  const challenge = course === challengeCourseRuleset
+  const gauntlet = course === gauntletCourseRuleset
+  const challenge = gauntlet || course === challengeCourseRuleset
   const stage = stageAt(run.elapsed)
   const endless = run.mastery && run.elapsed >= masteryStart
-  return { ruleset:course, course, difficultyVersion:course, replayVersion:challenge ? challengeReplayVersion :
+  return { ruleset:course, course, difficultyVersion:course, replayVersion:gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion :
     course === masteryCourseRuleset ? masteryReplayVersion : course === courseRuleset ? rankedVersion : null,
     rankedEligible:Boolean(runPermit), seed:signSeed, elapsed:run.elapsed, speed:run.speed, stage:stage.level,
-    endlessPhase:endless ? challenge ? challengePressure(run.elapsed).phase : 'Original Mastery Endless' : null,
-    pressure:challenge ? challengePressure(run.elapsed) : run.mastery ? endlessPressure(run.elapsed) : null,
+    endlessElapsed:endless ? run.elapsed - masteryStart : null,
+    endlessPhase:endless ? challenge ? activeChallengePressure(run.elapsed).phase : 'Original Mastery Endless' : null,
+    pressure:challenge ? activeChallengePressure(run.elapsed) : run.mastery ? endlessPressure(run.elapsed) : null,
+    generatedPatterns:gauntlet ? nextRow.statistics() : null,
     pickupRules:endless && challenge ? 'wildlife-only · Good Boy retired' : 'treats and retrieves' }
 }
 if (performanceProbe) {
@@ -148,6 +155,7 @@ if (performanceProbe) {
     ...performanceProbe.read(), audio: sound.resources(), build: runningBuild,
     activeHunt: mode === 'running' || mode === 'paused' ? huntDiagnostics() : null,
     lastCompletedHunt: lastCompletedHunt ?? null,
+    idlePreviewRuleset: mode === 'title' ? runCourse : null,
     fairness: { ...huntDiagnostics(), ruleset:mode === 'title' ? null : runCourse, lane:run.lane,
       movement: { x:run.x, jump:run.jump, slide:run.slide },
       recentInputs: acceptedInputs.map(input => ({ ...input })),
@@ -179,10 +187,11 @@ const wakeLock = createWakeLock(navigator.wakeLock && (() => navigator.wakeLock.
 const studioRequested = flags.get('studio') === '1' && (import.meta.env.DEV || import.meta.env.MODE === 'art-studio')
 const studioSeed = Number(flags.get('seed') ?? 7) >>> 0
 const studioMinute = studioRequested && [5,10,15,20,30].includes(Number(flags.get('minute'))) ? Number(flags.get('minute')) : 0
-const previewRegion = studioRequested ? studioMinute ? regionAt(studioMinute * 60) :
+const studioSeconds = studioRequested ? gauntletPreviewTimes.find(time => time === Number(flags.get('at-seconds'))) ?? studioMinute * 60 : 0
+const previewRegion = studioRequested ? studioSeconds ? regionAt(studioSeconds) :
   expeditionRegions[Number(flags.get('territory')) - 1] ?? expeditionRegions[0]
   : (import.meta.env.DEV || import.meta.env.MODE === 'migration-qa') ? expeditionRegions[Number(flags.get('preview')) - 1] : undefined
-const previewElapsed = studioMinute ? studioMinute * 60 : previewRegion ? previewRegion.seconds + Math.max(0,
+const previewElapsed = studioSeconds ? studioSeconds : previewRegion ? previewRegion.seconds + Math.max(0,
   Math.min(previewRegion === expeditionRegions.at(-1) ? 180 : 29.95, Number(flags.get('offset') ?? (studioRequested ? 6 : 0)) || 0)) : 0
 const collisionRequested = flags.get('debug') === 'collision' &&
   (import.meta.env.DEV || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))
@@ -485,10 +494,10 @@ function initialize() {
     }
   }
 
-  if (studioRequested) runCourse = flags.get('course') === 'mastery' ? masteryCourseRuleset : challengeCourseRuleset
+  if (studioRequested) runCourse = selectHuntCourse({ preview:flags.has('course'), preset:flags.get('course') })
   if (studioRequested) import('./art-studio.js').then(({ openArtStudio }) => {
     studio = openArtStudio(ui.game, flags, {
-      seed: studioSeed, region: previewRegion.index, breed,
+      seed: studioSeed, elapsed:previewElapsed, region: previewRegion.index, breed,
       quality: profile.quality === 'auto' ? autoPreset : profile.quality,
       graphics(quality) { profile.quality = quality; resize() },
       reset: restartStudio,
@@ -950,7 +959,7 @@ function step(dt) {
   if (impacted) {
     if (!studioRequested) incidentCapture.fatal({ seed: signSeed, ruleset: runCourse, territory: regionAt(contact.elapsed).key,
       stage: stageAt(contact.elapsed).level, tick: ticks, before: previous, after: run, contact, entities,
-      pressure: run.challenge ? challengePressure(contact.elapsed) : run.mastery ? endlessPressure(contact.elapsed) : undefined })
+      pressure: run.challenge ? activeChallengePressure(contact.elapsed) : run.mastery ? endlessPressure(contact.elapsed) : undefined })
     samplePose(run, previous, run, contact.fraction)
     for (const entity of entities) {
       if (entity.hazard && entity !== impacted) runStatistics.passed(previous, run, entity)
@@ -1139,11 +1148,11 @@ function updateHud() {
   const charge = run.power ? Math.ceil(run.power / powerDuration * 100) : run.meter
   const stage = stageAt(run.elapsed)
   const endless = run.mastery && run.elapsed >= masteryStart
-  const stageLabel = endless && run.challenge ? challengePressure(run.elapsed).phase : endless ? 'Endless' : stage.level
+  const stageLabel = endless && run.challenge ? activeChallengePressure(run.elapsed).phase : endless ? 'Endless' : stage.level
   if (hudCache.stage !== stageLabel) {
     const display = ui['difficulty-stage']
     display.textContent = endless ? 'Endless' : stage.level + ' / ' + courseStages.length
-    display.title = endless ? run.challenge ? challengePressure(run.elapsed).phase : 'Endless survival' : stage.group
+    display.title = endless ? run.challenge ? activeChallengePressure(run.elapsed).phase : 'Endless survival' : stage.group
     display.setAttribute('aria-label', endless ? 'Endless survival' : 'Stage ' + stage.level + ' of ' + courseStages.length + ', ' + stage.group)
     if (hudCache.stage && stage.level > hudCache.stage && !reduceMotion()) {
       display.animate([{ color: '#fff0cd' }, { color: '#efca91' }], 650)
@@ -1180,9 +1189,10 @@ function showTitleRecord() {
   ui['title-rank'].textContent = careerLine(player)
   ui['title-xp'].max = career.span
   ui['title-xp'].value = career.within
-  ui.record.hidden = !player.challengeBest && !player.masteryBest && !profile.best && !profile.farthest
-  const record = player.challengeBest ? 'Challenge best ' + format.format(player.challengeBest)
-    : player.masteryBest || profile.best ? 'Earlier best ' + format.format(player.masteryBest || profile.best) : ''
+  ui.record.hidden = !player.gauntletBest && !player.challengeBest && !player.masteryBest && !profile.best && !profile.farthest
+  const earlierBest = player.challengeBest || player.masteryBest || profile.best
+  const record = player.gauntletBest ? 'Gauntlet best ' + format.format(player.gauntletBest)
+    : earlierBest ? 'Earlier best ' + format.format(earlierBest) : ''
   ui.record.textContent = [record, 'Longest run ' + format.format(profile.farthest) + ' m'].filter(Boolean).join('  ·  ')
   const next = career.nextRank
   const remaining = next ? xpAt(next.level) - career.xp : Infinity
@@ -1355,7 +1365,7 @@ function resetTrail(seed) {
   for (const effect of effects) release(effect)
   entities.length = 0
   effects.length = 0
-  runRules = runCourse === challengeCourseRuleset ? challengeDirector : runCourse === masteryCourseRuleset ? masteryDirector : runCourse === courseRuleset ? director : localDirector
+  runRules = runCourse === gauntletCourseRuleset || runCourse === challengeCourseRuleset ? challengeDirector : runCourse === masteryCourseRuleset ? masteryDirector : runCourse === courseRuleset ? director : localDirector
   run = newRun(runRules)
   skill = run.mastery ? createSkillTracker() : undefined
   recap.reset()
@@ -1369,14 +1379,15 @@ function resetTrail(seed) {
   setTerrainSeed(seed)
   currentTerritory = null
   chapter.reset()
-  nextRow = run.challenge ? createChallengeCourse(seed) : run.mastery ? createMasteryCourse(seed) : createCourse(seed, runRules)
+  nextRow = runCourse === gauntletCourseRuleset ? createGauntletCourse(seed)
+    : run.challenge ? createChallengeCourse(seed) : run.mastery ? createMasteryCourse(seed) : createCourse(seed, runRules)
   row = nextRow()
   if (previewRegion) {
     run.elapsed = previewElapsed
     run.distance = distanceAtTime(run.elapsed, runRules)
     run.speed = speedAtTime(run.elapsed, runRules)
   } else debug?.depart(run, runRules)
-  const firstPlayable = studioMinute ? run.distance + 28 : run.distance - 2
+  const firstPlayable = studioSeconds ? run.distance + 28 : run.distance - 2
   while ((row.end ?? row.at) < firstPlayable) row = nextRow()
   stride = previousStride = 0
   ticks = 0

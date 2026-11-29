@@ -1,5 +1,8 @@
 import { masteryDirector, speedAtTime } from './difficulty.js'
 import { challengePressure, createChallengeCourse } from './challenge-course.js'
+import { createGauntletCourse, gauntletPressure, gauntletPreviewTimes } from './gauntlet-course.js'
+import { createMasteryCourse } from './mastery-course.js'
+import { gateGrace } from './runner.js'
 import { endlessPressure } from './mastery-pace.js'
 import { careerStanding, xpAt } from './career.js'
 import { honorById } from './field-honors.js'
@@ -229,44 +232,43 @@ export function openArtStudio(game, flags, api) {
   const legacy = button('Open Lodge preview',event => preview(event.currentTarget))
   if (flags.get('view') === 'lodge' || flags.get('view') === 'journal' || flags.get('view') === 'map') queueMicrotask(() => preview(legacy))
   if (['endless','effects','recap'].includes(flags.get('view'))) details.open = true
-  const minutes = [5,10,15,20,30]
-  const minute = Number(flags.get('minute'))
-  select('Practice minute', [['', 'Territory start'], ...minutes.map(value => [value,value + ' min'])],
-    minutes.includes(minute) ? String(minute) : '', value => {
+  const nearbyTimes = gauntletPreviewTimes
+  const elapsed = api.elapsed
+  const clock = value => Math.floor(value / 60) + ':' + String(value % 60).padStart(2,'0')
+  select('Course time', [['', 'Territory start'], ...nearbyTimes.map(value => [value,clock(value)])],
+    nearbyTimes.includes(elapsed) ? String(elapsed) : '', value => {
       saved.searchParams.set('view','endless')
-      load('minute',value)
+      saved.searchParams.delete('minute')
+      load('at-seconds',value)
     })
-  if (minutes.includes(minute)) {
-    const seconds = minute * 60
-    const demand = flags.get('course') === 'mastery' ? endlessPressure(seconds) : challengePressure(seconds)
-    const readout = document.createElement('output')
-    readout.textContent = speedAtTime(seconds,masteryDirector).toFixed(2) + ' m/s · ' +
-      (seconds >= 450 ? demand.stringLength + ' decisions per sequence · ' + demand.relief.toFixed(2) + ' s recovery addition'
-        : 'Great Migration')
-    form.append(readout)
-  }
+  const edition = ['mastery','challenge'].includes(flags.get('course')) ? flags.get('course') : 'gauntlet'
+  select('Course edition', [['gauntlet','Gauntlet'],['challenge','Challenge'],['mastery','Original Mastery']],
+    edition, value => load('course',value))
   const courseNotes = document.createElement('details')
+  if (flags.get('view') === 'endless') courseNotes.open = true
   const courseHeading = document.createElement('summary')
-  courseHeading.textContent = 'Inspect Challenge sequence'
+  courseHeading.textContent = 'Inspect generated course'
   courseNotes.append(courseHeading)
   courseNotes.addEventListener('toggle',() => {
     if (!courseNotes.open || courseNotes.children.length > 1) return
-    const elapsed = minutes.includes(minute) ? minute * 60 : expeditionRegions[api.region].seconds
-    const pressure = challengePressure(elapsed)
+    const pressure = edition === 'mastery' ? endlessPressure(elapsed) :
+      edition === 'challenge' ? challengePressure(elapsed) : gauntletPressure(elapsed)
     const params = document.createElement('p')
-    params.textContent = pressure.phase + ' · ' + speedAtTime(elapsed,masteryDirector).toFixed(2) +
-      ' m/s · Stage ' + Math.min(30,1 + Math.floor(elapsed / 15)) + ' · Seed ' + api.seed
+    params.textContent = (pressure.phase ?? 'Original Mastery') + ' · ' + speedAtTime(elapsed,masteryDirector).toFixed(2) +
+      ' m/s · Stage ' + (Math.floor(elapsed / 15) + 1) + ' · Seed ' + api.seed
     const table = document.createElement('ol')
-    const next = createChallengeCourse(api.seed)
+    const next = (edition === 'mastery' ? createMasteryCourse : edition === 'challenge' ? createChallengeCourse : createGauntletCourse)(api.seed)
     let row = next()
     while (row.time < elapsed) row = next()
-    const descriptions = { '-1':'left',0:'middle',1:'right' }
-    for (let i=0; i<8; i++, row=next()) {
+    const descriptions = { '-1':'left',0:'center',1:'right' }
+    for (let i=0; i<12; i++, row=next()) {
       const item = document.createElement('li')
       const exits = (row.exits ?? [row.lane]).map(lane => descriptions[lane]).join(' / ')
+      const solution = row.gate ? row.gate.action + ' in ' + descriptions[row.lane] +
+        ' at ' + (row.time - row.gate.duration / 2).toFixed(2) + ' s (modeled latest ' +
+        (row.time - row.gate.duration / 2 + gateGrace).toFixed(2) + ' s)' : 'move to ' + descriptions[row.lane]
       item.textContent = row.time.toFixed(2) + ' s · ' + (row.family ?? row.pattern) +
-        ' · ' + row.entities.filter(item => item.hazard).length + ' hazards · ' + exits +
-        (row.gate ? ' · ' + row.gate.action + ' (' + row.gate.duration + ' s)' : '') +
+        ' · ' + row.entities.filter(item => item.hazard).length + ' hazards · exits ' + exits + ' · ' + solution +
         (row.decisionReserve ? ' · ' + row.decisionReserve.toFixed(2) + ' s modeled reserve' : '') +
         (row.recovery ? ' · recovery' : '')
       table.append(item)

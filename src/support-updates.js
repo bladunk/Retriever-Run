@@ -22,6 +22,7 @@ export function openFieldUpdates(source) {
   header.append(heading, close)
   dialog.append(header)
   for (const [title, note] of [
+    ['The Gauntlet · RC.12.1b', 'Canada asks for more consecutive moves. Endless opens with sustained lane changes, jumps and slides. Gauntlet scores have their own local record.'],
     ['The Master’s Challenge · RC.12.1a', 'Endless survival uses a separately scored Challenge course. The Lodge, Field Honors and Kennel now start with collections.'],
     ['Wild Heritage · RC.12.1', 'New woodland silhouettes, softer water and trail edges, clearer territory arrivals and equipment cards pictured on the Labrador.'],
     ['Connected · RC.12', 'Worldwide Camp brings verified standings, Friends and private Camps together. You can export a record card, Labrador portrait or earned Lodge image.'],

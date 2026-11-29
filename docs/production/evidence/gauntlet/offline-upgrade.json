@@ -1,0 +1,19 @@
+{
+  "engine": "webkit",
+  "baseline": false,
+  "upgrade": "phase-three",
+  "disclosure": "20.25 MB to download · 20.33 MB total",
+  "interruptedAsset": "labrador.glb",
+  "injectedNetworkErrors": 0,
+  "interruption": "The download stopped. Retry to resume from your verified files.",
+  "coldReadyMsIncludingRetry": 16969,
+  "updateVersions": [
+    "c955f5219653f10aa850",
+    "df7ae32beef4ff538395"
+  ],
+  "update": {
+    "busyHuntProtected": true,
+    "preservedRuns": 2,
+    "unchangedAudioRequests": 1
+  }
+}

@@ -1,0 +1,702 @@
+{
+  "challenge": {
+    "engine": "webkit",
+    "seed": 7,
+    "duration": 635,
+    "from": 0,
+    "offline": true,
+    "quality": "low",
+    "executed": 590,
+    "elapsed": 635.0616666666667,
+    "videoStart": 4.8695242069999995,
+    "videoEnd": 214.300533597,
+    "build": {
+      "version": "1.0.0-rc.12.1a",
+      "id": "0345c76"
+    },
+    "programs": 30,
+    "ready": 3431,
+    "restart": 362,
+    "restartTrace": {
+      "inputAt": 4054,
+      "handlerAt": 4055,
+      "before": {
+        "geometries": 25,
+        "textures": 11,
+        "programs": 13
+      },
+      "firstFrameSubmittedMs": 363,
+      "firstFrameCpuMs": 262,
+      "firstRenderMs": 255,
+      "after": {
+        "geometries": 37,
+        "textures": 11,
+        "programs": 17
+      },
+      "firstOperations": [
+        {
+          "at": 4056,
+          "hunt": 1,
+          "name": "hunt-trail-reset",
+          "detail": "state and replay setup",
+          "durationMs": 1
+        },
+        {
+          "at": 4108,
+          "hunt": 1,
+          "name": "audio-initialize",
+          "detail": "Web Audio",
+          "durationMs": 51
+        },
+        {
+          "at": 4113,
+          "hunt": 1,
+          "name": "hunt-scene-entry",
+          "detail": "HUD and gesture audio",
+          "durationMs": 57
+        },
+        {
+          "at": 4121,
+          "hunt": 1,
+          "name": "hunt-opening-entities",
+          "detail": "trail entity population",
+          "durationMs": 8
+        },
+        {
+          "at": 4121,
+          "hunt": 1,
+          "name": "audio-decode-start",
+          "detail": "instruments"
+        },
+        {
+          "at": 4158,
+          "hunt": 1,
+          "name": "wildlife-art",
+          "detail": "mallard",
+          "durationMs": 1
+        },
+        {
+          "at": 4159,
+          "hunt": 1,
+          "name": "wildlife-fallback",
+          "detail": {
+            "species": "mallard",
+            "reason": "battery saver"
+          }
+        },
+        {
+          "at": 4159,
+          "hunt": 1,
+          "name": "wildlife-visible",
+          "detail": "mallard"
+        },
+        {
+          "at": 4193,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / 0"
+        },
+        {
+          "at": 4193,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / 1"
+        },
+        {
+          "at": 4193,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / -1"
+        }
+      ],
+      "nextAnimationCallbackMs": 511,
+      "firstPresentationIntervalMs": 219
+    },
+    "rockResidency": {
+      "active": 2,
+      "idle": 5,
+      "evictions": 46,
+      "limit": 6
+    },
+    "session": {
+      "id": null,
+      "discarded": 2573,
+      "peakTextures": 13,
+      "peakGeometries": 111,
+      "presentation": {
+        "samples": 2651,
+        "maxMs": 316,
+        "over20": 2651,
+        "over33_3": 2635,
+        "over50": 1605,
+        "averageMs": 78.6
+      },
+      "cpu": {
+        "samples": 2652,
+        "maxMs": 262,
+        "over20": 2626,
+        "over33_3": 1518,
+        "over50": 815,
+        "averageMs": 49.7
+      },
+      "averageFPS": 12.7
+    },
+    "presentationMs": {
+      "samples": 720,
+      "median": 47,
+      "p95": 100,
+      "p99": 149,
+      "max": 231,
+      "over16_7": 720,
+      "over20": 720,
+      "over33_3": 711,
+      "over50": 263,
+      "slow": 711,
+      "average": 53.56
+    },
+    "cpuMs": {
+      "samples": 720,
+      "median": 31,
+      "p95": 66,
+      "p99": 104,
+      "max": 221,
+      "over16_7": 720,
+      "over20": 719,
+      "over33_3": 276,
+      "over50": 67,
+      "slow": 276,
+      "average": 35.68
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 2573,
+      "peakTextures": 13,
+      "peakGeometries": 111,
+      "presentation": {
+        "samples": 2651,
+        "maxMs": 316,
+        "over20": 2651,
+        "over33_3": 2635,
+        "over50": 1605,
+        "averageMs": 78.6
+      },
+      "cpu": {
+        "samples": 2652,
+        "maxMs": 262,
+        "over20": 2626,
+        "over33_3": 1518,
+        "over50": 815,
+        "averageMs": 49.7
+      },
+      "averageFPS": 12.7
+    },
+    "sampledPeak": {
+      "draws": 78,
+      "triangles": 203420,
+      "geometries": 111,
+      "textures": 13,
+      "tiles": 7,
+      "packs": 2
+    },
+    "captures": [
+      {
+        "label": "journey-gulf",
+        "elapsed": 16.01166666666667,
+        "recordingSeconds": 14.808061968,
+        "weather": "Autumn sunrise",
+        "hud": "Gulf Coast Marsh",
+        "stageLabel": "2 / 30"
+      },
+      {
+        "label": "journey-cypress",
+        "elapsed": 45.936666666666625,
+        "recordingSeconds": 31.617343628999997,
+        "weather": "Overcast",
+        "hud": "Southern Cypress Swamp",
+        "stageLabel": "4 / 30"
+      },
+      {
+        "label": "journey-flyway",
+        "elapsed": 75.87666666666738,
+        "recordingSeconds": 47.325765373,
+        "weather": "Morning fog",
+        "hud": "Mississippi Delta",
+        "stageLabel": "6 / 30"
+      },
+      {
+        "label": "journey-timber",
+        "elapsed": 106.04166666666671,
+        "recordingSeconds": 66.411598149,
+        "weather": "Morning fog",
+        "hud": "Arkansas Flooded Timber",
+        "stageLabel": "8 / 30"
+      },
+      {
+        "label": "journey-ozark",
+        "elapsed": 135.50166666666624,
+        "recordingSeconds": 84.390376317,
+        "weather": "Light rain",
+        "hud": "Ozark River Country",
+        "stageLabel": "10 / 30"
+      },
+      {
+        "label": "journey-farm",
+        "elapsed": 166.14666666666656,
+        "recordingSeconds": 102.867634319,
+        "weather": "Heavy rain",
+        "hud": "Midwest Farm Country",
+        "stageLabel": "12 / 30"
+      },
+      {
+        "label": "journey-platte",
+        "elapsed": 196.05666666666664,
+        "recordingSeconds": 116.005451825,
+        "weather": "Windy",
+        "hud": "Platte River Valley",
+        "stageLabel": "14 / 30"
+      },
+      {
+        "label": "journey-sandhills",
+        "elapsed": 225.9816666666658,
+        "recordingSeconds": 122.153030867,
+        "weather": "Snow",
+        "hud": "Nebraska Sandhills",
+        "stageLabel": "16 / 30"
+      },
+      {
+        "label": "journey-prairie",
+        "elapsed": 255.92166666666589,
+        "recordingSeconds": 128.226580072,
+        "weather": "Sleet",
+        "hud": "Dakota Prairie Potholes",
+        "stageLabel": "18 / 30"
+      },
+      {
+        "label": "journey-dakota",
+        "elapsed": 285.62166666666616,
+        "recordingSeconds": 134.657130057,
+        "weather": "Autumn sunrise",
+        "hud": "Northern Dakota Wetlands",
+        "stageLabel": "20 / 30"
+      },
+      {
+        "label": "journey-manitoba",
+        "elapsed": 315.5766666666662,
+        "recordingSeconds": 140.61415752800002,
+        "weather": "Overcast",
+        "hud": "Manitoba Marshlands",
+        "stageLabel": "22 / 30"
+      },
+      {
+        "label": "journey-parklands",
+        "elapsed": 345.75666666666604,
+        "recordingSeconds": 148.426184297,
+        "weather": "Overcast",
+        "hud": "Saskatchewan Parklands",
+        "stageLabel": "24 / 30"
+      },
+      {
+        "label": "journey-boreal",
+        "elapsed": 375.4716666666663,
+        "recordingSeconds": 155.99078676300002,
+        "weather": "Morning fog",
+        "hud": "Canadian Boreal Forest",
+        "stageLabel": "26 / 30"
+      },
+      {
+        "label": "journey-foothills",
+        "elapsed": 406.10166666666663,
+        "recordingSeconds": 163.44576348799998,
+        "weather": "Light rain",
+        "hud": "Canadian Rocky Mountain Foothills",
+        "stageLabel": "28 / 30"
+      },
+      {
+        "label": "journey-mountain",
+        "elapsed": 435.5766666666662,
+        "recordingSeconds": 169.94238855199998,
+        "weather": "High-country snow",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "30 / 30"
+      },
+      {
+        "label": "soak-finish",
+        "elapsed": 635.0616666666667,
+        "recordingSeconds": 214.33091786399999,
+        "weather": "Alpine sunbreak",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "Endless"
+      }
+    ]
+  },
+  "gauntlet": {
+    "engine": "webkit",
+    "seed": 7,
+    "duration": 635,
+    "from": 0,
+    "offline": true,
+    "quality": "low",
+    "executed": 869,
+    "elapsed": 635.1216666666667,
+    "videoStart": 9.111559670999998,
+    "videoEnd": 424.02210957000005,
+    "build": {
+      "version": "1.0.0-rc.12.1b",
+      "id": "0688933"
+    },
+    "programs": 30,
+    "ready": 6302,
+    "restart": 699,
+    "restartTrace": {
+      "inputAt": 7641,
+      "handlerAt": 7642,
+      "before": {
+        "geometries": 25,
+        "textures": 11,
+        "programs": 13
+      },
+      "firstFrameSubmittedMs": 700,
+      "firstFrameCpuMs": 458,
+      "firstRenderMs": 450,
+      "after": {
+        "geometries": 37,
+        "textures": 11,
+        "programs": 17
+      },
+      "firstOperations": [
+        {
+          "at": 7685,
+          "hunt": 1,
+          "name": "hunt-trail-reset",
+          "detail": "state and replay setup",
+          "durationMs": 43
+        },
+        {
+          "at": 7736,
+          "hunt": 1,
+          "name": "audio-initialize",
+          "detail": "Web Audio",
+          "durationMs": 44
+        },
+        {
+          "at": 7741,
+          "hunt": 1,
+          "name": "hunt-scene-entry",
+          "detail": "HUD and gesture audio",
+          "durationMs": 56
+        },
+        {
+          "at": 7780,
+          "hunt": 1,
+          "name": "hunt-opening-entities",
+          "detail": "trail entity population",
+          "durationMs": 39
+        },
+        {
+          "at": 7780,
+          "hunt": 1,
+          "name": "audio-decode-start",
+          "detail": "instruments"
+        },
+        {
+          "at": 7885,
+          "hunt": 1,
+          "name": "wildlife-art",
+          "detail": "mallard",
+          "durationMs": 1
+        },
+        {
+          "at": 7885,
+          "hunt": 1,
+          "name": "wildlife-fallback",
+          "detail": {
+            "species": "mallard",
+            "reason": "battery saver"
+          }
+        },
+        {
+          "at": 7885,
+          "hunt": 1,
+          "name": "wildlife-visible",
+          "detail": "mallard"
+        },
+        {
+          "at": 7893,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / 0"
+        },
+        {
+          "at": 7893,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / 1"
+        },
+        {
+          "at": 7893,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / -1"
+        }
+      ],
+      "nextAnimationCallbackMs": 1143,
+      "firstPresentationIntervalMs": 545
+    },
+    "rockResidency": {
+      "active": 1,
+      "idle": 5,
+      "evictions": 62,
+      "limit": 6
+    },
+    "session": {
+      "id": null,
+      "discarded": 2562,
+      "peakTextures": 13,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2652,
+        "maxMs": 700,
+        "over20": 2651,
+        "over33_3": 2647,
+        "over50": 2501,
+        "averageMs": 155.63
+      },
+      "cpu": {
+        "samples": 2653,
+        "maxMs": 567,
+        "over20": 2633,
+        "over33_3": 2439,
+        "over50": 1990,
+        "averageMs": 99.66
+      },
+      "averageFPS": 6.4
+    },
+    "presentationMs": {
+      "samples": 720,
+      "median": 129,
+      "p95": 227,
+      "p99": 300,
+      "max": 565,
+      "over16_7": 720,
+      "over20": 720,
+      "over33_3": 720,
+      "over50": 709,
+      "slow": 720,
+      "average": 137.88
+    },
+    "cpuMs": {
+      "samples": 720,
+      "median": 92,
+      "p95": 169,
+      "p99": 197,
+      "max": 287,
+      "over16_7": 720,
+      "over20": 720,
+      "over33_3": 706,
+      "over50": 611,
+      "slow": 706,
+      "average": 94.06
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 2562,
+      "peakTextures": 13,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2652,
+        "maxMs": 700,
+        "over20": 2651,
+        "over33_3": 2647,
+        "over50": 2501,
+        "averageMs": 155.63
+      },
+      "cpu": {
+        "samples": 2653,
+        "maxMs": 567,
+        "over20": 2633,
+        "over33_3": 2439,
+        "over50": 1990,
+        "averageMs": 99.66
+      },
+      "averageFPS": 6.4
+    },
+    "sampledPeak": {
+      "draws": 78,
+      "triangles": 202050,
+      "geometries": 109,
+      "textures": 13,
+      "tiles": 7,
+      "packs": 2
+    },
+    "captures": [
+      {
+        "label": "journey-gulf",
+        "elapsed": 16.01166666666667,
+        "recordingSeconds": 25.292386627,
+        "weather": "Autumn sunrise",
+        "hud": "Gulf Coast Marsh",
+        "stageLabel": "2 / 30"
+      },
+      {
+        "label": "journey-cypress",
+        "elapsed": 45.936666666666625,
+        "recordingSeconds": 60.408978178,
+        "weather": "Overcast",
+        "hud": "Southern Cypress Swamp",
+        "stageLabel": "4 / 30"
+      },
+      {
+        "label": "journey-flyway",
+        "elapsed": 75.6516666666672,
+        "recordingSeconds": 95.30922198700002,
+        "weather": "Morning fog",
+        "hud": "Mississippi Delta",
+        "stageLabel": "6 / 30"
+      },
+      {
+        "label": "journey-timber",
+        "elapsed": 105.83166666666735,
+        "recordingSeconds": 125.32028120300001,
+        "weather": "Morning fog",
+        "hud": "Arkansas Flooded Timber",
+        "stageLabel": "8 / 30"
+      },
+      {
+        "label": "journey-ozark",
+        "elapsed": 135.771666666666,
+        "recordingSeconds": 138.02252912300003,
+        "weather": "Light rain",
+        "hud": "Ozark River Country",
+        "stageLabel": "10 / 30"
+      },
+      {
+        "label": "journey-farm",
+        "elapsed": 165.48666666666625,
+        "recordingSeconds": 161.58489141100003,
+        "weather": "Heavy rain",
+        "hud": "Midwest Farm Country",
+        "stageLabel": "12 / 30"
+      },
+      {
+        "label": "journey-platte",
+        "elapsed": 195.90666666666587,
+        "recordingSeconds": 188.90321791500003,
+        "weather": "Windy",
+        "hud": "Platte River Valley",
+        "stageLabel": "14 / 30"
+      },
+      {
+        "label": "journey-sandhills",
+        "elapsed": 225.60666666666614,
+        "recordingSeconds": 212.530371393,
+        "weather": "Snow",
+        "hud": "Nebraska Sandhills",
+        "stageLabel": "16 / 30"
+      },
+      {
+        "label": "journey-prairie",
+        "elapsed": 255.786666666666,
+        "recordingSeconds": 235.600955833,
+        "weather": "Sleet",
+        "hud": "Dakota Prairie Potholes",
+        "stageLabel": "18 / 30"
+      },
+      {
+        "label": "journey-dakota",
+        "elapsed": 285.72666666666606,
+        "recordingSeconds": 260.38717246199997,
+        "weather": "Autumn sunrise",
+        "hud": "Northern Dakota Wetlands",
+        "stageLabel": "20 / 30"
+      },
+      {
+        "label": "journey-manitoba",
+        "elapsed": 315.8916666666659,
+        "recordingSeconds": 269.74873691799996,
+        "weather": "Overcast",
+        "hud": "Manitoba Marshlands",
+        "stageLabel": "22 / 30"
+      },
+      {
+        "label": "journey-parklands",
+        "elapsed": 345.816666666666,
+        "recordingSeconds": 277.342749332,
+        "weather": "Overcast",
+        "hud": "Saskatchewan Parklands",
+        "stageLabel": "24 / 30"
+      },
+      {
+        "label": "journey-boreal",
+        "elapsed": 375.98166666666583,
+        "recordingSeconds": 286.205037634,
+        "weather": "Morning fog",
+        "hud": "Canadian Boreal Forest",
+        "stageLabel": "26 / 30"
+      },
+      {
+        "label": "journey-foothills",
+        "elapsed": 405.6816666666661,
+        "recordingSeconds": 296.772088989,
+        "weather": "Light rain",
+        "hud": "Canadian Rocky Mountain Foothills",
+        "stageLabel": "28 / 30"
+      },
+      {
+        "label": "journey-mountain",
+        "elapsed": 435.86166666666594,
+        "recordingSeconds": 309.692498523,
+        "weather": "High-country snow",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "30 / 30"
+      },
+      {
+        "label": "endless-0",
+        "elapsed": 451.1466666666666,
+        "recordingSeconds": 318.126496256,
+        "weather": "High-country snow",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "Endless"
+      },
+      {
+        "label": "endless-15",
+        "elapsed": 466.1766666666666,
+        "recordingSeconds": 326.400441849,
+        "weather": "Alpine sunbreak",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "Endless"
+      },
+      {
+        "label": "endless-30",
+        "elapsed": 480.9816666666659,
+        "recordingSeconds": 332.67927406,
+        "weather": "Alpine sunbreak",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "Endless"
+      },
+      {
+        "label": "endless-60",
+        "elapsed": 510.69666666666615,
+        "recordingSeconds": 347.932592903,
+        "weather": "Drifting snow",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "Endless"
+      },
+      {
+        "label": "endless-150",
+        "elapsed": 600.831666666666,
+        "recordingSeconds": 402.870714234,
+        "weather": "High-country snow",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "Endless"
+      },
+      {
+        "label": "soak-finish",
+        "elapsed": 635.1216666666667,
+        "recordingSeconds": 424.12252603499996,
+        "weather": "Alpine sunbreak",
+        "hud": "Canadian Mountain Wilderness",
+        "stageLabel": "Endless"
+      }
+    ]
+  }
+}
