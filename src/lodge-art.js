@@ -14,13 +14,13 @@ const trophies = {
 }
 
 export function lodgePlate(index) {
-  return './lodge/interior-' + (index + 1) + '.webp'
+  return './lodge/sporting-room-' + (index + 1) + '.webp'
 }
 
 export function trophyArtwork(item) {
   const discovery = discoveryArt[item.key]
   if (discovery) return { kind:'picture', src:'./lodge/discovery-' + discovery + '.webp' }
-  if (item.key === 'rank:master-hunter' || item.badge === 'Master Hunter')
+  if (item.key === 'rank:master-hunter' || item.badge === 'Master Hunter' && !item.species)
     return { kind:'object', src:'./lodge/trophy-master-crest.webp' }
   const object = item.species ? (carvedSpecies.has(item.species) ? item.species : 'medal-case')
     : item.key === 'honor:legend-beyond-the-map' || item.key === 'honor:legend-ten-minutes' ? 'alpine'

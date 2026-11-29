@@ -173,8 +173,8 @@ export function legacyInterior(player, context) {
       rail.max = xpAt(next.level) - xpAt(tier.level)
       rail.value = standing.xp - xpAt(tier.level)
       rail.setAttribute('aria-label','XP toward ' + next.name)
-      progressPanel.append(photo(lodgePlate(tierIndex+1),1320,880,next.description),rail,
-        node('p',number(xpAt(next.level)-standing.xp)+' career XP to Level '+next.level,'legacy-muted'))
+      progressPanel.append(rail,node('p',number(xpAt(next.level)-standing.xp)+' career XP to Level '+next.level,'legacy-muted'),
+        photo(lodgePlate(tierIndex+1),1320,880,next.description))
     })
   }
 

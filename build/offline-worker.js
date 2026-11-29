@@ -11,7 +11,7 @@ import { createContentManifest, installation } from '../src/content-manifest.js'
 
 const worker = readFileSync(new URL('./offline-runtime.js', import.meta.url), 'utf8')
 const publicShell = ['manifest.webmanifest', 'icons/boyd-heritage-48.png', 'branding/boyd-install.webp']
-const lodgeArt = ['interior-1','interior-2','interior-3','interior-4','interior-5','decoy','pheasant','equipment','journal',
+const lodgeArt = ['sporting-room-1','sporting-room-2','sporting-room-3','sporting-room-4','sporting-room-5','decoy','pheasant','equipment','journal',
   'legend','map','medal','observation','record','shame','bronze-flight','skill-form','certificate','aurora-frame'].map(name => 'lodge/' + name + '.webp')
 const tutorialFiles = fieldLessons.flatMap(({id})=>['webp','mp4'].map(ext=>'lodge/guide-'+id+'.'+ext))
 const sportingFilenames = new Set([...sportingArt,...tutorialFiles])

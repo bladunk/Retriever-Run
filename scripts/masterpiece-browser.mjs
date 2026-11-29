@@ -232,7 +232,7 @@ try {
       }
     } else await shot('guide')
     await page.locator('#tutorial-close').click()
-    if(current) assert.equal(await page.locator('#lesson-video').getAttribute('src'),null)
+    if(current) await page.waitForFunction(()=>!document.querySelector('#lesson-video').hasAttribute('src'))
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),saveKey),saveBefore)
     results.push({version,measures})
   })
