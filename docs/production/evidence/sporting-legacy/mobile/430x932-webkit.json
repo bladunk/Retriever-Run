@@ -1,0 +1,347 @@
+[
+  {
+    "version": "after",
+    "name": "hunt-landing",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "profiles",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "lodge-5",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "trophy-room",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 6,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "trophy-inspection",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 6,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "field-honors",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 6,
+      "awardCategories": 6,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "medal-family",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 1,
+      "awardCategories": 6,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "master-medal",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 1,
+      "awardCategories": 6,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "career",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "boyd",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "records",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "migration",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "journal",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "worldwide",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "kennel",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 13,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "name": "vest",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 13,
+      "individualGear": 7
+    }
+  },
+  {
+    "version": "after",
+    "name": "collar",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 13,
+      "individualGear": 8
+    }
+  },
+  {
+    "version": "after",
+    "name": "bandana",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "lodgeWidth": 412,
+      "lodgeClient": 412,
+      "primaryNav": 5,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 12,
+      "individualGear": 1
+    }
+  },
+  {
+    "version": "after",
+    "name": "guide",
+    "layout": {
+      "width": 430,
+      "documentWidth": 430,
+      "primaryNav": 0,
+      "trophyEntries": 0,
+      "awardEntries": 0,
+      "awardCategories": 0,
+      "gearFamilies": 0,
+      "individualGear": 0
+    }
+  },
+  {
+    "version": "after",
+    "measures": {
+      "lodge 5": {
+        "taps": 1,
+        "top": 31,
+        "scroll": 0,
+        "height": 345
+      },
+      "share Lodge": {
+        "taps": 2,
+        "top": 554,
+        "scroll": 0,
+        "height": 44
+      },
+      "trophy collection": {
+        "taps": 2,
+        "top": 346,
+        "scroll": 0,
+        "height": 114
+      },
+      "inspect trophy": {
+        "taps": 3,
+        "top": 346,
+        "scroll": 0,
+        "height": 261
+      },
+      "find named family": {
+        "taps": 3,
+        "top": 146,
+        "scroll": 377,
+        "height": 617
+      },
+      "career": {
+        "taps": 2,
+        "top": 180,
+        "scroll": 0,
+        "height": 70
+      },
+      "field records": {
+        "taps": 3,
+        "top": 164,
+        "scroll": 0,
+        "height": 475
+      }
+    }
+  }
+]

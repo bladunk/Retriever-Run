@@ -166,6 +166,12 @@ Gauntlet is a separate local ruleset. It increases the required moves in Canada 
 
 Carry forward five architecturally distinct Lodge interiors, applicable fifth-tier Master Hunter awards, more alpine Endless landscapes, visual tutorials, mountain and regional scenery refinements, rare discovery artwork, native performance and wildlife residency improvements, and final hosted competitive integration. Preserve the earlier artistic and competitive approval gates.
 
+## RC.12.1c · The Sporting Legacy
+
+Five purpose-built Lodge interiors, a room-led landing, curated trophy collection, twelve signature Master Hunter medal tiers, a compact career trail, profiles in Settings, offline field guide and three cosmetic Endless landscapes are implemented in the owner-review draft. The existing Gauntlet course, Kennel art and ownership, verified save lifecycle, and Worldwide closed state remain in scope for regression. The player’s iPhone and independent usability checks remain acceptance gates. [Sporting Legacy report](SPORTING_LEGACY_REPORT.md)
+
+Use the new architecture plates, licensed wildlife, accurate fitted gear and clean campaign footage as candidate material for the cinematic. More extensive alpine and regional polishing, native restart and fern timing, wildlife model residency, and hosted competitive verification remain tracked.
+
 ## RC.12.2 · The Great Migration
 
 Build an approximately 30-second skippable and replayable first-launch cinematic after Wild Heritage. Introduce the animated North American migration map, all 15 territories, wildlife discoveries, the actual Labrador and earned equipment, the evolving Lodge, escalating challenge, Canadian wilderness and a dramatic title reveal. Use upgraded in-game environments and original or licensed music. Make the trailer available offline after download and plan staged downloads with transparent recovery. The feature remains planned.

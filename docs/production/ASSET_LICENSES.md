@@ -177,3 +177,14 @@ Record cards and local photo compositions are original project code. They reuse 
 | `public/gear/*.webp` | 154 original in-engine studio renders made by `scripts/art/heritage-gear.mjs`. They incorporate existing approved Labrador/Boyd render assets and Retriever Run cosmetics. Existing canine source terms and Boyd reference restrictions above continue to apply. No photography, external marks or sampler metadata is embedded. | 360 × 248 WebP each, 1,690,136 bytes total. Individual SHA-256 hashes, bytes, paths and usage are included in the offline release manifest under `equipment-art`. |
 | Forest branches, bank color and vest panels | Original project procedural geometry, shaders and construction detail. No imported mesh or texture. Existing environmental source attribution still applies. | Shared buffers, materials and current environment assets. |
 | Photos, music and type | Existing licensed Journal artwork and sound library, with Source Serif 4 under OFL 1.1 and existing system fallback. | No new font, book images or audio package. |
+
+## RC.12.1c · The Sporting Legacy
+
+| Asset | Source and attribution | Published representation |
+| --- | --- | --- |
+| `public/lodge/sporting-room-1.webp` through `sporting-room-5.webp` | Original environmental plates generated for Retriever Run with OpenAI ImageGen. Art-directed for the five established tiers. | Five independently composed rooms, 1320 × 880 or 1152 × 768 WebP, with metadata stripped. Earned objects and Boyd’s existing authorized image are separate overlays. |
+| `public/lodge/trophy-*.webp` | Original 16-object sporting collectible sheet generated for Retriever Run with OpenAI ImageGen. | Individual 256 × 220 transparent WebP derivatives, with separate species decoys, cast forms, plaques and medallion silhouettes. |
+| `public/lodge/discovery-*.webp` | Original collectible illustrations generated for Retriever Run with OpenAI ImageGen from the project’s event and location descriptions. | Four clean WebP scene crops. The Journal’s licensed photography keeps its existing attribution. |
+| `public/lodge/guide-*.mp4` and matching WebP posters | Retriever Run production renderer, guided on the local software WebKit fixture. Existing dog, animation and environment assets retain their entries in this ledger. | Five cropped H.264 demonstration clips and stills for offline instruction. Clips are silent. |
+
+Generated artwork is listed by provenance and supplied as part of the requested game artwork. The previous Lodge plates stay in the Gauntlet rollback artifact. [Release report](SPORTING_LEGACY_REPORT.md)

@@ -425,6 +425,8 @@ try {
       assert.equal(hits.get(previouslyVerified.path), audioHits)
       if (upgrade) {
         await updated.locator('#settings').tap()
+        const controlGroup = updated.locator('details:not([open])').filter({has:updated.locator('#swipe')})
+        if (await controlGroup.count()) await controlGroup.locator(':scope > summary').tap()
         assert.equal(await updated.locator('#swipe').inputValue(), 'standard')
         await updated.locator('#swipe').selectOption('deliberate')
         await updated.bringToFront()

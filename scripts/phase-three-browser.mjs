@@ -904,6 +904,9 @@ try {
         await page.evaluate(() => { delete window.phaseThreeQA.soak.stopTick })
       }
     }
+    if (args.includes('clean-scenes')) await page.addStyleTag({
+      content:'#game > :not(#trail) { visibility:hidden !important; }',
+    })
     for (let checkpoint = Math.min(from+15, duration);; checkpoint = Math.min(checkpoint + 15, duration)) {
       await page.waitForFunction(value => ['over', 'paused'].includes(window.retrieverDebug?.mode) ||
         window.retrieverDebug?.elapsed >= value, checkpoint, { timeout: 240_000 })
