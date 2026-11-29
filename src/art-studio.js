@@ -1,4 +1,5 @@
-import { masteryDirector, speedAtTime } from './difficulty.js'
+import { alpineView } from './alpine-landscape.js'
+import { masteryDirector, speedAtTime, distanceAtTime } from './difficulty.js'
 import { challengePressure, createChallengeCourse } from './challenge-course.js'
 import { createGauntletCourse, gauntletPressure, gauntletPreviewTimes } from './gauntlet-course.js'
 import { createMasteryCourse } from './mastery-course.js'
@@ -221,7 +222,7 @@ export function openArtStudio(game, flags, api) {
   const requested = Math.min(5,Math.max(1,Math.floor(Number(flags.get('tier'))) || 1))
   const tier = select('Lodge tier',tiers.map((name,index) => [String(index+1),name]),String(requested),() => {})
   const rooms = { overview:'Cabin', collection:'Trophies', migration:'Great Migration', history:'Career timeline',
-    records:'Lifetime records', career:'Ranks and Boyd', journal:'Field Journal' }
+    records:'Lifetime records', trophies:'Field Honors', career:'Ranks and Boyd', journal:'Field Journal' }
   const destination = flags.get('view') === 'journal' ? 'journal' : flags.get('view') === 'map' ? 'migration' :
     Object.hasOwn(rooms,flags.get('room')) ? flags.get('room') : 'overview'
   const room = select('Lodge room',Object.entries(rooms),destination,() => {})
@@ -229,6 +230,7 @@ export function openArtStudio(game, flags, api) {
     const synthetic = createLegacyPreview(Number(tier.value))
     api.lodge(trigger,room.value,flags.get('exhibit') ?? undefined,synthetic)
   }
+  button('Open visual field guide', () => api.fieldGuide())
   const legacy = button('Open Lodge preview',event => preview(event.currentTarget))
   if (flags.get('view') === 'lodge' || flags.get('view') === 'journal' || flags.get('view') === 'map') queueMicrotask(() => preview(legacy))
   if (['endless','effects','recap'].includes(flags.get('view'))) details.open = true
@@ -254,8 +256,9 @@ export function openArtStudio(game, flags, api) {
     const pressure = edition === 'mastery' ? endlessPressure(elapsed) :
       edition === 'challenge' ? challengePressure(elapsed) : gauntletPressure(elapsed)
     const params = document.createElement('p')
+    const scenery = alpineView(distanceAtTime(elapsed,masteryDirector))
     params.textContent = (pressure.phase ?? 'Original Mastery') + ' · ' + speedAtTime(elapsed,masteryDirector).toFixed(2) +
-      ' m/s · Stage ' + (Math.floor(elapsed / 15) + 1) + ' · Seed ' + api.seed
+      ' m/s · Stage ' + (Math.floor(elapsed / 15) + 1) + ' · Seed ' + api.seed + (elapsed>=450 ? ' · '+scenery.to.name : '')
     const table = document.createElement('ol')
     const next = (edition === 'mastery' ? createMasteryCourse : edition === 'challenge' ? createChallengeCourse : createGauntletCourse)(api.seed)
     let row = next()

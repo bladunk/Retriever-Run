@@ -35,6 +35,7 @@ import { createCampTransport } from './camp-transport.js'
 import { createWorldwideCamp } from './worldwide-camp.js'
 import { createRankedCamp, rankedMetrics, verifiedHonorNames } from './ranked-camp.js'
 import { masteryReplayVersion, rankedVersion, recordRankedActions } from './ranked-replay.js'
+import { createFieldGuide } from './visual-tutorial.js'
 import { createLodgeUI, fillReport } from './lodge-ui.js'
 import { createRunStatistics, deathCause } from './field-stats.js'
 import { careerStanding, xpAt } from './career.js'
@@ -506,6 +507,7 @@ function initialize() {
       lodge: (button, room, exhibit, preview) => lodgeUI.open(button,room,exhibit,preview),
       renderer: () => renderer.info.memory,
       practice: () => start(null, performance.now()),
+      fieldGuide: () => ui['tutorial-entry'].click(),
       practiceReady: () => trailReady && contextReady,
       feedback: kind => {
         const at = run.distance
@@ -1512,6 +1514,7 @@ function openSettings() {
   ui.keepAwake.checked = profile.keepAwake
   ui.keepAwake.closest('label').hidden = !navigator.wakeLock
   ui.haptics.closest('label').hidden = typeof navigator.vibrate !== 'function'
+  lodgeUI.syncProfiles()
   ui.preferences.showModal()
 }
 
@@ -1566,10 +1569,12 @@ function bindInput() {
   ui['pause-settings'].addEventListener('click', openSettings)
   ui['pause-menu'].addEventListener('click', mainMenu)
   ui['pause-restart'].addEventListener('click', event => start(null, event.timeStamp))
+  createFieldGuide(ui)
   let tutorialTrigger
   for (const id of ['tutorial-entry', 'settings-tutorial']) ui[id].addEventListener('click', event => {
     tutorialTrigger = event.currentTarget
     ui.tutorial.showModal()
+    ui.tutorial.dispatchEvent(new Event('guide-open'))
   })
   ui['tutorial-close'].addEventListener('click', () => ui.tutorial.close())
   ui.tutorial.addEventListener('close', () => tutorialTrigger?.focus({ preventScroll: true }))

@@ -97,7 +97,7 @@ export function honorDisplay(honor) {
   if (honor.category === hallOfShame) return { art: 'certificate' }
   if (honor.category === 'Legendary') return { art: 'bronze-flight' }
   if (kind === 'seen' && Object.hasOwn(fieldSpecies,id)) return { art: 'observation', species: id }
-  if (kind === 'retrieve') return { art: id === 'pheasant' ? 'pheasant' : 'decoy' }
+  if (kind === 'retrieve') return { art:id==='pheasant'?'pheasant':'decoy', species:id }
   if (honor.category === 'Exploration' || honor.category === 'Regional') return { art: 'map' }
   if (honor.category === 'Obstacle Mastery' || honor.category === 'Skill & Survival') return { art: 'skill-form' }
   if (honor.category === 'Wildlife & Upland' || honor.category === 'Secrets') return { art: 'observation' }
@@ -113,7 +113,8 @@ export function trophyFor(player, key) {
   if (kind === 'honor') {
     const honor = honorById.get(id)
     if (!honor || honor.pending || !hasHonor(player, id)) return null
-    const category = honor.category === hallOfShame ? 'hall' : honor.category === 'Legendary' ? 'legend' : 'honors'
+    const category = honor.category === hallOfShame ? 'hall' :
+      honor.category === 'Legendary' || honor.tier === 'Master Hunter' ? 'legend' : 'honors'
     return { key, category, name: honor.name, ...honorDisplay(honor),
       date: player.progression.honors[id], badge: honor.tier, checks: honor.checks }
   }
@@ -124,7 +125,7 @@ export function trophyFor(player, key) {
     const count = watched ? row.seen : row.retrieves
     const noun = watched ? 'field sighting' : 'recorded retrieve'
     return { key, category: watched ? 'wildlife' : 'retrieves', name: fieldSpecies[id].name,
-      art: watched ? 'observation' : id === 'pheasant' ? 'pheasant' : 'decoy', species: watched ? id : undefined,
+      art: watched ? 'observation' : id === 'pheasant' ? 'pheasant' : 'decoy', species:id,
       badge: watched ? 'Field observation' : 'Retrieve display', date: watched ? row.first : null,
       description: count + ' ' + noun + (count === 1 ? '' : 's') }
   }
@@ -155,6 +156,15 @@ export function trophyFor(player, key) {
     return { key, category: 'regional', name: region.name, art: 'map', badge: 'Territory reached',
       description: 'Reached this stop on the Great Migration route.' }
   }
+  if (kind === 'record' && id === 'endless' && player.migration.duration > migrationDuration) {
+    const seconds = Math.floor(player.migration.duration - migrationDuration)
+    return { key, category:'record', art:'skill-form', name:'Beyond the Migration', badge:'Endless record',
+      description:'Best survival beyond the migration · ' + seconds.toLocaleString('en-US') + ' seconds' }
+  }
+  if (kind === 'record' && id === 'gauntlet-score' && player.gauntletBest > 0) {
+    return { key, category:'record', art:'record', name:'The Gauntlet Personal Best', badge:'Local score record',
+      description:player.gauntletBest.toLocaleString('en-US') + ' points on The Gauntlet' }
+  }
   if (kind === 'rank') {
     const rank = dogRanks.find(item => item.id === id)
     if (!rank || rank.level === 1 || rank.level > levelFromXP(player.career.xp) ||
@@ -169,7 +179,7 @@ export function trophyFor(player, key) {
 export function earnedTrophies(player) {
   const keys = [...Object.keys(player.progression.honors).map(id => 'honor:' + id),
     ...Object.keys(player.discoveries.entries).map(id => 'discovery:' + id),
-    ...Object.keys(player.patches).map(id => 'patch:' + id), 'migration:complete',
+    ...Object.keys(player.patches).map(id => 'patch:' + id), 'migration:complete', 'record:endless', 'record:gauntlet-score',
     ...Object.keys(player.wildlife.species).flatMap(id => ['observe:' + id, 'retrieve:' + id]),
     ...expeditionRegions.map(region => 'region:' + region.key), ...dogRanks.map(rank => 'rank:' + rank.id)]
   return keys.map(key => trophyFor(player, key)).filter(Boolean)

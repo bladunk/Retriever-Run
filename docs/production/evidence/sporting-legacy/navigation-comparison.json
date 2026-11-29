@@ -1,0 +1,156 @@
+[
+  {
+    "version": "before",
+    "measures": {
+      "lodge 1": {
+        "taps": 1,
+        "top": 266,
+        "scroll": 0,
+        "height": 368
+      },
+      "lodge 2": {
+        "taps": 1,
+        "top": 266,
+        "scroll": 0,
+        "height": 368
+      },
+      "next Lodge requirements": {
+        "taps": 1,
+        "top": 747,
+        "scroll": 0,
+        "height": 8
+      },
+      "lodge 3": {
+        "taps": 1,
+        "top": 266,
+        "scroll": 0,
+        "height": 368
+      },
+      "lodge 4": {
+        "taps": 1,
+        "top": 266,
+        "scroll": 0,
+        "height": 368
+      },
+      "lodge 5": {
+        "taps": 1,
+        "top": 266,
+        "scroll": 0,
+        "height": 368
+      },
+      "share Lodge": {
+        "taps": 2,
+        "top": 642,
+        "scroll": 0,
+        "height": 44
+      },
+      "trophy collection": {
+        "taps": 2,
+        "top": 577,
+        "scroll": 0,
+        "height": 227
+      },
+      "inspect trophy": {
+        "taps": 3,
+        "top": 418,
+        "scroll": 159,
+        "height": 337
+      },
+      "find named family": {
+        "taps": 4,
+        "top": 319,
+        "scroll": 304,
+        "height": 436
+      },
+      "career": {
+        "taps": 2,
+        "top": 265,
+        "scroll": 0,
+        "height": 175
+      },
+      "field records": {
+        "taps": 3,
+        "top": 265,
+        "scroll": 0,
+        "height": 473
+      }
+    }
+  },
+  {
+    "version": "after",
+    "measures": {
+      "lodge 1": {
+        "taps": 1,
+        "top": 31,
+        "scroll": 0,
+        "height": 312
+      },
+      "lodge 2": {
+        "taps": 1,
+        "top": 31,
+        "scroll": 0,
+        "height": 312
+      },
+      "next Lodge requirements": {
+        "taps": 2,
+        "top": 533,
+        "scroll": 0,
+        "height": 4
+      },
+      "lodge 3": {
+        "taps": 1,
+        "top": 31,
+        "scroll": 0,
+        "height": 312
+      },
+      "lodge 4": {
+        "taps": 1,
+        "top": 31,
+        "scroll": 0,
+        "height": 312
+      },
+      "lodge 5": {
+        "taps": 1,
+        "top": 31,
+        "scroll": 0,
+        "height": 312
+      },
+      "share Lodge": {
+        "taps": 2,
+        "top": 521,
+        "scroll": 0,
+        "height": 44
+      },
+      "trophy collection": {
+        "taps": 2,
+        "top": 342,
+        "scroll": 0,
+        "height": 114
+      },
+      "inspect trophy": {
+        "taps": 3,
+        "top": 342,
+        "scroll": 0,
+        "height": 261
+      },
+      "find named family": {
+        "taps": 3,
+        "top": 123,
+        "scroll": 397,
+        "height": 633
+      },
+      "career": {
+        "taps": 2,
+        "top": 177,
+        "scroll": 0,
+        "height": 67
+      },
+      "field records": {
+        "taps": 3,
+        "top": 161,
+        "scroll": 0,
+        "height": 469
+      }
+    }
+  }
+]

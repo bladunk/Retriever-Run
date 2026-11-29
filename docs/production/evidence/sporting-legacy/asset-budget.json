@@ -1,0 +1,24 @@
+{
+  "before": {
+    "version": "1.0.0-rc.12.1b",
+    "id": "0688933"
+  },
+  "after": {
+    "version": "1.0.0-rc.12.1c",
+    "id": "2480ed4"
+  },
+  "candidate": {
+    "version": "83581e207869ed1de5fe",
+    "files": 320,
+    "buildBytes": 21927908,
+    "requiredFiles": 316,
+    "requiredBytes": 21716786,
+    "uniqueRequiredBytes": 21716786,
+    "shellBytes": 136112,
+    "uniqueShellBytes": 136112
+  },
+  "incremental": {
+    "files": 45,
+    "bytes": 4562158
+  }
+}

@@ -77,7 +77,11 @@ export function createContentStore(scope, { storage = globalThis.caches, request
     }
     extend()
     try {
-      const response = await request(new URL(asset.path, scope), {
+      // The active worker may still own this path for the previous release.
+      // Select the requested revision without reusing its older runtime entry.
+      const source = new URL(asset.path,scope)
+      source.searchParams.set('revision',asset.sha256)
+      const response = await request(source, {
         credentials: 'omit', cache: 'reload', signal: control.signal, redirect: 'error',
       })
       if (!response.ok) throw new ContentError(response.status === 404 ? 'missing' : 'network')

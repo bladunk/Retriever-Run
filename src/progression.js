@@ -2,6 +2,7 @@ import { careerStanding } from './career.js'
 import { expeditionRegions, migrationDuration } from './expedition.js'
 import { honorById, honorMetrics, localHonors, waterfowlSpecies } from './field-honors.js'
 import { obstacles } from './obstacles.js'
+import { gauntletCourseRuleset } from './ruleset.js'
 
 export const progressionVersion = 1
 const count = value => Number.isSafeInteger(value) && value >= 0 ? value : 0
@@ -34,9 +35,11 @@ export function progressionMetrics(player, result) {
   for (const [id, row] of Object.entries(rows)) {
     set('seen:' + id, row.seen)
     set('retrieve:' + id, row.retrieves)
+    set('observed-in:' + id, Object.values(row.regions ?? {}).filter(region=>region.seen).length)
   }
   set('species-count', discoveries.length)
   set('waterfowl-count', waterfowlSpecies.filter(animal => rows[animal.id]?.seen).length)
+  set('environment-count',Object.keys(player.discoveries?.entries ?? {}).length)
   set('rare-count', discoveries.reduce((sum, row) => sum + row.rare, 0))
   for (const region of expeditionRegions) {
     const last = expeditionRegions[region.index + 1]?.seconds ?? migrationDuration
@@ -62,6 +65,7 @@ export function progressionMetrics(player, result) {
   for (const [key, value] of Object.entries({ ...p.best, ...player.records, score: Math.max(player.profile.best, player.masteryBest ?? 0, player.challengeBest ?? 0, player.gauntletBest ?? 0),
     distance: player.profile.farthest, streak: player.profile.streak })) set('best:' + key, value)
   if (result) {
+    set('run:gauntlet-time',result.course===gauntletCourseRuleset ? result.duration : 0)
     for (const [key, value] of Object.entries({ time: result.duration, bag: result.retrieves, goose: result.geese,
       jump: result.jumpClears, slide: result.slidesCleared, route: report?.routes, treat: result.treats,
       chain: report?.chain, notes: Object.values(result.wildlife ?? {}).filter(row => row.seen).length })) set('run:' + key, value)

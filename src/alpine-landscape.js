@@ -1,0 +1,24 @@
+import { distanceAtTime, masteryDirector } from './difficulty.js'
+import { migrationDuration } from './expedition.js'
+
+const alpineBoundary = distanceAtTime(migrationDuration,masteryDirector)
+const runLength = 570
+
+const normal = { name:'Canadian Mountain Wilderness', bank:0xc7c8b9, bankMix:0, ice:0, rock:1, ridge:0, angle:0 }
+const scenes = [
+  { name:'Glacial shore', bank:0xb3ced0, bankMix:.44, ice:1, rock:.64, ridge:.12, angle:-.065 },
+  { name:'High spruce valley', bank:0x708477, bankMix:.38, ice:0, rock:.82, ridge:-.19, angle:.075 },
+  { name:'Scree pass', bank:0x999180, bankMix:.42, ice:0, rock:1.53, ridge:.28, angle:.025 },
+]
+
+// Distance bands affect the scenery only. Terrain elevations, hazard placement,
+// weather discovery events and the course clock use their existing inputs.
+export function alpineView(distance) {
+  const offset = distance-alpineBoundary
+  if (offset <= 0) return { from:normal, to:normal, blend:0 }
+  const phase = Math.floor(offset/runLength)
+  const region = offset%runLength
+  const blend = Math.min(1,region/135)
+  return { from:phase===0 ? normal : scenes[(phase-1)%scenes.length],
+    to:scenes[phase%scenes.length], blend:blend*blend*(3-2*blend) }
+}

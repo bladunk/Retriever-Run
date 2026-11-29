@@ -14,6 +14,7 @@ import { dressFieldEdge } from './field-edge-art.js'
 import { dressWildBanks } from './wilderness-banks.js'
 import { dressSouthernBank } from './southern-banks.js'
 import { dressNorthernScenery } from './northern-bank-art.js'
+import { alpineView } from './alpine-landscape.js'
 
 const box = new T.BoxGeometry()
 const stone = new T.IcosahedronGeometry(1, 0)
@@ -147,6 +148,7 @@ export function buildTile(index, seed = 0) {
   const sign = signAnchor(index, earth)
   const soil = new T.Color()
   const olive = new T.Color()
+  const alpineTint = new T.Color()
   const vegetationTint = new T.Color(colors.grass)
 
   // Longitudinal grid samples the same boundary coordinates on both neighboring tiles.
@@ -165,6 +167,9 @@ export function buildTile(index, seed = 0) {
     const snow = snowLevel(zone)
     soil.setHex(zone.from.soil).lerp(otherTint.setHex(zone.to.soil), zone.blend)
     olive.setHex(zone.from.bank).lerp(otherTint.setHex(zone.to.bank), zone.blend)
+    const {from,to,blend} = alpineView(distance)
+    const bankMix = T.MathUtils.lerp(from.bankMix,to.bankMix,blend)
+    if (bankMix) alpineTint.setHex(from.bank).lerp(otherTint.setHex(to.bank),blend)
     for (let col = 0; col < offsets.length; col++) {
       const x = offsets[col]
       const edge = Math.abs(x)
@@ -190,7 +195,10 @@ export function buildTile(index, seed = 0) {
         tint.lerp(otherTint.setHex(0xc7ad81),braid*bar*.62)
       }
       const drifts = .5 + .24 * Math.sin(distance * .34 + x * 1.9) + .24 * Math.cos(distance * .087 - x * .58)
-      tint.lerp(snowTint, snow * (.10 + .65 * edgeFade + (.18 + edgeFade * .10) * drifts))
+      const snowWeight = edge>5 ? 1-bankMix*.56 : 1
+      tint.lerp(snowTint, snowWeight * snow * (.10 + .65 * edgeFade + (.18 + edgeFade * .10) * drifts))
+      if (bankMix && edge>4.8)
+        tint.lerp(alpineTint,bankMix*edgeFade*T.MathUtils.smoothstep(edge,5,14))
       const farmland = T.MathUtils.lerp(Number(zone.from.kind === 'field'), Number(zone.to.kind === 'field'), zone.blend)
       const tire = Math.max(0, 1 - Math.abs(Math.abs(x) - 1.56 - .13 * Math.sin(distance * .12)) / .57)
       const tread = Math.abs(Math.cos((distance + x * .48) * 3.81)) ** 5
@@ -400,6 +408,18 @@ export function buildTile(index, seed = 0) {
     waterline, random, branch })
   dressWildBanks({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x), waterline })
   dressNorthernScenery({ add,region:colors,index,seed,earth,waterline,landmark,sign })
+  if (key === 'mountain') {
+    const ice = seededRandom(Math.imul(index + 151,0x5241) ^ seed)
+    for (const side of [-1,1]) for (const at of [6,15,24]) {
+      const {from,to,blend} = alpineView(start+at)
+      const thickness = T.MathUtils.lerp(from.ice,to.ice,blend)
+      const x = side*(9 + ice()*10)
+      const turn = (ice()-.5)*.45
+      const floor = earth(start+at,x)
+      if (thickness>.2 && floor<waterline-.12)
+        add(bankPatch,0xbacece,x,waterline+.031,-at,thickness*(1.2+ice()),.032,2.15,0,turn,0,false,6)
+    }
+  }
   if (key === 'gulf' && index % 3 !== 2) {
     const debris = seededRandom(Math.imul(index + 67, 0xb19b53) ^ seed)
     const side = index % 2 ? 1 : -1

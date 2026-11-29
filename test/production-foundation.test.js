@@ -65,6 +65,8 @@ test('partial transfers reuse verified files, repair corrupt bytes and reuse ide
   const store = createContentStore(scope, { storage, wait: async ms => backoff.push(ms),
     request: async url => {
       const file = url.pathname.slice(scope.pathname.length)
+      const asset = [shell,textures,engine].find(item=>item.path===file)
+      assert.equal(url.searchParams.get('revision'),asset.sha256)
       calls.push(file)
       if (file === textures.path && interrupted) return new Response(new ReadableStream({
         start(controller) {

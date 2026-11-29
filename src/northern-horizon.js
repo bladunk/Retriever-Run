@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { expeditionRegions } from './expedition.js'
+import { alpineView } from './alpine-landscape.js'
 import { centerAt, seededRandom } from './trail.js'
 
 const farRadii = [510, 345]
@@ -70,13 +71,13 @@ export function createNorthernHorizon(scene) {
   const mountains = [0, 1].map(layer => {
     const geometries = [mountainMesh(layer, false), mountainMesh(layer, true)]
     const material = new T.ShaderMaterial({
-      uniforms: { haze, frost, amount, layer: { value: layer }, horizonDetail: { value: 0 }, finish: { value: 0 } },
+      uniforms: { haze, frost, amount, layer: { value: layer }, horizonDetail: { value: 0 }, finish: { value: 0 }, exposure:{value:0} },
       side: T.DoubleSide,
       transparent: true,
       depthWrite: false,
       vertexShader: `
         attribute vec2 ridge;
-        uniform float finish;
+        uniform float finish, exposure;
         varying vec2 face;
         varying vec3 ridgePoint, ridgeNormal;
         void main() {
@@ -84,7 +85,7 @@ export function createNorthernHorizon(scene) {
           ridgePoint = position;
           ridgeNormal = normal;
           vec3 terrain = position;
-          terrain.y *= mix(.77,1.16,finish);
+          terrain.y *= mix(.77,1.16,finish) + exposure * (.75 + .25*sin(position.x*.072));
           vec4 clip = projectionMatrix * modelViewMatrix * vec4(terrain, 1.);
           // The trail keeps its short far plane and depth precision. This pass
           // sits behind it while retaining the arc's actual projected parallax.
@@ -139,11 +140,16 @@ export function createNorthernHorizon(scene) {
     haze.value.copy(color)
     frost.value = snow
     amount.value = northern
+    const {from,to,blend} = alpineView(distance)
+    const exposure = T.MathUtils.lerp(from.ridge,to.ridge,blend)
+    const turn = T.MathUtils.lerp(from.angle,to.angle,blend)
     for (const [index, { mountain: ridge, geometries }] of mountains.entries()) {
       if (!wasVisible && northern > 0) ridge.geometry = geometries[Number(detail > .80)]
       ridge.material.uniforms.horizonDetail.value = Number(detail > .80)
       ridge.material.uniforms.finish.value = finish
       ridge.visible = northern > 0
+      ridge.material.uniforms.exposure.value = exposure
+      ridge.rotation.y = turn * (index ? -1 : .65)
       const origin = horizonPosition(distance, index)
       ridge.position.x = origin.x
       ridge.position.z = origin.z
