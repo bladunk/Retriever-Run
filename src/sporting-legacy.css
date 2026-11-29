@@ -105,3 +105,20 @@
 .sporting-record-score strong { font:600 clamp(1.5rem,7vw,2.4rem) Georgia,serif; }
 .sporting-record-lines { margin:.5rem 0 .85rem; }
 .journal-discovery-art { width:100%; height:auto; display:block; margin-bottom:.5rem; border-radius:4px; }
+#lodge[data-lodge-room=overview] .lodge-heading { right:20px; }
+#lodge .lodge-trophy[data-featured] { grid-column:1/-1; }
+#lodge .lodge-trophy[data-featured] summary { grid-template: minmax(94px,auto) / minmax(90px,31%) minmax(0,1fr) auto;
+  justify-items:start; align-items:center; text-align:start; column-gap:.75rem; padding:.55rem .7rem; }
+#lodge .lodge-trophy[data-featured] .exhibit-art img { max-width:122px; max-height:88px; height:auto; }
+.legacy-gallery > .room-note:empty { display:none; }
+.award-requirement > time { display:block; margin:.25rem 0 0 1.75rem; font-size:.77rem; color:#d3bb94; }
+#lodge .sporting-back { border:0; min-height:0; }
+#lodge .sporting-back button { justify-self:start; width:auto; min-width:85px; }
+#lodge :is(.sporting-collection-browser,.legacy-additions,.sporting-rank-archive) > summary,
+#preferences #camp-profile > summary { list-style:none; }
+#lodge :is(.sporting-collection-browser,.legacy-additions,.sporting-rank-archive) > summary::-webkit-details-marker,
+#preferences #camp-profile > summary::-webkit-details-marker { display:none; }
+#lodge :is(.sporting-collection-browser,.legacy-additions,.sporting-rank-archive) > summary::after,
+#preferences #camp-profile > summary::after { content:'+'; color:#d7bd90; float:right; }
+#lodge :is(.sporting-collection-browser,.legacy-additions,.sporting-rank-archive)[open] > summary::after,
+#preferences #camp-profile[open] > summary::after { content:'−'; }

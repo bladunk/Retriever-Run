@@ -287,7 +287,7 @@ function history(player, lodge) {
 function recordPanels(player, lodge, nickname) {
   const { profile, records, stats, migration: route } = player
   const room = node('section',null,'legacy-records')
-  const score = node('header',null,'sporting-record-score')
+  const score = node('div',null,'sporting-record-score')
   score.append(node('p','The Gauntlet · Local best','legacy-eyebrow'),
     node('strong',player.gauntletBest ? number(player.gauntletBest)+' pts' : '—'))
   const section = node('dl',null,'field-list sporting-record-lines')

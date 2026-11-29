@@ -44,7 +44,7 @@ export function careerRoom(player, insignia, navigate, retained, target) {
   const standing = careerStanding(player.career)
   const qualified = Boolean(player.progression.boyd)
   const panel = node('section',null,'sporting-career-panel')
-  const current = node('header',null,'sporting-rank')
+  const current = node('div',null,'sporting-rank')
   const badge = node('div',null,'patch-badge')
   badge.append(insignia(standing.rank.emblem))
   const stripe = node('div')
