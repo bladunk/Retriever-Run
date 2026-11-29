@@ -104,8 +104,138 @@ function recordAudio(page, milliseconds) {
 }
 
 try {
-  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival','challenge-diagnostics','challenge-studio','gauntlet-diagnostics','gauntlet-studio'].some(mode => process.argv.includes(mode))
-  const editions = process.argv.includes('after-only') ? ['after'] : ['before','after']
+  const audition = ['audio-only','studio-only','gameplay-audio','mastery-hunt','mastery-fixtures','mastery-endless','heritage-arrival','challenge-diagnostics','challenge-studio','gauntlet-diagnostics','gauntlet-studio','sporting-legacy'].some(mode => process.argv.includes(mode))
+  const editions = process.argv.includes('after-only') ? ['after'] : process.argv.includes('before-only') ? ['before'] : ['before','after']
+  if (process.argv.includes('sporting-legacy')) for (const version of editions) await review(version,async ({page,url,shot,context})=>{
+    const current=version==='after'
+    const measures={}
+    const fixture=tier=>{
+      const save=JSON.parse(createLegacyPreview(tier).exportSave())
+      save.players[0].profile.quality='low'
+      if(tier===5) save.players[0].progression.honors['watch-mallard-5']='2026-11-29T00:00:00.000Z'
+      return save
+    }
+    await page.addInitScript(({key,save})=>{
+      if(!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(save))
+    },{key:saveKey,save:fixture(process.argv.includes('all-lodges')?1:5)})
+    await page.goto(url+'?perf=1',{waitUntil:'domcontentloaded'})
+    await page.locator('#content-download').click()
+    await page.waitForFunction(()=>!document.querySelector('#primary').disabled)
+    await shot('hunt-landing')
+    const room=key=>page.locator('[data-lodge-room="'+key+'"]').filter({visible:true}).first()
+    const go=async key=>await room(key).click()
+    const counts=async (task,taps,selector)=>{
+      measures[task]={taps, ...await page.locator(selector).first().evaluate(element=>{
+        const chart=document.querySelector('#lodge .lodge-scroll')
+        const bounds=element.getBoundingClientRect()
+        return { top:Math.round(bounds.top), scroll:Math.round(chart?.scrollTop??0), height:Math.round(bounds.height) }
+      })}
+    }
+    await page.locator('#settings').click()
+    if(current) await page.locator('#camp-profile summary').click()
+    await shot(current?'profiles':'settings')
+    await page.locator('#close-settings').click()
+    async function lodge(tier) {
+      await page.locator('#open-lodge').click()
+      await page.locator('.lodge-interior img').first().evaluate(img=>img.decode())
+      await counts('lodge '+tier,1,'.lodge-interior img')
+      await shot('lodge-'+tier)
+    }
+    if(process.argv.includes('all-lodges')) {
+      for(let tier=1;tier<=5;tier++) {
+        if(tier>1) {
+          await page.evaluate(({key,save})=>localStorage.setItem(key,JSON.stringify(save)),{key:saveKey,save:fixture(tier)})
+          await page.reload()
+          await page.waitForFunction(()=>!document.querySelector('#primary').disabled)
+        }
+        await lodge(tier)
+        if(tier===2 && current) {
+          await page.locator('.sporting-next-lodge summary').click()
+          await page.locator('.sporting-next-lodge img').evaluate(img=>img.decode())
+          await counts('next Lodge requirements',2,'.sporting-next-lodge progress')
+          await shot('next-lodge')
+        } else if(tier===2) await counts('next Lodge requirements',1,'.legacy-next progress')
+        if(tier<5) await page.locator('#close-lodge').click()
+      }
+    } else await lodge(5)
+    if(!current) {
+      await page.locator('#camp-profile summary').click()
+      await shot('profiles')
+      await page.locator('#camp-profile summary').click()
+    }
+    await counts('share Lodge',2,'button:has-text("Share Lodge")')
+    await go('collection')
+    await counts('trophy collection',2,'.lodge-trophy')
+    await shot('trophy-room')
+    const first=page.locator('.lodge-trophy').first()
+    if(!(await first.getAttribute('open'))) await first.locator('summary').click()
+    await first.scrollIntoViewIfNeeded()
+    await counts('inspect trophy',3,'.lodge-trophy[open]')
+    await shot('trophy-inspection')
+    if(current) await page.locator('#tab-overview').click()
+    await go('trophies')
+    await shot('field-honors')
+    await page.getByRole('searchbox',{name:'Search Field Honors'}).fill('Mallard Watch')
+    const family=page.locator('.award-family').first()
+    await family.locator('summary').click()
+    if (current) assert.equal(await family.locator('summary .field-medal').count(),5)
+    await family.scrollIntoViewIfNeeded()
+    await counts('find named family',current?3:4,'.award-family[open]')
+    await shot('medal-family')
+    if(current) {
+      await family.locator('[data-honor=watch-mallard-5]').scrollIntoViewIfNeeded()
+      await shot('master-medal')
+      await page.locator('#tab-overview').click()
+    }
+    await go('career')
+    await counts('career',2,current?'.sporting-rank':'.career-ledger')
+    await shot('career')
+    if(current) {
+      await page.locator('.sporting-boyd-tribute summary').click()
+      await page.locator('.sporting-boyd-tribute summary').scrollIntoViewIfNeeded()
+      await shot('boyd')
+    }
+    await go('records')
+    await counts('field records',3,'.legacy-records')
+    await shot('records')
+    await page.locator('#tab-overview').click()
+    if(current) await page.getByRole('button',{name:'Migration map',exact:true}).click()
+    else await go('migration')
+    await shot('migration')
+    await page.locator('#tab-journal').click()
+    await shot('journal')
+    await page.locator('#tab-worldwide').click()
+    await shot('worldwide')
+    await page.locator('#tab-kennel').click()
+    await page.locator('.kennel-stage canvas').waitFor()
+    await shot('kennel')
+    for(const slot of ['vest','collar','bandana']) {
+      await page.locator('[data-category="'+slot+'"]').click()
+      const family=page.locator('.gear-family').first()
+      await family.locator('summary').click()
+      await family.scrollIntoViewIfNeeded()
+      await family.locator('.gear-option').first().waitFor()
+      await shot(slot)
+    }
+    await page.locator('#close-lodge').click()
+    await context.setOffline(true)
+    const saveBefore=await page.evaluate(key=>localStorage.getItem(key),saveKey)
+    await page.locator('#tutorial-entry').click()
+    if(current) {
+      for(let step=0;step<5;step++) {
+        await page.waitForFunction(()=>document.querySelector('#lesson-video').src.startsWith('blob:'))
+        if(step===0) {
+          await page.locator('#lesson-video').evaluate(clip=>clip.play())
+          await shot('guide')
+        }
+        if(step<4) await page.locator('#lesson-next').click()
+      }
+    } else await shot('guide')
+    await page.locator('#tutorial-close').click()
+    if(current) assert.equal(await page.locator('#lesson-video').getAttribute('src'),null)
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),saveKey),saveBefore)
+    results.push({version,measures})
+  })
   for (const version of audition ? [] : editions) await review(version, async ({page,url,shot,context}) => {
     if (process.argv.includes('report-only')) {
       await startFixture(page,url,32)

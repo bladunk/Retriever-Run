@@ -1,14 +1,12 @@
 import { shareFrom } from './share-entry.js'
 import { careerStanding, xpAt } from './career.js'
-import { dogDisplayName } from './dog-name.js'
 import { expeditionRegions } from './expedition.js'
 import { checkLabel } from './field-honors.js'
 import { date, node, number } from './lodge-elements.js'
 import { migrationMap } from './lodge-map.js'
 import { availableFinish, completeMigrations, earnedTrophies, lodgeFinishes, lodgeProgress, lodgeRequirements, lodgeTiers,
   migrationStop, trophyFor, trophyLimit } from './lodge-progress.js'
-import { fieldSpecies } from './wildlife-catalog.js'
-import { wildlifePortrait } from './wildlife-portrait.js'
+import { lodgePlate, trophyArtwork } from './lodge-art.js'
 import './legacy-room.css'
 
 const galleryPriority = { legend: 0, discovery: 1, retrieves: 2, wildlife: 3, career: 4, regional: 5, honors: 6 }
@@ -32,11 +30,10 @@ function photo(path, width, height, alt = '') {
 
 export function exhibitImage(item) {
   const mat = node('span', null, 'exhibit-art')
-  mat.dataset.art = item.species ? 'field-photograph' : item.art
+  const artwork = trophyArtwork(item)
+  mat.dataset.art = artwork.kind
   mat.dataset.grade = item.badge ?? ''
-  const source = item.species ? wildlifePortrait(fieldSpecies[item.species], true)
-    : './lodge/' + (item.art === 'migration' ? 'map' : item.art) + '.webp'
-  const image = photo(source, 176, 164)
+  const image = photo(artwork.src, 240, 180)
   image.loading = 'lazy'
   mat.append(image)
   return mat
@@ -66,78 +63,63 @@ export function chooseExhibits(player, selected = player.lodgeDisplay.pins) {
     .sort((left,right) => galleryPriority[left.category] - galleryPriority[right.category] ||
       (Date.parse(right.date) || 0) - (Date.parse(left.date) || 0) || left.name.localeCompare(right.name))
   const shelves = pins.slice()
-  const families = new Set(pins.map(item => item.art))
+  const families = new Set(pins.map(item => trophyArtwork(item).src))
   for (const item of automatic) {
     if (shelves.length >= trophyLimit) break
-    if (families.has(item.art)) continue
-    families.add(item.art)
+    const artwork = trophyArtwork(item).src
+    if (families.has(artwork)) continue
+    families.add(artwork)
     shelves.push(item)
   }
   return shelves
 }
 
 export function legacyInterior(player, context) {
-  const { lodge, navigate, hunt, preview } = context
+  const { lodge, navigate, preview } = context
   const standing = careerStanding(player.career)
   const progress = lodgeProgress(player,standing)
-  const scene = node('section', null, 'legacy-cabin lodge-interior')
+  const scene = node('section', null, 'legacy-cabin lodge-interior sporting-cabin')
   const tier = progress.tier
   const tierIndex = lodgeTiers.indexOf(tier)
   const qualified = Boolean(player.progression.boyd) && !player.progression.paused
   scene.dataset.tier = tier.id
   const displayedName = qualified ? 'Master Hunter’s Lodge' : tier.name
   scene.dataset.finish = player.lodgeDisplay.finish ?? lodgeFinishes[tierIndex].id
-  const title = node('div', null, 'legacy-cabin-title')
-  title.append(node('div', 'Tier ' + tier.numeral + ' · Level ' + standing.level, 'legacy-eyebrow'), node('h3', displayedName))
-  if (preview) title.append(node('span', 'Art Studio · simulated career', 'legacy-preview-label'))
-  const room = node('div', null, 'legacy-interior')
-  const backdrop = photo('./lodge/interior-' + (tierIndex + 1) + '.webp', 960, 1120, tier.description)
+  const title = node('div', null, 'sporting-lodge-title')
+  title.append(node('p','Lodge ' + tier.numeral + ' · Career level ' + standing.level,'legacy-eyebrow'),
+    node('h3',displayedName))
+  if (preview) title.append(node('span','Art Studio · simulated career','legacy-preview-label'))
+
+  const room = node('div', null, 'sporting-interior')
+  const plate = node('div',null,'sporting-plate-layout')
+  room.append(plate)
+  const backdrop = photo(lodgePlate(tierIndex),1320,880,tier.description)
   backdrop.fetchPriority = 'high'
-  backdrop.className = 'legacy-interior-art'
-  const dog = dogDisplayName(player.kennel)
-  const bed = exhibitButton(dog, () => navigate('kennel'), 'legacy-dog-tag')
-  bed.setAttribute('aria-label', dog + ' · open Kennel')
-  const crossing = completeMigrations(player)
-  const chartButton = exhibitButton(crossing ? 'Flyway completed' : 'Migration map',
-    () => navigate('migration'), 'legacy-wall-chart')
-  chartButton.dataset.complete = String(Boolean(crossing))
-  const chart = migrationMap(.5)
-  chart.draw(player,Math.max(0,player.migration.farthest - 1))
-  chartButton.prepend(chart.canvas)
-  room.append(backdrop, title, chartButton, bed)
+  backdrop.className = 'sporting-interior-plate'
+  plate.append(backdrop)
   if (qualified) {
-    const portrait = exhibitButton('', () => inspect({
-      name:'Boyd · Master Hunter', art:'boyd', badge:'Master Hunter tribute', date:player.progression.boyd,
-      description:'Boyd’s portrait and signature collar commemorate the highest field qualification.',
-    }, portrait), 'legacy-boyd-frame')
-    portrait.append(photo('./branding/boyd-portrait.webp',768,960,'Inspect the Boyd tribute'))
-    room.append(portrait)
+    const portrait = exhibitButton('', () => navigate('career','boyd'),'sporting-boyd-frame')
+    portrait.setAttribute('aria-label','Inspect Boyd’s tribute')
+    portrait.append(photo('./branding/boyd-portrait.webp',768,960))
+    plate.append(portrait)
   }
-  const shelf = node('div', null, 'legacy-mantel')
-  shelf.dataset.tier = tier.id
+  const shelf = node('div',null,'sporting-mantel')
   shelf.setAttribute('role','region')
-  shelf.setAttribute('aria-label','Earned displays')
-  const caption = node('section', null, 'legacy-inspection')
-  const furnishing = progress.upgrades.slice().reverse().find(entry => ['equipment','journal','map','decoy','observation'].includes(entry.art))
-  if (furnishing) {
-    const artwork = exhibitButton('', () => inspect({ name:furnishing.name, badge:'Earned furnishing',
-      art:furnishing.art, description:lodgeRequirements(furnishing) }, artwork), 'legacy-furnishing')
-    artwork.setAttribute('aria-label','Inspect ' + furnishing.name)
-    artwork.append(exhibitImage(furnishing))
-    room.append(artwork)
-  }
+  shelf.setAttribute('aria-label','Earned Lodge displays')
+  const caption = node('section',null,'legacy-inspection')
   caption.hidden = true
   caption.setAttribute('aria-label','Display inspection')
-  const transport = node('div', null, 'legacy-return')
-  transport.append(exhibitButton('Hunt', hunt, 'legacy-hunt'),
-    exhibitButton('Trophy room',() => navigate('collection')),
+  const exhibits = chooseExhibits(player)
+  const stops = completeMigrations(player)
+  const furnishing = progress.upgrades.at(-1)
+  const utility = node('div',null,'sporting-lodge-utility')
+  utility.append(exhibitButton('Migration map', () => navigate('migration')),
     exhibitButton('Share Lodge',event => shareFrom(event.currentTarget, () => ({
       kind:'lodge', title:displayedName, name:preview ? undefined : context.publicNickname,
-      image:backdrop.getAttribute('src'),
-      exhibits:chooseExhibits(player).map(item => ({ title:item.name, image:'./lodge/' +
-        (item.species ? 'observation' : item.art === 'migration' ? 'map' : item.art) + '.webp' })),
-      notes:[lodgeFinishes.find(item => item.id === scene.dataset.finish)?.name ?? tier.name,
-        [qualified ? 'Boyd tribute' : '', furnishing?.name, crossing ? 'Great Migration completed' : ''].filter(Boolean).join(' · ')],
+      image:lodgePlate(tierIndex),
+      exhibits:exhibits.map(item=>({title:item.name,image:trophyArtwork(item).src})),
+      notes:[lodgeFinishes.find(item=>item.id===scene.dataset.finish)?.name ?? tier.name,
+        [qualified ? 'Boyd tribute' : '', furnishing?.name, stops ? 'Great Migration completed' : ''].filter(Boolean).join(' · ')],
       footer:preview ? 'ART STUDIO · SIMULATED LODGE' : 'EARNED LODGE · TIER ' + tier.numeral,
     }))))
   function inspect(item, trigger) {
@@ -151,45 +133,49 @@ export function legacyInterior(player, context) {
     headerBar.append(node('p',item.badge,'legacy-eyebrow'), close, header)
     const content = exhibitCaption(item)
     if (item.key) content.append(exhibitButton('Manage display', () => navigate('collection',item.key)))
-    if (item.art === 'boyd') {
-      const kit = node('figure', null, 'legacy-tribute-detail')
-      kit.append(photo('./branding/boyd-portrait.webp',768,960,'Boyd in his signature collar'),
-        photo('./branding/master-hunter.png',128,128,'Master Hunter insignia'))
-      content.prepend(kit)
-    }
     caption.replaceChildren(headerBar,content)
     caption.hidden = false
     header.tabIndex = -1
     caption.scrollIntoView({ block:'nearest' })
     header.focus({ preventScroll:true })
   }
-  for (const item of chooseExhibits(player)) {
+  for (const item of exhibits) {
     const button = exhibitButton('', () => {
       for (const peer of shelf.children) peer.setAttribute('aria-pressed',String(peer === button))
       inspect(item, button)
-    }, 'legacy-shelf-item')
+    }, 'sporting-shelf-item')
     button.setAttribute('aria-pressed','false')
     button.dataset.exhibit = item.key
     button.setAttribute('aria-label','Inspect ' + item.name)
-    button.append(exhibitImage(item),node('span',item.name))
+    button.append(exhibitImage(item))
     shelf.append(button)
   }
-  if (!shelf.children.length)
-    shelf.append(node('p','The first shelf is ready for your field finds.','legacy-empty-shelf'))
-  room.append(shelf)
-  scene.append(room,caption,transport)
+  if (shelf.children.length) plate.append(shelf)
+  if (qualified) title.append(exhibitButton('Boyd tribute', () => navigate('career','boyd'), 'sporting-boyd'))
+  scene.append(room,title,caption)
+  const doors = node('nav',null,'sporting-lodge-doors')
+  doors.setAttribute('aria-label','Lodge rooms')
+  for (const [key, label] of [['collection','Trophy Room'],['trophies','Field Honors'],['career','Career']]) {
+    const door = exhibitButton(label, () => navigate(key))
+    door.dataset.lodgeRoom = key
+    doors.append(door)
+  }
 
   const next = lodgeTiers[tierIndex + 1]
-  const progressPanel = node('div', null, 'legacy-next')
+  const progressPanel = node('details',null,'sporting-next-lodge')
   if (next) {
-    const rail = node('progress')
-    rail.max = xpAt(next.level) - xpAt(tier.level)
-    rail.value = Math.min(rail.max,standing.xp - xpAt(tier.level))
-    rail.setAttribute('aria-label','XP toward ' + next.name)
-    progressPanel.append(node('p',next.name),rail,node('span','Level ' + next.level,'legacy-muted'))
-  } else {
-    progressPanel.append(node('p',qualified ? standing.rank.name : 'Master Hunter qualification'),
-      exhibitButton(qualified ? 'Career history' : 'See requirements', () => navigate('career')))
+    const title = node('summary')
+    title.append(node('strong',next.name),node('small','Next Lodge · Level ' + next.level))
+    progressPanel.append(title)
+    progressPanel.addEventListener('toggle',() => {
+      if (!progressPanel.open || progressPanel.children.length > 1) return
+      const rail = node('progress')
+      rail.max = xpAt(next.level) - xpAt(tier.level)
+      rail.value = standing.xp - xpAt(tier.level)
+      rail.setAttribute('aria-label','XP toward ' + next.name)
+      progressPanel.append(photo(lodgePlate(tierIndex+1),1320,880,next.description),rail,
+        node('p',number(xpAt(next.level)-standing.xp)+' career XP to Level '+next.level,'legacy-muted'))
+    })
   }
 
   const decor = node('details', null, 'legacy-decor')
@@ -229,8 +215,7 @@ export function legacyInterior(player, context) {
     additions.append(list)
     latest.append(additions)
   }
-  latest.append(exhibitButton('Career timeline', () => navigate('history')),exhibitButton('Lifetime records', () => navigate('records')))
-  return [scene,progressPanel,decor,latest]
+  return next ? [scene,doors,progressPanel,utility,decor,latest] : [scene,doors,utility,decor,latest]
 }
 
 export function routeWall(player, selectTerritory) {

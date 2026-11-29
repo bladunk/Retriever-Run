@@ -70,7 +70,8 @@ test('ranked results earned during an outage persist, wait for a safe screen and
 test('the 25 stable Camp Honor IDs remain outside all local award and Master Hunter counts', () => {
   const camp = honors.filter(honor => honor.category === 'Worldwide Camp')
   assert.equal(camp.length,25)
-  assert.equal(localHonors.length,621)
+  assert.equal(localHonors.filter(honor=>!honor.signature).length,621)
+  assert.equal(localHonors.filter(honor=>honor.signature && !honor.qualifies).length,12)
   assert.equal(verifiedHonorIds.size,15)
   assert.equal(Object.keys(verifiedHonorRequirements).length,15)
   assert.ok([...verifiedHonorIds].every(id => camp.some(honor => honor.id === id && !honor.qualifies)))

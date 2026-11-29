@@ -723,6 +723,37 @@ try {
     }
     await writeFile(resolve(output, 'texture-replays.json'), JSON.stringify(samples, null, 2) + '\n')
     if (args.includes('expect-bounded')) checkTextureReplays(samples, reuse)
+  } else if (args.includes('tutorial-demos')) {
+    const {simulateMastery} = await import('./mastery-survey.mjs')
+    const reference=simulateMastery(7,40,{gauntlet:true,coastAt:24})
+    assert.ok(reference.contact)
+    const inputs=reference.trace.actions.map(input=>({
+      at:Math.floor(input/4)*tickSeconds, key:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][input%4],
+    }))
+    await openAt(0,7)
+    await page.evaluate(inputs=>{
+      window.phaseThreeQA.soak={inputs,duration:45,fast:true,precise:true,
+        ticksPerCallback:10,firstTick:0,next:0,nextSample:Infinity,samples:[]}
+    },inputs)
+    await page.locator('#primary').tap()
+    const markers={}
+    const steps=[['jump-in',1.35],['lane-in',3.5],['jump-out',3.7],['lane-out',6.25],
+      ['retrieve-in',8.55],['retrieve-out',10.9],['slide-in',20.8],['slide-out',23.9]]
+    const now=()=>(performance.now()-recordingStarted)/1000
+    for (const [name,at] of steps) {
+      await page.waitForFunction(at=>window.retrieverDebug?.elapsed>=at,at,{timeout:45000})
+      markers[name]=now()
+    }
+    markers['pause-in']=now()
+    await page.locator('#pause').tap()
+    await page.waitForTimeout(950)
+    await page.locator('#primary').tap()
+    await page.locator('#run-again').waitFor({timeout:45000})
+    await page.waitForTimeout(1100)
+    await page.locator('#run-again').tap()
+    await page.waitForTimeout(950)
+    markers['pause-out']=now()
+    await writeFile(resolve(output,'clip-times.json'),JSON.stringify(markers,null,2))
   } else if (args.includes('restart-cycle')) {
     const cycles = Number(args.find(argument => argument.startsWith('cycles='))?.slice(7) ?? 60)
     assert.ok(Number.isInteger(cycles) && cycles >= 1 && cycles <= 100)

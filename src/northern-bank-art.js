@@ -1,5 +1,6 @@
 import meshes from './assets/environment/northern-frontier-meshes.js'
 import { packedGeometry } from './packed-geometry.js'
+import { alpineView } from './alpine-landscape.js'
 import { seededRandom, segmentLength } from './trail.js'
 
 const templates = new Map()
@@ -24,7 +25,9 @@ export function dressNorthernScenery({ region, index, seed, earth, waterline, la
         landmark && Math.abs(landmark.distance-start-at)<5 && Math.abs(landmark.x-x)<4.2 ||
         sign && Math.abs(sign.distance-start-at)<4 && Math.sign(sign.width)===side) continue
       const spread = .48 + sample()*.86
-      add(model,null,x,floor-.22,-at,spread*(1.1+.42*n),spread*.73,spread,
+      const alpine = alpineView(start+at)
+      const exposed = alpine.from.rock + (alpine.to.rock-alpine.from.rock)*alpine.blend
+      add(model,null,x,floor-.22,-at,spread*(1.1+.42*n)*exposed,spread*.73*exposed,spread,
         0,side*(.38+.42*sample()),0,false,6)
     }
   }

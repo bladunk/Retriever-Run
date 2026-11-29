@@ -5,6 +5,7 @@ import { gearIllustration } from './kennel-illustration.js'
 import { checkLabel, honorById } from './field-honors.js'
 import { hazardName } from './field-stats.js'
 import { trophyFor, honorDisplay, lodgeTiers } from './lodge-progress.js'
+import { lodgePlate } from './lodge-art.js'
 import { exhibitImage } from './legacy-room.js'
 import { duration, meters, node, number } from './lodge-elements.js'
 import { fieldSpecies } from './wildlife-catalog.js'
@@ -61,7 +62,7 @@ function exhibits(report, player) {
   const tier = report.lodge?.tier
   if (tier) {
     const image = node('img', null, 'earned-interior')
-    image.src = './lodge/interior-' + (lodgeTiers.findIndex(item => item.id === tier.id) + 1) + '.webp'
+    image.src = lodgePlate(lodgeTiers.findIndex(item => item.id === tier.id))
     image.alt = ''
     image.loading = 'lazy'
     cards.unshift({ title: tier.name, label: 'Lodge upgraded', description: tier.description, image, room: 'overview' })
@@ -73,7 +74,7 @@ function exhibits(report, player) {
     cards.unshift({ title: 'The Great Migration', label: 'All 15 territories', image: exhibitImage({ art: 'migration' }),
       description: 'Your first completed migration, from Gulf Coast Marsh to Canadian Mountain Wilderness.', room: 'migration' })
   if (report.boyd) cards.unshift({ title: 'Boyd and his field kit', label: 'Master Hunter qualification',
-    image: exhibitImage({ art: 'legend' }), room: 'career' })
+    image: exhibitImage({ art: 'legend',badge:'Master Hunter' }), room: 'career' })
   return cards
 }
 

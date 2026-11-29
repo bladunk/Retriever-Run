@@ -1,6 +1,7 @@
 import { dogRanks } from './career.js'
 import { migrationDuration } from './expedition.js'
 import { completeMigrations, earnedTrophies, lodgeTiers } from './lodge-progress.js'
+import { challengeCourseRuleset, gauntletCourseRuleset } from './ruleset.js'
 import { kennelItems } from './kennel-catalog.js'
 
 const milestones = new Map([
@@ -59,6 +60,14 @@ export function legacyTimeline(player, standing, retained) {
     if (!saved.migration && archived)
       add('archived-crossing', 'Recorded Great Migration crossing', archived.date, 'Field record')
   }
+  if (player.migration.farthest >= 11)
+    add('canada','Reached Canada',undefined,'Migration','Manitoba Marshlands')
+  if (player.migration.duration > migrationDuration)
+    add('endless','Reached Endless',undefined,'Migration')
+  if (player.records.retrieves >= 5) {
+    const bag = retained.filter(run=>run.retrieves>=5).sort((a,b)=>a.id-b.id)[0]
+    add('five-retrieves',bag?'Five-retrieve hunt on record':'Five retrieves in a hunt',bag?.date,'Career')
+  }
   for (const rank of dogRanks.slice(1)) {
     if (rank.level > standing.level || rank.id === 'master-hunter' && !player.progression.boyd) continue
     const id = 'rank:' + rank.id
@@ -80,6 +89,15 @@ export function legacyTimeline(player, standing, retained) {
   }
   const record = retained.find(run => run.score === player.profile.best && player.profile.best > 0)
   if (player.profile.best > 0) add('score', 'Personal best score', record?.date, 'Field record', player.profile.best)
+  for (const [id,label,edition] of [
+    ['gauntletBest','Gauntlet personal best',gauntletCourseRuleset],
+    ['challengeBest','Challenge personal best',challengeCourseRuleset],
+  ]) {
+    if (player[id] > 0) {
+      const best = retained.find(run=>run.course===edition && run.score===player[id])
+      add(id,label,best?.date,'Field record',player[id])
+    }
+  }
   const wildlife = Object.entries(player.wildlife.species)
     .filter(([, observation]) => observation.rare)
     .map(([id]) => trophies.find(item => item.key === 'observe:' + id))

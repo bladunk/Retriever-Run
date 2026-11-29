@@ -1,3 +1,5 @@
+import { fieldLessons } from '../src/visual-tutorial.js'
+import { sportingArt } from '../src/lodge-art.js'
 import { kennelItems } from '../src/kennel-catalog.js'
 import { speciesPhotoFiles } from '../src/species-artwork.js'
 import { createHash } from 'node:crypto'
@@ -11,8 +13,10 @@ const worker = readFileSync(new URL('./offline-runtime.js', import.meta.url), 'u
 const publicShell = ['manifest.webmanifest', 'icons/boyd-heritage-48.png', 'branding/boyd-install.webp']
 const lodgeArt = ['interior-1','interior-2','interior-3','interior-4','interior-5','decoy','pheasant','equipment','journal',
   'legend','map','medal','observation','record','shame','bronze-flight','skill-form','certificate','aurora-frame'].map(name => 'lodge/' + name + '.webp')
+const tutorialFiles = fieldLessons.flatMap(({id})=>['webp','mp4'].map(ext=>'lodge/guide-'+id+'.'+ext))
+const sportingFilenames = new Set([...sportingArt,...tutorialFiles])
 const gearArt = kennelItems.map(({ id }) => 'gear/' + id + '.webp')
-const publicFiles = [...publicShell, ...lodgeArt, ...gearArt, ...speciesPhotoFiles, 'icons/boyd-heritage-192.png', 'icons/boyd-heritage-512.png',
+const publicFiles = [...publicShell, ...lodgeArt, ...sportingArt, ...tutorialFiles, ...gearArt, ...speciesPhotoFiles, 'icons/boyd-heritage-192.png', 'icons/boyd-heritage-512.png',
   'icons/boyd-heritage-maskable-512.png', 'icons/boyd-heritage-180.png', 'branding/boyd-portrait.webp', 'branding/boyd-menu.webp',
   'branding/master-hunter.png']
 const wildlifeTerritories = (...species) => Object.entries(habitatEncounters)
@@ -40,7 +44,7 @@ const groups = {
   audio: { label: 'Music and wildlife audio', license: 'game-audio' },
   diagnostics: { label: 'Developer diagnostics', license: 'code' },
 }
-const cleanId = file => file.replace(/-[\w-]{8}(?=\.[^.]+$)/, '').replace(/^assets\//, '')
+const cleanId = file => sportingFilenames.has(file) ? file : file.replace(/-[\w-]{8}(?=\.[^.]+$)/, '').replace(/^assets\//, '')
 const digest = input => createHash('sha256').update(input).digest('hex')
 
 function groupFor(file, shell) {

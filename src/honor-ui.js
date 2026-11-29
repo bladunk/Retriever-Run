@@ -1,15 +1,17 @@
 import { collectionSearch, matchesCollection, recentlyEarned } from './collection-browser.js'
-import { checkLabel, honors, localHonors } from './field-honors.js'
+import { checkLabel, honors, honorTiers, localHonors } from './field-honors.js'
 import { progressionMetrics } from './progression.js'
-import { node, number } from './lodge-elements.js'
+import { date, node, number } from './lodge-elements.js'
 import { kennelItems } from './kennel-catalog.js'
 import { verifiedHonorRequirements } from './ranked-camp.js'
+import { honorDisplay } from './lodge-progress.js'
+import { trophyArtwork } from './lodge-art.js'
 
 export function honorFamilies(items) {
   const families = new Map()
   for (const honor of items) {
     const suffix = ' · ' + honor.tier
-    const isSeries = !honor.secret && honor.name.endsWith(suffix) && /-[1-4]$/.test(honor.id)
+    const isSeries = !honor.secret && honor.name.endsWith(suffix) && /-[1-5]$/.test(honor.id)
     const id = isSeries ? honor.id.slice(0,-2) : honor.id
     if (!families.has(id)) families.set(id,{ label:isSeries ? honor.name.slice(0,-suffix.length) : honor.name, tiers:[] })
     families.get(id).tiers.push(honor)
@@ -26,7 +28,7 @@ export const honorShelves = {
   'Career & Legacy': ['Lifetime','Legendary','Worldwide Camp'],
 }
 
-const order = ['Bronze','Silver','Gold','Platinum','Master Hunter']
+const order = honorTiers
 
 export function fieldMedal(tier, earned = true) {
   const medal = node('span',tier === 'Master Hunter' ? '★' : ['I','II','III','IV'][order.indexOf(tier)] ?? '✦','field-medal')
@@ -61,6 +63,11 @@ export function fieldHonorsRoom(player, insignia, legacyPanels, category, compet
     entry.dataset.honor = honor.id
     entry.append(fieldMedal(honor.tier,owned),node('strong',secret ? 'Secret Field Honor' : honor.name))
     const onlineRequirement = verifiedHonorRequirements[honor.id]
+    if (earned[honor.id]) {
+      const awarded = node('time',date(earned[honor.id]))
+      awarded.dateTime = earned[honor.id]
+      entry.append(awarded)
+    }
     if (onlineRequirement || honor.pending || secret) {
       entry.append(node('p',onlineRequirement ?? (secret ? 'Discover this combination on a hunt.' : 'Pending verified Camp play.')))
     } else {
@@ -85,8 +92,25 @@ export function fieldHonorsRoom(player, insignia, legacyPanels, category, compet
     const medals = node('span',null,'medal-row')
     medals.append(...tiers.map(honor => fieldMedal(honor.tier,owns(honor))))
     const next = tiers.find(honor => !owns(honor))
-    title.append(node('strong',hidden ? 'Secret Field Honor' : family.label),medals,
-      node('small',next ? hidden ? 'Undiscovered' : 'Next ' + next.tier : 'Complete'))
+    const artwork = node('img',null,'sporting-family-art')
+    artwork.alt = ''
+    artwork.loading = 'lazy'
+    artwork.width = artwork.height = 60
+    artwork.src = trophyArtwork(hidden ? {art:'medal'} : honorDisplay(tiers[0])).src
+    const wording = node('span',null,'sporting-family-title')
+    const highest = tiers.findLast(owns)
+    wording.append(node('strong',hidden?'Secret Field Honor':family.label),medals)
+    if (highest) wording.append(node('small',highest.tier+' earned'))
+    if (next && !hidden && !next.pending) {
+      const fraction = Math.min(...next.checks.map(check=>Math.min(1,(values.get(check.key)??0)/check.target)))
+      const text = next.tier + ' · ' + checkLabel(next.checks[0]) + (next.checks.length > 1 ? ' + ' + (next.checks.length-1) : '')
+      const progress = node('progress')
+      progress.max = 1
+      progress.value = fraction
+      progress.setAttribute('aria-label',next.tier+' progress')
+      wording.append(node('small',text),progress)
+    } else if (next) wording.append(node('small',hidden?'Undiscovered':'Next '+next.tier))
+    title.append(artwork,wording)
     disclosure.append(title)
     disclosure.addEventListener('toggle',() => {
       if (disclosure.open && disclosure.children.length === 1) disclosure.append(...tiers.map(requirement))

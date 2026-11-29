@@ -5,7 +5,7 @@ import { fieldSpecies, habitatEncounters } from './wildlife-catalog.js'
 export const honorCategories = ['Retrieval & Waterfowl', 'Exploration', 'Obstacle Mastery', 'Skill & Survival',
   'Lifetime', 'Regional', 'Hall of Shame', 'Wildlife & Upland', 'Secrets', 'Legendary', 'Worldwide Camp']
 const [waterfowl, exploration, obstacle, skill, lifetime, regional, shame, wildlife, secret, legendary, camp] = honorCategories
-export const honorTiers = ['Bronze', 'Silver', 'Gold', 'Platinum']
+export const honorTiers = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Master Hunter']
 const honorList = []
 const requirements = new Map()
 const define = (key, label, unit = '', scope = 'career') => {
@@ -169,13 +169,44 @@ for (const [id, name] of [
   ['placement','Camp Placement'], ['overtake','Rival Overtake'], ['distance','Verified Distance'],
   ['retrieves','Verified Retrieves'], ['score','Verified Score'],
 ]) {
-  for (let tier = 0; tier < honorTiers.length; tier++)
+  for (let tier = 0; tier < 4; tier++)
     add('camp-' + id + '-' + (tier + 1), name + ' · ' + honorTiers[tier], camp, [], honorTiers[tier], true)
 }
 for (const [id, name] of [
   ['first-hunt','First Verified Hunt'], ['all-boards','Three Leaderboards'], ['invitational','Camp Invitational'],
   ['rival-series','Returning Rival'], ['private-camp','Private Camp Member'],
 ]) add('camp-' + id, name, camp, [], 'Gold', true)
+
+// Signature medals extend selected repeatable families. They are visible
+// keepsakes and never count toward XP, Lodge gates or Boyd qualification.
+const signatureMedals = [
+  ['watch-mallard',waterfowl,'mallard',3],
+  ['watch-wood-duck',waterfowl,'wood-duck',3],
+  ['watch-pintail',waterfowl,'pintail',4],
+  ['watch-canada-goose',waterfowl,'canada-goose',4],
+  ['watch-eagle',wildlife,'eagle',3],
+  ['watch-deer',wildlife,'deer',3],
+  ['watch-moose',wildlife,'moose',2],
+  ['watch-pheasant',wildlife,'pheasant',3],
+]
+function signature(family, name, category, checks) {
+  honorList.push({ id:family+'-5', name:name+' · Master Hunter', category, checks,
+    tier:'Master Hunter', reward:{medal:'Master Hunter'}, pending:false, secret:false,
+    qualifies:false, signature:true })
+}
+for (const [family,category,species,regions] of signatureMedals) {
+  const fourth = honorList.find(honor=>honor.id===family+'-4')
+  const range = define('observed-in:'+species,'Observe '+fieldSpecies[species].name+' in distinct territories',' territories')
+  signature(family,fourth.name.slice(0,-' · Platinum'.length),category,[...fourth.checks,condition(range,regions)])
+}
+signature('skill-duration','Long Leash',skill,[
+  condition(define('run:gauntlet-time','Survive one Gauntlet hunt',' s','hunt'),540),
+])
+signature('skill-retrieves','Full Game Bag',skill,[condition('best:retrieves',14)])
+signature('skill-chain','In Rhythm',skill,[condition('best:chain',32)])
+signature('rare-journal','Worth the Wait',wildlife,[
+  condition('rare-count',80),condition(define('environment-count','Record environmental discoveries',' discoveries'),3),
+])
 
 export const honors = Object.freeze(honorList)
 export const honorById = new Map(honors.map(honor => [honor.id, honor]))

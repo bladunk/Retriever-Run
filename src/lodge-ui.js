@@ -1,6 +1,8 @@
+import './sporting-legacy.css'
 import { rewardGroups } from './hunt-presentation.js'
 import { collectionSearch, matchesCollection, primaryRoom } from './collection-browser.js'
 import { encounterTiers, fieldSpecies, habitatEncounters } from './wildlife-catalog.js'
+import { trophyArtwork } from './lodge-art.js'
 import { journalFieldMarks } from './journal-field-marks.js'
 import { environmentalDiscoveries } from './environment-discoveries.js'
 import { speciesArtwork, wildlifePortrait } from './wildlife-portrait.js'
@@ -263,6 +265,16 @@ function journal(player) {
       const feature = environmentalDiscoveries[id]
       if (!feature) continue
       const section = node('section',null,'room-note journal-discovery')
+      const illustration = trophyArtwork({key:'discovery:'+id,art:'map'})
+      if (illustration.kind==='picture') {
+        const image = node('img',null,'journal-discovery-art')
+        image.src = illustration.src
+        image.alt = 'Illustration of '+feature.name
+        image.loading = 'lazy'
+        image.width = 540
+        image.height = 360
+        section.append(image)
+      }
       section.append(node('strong',feature.name),node('p',feature.note),
         node('p',expeditionRegions.find(region=>region.key===feature.territory).name + ' · ' + first.slice(0,10)))
       notes.append(section)
@@ -442,10 +454,9 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
   const rooms = node('nav', null, 'legacy-room-nav')
   rooms.setAttribute('aria-label','Lodge rooms')
   panel.before(rooms)
-  const areas = { overview:['overview','collection','career'], worldwide:['worldwide','friends','private-camps','camp-profile','camp-history'],
+  const areas = { worldwide:['worldwide','friends','private-camps','camp-profile','camp-history'],
     kennel:[] }
-  const details = { overview:['migration'], collection:['trophies','shame'], career:['history','records'],
-    history:['history','records'], records:['history','records'], trophies:['trophies','shame'], shame:['trophies','shame'],
+  const details = {
     'camp-history':['camp-archives','board'], 'camp-archives':['camp-history','board'], board:['camp-history','camp-archives'] }
   const roomNames = { overview:'Cabin',collection:'Collection',career:'Career',records:'Local records',
     migration:'Migration map',history:'Timeline',trophies:'Field Honors',shame:'Camp humor',
@@ -482,6 +493,7 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
     const reading = demo ?? lodge
     const player = reading.current()
     const group = primaryRoom(room)
+    dialog.dataset.lodgeRoom = room
     if (dialog.dataset.destination !== group) {
       dialog.dataset.destination = group
       onDestination?.(group)
@@ -506,13 +518,18 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
       })
       return button
     }
-    const roots = areas[group] ?? []
+    const parent = ['history','records'].includes(room) ? 'career' : 'overview'
+    const roots = group === 'overview' && room !== 'overview' ? [parent] : areas[group] ?? []
     const children = details[room] ?? []
     rooms.hidden = !roots.length
     rooms.replaceChildren()
     if (roots.length) {
       const line = node('div',null,'heritage-room-tabs')
       line.append(...roots.map(roomButton))
+      if (group === 'overview') {
+        line.classList.add('sporting-back')
+        line.firstElementChild.textContent = parent === 'career' ? '‹ Career' : '‹ Lodge'
+      }
       rooms.append(line)
     }
     if (children.length) {
@@ -550,7 +567,7 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
         renderRoom()
         panel.querySelector('.kennel-breeds').open = true
       }, target, onPortrait))
-    } else if (room === 'career') content = careerRoom(player, insignia)
+    } else if (room === 'career') content = careerRoom(player,insignia,selectRoom,reading.personalEntries(player.id),target)
     else if (room === 'trophies') content = fieldHonorsRoom(player, insignia, trophies(player), target, rankedCamp.honors(player.id))
     else if (room === 'journal') content = journal(player)
     else if (galleryRooms.has(room)) {
@@ -583,12 +600,11 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
     if (!target) scroll.scrollTop = positions.get(room) ?? 0
   }
 
-  function renderPlayers() {
-    positions.clear()
-    views.clear()
+  function syncProfiles() {
     const reading = demo ?? lodge
     const player = reading.current()
-    ui['active-nickname'].textContent = 'Playing as ' + player.nickname
+    ui['active-nickname'].textContent = 'Profiles · ' + player.nickname
+    ui['profile-dog-name'].value = player.kennel.name ?? ''
     ui.nickname.value = player.nickname
     const select = ui['local-player']
     select.replaceChildren(...reading.players().map(item => {
@@ -597,7 +613,13 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
       return option
     }))
     select.value = player.id
-    renderRoom()
+  }
+
+  function renderPlayers() {
+    positions.clear()
+    views.clear()
+    syncProfiles()
+    if (dialog.open) renderRoom()
   }
 
   ui['local-player'].addEventListener('change', event => {
@@ -617,6 +639,12 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
     }
     onPlayer()
     renderPlayers()
+  })
+  ui['profile-dog-form'].addEventListener('submit', event => {
+    event.preventDefault()
+    const saved = lodge.renameDog(ui['profile-dog-name'].value)
+    ui['profile-dog-status'].textContent = saved ? 'Dog name saved.' : 'Enter a valid dog name.'
+    if (saved) { onPlayer(); renderPlayers() }
   })
   for (const tab of tabs) tab.addEventListener('click', () => selectRoom(tab.dataset.room))
   ui['lodge-room']?.addEventListener('change', () => selectRoom(ui['lodge-room'].value))
@@ -649,6 +677,7 @@ export function createLodgeUI(ui, lodge, { camp, rankedCamp, onPlayer, onOpen, o
     trigger?.focus({ preventScroll: true })
   })
   return {
+    syncProfiles,
     open(button, targetRoom = 'overview', detail, demonstration) {
       demo = demonstration
       dialog.toggleAttribute('data-demo-lodge',Boolean(demo))
