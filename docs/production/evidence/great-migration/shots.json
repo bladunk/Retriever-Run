@@ -1,0 +1,258 @@
+[
+  {
+    "name": "gulf",
+    "classification": "pan",
+    "start": 0.0,
+    "end": 1.8,
+    "caption": "begin",
+    "file": "journey-gulf.jpg"
+  },
+  {
+    "name": "wood-duck",
+    "classification": "studio",
+    "start": 1.8,
+    "end": 2.966666666666667,
+    "caption": "begin",
+    "file": "wood-duck.webm",
+    "seek": 14.293333333333333
+  },
+  {
+    "name": "route",
+    "classification": "map",
+    "start": 2.966666666666667,
+    "end": 4.3,
+    "caption": "journey"
+  },
+  {
+    "name": "cypress",
+    "classification": "route",
+    "start": 4.3,
+    "end": 5.266666666666667,
+    "caption": "journey",
+    "file": "sporting-legacy-offline.mp4",
+    "seek": 31.631551897999994
+  },
+  {
+    "name": "flyway",
+    "classification": "pan",
+    "start": 5.266666666666667,
+    "end": 6.2,
+    "caption": "journey",
+    "file": "journey-flyway.jpg"
+  },
+  {
+    "name": "timber",
+    "classification": "route",
+    "start": 6.2,
+    "end": 7.166666666666667,
+    "caption": "journey",
+    "file": "sporting-legacy-offline.mp4",
+    "seek": 58.301568676
+  },
+  {
+    "name": "ozark",
+    "classification": "pan",
+    "start": 7.166666666666667,
+    "end": 8.1,
+    "caption": "journey",
+    "file": "journey-ozark.jpg"
+  },
+  {
+    "name": "dog-side",
+    "classification": "studio",
+    "start": 8.1,
+    "end": 9.433333333333334,
+    "caption": "gear",
+    "file": "dog-side.webm",
+    "seek": 37.126666666666665
+  },
+  {
+    "name": "dog-gear",
+    "classification": "studio",
+    "start": 9.433333333333334,
+    "end": 10.6,
+    "caption": "gear",
+    "file": "dog-gear.webm",
+    "seek": 26.57333333333333
+  },
+  {
+    "name": "crossing",
+    "classification": "guide",
+    "start": 10.6,
+    "end": 11.466666666666667,
+    "caption": "gear",
+    "file": "guide-crossing.mp4",
+    "seek": 0.49333333333333323
+  },
+  {
+    "name": "retrieve",
+    "classification": "guide",
+    "start": 11.466666666666667,
+    "end": 12.366666666666667,
+    "caption": "gear",
+    "file": "guide-retrieve.mp4",
+    "seek": 0.5399999999999999
+  },
+  {
+    "name": "farm",
+    "classification": "pan",
+    "start": 12.366666666666667,
+    "end": 13.033333333333333,
+    "caption": "wild",
+    "file": "journey-farm.jpg"
+  },
+  {
+    "name": "platte",
+    "classification": "route",
+    "start": 13.033333333333333,
+    "end": 13.7,
+    "caption": "wild",
+    "file": "sporting-legacy-offline.mp4",
+    "seek": 108.517525255
+  },
+  {
+    "name": "cranes",
+    "classification": "studio",
+    "start": 13.7,
+    "end": 14.466666666666667,
+    "caption": "wild",
+    "file": "cranes.webm",
+    "seek": 10.973333333333333
+  },
+  {
+    "name": "sandhills",
+    "classification": "pan",
+    "start": 14.466666666666667,
+    "end": 15.0,
+    "caption": "wild",
+    "file": "journey-sandhills.jpg"
+  },
+  {
+    "name": "prairie",
+    "classification": "pan",
+    "start": 15.0,
+    "end": 15.533333333333333,
+    "caption": "wild",
+    "file": "journey-prairie.jpg"
+  },
+  {
+    "name": "dakota",
+    "classification": "pan",
+    "start": 15.533333333333333,
+    "end": 16.133333333333333,
+    "caption": "wild",
+    "file": "journey-dakota.jpg"
+  },
+  {
+    "name": "aurora",
+    "classification": "studio",
+    "start": 16.133333333333333,
+    "end": 16.8,
+    "caption": "wild",
+    "file": "aurora.webm",
+    "seek": 9.273333333333333
+  },
+  {
+    "name": "lodge-1",
+    "classification": "lodge",
+    "start": 16.8,
+    "end": 17.6,
+    "caption": "legacy"
+  },
+  {
+    "name": "lodge-2",
+    "classification": "lodge",
+    "start": 17.6,
+    "end": 18.366666666666667,
+    "caption": "legacy"
+  },
+  {
+    "name": "lodge-3",
+    "classification": "lodge",
+    "start": 18.366666666666667,
+    "end": 19.166666666666668,
+    "caption": "legacy"
+  },
+  {
+    "name": "lodge-4",
+    "classification": "lodge",
+    "start": 19.166666666666668,
+    "end": 19.966666666666665,
+    "caption": "legacy"
+  },
+  {
+    "name": "lodge-5",
+    "classification": "lodge",
+    "start": 19.966666666666665,
+    "end": 20.8,
+    "caption": "legacy"
+  },
+  {
+    "name": "manitoba",
+    "classification": "route",
+    "start": 20.8,
+    "end": 21.533333333333335,
+    "caption": "canada",
+    "file": "sporting-legacy-offline.mp4",
+    "seek": 162.33969873400002
+  },
+  {
+    "name": "parklands",
+    "classification": "pan",
+    "start": 21.533333333333335,
+    "end": 22.3,
+    "caption": "canada",
+    "file": "journey-parklands.jpg"
+  },
+  {
+    "name": "boreal",
+    "classification": "route",
+    "start": 22.3,
+    "end": 23.066666666666666,
+    "caption": "canada",
+    "file": "sporting-legacy-offline.mp4",
+    "seek": 191.039528068
+  },
+  {
+    "name": "foothills",
+    "classification": "pan",
+    "start": 23.066666666666666,
+    "end": 23.766666666666666,
+    "caption": "canada",
+    "file": "journey-foothills.jpg"
+  },
+  {
+    "name": "mountain",
+    "classification": "route",
+    "start": 23.766666666666666,
+    "end": 24.566666666666666,
+    "caption": "canada",
+    "file": "sporting-legacy-offline.mp4",
+    "seek": 212.45044527800005
+  },
+  {
+    "name": "route",
+    "classification": "map",
+    "start": 24.566666666666666,
+    "end": 25.2,
+    "caption": "challenge"
+  },
+  {
+    "name": "endless-15",
+    "classification": "route",
+    "start": 25.2,
+    "end": 26.666666666666668,
+    "caption": "challenge",
+    "file": "sporting-legacy-offline.mp4",
+    "seek": 219.55853571000003
+  },
+  {
+    "name": "dog-face",
+    "classification": "studio",
+    "start": 26.666666666666668,
+    "end": 31.0,
+    "caption": "title",
+    "file": "dog-face.webm",
+    "seek": 22.326666666666668
+  }
+]

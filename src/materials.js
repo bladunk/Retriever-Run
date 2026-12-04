@@ -70,16 +70,13 @@ export function createFieldMaterial() {
             float stone = max(0., 1. - abs(vLandStyle - 2.));
             float litter = max(0., 1. - abs(vLandStyle - 3.));
             float patternScale = 1. - smoothstep(.10, .32, length(fwidth(surfaceUV)));
-            float ripples = sin(surfaceUV.y * 58. + sin(surfaceUV.x * 5.2) * 1.8);
-            float shale = sin(surfaceUV.x * 73. - surfaceUV.y * 48.) * cos(surfaceUV.y * 92. + grain.r * 7.2);
-            float ozark = max(0., 1.-abs(vRegionalSurface.x-4.));
-            if (ozark > .001) {
-              // Rounded river gravel has mottled patches. Crossing regular
-              // bands produced moire near the low gameplay camera.
-              float pebbles = smoothstep(.22,.67,grain.g + .080*sin(surfaceUV.x*13.1+surfaceUV.y*8.4));
-              float gravel = pebbles*(.40 + .21*sin(dot(surfaceUV,vec2(4.6,-6.3)))) - .24;
-              shale = mix(shale,gravel,ozark);
-            }
+            // Break up scan repeats at the scale of an actual trail patch.
+            // Gravel and alpine scree use the sampled grain instead of diagonal bands.
+            float bankDrift = sin(surfaceUV.x * 8.7 + surfaceUV.y * 3.2);
+            float pockets = sin(surfaceUV.y * 11.8 + bankDrift * 1.65);
+            float ripples = sin(surfaceUV.y * 42. + bankDrift * 2.5) * (.62 + .38 * pockets);
+            float pebbles = smoothstep(.22, .67, grain.g + .08 * pockets);
+            float shale = pebbles * (.57 + .25 * bankDrift) - .34;
             float leaves = smoothstep(.44,.82, sin(surfaceUV.x * 76. + grain.r * 18.) * cos(surfaceUV.y * 104.));
             diffuseColor.rgb *= mix(vec3(1.), vec3(1.24, 1.17, 1.02) * (1. + ripples * .094 * patternScale), sand * .82);
             diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * (1.15 + shale * .31 * patternScale), stone * .74);
@@ -89,7 +86,7 @@ export function createFieldMaterial() {
               sin(vFieldUv.x * 4.71 + vFieldUv.y * .38);
             float tracks = abs(abs(vFieldUv.x + .037 * sin(vFieldUv.y * .78)) - .42);
             float rut = (1. - smoothstep(.09,.21,tracks)) * (.28 + .30*smoothstep(-.5,.58,silt));
-            float bank = smoothstep(1.26,1.75,abs(vFieldUv.x));
+            float bank = smoothstep(1.23,1.83,abs(vFieldUv.x) + silt*.11);
             float delta = max(0., 1.-abs(vRegionalSurface.x-2.));
             float fieldRows = .5 + .5 * sin(vFieldUv.x*6.6 + sin(vFieldUv.y*.21)*1.6 + vFieldUv.y*.30);
             float seedBed = smoothstep(2.35,3.76,abs(vFieldUv.x))* (1.-smoothstep(.28,.70,length(fwidth(surfaceUV))));

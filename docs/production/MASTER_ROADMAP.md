@@ -174,13 +174,13 @@ Use the new architecture plates, licensed wildlife, accurate fitted gear and cle
 
 ## RC.12.2 · The Great Migration
 
-Build an approximately 30-second skippable and replayable first-launch cinematic after Wild Heritage. Introduce the animated North American migration map, all 15 territories, wildlife discoveries, the actual Labrador and earned equipment, the evolving Lodge, escalating challenge, Canadian wilderness and a dramatic title reveal. Use upgraded in-game environments and original or licensed music. Make the trailer available offline after download and plan staged downloads with transparent recovery. The feature remains planned.
+The release candidate implements a 31-second portrait opening with scenery from the 15 territories, the established route map, authentic Labrador and gear shots, five actual Lodges and guided Gauntlet footage. Fresh installs show a skippable invitation once. Updates offer it at the title without interrupting players. The game and the film are verified independently so the player's ability to hunt survives a film download failure. Keep physical iPhone playback, human Gauntlet acceptance, wider regional water and trail work and hosted ranked testing as review gates. [Great Migration release report](GREAT_MIGRATION_REPORT.md)
 
 ## RC.13 · Proving Grounds
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |
 | --- | --- | --- | --- | --- |
-| 68 | Independent uncoached playtesting | Planned | Private beta and owner-approved recruitment | Include casual and experienced players and record real friction with first-hunt usability, voluntary replay, deaths, menus, equipment discovery, Lodge motivation and social features. |
+| 68 | Independent uncoached playtesting | Planned | Private beta and owner-approved recruitment · [Test protocol](PROVING_GROUNDS_PROTOCOL.md) | Include casual and experienced players and record real friction with first-hunt usability, voluntary replay, deaths, menus, equipment discovery, Lodge motivation and social features. |
 | 69 | Device coverage, battery and heat | Partial | Native build, older and newer phones | Compare extended tests; capture battery and heat observations, frame pacing and interrupted-session behavior. |
 | 70 | Automated visual and fairness regression | Partial | Capture scripts and deterministic course checks | Exercise adverse lighting, presets, reaction margins and stored captures consistently. |
 | 71 | Internal Art Studio and asset inspection | Implemented, keeps evolving | Developer-only tooling and isolated state | Expose production views that never grant rewards or alter normal saves. |

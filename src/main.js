@@ -30,7 +30,9 @@ import { productionSession } from './production-session.js'
 import { createWakeLock } from './mobile-lifecycle.js'
 import { runningBuild } from './build-info.js'
 import { createPerformanceProbe } from './performance-probe.js'
-import { openLodge } from './lodge-save.js'
+import { openLodge, saveKey } from './lodge-save.js'
+import { introPresentation } from './migration-intro-preference.js'
+import { createMigrationIntro } from './migration-intro.js'
 import { createCampTransport } from './camp-transport.js'
 import { createWorldwideCamp } from './worldwide-camp.js'
 import { createRankedCamp, rankedMetrics, verifiedHonorNames } from './ranked-camp.js'
@@ -76,6 +78,7 @@ import './masterpiece.css'
 import './mastery.css'
 import './wild-heritage.css'
 import './masters-challenge.css'
+import './migration-intro.css'
 
 const ui = Object.fromEntries([...document.querySelectorAll('[id]')].map((element) => [element.id, element]))
 addDestinationIcons(ui)
@@ -197,6 +200,8 @@ const previewElapsed = studioSeconds ? studioSeconds : previewRegion ? previewRe
 const collisionRequested = flags.get('debug') === 'collision' &&
   (import.meta.env.DEV || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))
 const diagnosticsRequested = Boolean(previewRegion) || collisionRequested
+const openingFilm = diagnosticsRequested || import.meta.env.MODE === 'art-studio' ? 'studio'
+  : introPresentation({ getItem: key => localStorage.getItem(key) }, saveKey)
 const lodge = openLodge(undefined, undefined, { practice: diagnosticsRequested })
 const breed = collisionRequested || studioRequested ? inspectionBreed(true, flags.get('breed')) : lodge.current().kennel.breed
 const campfire = createCampfire(diagnosticsRequested ? () => undefined : undefined)
@@ -228,6 +233,7 @@ let signSeed = 7
 let setTerrainSeed = () => {}
 let currentTerritory = null
 let audioGesture = false
+let introPresented = false
 
 let mode = 'title'
 function syncCamp() {
@@ -1322,6 +1328,7 @@ function setMode(value, options = {}) {
   ui['title-career'].hidden = !title
   ui['title-rooms'].hidden = !title
   ui['tutorial-entry'].hidden = !title
+  ui['title-intro'].hidden = !title || openingFilm !== 'offer' || introPresented
   ui['pause-actions'].hidden = !paused
   if (!title) ui['title-milestone'].hidden = true
   ui['running-version'].hidden = !title
@@ -1332,7 +1339,7 @@ function setMode(value, options = {}) {
   else ui.record.hidden = true
   ui.eyebrow.textContent = title ? 'THE GREAT MIGRATION' : regionAt(run.elapsed).name.toUpperCase()
   ui['menu-title'].innerHTML = title ? 'Retriever <em>Run</em>' : '<em>Paused</em>'
-  ui['menu-copy'].textContent = title ? 'Run the Great Migration with your retriever.'
+  ui['menu-copy'].textContent = title ? 'Run with your Labrador from the Gulf Coast to the Canadian Rockies.'
     : 'Your run is held at ' + Math.floor(run.distance) + ' m.'
   ui.primary.textContent = title ? trailReady ? 'Hunt' : 'Preparing trail…' : 'Resume run'
   if (!running) {
@@ -1506,6 +1513,7 @@ function openSettings() {
   for (const key of volumeKeys) ui[key].value = Math.round(profile[key] * 100)
   ui.quality.value = profile.quality
   ui.swipe.value = profile.swipe
+  ui['settings-intro'].hidden = mode !== 'title' && mode !== 'over'
   ui.comfort.checked = profile.comfort
   ui.haptics.checked = profile.haptics
   ui.motion.checked = profile.motion || systemMotion.matches
@@ -1570,6 +1578,30 @@ function bindInput() {
   ui['pause-menu'].addEventListener('click', mainMenu)
   ui['pause-restart'].addEventListener('click', event => start(null, event.timeStamp))
   createFieldGuide(ui)
+  const intro = createMigrationIntro(ui, {
+    reduced: reduceMotion,
+    volume: () => profile.masterVolume * profile.musicVolume,
+    onOpen() {
+      introPresented = true
+      ui['title-intro'].hidden = true
+      sound.suspend()
+    },
+    onClose(trigger, destination) {
+      if (destination === 'guide') ui['tutorial-entry'].click()
+      else if (trigger === ui['settings-intro']) {
+        ui.preferences.showModal()
+        trigger.focus({ preventScroll: true })
+      } else ui.primary.focus({ preventScroll: true })
+      if (audioGesture && !document.hidden) sound.selectScene(mode, { gesture: true })
+    },
+  })
+  ui['settings-intro'].addEventListener('click', () => {
+    if (mode !== 'title' && mode !== 'over') return
+    ui.preferences.close()
+    intro.open(ui['settings-intro'])
+  })
+  ui['title-intro'].addEventListener('click', () => intro.open(ui['title-intro']))
+  if (openingFilm === 'first') queueMicrotask(() => intro.open())
   let tutorialTrigger
   for (const id of ['tutorial-entry', 'settings-tutorial']) ui[id].addEventListener('click', event => {
     tutorialTrigger = event.currentTarget

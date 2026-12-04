@@ -35,9 +35,8 @@ export function createContentStore(scope, { storage = globalThis.caches, request
   const open = () => storage.open(cachePrefix(scope))
   const lookup = asset => digestKey(scope, asset.sha256)
 
-  async function inspect(manifest) {
+  async function inspect(manifest, assets = installation(manifest)) {
     const cache = await open()
-    const assets = installation(manifest)
     const missing = []
     async function verified(asset) {
       const key = lookup(asset)
@@ -68,8 +67,11 @@ export function createContentStore(scope, { storage = globalThis.caches, request
     return { total, cached: total - totalBytes(missing), missing }
   }
 
-  async function transfer(asset, onBytes) {
+  async function transfer(asset, onBytes, signal) {
     const control = new AbortController()
+    signal?.throwIfAborted()
+    const abort = () => control.abort()
+    signal?.addEventListener('abort', abort, { once: true })
     let deadline
     const extend = () => {
       clearTimeout(deadline)
@@ -109,14 +111,18 @@ export function createContentStore(scope, { storage = globalThis.caches, request
         'Content-Type': response.headers.get('Content-Type') ?? 'application/octet-stream',
         'Cache-Control': 'public, max-age=31536000, immutable',
       } })
-    } finally { clearTimeout(deadline) }
+    } finally {
+      clearTimeout(deadline)
+      signal?.removeEventListener('abort', abort)
+    }
   }
 
-  async function prepare(manifest, progress = () => {}, initial) {
+  async function prepare(manifest, progress = () => {}, initial, signal) {
     const cache = await open()
     const status = initial ?? await inspect(manifest)
     let complete = status.cached
     for (const asset of status.missing) {
+      signal?.throwIfAborted()
       const key = lookup(asset)
       const report = (received, retrying = false) =>
         progress({ complete, received, total: status.total, group: manifest.groups[asset.group].label, retrying })
@@ -126,15 +132,17 @@ export function createContentStore(scope, { storage = globalThis.caches, request
         let body
         for (let attempt = 0; attempt < 3; attempt++) {
           try {
-            body = await transfer(asset, report)
+            body = await transfer(asset, report, signal)
             break
           } catch (error) {
+            signal?.throwIfAborted()
             if (attempt === 2 || error.code === 'missing' || globalThis.navigator?.onLine === false)
               throw error instanceof ContentError ? error : new ContentError('network')
             report(0, true)
             await wait(attempt ? 850 : 320)
           }
         }
+        signal?.throwIfAborted()
         try { await cache.put(key, body) } catch { throw new ContentError('storage') }
       }
       complete += asset.bytes
@@ -143,5 +151,10 @@ export function createContentStore(scope, { storage = globalThis.caches, request
     return { total: status.total, cached: complete, missing: [] }
   }
 
-  return { inspect, prepare }
+  async function blob(asset) {
+    const result = await (await open()).match(lookup(asset))
+    return result?.blob()
+  }
+
+  return { inspect, prepare, blob }
 }

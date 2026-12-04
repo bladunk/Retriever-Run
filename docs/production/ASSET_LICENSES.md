@@ -188,3 +188,13 @@ Record cards and local photo compositions are original project code. They reuse 
 | `public/lodge/guide-*.mp4` and matching WebP posters | Retriever Run production renderer, guided on the local software WebKit fixture. Existing dog, animation and environment assets retain their entries in this ledger. | Five cropped H.264 demonstration clips and stills for offline instruction. Clips are silent. |
 
 Generated artwork is listed by provenance and supplied as part of the requested game artwork. The previous Lodge plates stay in the Gauntlet rollback artifact. [Release report](SPORTING_LEGACY_REPORT.md)
+
+## RC.12.2 · The Great Migration
+
+| Deliverable | Origin and licensing |
+| --- | --- |
+| `public/cinematic/great-migration-1.mp4` and matching WebP poster | Original project edit and playback derivative of Retriever Run terrain, dog and animations, wildlife, fitted gear, medals and Sporting Legacy Lodge plates. The film is composed from real renderer captures and credited assets already distributed with the project. Source paths and capture instructions are in the release report. Existing source-asset terms and credit requirements still apply. |
+| Opening score and foley | Original arrangement and sound design authored in `scripts/cinematic/score.py`. Steel guitar, plucked bass, banjo and drum use the CC0 samples already in `instruments.mp3`. The bow parts and movement foley are original synthesis. The U.S. National Park Service goose call and Fg2's public-domain creek recording are reused with fades and level adjustments. [Instrument and goose credits](../../AUDIO.md#recording-credits) · [Creek credit](#phase-04-living-wilderness) |
+| Maps and typography | North America route plates derive from the original schematic in `src/lodge-map.js`. Caption glyphs are rasterized from Liberation Serif (SIL OFL 1.1) and DejaVu Sans (Bitstream Vera-derived license). No font binary is added to distribution for the film. |
+
+The Labrador and animations retain their existing source attribution. [Labrador credits](../../PORTRAIT.md#asset-credits) · [Sporting Legacy rooms and objects](#rc121c--the-sporting-legacy)

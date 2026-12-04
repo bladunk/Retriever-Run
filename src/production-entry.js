@@ -111,7 +111,7 @@ function message(target, type) {
 
 function menuIsSafe() {
   return !['running', 'paused'].includes(game.dataset.mode) &&
-    !document.querySelector('#onboarding[open], #preferences[open], #tutorial[open], #lodge[open]')
+    !document.querySelector('#onboarding[open], #preferences[open], #tutorial[open], #lodge[open], #migration-intro[open]')
 }
 
 async function examine({ autoStart = false, update = false } = {}) {
@@ -125,7 +125,7 @@ async function examine({ autoStart = false, update = false } = {}) {
   select('pending-version').hidden = !update
   if (update) select('pending-version').textContent = 'Pending · ' + (target.app ? buildLabel(target.app) : target.version.slice(0, 7))
   description.textContent = update ? 'Prepare changed files and apply the update between hunts.'
-    : 'Save the terrain, Labrador and sounds on this device so you can hunt offline.'
+    : 'Save the game to hunt offline. The opening film downloads separately.'
   if (!update) startupMark('verification-start')
   inspected = await store.inspect(target)
   if (!update) startupMark(inspected.missing.length ? 'verification-missing' : 'verification-ready')

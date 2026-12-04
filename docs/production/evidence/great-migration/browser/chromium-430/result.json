@@ -1,0 +1,11 @@
+{
+  "engineName": "chromium",
+  "viewportLabel": "430x932",
+  "firstFrameMs": 9090,
+  "suiteMs": 75189,
+  "offlineNoNetwork": true,
+  "verifiedGameInstalledWithoutFilm": true,
+  "filmRequests": 1,
+  "releasePreservedFixtures": true,
+  "mediaReleased": true
+}

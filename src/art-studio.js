@@ -16,7 +16,7 @@ import { pawSounds } from './field-foley.js'
 import { fieldSpecies } from './wildlife-catalog.js'
 
 const cameras = {
-  trail: [0,0,1], shore: [-.82,-.25,.80], grove: [.74,1.2,1.05], front: [3.14,-.52,.80], side: [1.57,-.47,.88], face: [2.58,-.26,.52],
+  trail: [0,0,1], shore: [-.82,-.25,.80], grove: [.74,1.2,1.05], front: [3.14,-.52,.80], side: [1.57,-.47,.88], face: [2.58,-.26,.52], tracking: [1.91,-.66,.98], portrait: [2.65,-.23,1.16],
 }
 
 const dogMoves = ['Idle','Sit','Run','Late run','Lane change','Jump','Slide','Land','Retrieve']
@@ -98,7 +98,7 @@ export function openArtStudio(game, flags, api) {
   select('Hazard lane', [[-1,'Left'],[0,'Middle'],[1,'Right']],String(state.hazardLane),
     value => { state.hazardLane = Number(value); api.reset() })
   const cameraPreset = Object.hasOwn(cameras, flags.get('camera')) ? flags.get('camera') : 'trail'
-  select('Camera preset', [['trail','Gameplay'],['shore','Shoreline'],['grove','Canopy'],['front','Dog front'],['side','Dog side'],['face','Dog face']],cameraPreset, setCamera)
+  select('Camera preset', [['trail','Gameplay'],['shore','Shoreline'],['grove','Canopy'],['front','Dog front'],['side','Dog side'],['face','Dog face'],['tracking','Low dog tracking'],['portrait','Cinematic portrait']],cameraPreset, setCamera)
   select('Lighting', [['route','Route weather'],['dawn','Sunrise'],['overcast','Overcast'],['mist','Morning mist'],['rain','Heavy rain'],['snow','Snow']],
     state.lighting, value => { state.lighting = value })
   select('Environmental event', [['','Route lighting'],['aurora','Aurora over the Divide'],['sunbreak','Eastern slopes sunbreak']],
