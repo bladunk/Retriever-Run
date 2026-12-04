@@ -1,0 +1,126 @@
+{
+  "build": {
+    "version": "1.0.0-rc.12.2",
+    "id": "7582acd"
+  },
+  "engine": "chromium",
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "seed": 7,
+  "offline": true,
+  "afterCinematic": true,
+  "accelerated": true,
+  "quality": "low",
+  "elapsed": 635.1216666666667,
+  "wholeSuiteWallSeconds": 1085,
+  "inputCount": 869,
+  "peak": {
+    "geometries": 108,
+    "textures": 14,
+    "drawCalls": 78,
+    "triangles": 203420
+  },
+  "gateGeometries": 130,
+  "programCountAtFinish": 30,
+  "audioAtFinish": {
+    "voices": 0,
+    "buffers": 7,
+    "beds": 7,
+    "decodedBytes": 12537132
+  },
+  "hunt": {
+    "id": 1,
+    "discarded": 2562,
+    "peakTextures": 14,
+    "peakGeometries": 108,
+    "presentation": {
+      "samples": 2652,
+      "maxMs": 5928.100000000093,
+      "over20": 2496,
+      "over33_3": 2475,
+      "over50": 2441,
+      "averageMs": 387.08
+    },
+    "cpu": {
+      "samples": 2653,
+      "maxMs": 5916.5,
+      "over20": 153,
+      "over33_3": 125,
+      "over50": 35,
+      "averageMs": 12.21
+    },
+    "averageFPS": 2.6
+  },
+  "session": {
+    "id": null,
+    "discarded": 2562,
+    "peakTextures": 14,
+    "peakGeometries": 108,
+    "presentation": {
+      "samples": 2652,
+      "maxMs": 5928.100000000093,
+      "over20": 2496,
+      "over33_3": 2475,
+      "over50": 2441,
+      "averageMs": 387.08
+    },
+    "cpu": {
+      "samples": 2653,
+      "maxMs": 5916.5,
+      "over20": 153,
+      "over33_3": 125,
+      "over50": 35,
+      "averageMs": 12.21
+    },
+    "averageFPS": 2.6
+  },
+  "readyMs": 8800.5,
+  "restart": 2519.2000000001863,
+  "rollingPresentation": {
+    "samples": 720,
+    "median": 217.9,
+    "p95": 639.6,
+    "p99": 1037.8,
+    "max": 1679.7,
+    "over16_7": 681,
+    "over20": 679,
+    "over33_3": 673,
+    "over50": 667,
+    "slow": 673,
+    "average": 280.41
+  },
+  "rollingCpu": {
+    "samples": 720,
+    "median": 2.9,
+    "p95": 12.1,
+    "p99": 41.9,
+    "max": 80.2,
+    "over16_7": 27,
+    "over20": 25,
+    "over33_3": 19,
+    "over50": 3,
+    "slow": 19,
+    "average": 4.98
+  },
+  "stageCaptures": [
+    "journey-gulf",
+    "journey-cypress",
+    "journey-flyway",
+    "journey-timber",
+    "journey-ozark",
+    "journey-farm",
+    "journey-platte",
+    "journey-sandhills",
+    "journey-prairie",
+    "journey-dakota",
+    "journey-manitoba",
+    "journey-parklands",
+    "journey-boreal",
+    "journey-foothills",
+    "journey-mountain"
+  ],
+  "discarded": 2562,
+  "resourceSamples": 1271
+}

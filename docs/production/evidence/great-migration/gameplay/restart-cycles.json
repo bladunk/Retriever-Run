@@ -1,0 +1,548 @@
+{
+  "seed": 7,
+  "quality": "low",
+  "cycles": 4,
+  "medium": false,
+  "samples": [
+    {
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 12,
+        "peakGeometries": 51,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 4029.399999999907,
+          "over20": 20,
+          "over33_3": 19,
+          "over50": 19,
+          "averageMs": 1043.25
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 2829.899999999907,
+          "over20": 5,
+          "over33_3": 5,
+          "over50": 4,
+          "averageMs": 276.99
+        },
+        "averageFPS": 1
+      },
+      "restart": 3091.2999999998137,
+      "restartTrace": {
+        "inputAt": 15208.900000000373,
+        "handlerAt": 15213.700000000186,
+        "before": {
+          "geometries": 22,
+          "textures": 11,
+          "programs": 13
+        },
+        "firstFrameSubmittedMs": 3096.1,
+        "firstFrameCpuMs": 1289.1,
+        "firstRenderMs": 1226.2,
+        "after": {
+          "geometries": 33,
+          "textures": 11,
+          "programs": 17
+        },
+        "firstOperations": [
+          {
+            "at": 15215.5,
+            "hunt": 1,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 1.6
+          },
+          {
+            "at": 15504.5,
+            "hunt": 1,
+            "name": "audio-initialize",
+            "detail": "Web Audio",
+            "durationMs": 288.1
+          },
+          {
+            "at": 15524.5,
+            "hunt": 1,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 308.9
+          },
+          {
+            "at": 15533.700000000186,
+            "hunt": 1,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 9.2
+          },
+          {
+            "at": 15533.900000000373,
+            "hunt": 1,
+            "name": "audio-decode-start",
+            "detail": "instruments"
+          },
+          {
+            "at": 15932.700000000186,
+            "hunt": 1,
+            "name": "audio-decode-ready",
+            "detail": "instruments",
+            "durationMs": 398.8
+          },
+          {
+            "at": 17030.5,
+            "hunt": 1,
+            "name": "wildlife-art",
+            "detail": "mallard",
+            "durationMs": 1
+          },
+          {
+            "at": 17030.5,
+            "hunt": 1,
+            "name": "wildlife-fallback",
+            "detail": {
+              "species": "mallard",
+              "reason": "battery saver"
+            }
+          },
+          {
+            "at": 17030.5,
+            "hunt": 1,
+            "name": "wildlife-visible",
+            "detail": "mallard"
+          },
+          {
+            "at": 17079.5,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 0"
+          },
+          {
+            "at": 17079.600000000093,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / -1"
+          }
+        ],
+        "nextAnimationCallbackMs": 3125,
+        "firstPresentationIntervalMs": 81.7
+      },
+      "final": {
+        "geometries": 47,
+        "textures": 12,
+        "programs": 19,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 6,
+          "idle": 5
+        }
+      },
+      "contact": {
+        "fraction": 0.2728281191296865,
+        "type": "stream",
+        "part": "front paws",
+        "solid": "wet channel",
+        "obstacleDistance": 37.147644719999995,
+        "obstacleLane": 0,
+        "distance": 35.866847311142806,
+        "lateral": 0,
+        "targetLane": 0,
+        "lane": 0,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 3.1606069009927467,
+        "pattern": "creek-crossing",
+        "origin": 35.84025431481482,
+        "contactX": 0.18934823931124983,
+        "contactY": 0.0769445557722472,
+        "contactZ": -0.4827575403240385,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-gauntlet-1",
+        "territory": "gulf",
+        "stage": 1
+      }
+    },
+    {
+      "hunt": {
+        "id": 2,
+        "discarded": 0,
+        "peakTextures": 12,
+        "peakGeometries": 50,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 1966.8999999999069,
+          "over20": 23,
+          "over33_3": 23,
+          "over50": 22,
+          "averageMs": 934.98
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 43,
+          "over20": 1,
+          "over33_3": 1,
+          "over50": 0,
+          "averageMs": 7.28
+        },
+        "averageFPS": 1.1
+      },
+      "restart": 1213.1999999997206,
+      "restartTrace": {
+        "inputAt": 50119.90000000037,
+        "handlerAt": 50125.30000000028,
+        "before": {
+          "geometries": 47,
+          "textures": 12,
+          "programs": 19
+        },
+        "firstFrameSubmittedMs": 1218.6,
+        "firstFrameCpuMs": 11.1,
+        "firstRenderMs": 4.3,
+        "after": {
+          "geometries": 47,
+          "textures": 12,
+          "programs": 19
+        },
+        "firstOperations": [
+          {
+            "at": 50125.80000000028,
+            "hunt": 2,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0.5
+          },
+          {
+            "at": 50132.5,
+            "hunt": 2,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 6.6
+          },
+          {
+            "at": 50134.40000000037,
+            "hunt": 2,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 1.9
+          },
+          {
+            "at": 51333.30000000028,
+            "hunt": 2,
+            "name": "wildlife-art",
+            "detail": "mallard",
+            "durationMs": 2.5
+          },
+          {
+            "at": 51333.40000000037,
+            "hunt": 2,
+            "name": "wildlife-fallback",
+            "detail": {
+              "species": "mallard",
+              "reason": "battery saver"
+            }
+          },
+          {
+            "at": 51333.40000000037,
+            "hunt": 2,
+            "name": "wildlife-visible",
+            "detail": "mallard"
+          }
+        ],
+        "nextAnimationCallbackMs": 1259.3,
+        "firstPresentationIntervalMs": 46.8
+      },
+      "final": {
+        "geometries": 47,
+        "textures": 12,
+        "programs": 19,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      },
+      "contact": {
+        "fraction": 0.2728281191296865,
+        "type": "stream",
+        "part": "front paws",
+        "solid": "wet channel",
+        "obstacleDistance": 37.147644719999995,
+        "obstacleLane": 0,
+        "distance": 35.866847311142806,
+        "lateral": 0,
+        "targetLane": 0,
+        "lane": 0,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 3.1606069009927467,
+        "pattern": "creek-crossing",
+        "origin": 35.84025431481482,
+        "contactX": 0.18934823931124983,
+        "contactY": 0.0769445557722472,
+        "contactZ": -0.4827575403240385,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-gauntlet-1",
+        "territory": "gulf",
+        "stage": 1
+      }
+    },
+    {
+      "hunt": {
+        "id": 3,
+        "discarded": 0,
+        "peakTextures": 12,
+        "peakGeometries": 50,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 1695.2999999998137,
+          "over20": 25,
+          "over33_3": 24,
+          "over50": 23,
+          "averageMs": 1073.32
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 45.39999999990687,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 0,
+          "averageMs": 10.41
+        },
+        "averageFPS": 0.9
+      },
+      "restart": 1180.3999999999069,
+      "restartTrace": {
+        "inputAt": 77809.5,
+        "handlerAt": 77819.80000000028,
+        "before": {
+          "geometries": 47,
+          "textures": 12,
+          "programs": 19
+        },
+        "firstFrameSubmittedMs": 1190.7,
+        "firstFrameCpuMs": 6.5,
+        "firstRenderMs": 1.2,
+        "after": {
+          "geometries": 47,
+          "textures": 12,
+          "programs": 19
+        },
+        "firstOperations": [
+          {
+            "at": 77820.1000000001,
+            "hunt": 3,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 0.2
+          },
+          {
+            "at": 77824.80000000028,
+            "hunt": 3,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 4.6
+          },
+          {
+            "at": 77835.20000000019,
+            "hunt": 3,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 10.4
+          },
+          {
+            "at": 78996.20000000019,
+            "hunt": 3,
+            "name": "wildlife-art",
+            "detail": "mallard",
+            "durationMs": 1
+          },
+          {
+            "at": 78996.20000000019,
+            "hunt": 3,
+            "name": "wildlife-fallback",
+            "detail": {
+              "species": "mallard",
+              "reason": "battery saver"
+            }
+          },
+          {
+            "at": 78996.30000000028,
+            "hunt": 3,
+            "name": "wildlife-visible",
+            "detail": "mallard"
+          }
+        ],
+        "nextAnimationCallbackMs": 1208.6,
+        "firstPresentationIntervalMs": 32.4
+      },
+      "final": {
+        "geometries": 47,
+        "textures": 12,
+        "programs": 19,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      },
+      "contact": {
+        "fraction": 0.2728281191296865,
+        "type": "stream",
+        "part": "front paws",
+        "solid": "wet channel",
+        "obstacleDistance": 37.147644719999995,
+        "obstacleLane": 0,
+        "distance": 35.866847311142806,
+        "lateral": 0,
+        "targetLane": 0,
+        "lane": 0,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 3.1606069009927467,
+        "pattern": "creek-crossing",
+        "origin": 35.84025431481482,
+        "contactX": 0.18934823931124983,
+        "contactY": 0.0769445557722472,
+        "contactZ": -0.4827575403240385,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-gauntlet-1",
+        "territory": "gulf",
+        "stage": 1
+      }
+    },
+    {
+      "hunt": {
+        "id": 4,
+        "discarded": 0,
+        "peakTextures": 12,
+        "peakGeometries": 50,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 2351.399999999907,
+          "over20": 23,
+          "over33_3": 23,
+          "over50": 22,
+          "averageMs": 1244.8
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 38.1999999997206,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 0,
+          "averageMs": 7.43
+        },
+        "averageFPS": 0.8
+      },
+      "restart": 1112.2000000001863,
+      "restartTrace": {
+        "inputAt": 109388.30000000028,
+        "handlerAt": 109391.70000000019,
+        "before": {
+          "geometries": 47,
+          "textures": 12,
+          "programs": 19
+        },
+        "firstFrameSubmittedMs": 1115.6,
+        "firstFrameCpuMs": 10.6,
+        "firstRenderMs": 1.5,
+        "after": {
+          "geometries": 47,
+          "textures": 12,
+          "programs": 19
+        },
+        "firstOperations": [
+          {
+            "at": 109393.6000000001,
+            "hunt": 4,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 1.9
+          },
+          {
+            "at": 109399.6000000001,
+            "hunt": 4,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 6
+          },
+          {
+            "at": 109401.30000000028,
+            "hunt": 4,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 1.7
+          },
+          {
+            "at": 110499.1000000001,
+            "hunt": 4,
+            "name": "wildlife-art",
+            "detail": "mallard",
+            "durationMs": 4.7
+          },
+          {
+            "at": 110500.1000000001,
+            "hunt": 4,
+            "name": "wildlife-fallback",
+            "detail": {
+              "species": "mallard",
+              "reason": "battery saver"
+            }
+          },
+          {
+            "at": 110500.1000000001,
+            "hunt": 4,
+            "name": "wildlife-visible",
+            "detail": "mallard"
+          }
+        ],
+        "nextAnimationCallbackMs": 1123.5,
+        "firstPresentationIntervalMs": 14.5
+      },
+      "final": {
+        "geometries": 47,
+        "textures": 12,
+        "programs": 19,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      },
+      "contact": {
+        "fraction": 0.2728281191296865,
+        "type": "stream",
+        "part": "front paws",
+        "solid": "wet channel",
+        "obstacleDistance": 37.147644719999995,
+        "obstacleLane": 0,
+        "distance": 35.866847311142806,
+        "lateral": 0,
+        "targetLane": 0,
+        "lane": 0,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 3.1606069009927467,
+        "pattern": "creek-crossing",
+        "origin": 35.84025431481482,
+        "contactX": 0.18934823931124983,
+        "contactY": 0.0769445557722472,
+        "contactZ": -0.4827575403240385,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-gauntlet-1",
+        "territory": "gulf",
+        "stage": 1
+      }
+    }
+  ]
+}

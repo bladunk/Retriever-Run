@@ -2,7 +2,7 @@
 
 ## Starting and release identifiers
 
-The branch starts at `6f8040ca5468d10e2d1fca520e4999adaf1651fb`, the merged Sporting Legacy PR #55. PR #54 merged as `7d4a50e5edae7408f762494fa43db532b021cce6`. The actual production manifest reports RC.12.1c build `2480ed4`, manifest `83581e207869ed1de5fe`. The draft introduces RC.12.2. The implementation and evidence commits are identified in the draft PR. [Current Pages build](https://bladunk.github.io/Retriever-Run/) · [Sporting Legacy](https://github.com/bladunk/Retriever-Run/pull/55) · [The Gauntlet](https://github.com/bladunk/Retriever-Run/pull/54)
+The branch starts at `6f8040ca5468d10e2d1fca520e4999adaf1651fb`, the merged Sporting Legacy PR #55. PR #54 merged as `7d4a50e5edae7408f762494fa43db532b021cce6`. The actual production manifest reports RC.12.1c build `2480ed4`, manifest `83581e207869ed1de5fe`. The draft introduces RC.12.2. Implementation commit `fac81203869f9b7ddd24d1d58940d560888f1656` is on [draft PR #56](https://github.com/bladunk/Retriever-Run/pull/56). [Current Pages build](https://bladunk.github.io/Retriever-Run/) · [Sporting Legacy](https://github.com/bladunk/Retriever-Run/pull/55) · [The Gauntlet](https://github.com/bladunk/Retriever-Run/pull/54)
 
 ## The opening film
 
@@ -30,9 +30,29 @@ Cinematic tracking and portrait framing are restricted to the existing isolated 
 
 ## Verification
 
-The regression suite passed 272 tests. The added tests cover the device viewing preference and recovery and integrity of the optional video. The suite retains historical replay verification, geometry, saved careers, the Gauntlet, offline recovery and photo/feedback consent and latency protections. The exact pre-release artifact was downloaded from production, checked against all 318 manifest entries and archived.
+The regression suite passed 272 tests. The GitHub Pages build job passed on the implementation commit and the deploy job was skipped. [Branch CI](https://github.com/bladunk/Retriever-Run/actions/runs/47241828361) Three historical signed replays reproduced 38,067, 45,850 and 66,583 points. A 60-minute seed 7 Gauntlet simulation matched Sporting Legacy across all output metrics and 6,699 inputs. [Signed results](evidence/great-migration/historical-replays.ndjson) · [Gauntlet fingerprint](evidence/great-migration/gauntlet-fingerprint.json) The added tests cover the device viewing preference and recovery and integrity of the optional video. The suite retains historical replay verification, geometry, saved careers, the Gauntlet, offline recovery and photo/feedback consent and latency protections. The exact pre-release artifact was downloaded from production, checked against all 318 manifest entries and archived.
 
-Chromium automation exercised 320 × 568, 390 × 844 and 430 × 932. The test paths checked an interrupted required download, offline entry after installation, interrupted film retry, silent and gesture-enabled playback, immediate media cleanup, reduced motion, background-style suspension, offline replay, field guide transition and Hunt. The 430 × 932 upgrade served the published Sporting Legacy artifact first, upgraded at the same origin, and verified the exact two-profile fixture saved data. WebKit was installed on the test runner. Film playback timed out in one run and the WPE renderer crashed in other attempts. These are limits of the evidence available here. Physical iPhone review remains required.
+Chromium automation exercised 320 × 568, 390 × 844 and 430 × 932. The test paths checked an interrupted required download, offline entry after installation, immediate Skip, and a film transfer interrupted after 96 KiB followed by retry. They also covered silent and gesture-enabled playback, immediate media cleanup, reduced motion, background-style suspension, offline replay, field guide transition and Hunt. The 430 × 932 upgrade served the published Sporting Legacy artifact first, interrupted the download of the required update, then upgraded at the same origin and verified the exact two-profile fixture saved data. The same session played the full 31 seconds. It first presented video after 4.47 seconds including the verified download. Software Chromium registered 891 video frame opportunities and 79 dropped frames near 29.5 seconds while other render tests were running. The decoder and GPU allocation sizes were unavailable. The optional JavaScript heap probe reported about 47, 30 and 29 MB before, during and after that playback. Those values describe the JavaScript heap, not the video buffer or total memory. WebKit was installed on the test runner. Film playback timed out in one run. The WebKit WPE process crashed on application and minimal stand-alone media tests, so the environment did not establish successful WebKit playback. These are limits of the evidence available here. Physical iPhone review remains required.
+
+### Continuous offline and restart evidence
+
+After the film played and released its media, a seed 7 guided run stayed offline through all 15 territories and reached **10:35.122** in the production renderer. It used the Low preset and a 320 × 568 software Chromium viewport. It submitted 869 guided inputs. The complete runner, including setup and film playback, used about 18 minutes of wall time. The native rate remains an acceptance check.
+
+| Measurement | Accelerated software result |
+| --- | ---: |
+| Peak geometries against the retained 130 gate | 108 |
+| Peak textures | 14 |
+| Peak draw calls / triangles | 78 / 203,420 |
+| Shader programs at finish | 30 |
+| Average CPU / presentation interval | 12.21 / 387.08 ms |
+| Worst CPU / presentation interval | 5,916.50 / 5,928.10 ms |
+| Presentation intervals above 20 / 33.3 / 50 ms | 2,496 / 2,475 / 2,441 |
+| Discarded timing samples under the accelerated clock | 2,562 |
+| Startup readiness / restart submission in the harness | 8,800.50 / 2,519.20 ms |
+
+The environment was CPU-rendered and shared with verification jobs. The rendering and timing gates have different evidence here. The full-route resource gate passed. The timing results do not establish stable native frame pacing or zero discarded timing on a device. Four short software restart cycles settled at 47 geometries, 12 textures, 19 shader programs and zero resident wildlife rigs.
+
+[Offline rendered hunt](evidence/great-migration/gameplay/offline-soak.json) · [Resource curve](evidence/great-migration/gameplay/resource-curve.json) · [Restart observations](evidence/great-migration/gameplay/restart-cycles.json) · [Matched terrain evidence](evidence/great-migration/REVIEW.md#water-and-trail-comparisons)
 
 The candidate build has about 21.79 MB of required game files plus the 9.82 MB film. Full Pages output is about 31.82 MB, with 13 changed asset files compared with production. About 1.45 MB of changed required assets are transferred by the installer, or 11.29 MB when the film and optional files are included. These totals describe file transfers. Decoded residency depends on the browser. [Evidence and build counts](evidence/great-migration/REVIEW.md)
 
@@ -45,7 +65,7 @@ The candidate build has about 21.79 MB of required game files plus the 9.82 MB f
 5. Open Lodge and trophy displays, change fitted gear and try the existing share actions.
 6. Play several unrecorded hunts and one extended hunt. Review water, trails, Canadian scenery, hazard visibility and the first 15 seconds of the Gauntlet. Export the existing diagnostics, and log battery and heat observations.
 
-These are physical-device checks. The earlier RC.12.1a iPhone baseline reported 59.9 FPS and peaks of 140 geometries and 35 textures. It does not establish the native performance of this candidate. The software gate stays at 130 geometries. No public competition, backend changes, progression reset, new tracking or monetization was authorized for this release.
+These are physical-device checks. The earlier RC.12.1a iPhone baseline reported 59.9 FPS and peaks of 140 geometries and 35 textures. It does not establish the native performance of this candidate. The software gate stays at 130 geometries. Worldwide competition remains closed. The release changes neither production data nor player tracking.
 
 ## Proving Grounds and competitive work
 

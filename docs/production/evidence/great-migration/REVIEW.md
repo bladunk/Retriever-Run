@@ -59,3 +59,25 @@ The first-frame time is measured in a fresh software browser from the Settings r
 5. Run `npm run build`, `npm run verify:production` and `node scripts/cinematic/browser.mjs chromium 390x844 dist qa-output/intro`.
 
 [Exact encoded edit timeline](shots.json) · [Sporting Legacy renderer evidence](../sporting-legacy/REVIEW.md) · [Release report and native checklist](../../GREAT_MIGRATION_REPORT.md)
+
+## Water and trail comparisons
+
+Matched software Chromium scenes use seed 7, the Low preset and the same camera route, centered at the same territory checkpoints. The left column is the published Sporting Legacy build. The right column is this candidate. These are application captures. Motion and weather readability still need physical gameplay review.
+
+[Marsh, Cypress and Flooded Timber](terrain/comparison-1.jpg) · [Ozark, Platte and Northern Dakota](terrain/comparison-2.jpg) · [Boreal, Foothills and Mountain Wilderness](terrain/comparison-3.jpg)
+
+The all-territory footage and matched spot checks led to the following visual findings.
+
+| Territories | Review finding | Disposition |
+| --- | --- | --- |
+| Gulf Coast Marsh, Mississippi Delta, Platte River Valley, Dakota Prairie Potholes, Northern Dakota Wetlands, Manitoba Marshlands | Significant repeated bright water bands in exposed reaches | Softer reflection and irregular sediment in the finishing pass. Minor straight bank segments remain where shore geometry is unchanged. |
+| Southern Cypress Swamp, Arkansas Flooded Timber | Existing canopies and layered forest depth were satisfactory | Preserve the trees and silhouettes. Vary the existing shallow water and trail material. |
+| Ozark River Country, Midwest Farm Country, Nebraska Sandhills | Repeated texture structure became visible along open or stony trails | Gravel uses sampled grain. Sand contrast is broken into patches. Existing regional path variation remains. |
+| Saskatchewan Parklands, Canadian Boreal Forest | Existing scenic detail was satisfactory in the camera checks | Preserve the grove and woodland layout. Wet margins gain more variation. |
+| Canadian Rocky Mountain Foothills, Canadian Mountain Wilderness and alpine Endless | Significant diagonal pattern on pale foreground surfaces. Layered distant peaks were satisfactory in the matched checks. | Remove the distracting periodic shale pattern and keep the three existing alpine variants. Distinct regional bank shapes and broader silhouette work remain refinements. |
+
+## Continuous offline route
+
+The accelerated Chromium run started after the film and checked the production renderer through every territory and into Endless. It reached 10:35.122 with 108 geometries against the software gate of 130. Rendering and timing evidence are reported together in the run record. This fixture uses guided inputs.
+
+[All 15 clean renderer frames](gameplay) · [First seconds of Endless](gameplay/endless-0.jpg) · [15 seconds into Endless](gameplay/endless-15.jpg) · [Finish](gameplay/soak-finish.jpg) · [Metrics](gameplay/offline-soak.json)

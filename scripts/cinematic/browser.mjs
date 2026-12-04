@@ -17,6 +17,7 @@ const save = 'retriever-run.record'
 const media = 'cinematic/great-migration-1.mp4'
 let serving = oldRoot || root
 let rejectFilm = false
+let interruptedFilm = false
 let filmRequests = 0
 let rejectContent = false
 const errors = []
@@ -27,7 +28,14 @@ const server = createServer(async (req, res) => {
   if (!url.pathname.startsWith(prefix) || !file.startsWith(serving + sep)) return res.writeHead(404).end()
   if (localPath === media) {
     filmRequests++
-    if (rejectFilm) return res.writeHead(503).end('interrupted film')
+    if (rejectFilm) {
+      if (interruptedFilm) return res.writeHead(503).end('interrupted film retry')
+      interruptedFilm = true
+      const bytes = await readFile(file)
+      res.writeHead(200, { 'Content-Type': 'video/mp4', 'Content-Length': bytes.length })
+      res.write(bytes.subarray(0, 96 * 1024))
+      return setTimeout(() => res.destroy(), 70)
+    }
   }
   if (rejectContent && url.searchParams.has('revision') && /\.(?:webp|glb)$/.test(localPath))
     return res.writeHead(503).end('interrupted download')
@@ -55,7 +63,10 @@ const hidden = id => page.locator('#' + id).waitFor({ state:'hidden' })
 const snapshot = file => page.screenshot({ path: resolve(evidence,file+'.jpg'), type:'jpeg', quality:91 })
 const film = () => page.locator('#intro-video').evaluate(video => ({
   ct: video.currentTime, paused: video.paused, ready: video.readyState, muted: video.muted,
-  source: video.getAttribute('src'), duration: video.duration, frames: video.getVideoPlaybackQuality?.(),
+  source: video.getAttribute('src'), duration: video.duration,
+  totalFrames: video.getVideoPlaybackQuality?.().totalVideoFrames,
+  droppedFrames: video.getVideoPlaybackQuality?.().droppedVideoFrames,
+  heapBytes: performance.memory?.usedJSHeapSize,
 }))
 const initial = performance.now()
 try {
@@ -64,15 +75,21 @@ try {
     await page.locator('#content-download').click()
     await wait(() => document.querySelector('#game').hidden === false && !document.getElementById('primary').disabled)
     await page.evaluate(key => {
-      const profile = { version:5, active:1, players:[
-        { id:1, name:'Review Hunter', career:{xp:78900}, kennel:{equipment:{vest:'marsh-vest'},inherited:['marsh-vest']} },
-        { id:2, name:'Second Hunter', career:{xp:228000}, kennel:{equipment:{vest:'master-vest'},inherited:['master-vest']} },
+      const earned = '2026-11-29T00:00:00.000Z'
+      const profile = { version:7, active:1, players:[
+        { id:1, nickname:'Review Hunter', enrollment:'guest', career:{xp:78900},
+          profile:{quality:'low', musicVolume:.52}, kennel:{equipment:{vest:'marsh-vest'},inherited:['marsh-vest']},
+          progression:{honors:{'watch-mallard-5':earned}}, lodgeDisplay:{pins:['honor:watch-mallard-5']} },
+        { id:2, nickname:'Second Hunter', enrollment:'guest', career:{xp:228000},
+          profile:{quality:'high', musicVolume:.25}, kennel:{equipment:{vest:'master-vest'},inherited:['master-vest']},
+          progression:{honors:{'skill-duration-5':earned}}, lodgeDisplay:{pins:['honor:skill-duration-5']} },
       ] }
       localStorage.setItem(key,JSON.stringify(profile))
     }, save)
     await page.reload()
     await wait(() => !document.querySelector('#game').hidden)
     await wait(() => navigator.serviceWorker.controller)
+    await wait(() => document.getElementById('current-runner').textContent.includes('Review Hunter'))
     const baseline = await page.evaluate(key => localStorage.getItem(key), save)
     serving = root
     await page.evaluate(async () => { const sw = await navigator.serviceWorker.getRegistration(); await sw.update() })
@@ -80,9 +97,15 @@ try {
     await page.locator('#settings').click()
     await page.getByText('Game and installation', { exact: true }).click()
     await page.locator('#content-open').click()
+    rejectContent = true
+    await page.locator('#content-download').click()
+    await wait(() => document.getElementById('content-download').textContent === 'Retry download')
+    assert.ok(!(await page.locator('#running-version').textContent()).includes('1.0.0-rc.12.2'))
+    rejectContent = false
     await page.locator('#content-download').click()
     await wait(() => document.getElementById('running-version').textContent.includes('1.0.0-rc.12.2'))
     await visible('title-intro')
+    await wait(() => document.getElementById('current-runner').textContent.includes('Review Hunter'))
     assert.equal(await page.evaluate(key => localStorage.getItem(key), save), baseline)
     await hidden('migration-intro')
     await snapshot('returning-player')
@@ -100,7 +123,15 @@ try {
     await page.locator('#content-download').click()
     await visible('migration-intro')
     assert.ok(await page.locator('#intro-skip').isVisible())
+    await page.locator('#intro-skip').click()
+    assert.equal((await film()).source, null)
+    await page.reload()
+    await hidden('migration-intro')
+    assert.ok(!await page.locator('#title-intro').isVisible())
+    interruptedFilm = false
+    await replay()
     await wait(() => document.getElementById('intro-play').textContent === 'Try again')
+    assert.ok(interruptedFilm)
     await snapshot('film-download-error')
     await page.locator('#intro-skip').click()
     assert.equal((await film()).source, null)
@@ -119,6 +150,7 @@ try {
     await page.locator('#settings-intro').click()
   }
 
+  const beforeMedia = await film()
   const launchAt = performance.now()
   await replay()
   await visible('migration-intro')
@@ -137,9 +169,13 @@ try {
   assert.equal((await film()).paused, true)
   await page.locator('#intro-play').click()
   await wait(() => document.getElementById('intro-video').currentTime > 4.2)
-  await page.locator('#intro-video').evaluate(video => { video.currentTime = video.duration - .7 })
+  if (process.env.FULL_FILM === '1') await wait(() => document.getElementById('intro-video').currentTime > 29.5)
+  const duringMedia = await film()
+  if (process.env.FULL_FILM !== '1')
+    await page.locator('#intro-video').evaluate(video => { video.currentTime = video.duration - .7 })
   await hidden('migration-intro')
   assert.equal((await film()).source, null)
+  const afterMedia = await film()
   const afterView = filmRequests
   await ctx.setOffline(true)
   await page.emulateMedia({ reducedMotion:'reduce' })
@@ -160,7 +196,9 @@ try {
   assert.deepEqual(errors, [])
   const result = { engineName, viewportLabel, firstFrameMs: firstFrame, suiteMs: Math.round(performance.now()-initial),
     offlineNoNetwork: true, verifiedGameInstalledWithoutFilm: true, filmRequests: afterView,
-    releasePreservedFixtures: Boolean(prior), mediaReleased: true }
+    releasePreservedFixtures: Boolean(prior), mediaReleased: true, fullPlayback: process.env.FULL_FILM === '1',
+    videoSample: { duration: duringMedia.duration, frames: duringMedia.totalFrames, dropped: duringMedia.droppedFrames },
+    availableJsHeap: [beforeMedia.heapBytes, duringMedia.heapBytes, afterMedia.heapBytes] }
   console.log(JSON.stringify(result))
   await writeFile(resolve(evidence,'result.json'),JSON.stringify(result,null,2)+'\n')
 } finally {

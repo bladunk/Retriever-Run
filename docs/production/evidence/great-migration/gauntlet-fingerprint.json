@@ -1,0 +1,15 @@
+{
+  "seed": 7,
+  "elapsed": 3600,
+  "inputs": 6699,
+  "metrics": {
+    "score": 140393,
+    "distance": 103805,
+    "duration": 3600000,
+    "retrieves": 185,
+    "combo": 96,
+    "nearMisses": 0,
+    "cleanStreak": 2172
+  },
+  "match": true
+}
