@@ -1,0 +1,22 @@
+{
+  "engineName": "chromium",
+  "viewportLabel": "320x568",
+  "firstFrameMs": 3779,
+  "suiteMs": 27063,
+  "offlineNoNetwork": true,
+  "verifiedGameInstalledWithoutFilm": true,
+  "filmRequests": 5,
+  "releasePreservedFixtures": false,
+  "mediaReleased": true,
+  "fullPlayback": false,
+  "videoSample": {
+    "duration": 31,
+    "frames": 131,
+    "dropped": 16
+  },
+  "availableJsHeap": [
+    53146117,
+    45255014,
+    45746639
+  ]
+}

@@ -53,7 +53,7 @@ const output = resolve(process.env.FIELD_QA_OUTPUT ?? 'qa-output/phase-three')
 const prefix = '/Retriever-Run/'
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary',
-  '.png': 'image/png', '.webp': 'image/webp' }
+  '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4' }
 const server = createServer(async (request, response) => {
   const path = new URL(request.url, 'http://localhost').pathname
   const file = resolve(root, path.slice(prefix.length) || 'index.html')
@@ -159,7 +159,7 @@ function guidedInputs(seed, duration, start = 0) {
 try {
   const viewport = args.includes('wide') ? { width: 844, height: 470 }
     : args.includes('small') ? { width: 320, height: 568 } : { width: 390, height: 844 }
-  const context = await browser.newContext({ ...devices['iPhone 13'], viewport, deviceScaleFactor: args.includes('retina') ? 2 : args.includes('fast') ? .32 : .70,
+  const context = await browser.newContext({ ...devices['iPhone 13'], viewport, deviceScaleFactor: args.includes('film-capture') ? 1 : args.includes('retina') ? 2 : args.includes('fast') ? .32 : .70,
     ...(args.includes('video') ? { recordVideo: { dir: output, size: viewport } } : {}) })
   // Block the external APIs, while letting the same-origin app worker serve
   // an actually verified content pack for the full set of offline checkpoints.
@@ -887,6 +887,13 @@ try {
     const precise = args.includes('precise')
     const autoTest = args.includes('clarity-auto')
     if (autoTest) assert.ok(precise && quality === 'auto' && duration >= 18)
+    if (args.includes('after-cinematic')) {
+      await page.goto(origin + prefix + '?perf=1')
+      if (await page.locator('#content-screen').isVisible()) await page.locator('#content-download').tap()
+      await page.waitForFunction(() => document.querySelector('#intro-video')?.currentTime > 1, null, { timeout: 60000 })
+      await page.locator('#intro-video').evaluate(video => { video.currentTime = video.duration - .3 })
+      await page.waitForFunction(() => !document.querySelector('#intro-video')?.hasAttribute('src'))
+    }
     if (precise) await openAt(start, seed)
     else await runAt(start, seed)
     await page.evaluate(({ inputs, duration, fast, precise, autoTest, from, ticksPerCallback }) => {

@@ -1,3 +1,4 @@
+import { cinematicPath, cinematicPoster } from '../src/migration-intro-preference.js'
 import { fieldLessons } from '../src/visual-tutorial.js'
 import { sportingArt } from '../src/lodge-art.js'
 import { kennelItems } from '../src/kennel-catalog.js'
@@ -16,12 +17,13 @@ const lodgeArt = ['sporting-room-1','sporting-room-2','sporting-room-3','sportin
 const tutorialFiles = fieldLessons.flatMap(({id})=>['webp','mp4'].map(ext=>'lodge/guide-'+id+'.'+ext))
 const sportingFilenames = new Set([...sportingArt,...tutorialFiles])
 const gearArt = kennelItems.map(({ id }) => 'gear/' + id + '.webp')
-const publicFiles = [...publicShell, ...lodgeArt, ...sportingArt, ...tutorialFiles, ...gearArt, ...speciesPhotoFiles, 'icons/boyd-heritage-192.png', 'icons/boyd-heritage-512.png',
+const publicFiles = [...publicShell, cinematicPath, cinematicPoster, ...lodgeArt, ...sportingArt, ...tutorialFiles, ...gearArt, ...speciesPhotoFiles, 'icons/boyd-heritage-192.png', 'icons/boyd-heritage-512.png',
   'icons/boyd-heritage-maskable-512.png', 'icons/boyd-heritage-180.png', 'branding/boyd-portrait.webp', 'branding/boyd-menu.webp',
   'branding/master-hunter.png']
 const wildlifeTerritories = (...species) => Object.entries(habitatEncounters)
   .filter(([, tiers]) => tiers.some(tier => tier.some(id => species.includes(id)))).map(([territory]) => territory)
 const groups = {
+  cinematic: { label: 'Opening film', license: 'cinematic-credits' },
   shell: { label: 'Application shell', license: 'original' },
   core: { label: 'Game engine and trail', license: 'code' },
   terrain: { label: 'Terrain and vegetation', license: 'terrain-materials' },
@@ -52,6 +54,7 @@ function groupFor(file, shell) {
   const key = cleanId(file)
   if (/^(?:collision-debug|art-studio|command-center|command-preview)/.test(key)) return 'diagnostics'
   if (/^(?:lab(?:rador)?|pointer|boyd)\./.test(key)) return 'dogs'
+  if (file.startsWith('cinematic/')) return 'cinematic'
   if (file.startsWith('gear/')) return 'equipment-art'
   if (file.startsWith('species/')) return 'species-photos'
   if (file.startsWith('lodge/') || /^lodge-gallery\./.test(key)) return 'lodge'
@@ -112,7 +115,7 @@ export function offlineWorker(app) {
         const references = item?.type === 'chunk' ? [...item.imports, ...(item.viteMetadata?.importedCss ?? []),
           ...(item.viteMetadata?.importedAssets ?? [])] : []
         return { id, path: file, group, sha256: digest(bytes), bytes: bytes.length,
-          required: group !== 'diagnostics', variant: group === 'field-surfaces' ? id.replace('field-atlas-', '').split('.')[0] : 'universal', dependencies: [...new Set(references)].map(cleanId),
+          required: group !== 'diagnostics' && file !== cinematicPath, variant: group === 'field-surfaces' ? id.replace('field-atlas-', '').split('.')[0] : 'universal', dependencies: [...new Set(references)].map(cleanId),
           license, cache: group === 'shell' ? 'release' : 'immutable' }
       })
       const version = digest(JSON.stringify({ groups, assets, app }) + worker).slice(0, 20)

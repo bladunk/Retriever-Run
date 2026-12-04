@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#202d23">
-  <meta name="description" content="Follow a yellow Labrador into the Wildlands.">
-  <title>Retriever Run | The Outfitter’s Lodge</title>
+  <meta name="description" content="Run with your Labrador from the Gulf Coast to the Canadian Rockies.">
+  <title>Retriever Run | The Great Migration</title>
 </head>
 <body>
   <dialog id="content-screen" open aria-labelledby="content-title">
@@ -20,7 +20,7 @@
       <img class="content-art" src="./branding/boyd-install.webp" width="520" height="248" alt="" decoding="async">
       <p class="content-brand">Retriever Run</p>
       <h1 id="content-title">Download the trail</h1>
-      <p id="content-description">Save the terrain, Labrador and sounds on this device so you can hunt offline.</p>
+      <p id="content-description">Save the game to hunt offline. The opening film downloads separately.</p>
     <p id="pending-version" class="build-version" hidden></p>
       <p id="content-size"></p>
       <div id="content-progress" hidden>
@@ -97,6 +97,7 @@
           </div>
         </nav>
         <div class="title-tools" aria-label="Hunt options">
+          <button id="title-intro" class="text-action" type="button" hidden>Watch the opening film</button>
           <button id="tutorial-entry" class="text-action" type="button">How to hunt</button>
           <button id="music-toggle" class="text-action" type="button">Play music</button>
           <button id="settings" class="text-action" type="button">Settings</button>
@@ -112,6 +113,22 @@
         <p id="running-version" class="build-version"></p>
       </div>
     </section>
+    <dialog id="migration-intro" aria-labelledby="intro-title">
+      <video id="intro-video" playsinline muted preload="none" aria-label="Retriever Run opening film"></video>
+      <div class="intro-header">
+        <h2 id="intro-title">The Great Migration</h2>
+        <button id="intro-skip" type="button" autofocus>Skip</button>
+      </div>
+      <div class="intro-footer">
+        <p id="intro-status" role="status" aria-live="polite"></p>
+        <progress id="intro-progress" aria-label="Opening film download" hidden></progress>
+        <div class="intro-actions">
+          <button id="intro-play" type="button">Play film</button>
+          <button id="intro-audio" type="button" aria-pressed="false" hidden>Enable sound</button>
+          <button id="intro-guide" type="button">How to hunt</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="tutorial" aria-labelledby="tutorial-title">
       <div class="field-guide">
         <h2 id="tutorial-title" tabindex="-1" autofocus>How to hunt</h2>
@@ -218,6 +235,7 @@
       <summary>Game and installation</summary>
       <div class="application-actions">
         <button id="custom-camp" type="button">Choose a camp name</button>
+        <button id="settings-intro" type="button">Watch the opening film</button>
         <button id="settings-tutorial" type="button">How to hunt</button>
         <button id="export-save" type="button">Export local save</button>
         <button id="content-open" type="button" hidden>Game downloads</button>

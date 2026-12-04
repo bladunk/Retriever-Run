@@ -120,7 +120,9 @@ export const marshWater = new T.ShaderMaterial({
       float crossing = step(1., bedDepth);
       float depth = max(0., bedDepth - crossing + .012 * broad);
       float deep = smoothstep(.015, .83 - waterProfile.x * .54, depth);
-      float strand = .5 + .5 * sin(p.x * 1.43 + p.y * .57 + .48 * broad);
+      // Mottled sediment pockets interrupt the bright parallel edges.
+      float strand = .5 + .5 * sin(p.x * 1.43 + p.y * .57 + .48 * broad) *
+        cos(p.y * .72 - p.x * .59);
       float sediment = sin(p.x * 2.1 + sin(p.y * 1.54) * 1.31)
         * sin(p.y * 1.6 - p.x * 2.35);
       vec3 clearBed = mix(vec3(.084,.084,.054), vec3(.169,.144,.091), strand);
@@ -150,7 +152,7 @@ export const marshWater = new T.ShaderMaterial({
         alpine*.81*(1.-crossing));
       // Trail crossings use the same water as the banks. Reach a deeper
       // channel color in the middle, and leave the wet gravel edges visible.
-      vec3 channel = mix(waterTint * .82, vec3(.048,.074,.061), coast);
+      vec3 channel = mix(waterTint * .72, vec3(.071,.083,.060), .27 + coast * .6);
       lake = mix(lake, mix(mud * .82, channel, .28 + deep * .63), crossing);
       lake *= 1. - .26 * (1. - smoothstep(.012, .095, depth));
       // Broad lenses of sediment and root shadow follow the actual depth.
@@ -185,7 +187,7 @@ export const marshWater = new T.ShaderMaterial({
       }
       vec3 reflectedLight = mirrored + waterLight * (shine + shimmer) * (1. - waterWeather * .76) *
         (1. - coast * .28) * (1. - swamp * .81);
-      float reflectivity = fresnel * mix(.38, .77, deep) * mix(1., .64, crossing) * (.58 + waterProfile.z * .67);
+      float reflectivity = fresnel * mix(.31, .72, deep) * mix(1., .64, crossing) * (.58 + waterProfile.z * .67);
       vec3 color = mix(lake, reflectedLight, reflectivity);
       color += alpine * twilight * graze * deep * (1.-crossing) * vec3(.012,.039,.025) * (.39+.36*broad);
       color += braid*(1.-crossing)*graze*(.021+.027*smoothstep(.37,.88,crossWave))*waterSky;
@@ -207,8 +209,8 @@ export const marshWater = new T.ShaderMaterial({
       color += crossing * rim * vec3(.021,.019,.012);
       if (waterDetail > .5 && crossing < .5) {
         float moving = smoothstep(.55,.90,crossWave + broad*.29);
-        float ribbons = smoothstep(.26,.91,sediment) * rim * moving;
-        color += ribbons * waterProfile.y * vec3(.17,.16,.12);
+        float ribbons = smoothstep(.47,.94,sediment) * rim * moving;
+        color += ribbons * waterProfile.y * vec3(.078,.076,.053);
         float driftLine = sin(dot(p, vec2(.43,.83))*3.4 + waterClock*1.9 + sediment*.64);
         float surfaceStreak = smoothstep(.78, .97, driftLine) * smoothstep(.25,.73, sediment);
         color += stream * surfaceStreak * fade * (.004 + rim*.013) * vec3(1.,1.04,.93);
