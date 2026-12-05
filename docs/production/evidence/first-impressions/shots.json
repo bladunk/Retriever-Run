@@ -1,0 +1,111 @@
+[
+  {
+    "start": 0.0,
+    "end": 3.7,
+    "shot": "marsh",
+    "source": "motion",
+    "title": "The Gulf Coast",
+    "caption": "At first light",
+    "take_frame": 17,
+    "regions": {}
+  },
+  {
+    "start": 3.7,
+    "end": 7.5,
+    "shot": "cypress",
+    "source": "motion",
+    "title": "The southern wetlands",
+    "caption": "A partner for the long way north",
+    "take_frame": 8,
+    "regions": {}
+  },
+  {
+    "start": 7.5,
+    "end": 10.8,
+    "shot": "south",
+    "source": "atlas",
+    "title": "The lower flyway",
+    "caption": "",
+    "take_frame": 0,
+    "regions": {
+      "flyway": "Mississippi Delta",
+      "timber": "Arkansas Flooded Timber",
+      "ozark": "Ozark River Country"
+    }
+  },
+  {
+    "start": 10.8,
+    "end": 14.4,
+    "shot": "cranes",
+    "source": "flight",
+    "title": "Along the Platte",
+    "caption": "",
+    "take_frame": 0,
+    "regions": {}
+  },
+  {
+    "start": 14.4,
+    "end": 17.133333333333333,
+    "shot": "lodge-early",
+    "source": "lodge",
+    "title": "A place to come home to",
+    "caption": "",
+    "take_frame": 0,
+    "regions": {}
+  },
+  {
+    "start": 17.133333333333333,
+    "end": 19.833333333333332,
+    "shot": "lodge-late",
+    "source": "lodge",
+    "title": "A lifetime in the field",
+    "caption": "",
+    "take_frame": 0,
+    "regions": {}
+  },
+  {
+    "start": 19.833333333333332,
+    "end": 22.8,
+    "shot": "canada",
+    "source": "atlas",
+    "title": "North into Canada",
+    "caption": "",
+    "take_frame": 0,
+    "regions": {
+      "manitoba": "Manitoba Marshlands",
+      "parklands": "Saskatchewan Parklands",
+      "boreal": "Canadian Boreal Forest",
+      "foothills": "Rocky Mountain Foothills"
+    }
+  },
+  {
+    "start": 22.8,
+    "end": 24.166666666666668,
+    "shot": "aurora",
+    "source": "motion",
+    "title": "Under the northern lights",
+    "caption": "",
+    "take_frame": 15,
+    "regions": {}
+  },
+  {
+    "start": 24.166666666666668,
+    "end": 27.5,
+    "shot": "challenge",
+    "source": "motion",
+    "title": "Into Endless",
+    "caption": "",
+    "take_frame": 0,
+    "regions": {}
+  },
+  {
+    "start": 27.5,
+    "end": 32.0,
+    "shot": "portrait",
+    "source": "motion",
+    "title": "",
+    "caption": "",
+    "take_frame": 7,
+    "regions": {}
+  }
+]

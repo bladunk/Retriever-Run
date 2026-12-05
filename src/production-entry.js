@@ -2,6 +2,10 @@ import { buildLabel } from './build-info.js'
 import { createContentManifest } from './content-manifest.js'
 import { createContentStore, loadContentManifest } from './content-store.js'
 import { createFieldNotes } from './field-notes.js'
+import { createMigrationIntro } from './migration-intro.js'
+import { introPresentation } from './migration-intro-preference.js'
+import { saveKey } from './save-key.js'
+import './migration-intro.css'
 import { productionSession } from './production-session.js'
 import './production.css'
 import './field-identity.css'
@@ -32,6 +36,7 @@ let updateManifest
 let inspected
 let task
 let launch
+let opening
 let registration
 let pendingPrompt
 let lockTimer
@@ -80,12 +85,41 @@ function closeScreen() {
   if (screen.open) screen.close()
 }
 
-async function startGame() {
+function startGame() {
+  if (!opening) opening = enterTitle().finally(() => { opening = undefined })
+  return opening
+}
+
+async function enterTitle() {
   closeScreen()
+  const query = new URLSearchParams(location.search)
+  let destination
+  if (!launch && import.meta.env.PROD && import.meta.env.MODE === 'production' && !query.has('debug') &&
+      introPresentation({ getItem: key => localStorage.getItem(key) }, saveKey) === 'first') {
+    const ui = Object.fromEntries([...document.querySelector('#migration-intro').querySelectorAll('[id]')]
+      .map(element => [element.id, element]))
+    ui['migration-intro'] = select('migration-intro')
+    destination = await new Promise(resolve => {
+      const intro = createMigrationIntro(ui, {
+        reduced: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+        volume: () => .5,
+        onOpen() {},
+        onClose(_trigger, action) {
+          intro.dispose()
+          resolve(action)
+        },
+        exitOnMediaError: true,
+      })
+      intro.open()
+    })
+  }
   game.hidden = false
   if (!launch) startupMark('module-request')
   launch ??= import('./main.js')
-  try { await launch } catch (error) {
+  try {
+    await launch
+    if (destination === 'guide') select('tutorial-entry').click()
+  } catch (error) {
     if (import.meta.env.DEV || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) console.error(error)
     launch = undefined
     game.hidden = true

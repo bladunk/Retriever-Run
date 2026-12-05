@@ -198,3 +198,9 @@ Generated artwork is listed by provenance and supplied as part of the requested 
 | Maps and typography | North America route plates derive from the original schematic in `src/lodge-map.js`. Caption glyphs are rasterized from Liberation Serif (SIL OFL 1.1) and DejaVu Sans (Bitstream Vera-derived license). No font binary is added to distribution for the film. |
 
 The Labrador and animations retain their existing source attribution. [Labrador credits](../../PORTRAIT.md#asset-credits) · [Sporting Legacy rooms and objects](#rc121c--the-sporting-legacy)
+
+## RC.12.2a · First Impressions
+
+The master and `public/cinematic/first-impressions.mp4` are original project edits. The portrait poster is extracted from the actual Labrador render. Terrain, wildlife, fitted gear and Lodge footage retain the previously credited game source licenses. The field-map animation uses the existing route and schematic coastline. Rasterized caption type is Liberation Serif (SIL OFL 1.1) and DejaVu Sans (Bitstream Vera-derived license).
+
+The cue in `scripts/first-impressions/score.py` is an original arrangement. It reuses the game's CC0 acoustic instrument bank, with original derived acoustic pads and stereo editing. The U.S. National Park Service Canada goose and Yellowstone sandhill crane recordings and Fg2's creek recording are public domain. [Audio sources](../../AUDIO.md#recording-credits) · [Living Wilderness recordings](#phase-04-living-wilderness)

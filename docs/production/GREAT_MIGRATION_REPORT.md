@@ -8,7 +8,7 @@ The branch starts at `6f8040ca5468d10e2d1fca520e4999adaf1651fb`, the merged Spor
 
 The 31-second portrait edit begins quietly in the marsh, follows the northward course, puts the Labrador and working gear at the center, shows the five properties, then reaches Canada and a live Gauntlet sequence before the title. The caption sequence is readable without sound. The map uses the game’s ordered 15-stop schematic and animates the southern and Canadian reaches. It is a fictional route drawn over broad geography. The cut mixes moving gameplay, Art Studio shots, animated pans of clean renderer frames, and actual Lodge displays. Footage from the obstacle course uses guided inputs.
 
-[Play or download the final film](../../public/cinematic/great-migration-1.mp4) · [Contact sheet and shot inventory](evidence/great-migration/REVIEW.md)
+[Play or download the final film](https://raw.githubusercontent.com/bladunk/Retriever-Run/f632142964097b72696709ffd4ac5d3857b0e0a0/public/cinematic/great-migration-1.mp4) · [Contact sheet and shot inventory](evidence/great-migration/REVIEW.md)
 
 The delivery is H.264 High level 4.0 with 4:2:0 color, 1080 × 1920 at 30 fps, with 48 kHz stereo AAC-LC and the index at the start of the file. The master format keeps text sharp and scales the renderer takes within frames authored for portrait. It uses about 9.82 MB for the film. A 1080-class edit was selected for type quality and a single native-compatible distribution. Some route takes retain the visible limits of their source recording. The deployed video does not imply a higher game preset or different controls.
 

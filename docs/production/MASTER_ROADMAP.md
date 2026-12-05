@@ -176,6 +176,10 @@ Use the new architecture plates, licensed wildlife, accurate fitted gear and cle
 
 The release candidate implements a 31-second portrait opening with scenery from the 15 territories, the established route map, authentic Labrador and gear shots, five actual Lodges and guided Gauntlet footage. Fresh installs show a skippable invitation once. Updates offer it at the title without interrupting players. The game and the film are verified independently so the player's ability to hunt survives a film download failure. Keep physical iPhone playback, human Gauntlet acceptance, wider regional water and trail work and hosted ranked testing as review gates. [Great Migration release report](GREAT_MIGRATION_REPORT.md)
 
+## RC.12.2a · First Impressions
+
+The owner declined the RC.12.2 opening. The reconstruction uses fixed-frame captures, a new score, separate portrait master and mobile delivery and a first-launch player that opens before game rendering. Confirm the revised cut, skip and offline replay on iPhone. Independent beta remains gated on that review and the existing Gauntlet readability and native-performance checks. [First Impressions report](FIRST_IMPRESSIONS_REPORT.md)
+
 ## RC.13 · Proving Grounds
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |

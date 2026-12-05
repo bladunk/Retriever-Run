@@ -1,6 +1,6 @@
 # Proving Grounds review protocol
 
-Use a reviewed private candidate with the game and opening film installed. Invite roughly 20–30 independent volunteers if recruitment allows. Include people new to endless runners, experienced players, outdoors enthusiasts, and players on older supported iPhones. Have the owner approve recruitment and consent. Use device classes and anonymous session codes in review notes. Participation and feedback are optional. Ask before taking recordings or receiving a diagnostic export.
+Start after owner iPhone acceptance of First Impressions. Use a reviewed private candidate with the game and opening film installed. Invite roughly 20–30 independent volunteers if recruitment allows. Include people new to endless runners, experienced players, outdoors enthusiasts, and players on older supported iPhones. Have the owner approve recruitment and consent. Use device classes and anonymous session codes in review notes. Participation and feedback are optional. Ask before taking recordings or receiving a diagnostic export.
 
 ## First session
 

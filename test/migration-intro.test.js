@@ -11,6 +11,9 @@ test('fresh devices see the opening once, and existing saves receive an offer', 
   const data = new Map()
   const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) }
   assert.equal(introPresentation(storage, save), 'first')
+  data.set('retriever-run.great-migration-intro.v1', 'presented')
+  assert.equal(introPresentation(storage, save), 'offer')
+  data.delete('retriever-run.great-migration-intro.v1')
   data.set(save, '{"players":[1,2]}')
   assert.equal(introPresentation(storage, save), 'offer')
   rememberIntro(storage)

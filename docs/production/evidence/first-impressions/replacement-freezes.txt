@@ -1,0 +1,6 @@
+lavfi.freezedetect.freeze_start: 7.5
+lavfi.freezedetect.freeze_duration: 0.433333
+lavfi.freezedetect.freeze_end: 7.933333
+lavfi.freezedetect.freeze_start: 19.833333
+lavfi.freezedetect.freeze_duration: 2.966667
+lavfi.freezedetect.freeze_end: 22.8

@@ -1,6 +1,6 @@
 # Great Migration review evidence
 
-[Watch or download the 31-second MP4](../../../../public/cinematic/great-migration-1.mp4) · [Edit contact sheet](edit-contact-sheet.jpg) · [Encoding](encoding.json) · [Audio loudness](audio-level.txt)
+[Watch or download the 31-second MP4](https://raw.githubusercontent.com/bladunk/Retriever-Run/f632142964097b72696709ffd4ac5d3857b0e0a0/public/cinematic/great-migration-1.mp4) · [Edit contact sheet](edit-contact-sheet.jpg) · [Encoding](encoding.json) · [Audio loudness](audio-level.txt)
 
 ## Shot inventory
 

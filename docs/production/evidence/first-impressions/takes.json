@@ -1,0 +1,88 @@
+[
+  {
+    "shot": "aurora",
+    "fps": 30,
+    "seconds": 2.8,
+    "params": {
+      "territory": 14,
+      "camera": "grove",
+      "nature": "aurora",
+      "offset": 11
+    },
+    "frames": 84
+  },
+  {
+    "shot": "challenge",
+    "fps": 24,
+    "seconds": 3.5,
+    "from": 449,
+    "inputs": 6,
+    "seed": 7,
+    "frames": 84
+  },
+  {
+    "shot": "cranes",
+    "fps": 30,
+    "seconds": 3,
+    "params": {
+      "territory": 7,
+      "view": "wildlife",
+      "species": "crane",
+      "motion": "Flock",
+      "camera": "grove"
+    },
+    "frames": 90
+  },
+  {
+    "shot": "cypress",
+    "fps": 30,
+    "seconds": 4.2,
+    "params": {
+      "territory": 2,
+      "view": "dog",
+      "motion": "Run",
+      "camera": "tracking",
+      "vest": "marsh-vest",
+      "neckwear": "brass-collar"
+    },
+    "frames": 126
+  },
+  {
+    "shot": "marsh",
+    "fps": 30,
+    "seconds": 4.4,
+    "params": {
+      "territory": 1,
+      "camera": "shore",
+      "light": "dawn",
+      "offset": 11
+    },
+    "frames": 132
+  },
+  {
+    "shot": "portrait",
+    "fps": 24,
+    "seconds": 4.8,
+    "params": {
+      "territory": 15,
+      "view": "dog",
+      "motion": "Sit",
+      "camera": "portrait",
+      "vest": "master-vest",
+      "neckwear": "master-buckle"
+    },
+    "frames": 115
+  },
+  {
+    "shot": "woodduck",
+    "fps": 30,
+    "seconds": 2.6,
+    "params": {
+      "territory": 4,
+      "view": "wildlife",
+      "species": "wood-duck",
+      "motion": "Action"
+    },
+    "frames": 78
+  }
+]
