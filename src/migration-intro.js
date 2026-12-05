@@ -69,7 +69,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
       source = URL.createObjectURL(blob.type === 'video/mp4' ? blob : new Blob([blob], { type: 'video/mp4' }))
       video.src = source
       status.textContent = ''
-      if (autoplay && !reduced() && !document.hidden) await video.play().catch(() => {})
+      if (autoplay && !reduced()) await startPlayback()
       showPlaybackState()
     } catch {
       if (request.signal.aborted) return
@@ -117,9 +117,9 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
   })
   listen(play, 'click', () => {
     if (!source) void prepare(true).then(() => {
-      if (reduced() && source && dialog.open && !document.hidden) void video.play().catch(() => {})
+      if (reduced() && dialog.open) void startPlayback()
     })
-    else if (video.paused) void video.play().catch(() => { status.textContent = 'Playback is unavailable in this browser.' })
+    else if (video.paused) void startPlayback()
     else video.pause()
   })
   listen(audio, 'click', () => {
@@ -127,7 +127,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
     if (!level) return
     video.volume = level
     video.muted = !video.muted
-    if (!video.muted && video.paused) void video.play().catch(() => {})
+    if (!video.muted && video.paused) void startPlayback()
     showPlaybackState()
   })
   for (const event of ['play', 'pause']) listen(video, event, showPlaybackState)
@@ -143,10 +143,22 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
     play.hidden = false
     status.textContent = 'The film stopped. You can retry or return to the game.'
   }
-  listen(video, 'waiting', () => {
-    if (!source || video.paused || document.hidden) return
+  function watchStall() {
     cancelStall()
     stall = setTimeout(mediaError, 6000)
+  }
+  function startPlayback() {
+    const current = source
+    if (!current || document.hidden) return
+    watchStall()
+    return video.play().catch(error => {
+      if (source !== current) return
+      cancelStall()
+      if (video.error || !['AbortError', 'NotAllowedError'].includes(error.name)) mediaError()
+    })
+  }
+  listen(video, 'waiting', () => {
+    if (source && !video.paused && !document.hidden) watchStall()
   })
   for (const event of ['playing', 'pause', 'timeupdate']) listen(video, event, cancelStall)
   listen(video, 'error', mediaError)

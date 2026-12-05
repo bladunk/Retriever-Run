@@ -34,6 +34,16 @@ All 272 regression tests passed during implementation. The three historical sign
 
 [Difficulty comparison](evidence/first-impressions/difficulty-comparison.json) · [Timed stress simulations](evidence/first-impressions/deterministic-stress.json) · [Signed replays](evidence/first-impressions/historical-replays.ndjson)
 
+## Browser playback and update checks
+
+Chromium was checked at 320 × 568, 390 × 844 and 430 × 932. First playback was observed before the renderer loaded. Immediate Skip, mid-film Skip, full playback, silent playback, a sound gesture, offline Settings replay, reduced motion, unloading the source, a background-style suspend and the handoff into Hunt all ran against the application. The published build upgraded after an interrupted required download, and the two stored fixture profiles matched byte for byte afterward. The optional film resumed after an interrupted transfer.
+
+An explicit invalid video payload exercised the decoder path. Testing revealed that changing a `preload=none` source alone did not start decoding. The revised check actually starts that decoder. The player now handles both the native media error and an unsupported playback rejection, with a startup watchdog. The test reached the static title with the video source released. [Decoder fallback](evidence/first-impressions/browser/decoder-fallback/decoder-fallback-title.jpg)
+
+Shared software Chrome completed the new full edit at 390 × 844. In that run it recorded 217 dropped frames out of 891 frame opportunities near the end. The later fallback/replay pass under less contention recorded 2 out of 132. The browser numbers vary with concurrent software rendering. The encoded holds are a separate measurement. Linux WebKit stopped during the first-playback path, leaving successful Safari playback and hardware decoder performance open for iPhone review.
+
+[320 × 568 run](evidence/first-impressions/browser/chromium-320/result.json) · [390 × 844 run](evidence/first-impressions/browser/chromium-390/result.json) · [430 × 932 upgrade](evidence/first-impressions/browser/chromium-430/result.json) · [Decoder retest](evidence/first-impressions/browser/decoder-fallback/result.json)
+
 ## Pre-beta and native checks
 
 Do not begin independent recruitment before owner approval of the replacement. On an iPhone, verify the release and existing profile, watch the whole film with sound, and repeat with Reduce Motion and the silent switch. Test immediate and mid-film Skip, background/foreground behavior, Settings replay, and replay from airplane mode after saving the movie. Begin a hunt directly from the title. Check all five navigation destinations, offline Hunt, Play Again, rapid short restarts, Canada and the first 15 seconds of Endless. Review swipe response, hazard readability, battery and heat. Export device diagnostics using the existing opt-in route if needed.

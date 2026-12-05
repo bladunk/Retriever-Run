@@ -144,7 +144,10 @@ try {
       await snapshot('first-playback')
     }
     if (firstWatch && process.env.DECODE_FAILURE === '1') {
-      await page.locator('#intro-video').evaluate(video => { video.src = 'data:video/mp4;base64,AAAA' })
+      await page.locator('#intro-video').evaluate(video => {
+        video.src = 'data:video/mp4;base64,AAAA'
+        void video.play().catch(() => {})
+      })
       await hidden('migration-intro')
       await wait(() => document.getElementById('game').hidden === false)
       await snapshot('decoder-fallback-title')
@@ -237,6 +240,7 @@ try {
       await visible('lodge')
       if (menu === 'open-lodge') {
         await page.locator('.sporting-interior-plate').waitFor()
+        await page.locator('.sporting-interior-plate').evaluate(image => image.decode())
         if (destination !== 'lodge')
           await page.locator('.sporting-lodge-doors [data-lodge-room="'+destination+'"]').click()
       }
@@ -273,6 +277,10 @@ try {
     await page.locator('#report-share').click()
     const share = page.locator('.connected-share')
     await share.waitFor()
+    await wait(() => {
+      const img = document.querySelector('.connected-share img')
+      return img?.src.startsWith('blob:') && img.complete && img.naturalWidth>0
+    })
     await snapshot('share-preview')
     await share.getByRole('button',{name:'Close',exact:true}).click()
     await page.locator('#run-again').click()
