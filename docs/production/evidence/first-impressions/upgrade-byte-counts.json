@@ -1,0 +1,10 @@
+{
+  "build": {
+    "version": "1.0.0-rc.12.2a",
+    "id": "3f6fd9b"
+  },
+  "requiredChangedBytes": 1482316,
+  "allChangedBytes": 15254702,
+  "changedFiles": 14,
+  "previousAssetCount": 320
+}

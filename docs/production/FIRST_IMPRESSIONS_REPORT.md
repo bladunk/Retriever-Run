@@ -4,6 +4,8 @@
 
 Main started at `f632142964097b72696709ffd4ac5d3857b0e0a0`, the merge of PR #56. The published manifest identified **RC.12.2 build `6957665`**, manifest `ae78361e2937b47e29a9`. The asset served by Pages matched the file in that revision byte for byte. The owner rejected the introduction and the independent playtest remains gated on owner review. [Starting commit](https://github.com/bladunk/Retriever-Run/commit/f632142964097b72696709ffd4ac5d3857b0e0a0) · [Original 31-second film](https://raw.githubusercontent.com/bladunk/Retriever-Run/f632142964097b72696709ffd4ac5d3857b0e0a0/public/cinematic/great-migration-1.mp4)
 
+The reconstruction is in `7b6f5ce` and the decoder fallback follow-up is in `cd85e1c`. The draft pull request identifies the final review revision and CI run. [Draft PR #57](https://github.com/bladunk/Retriever-Run/pull/57)
+
 ## Why the previous opening looked glitchy
 
 The review decoded the complete published cut and examined every section, from the Gulf opening through the final Labrador hold. The 1080 × 1920 H.264 file reports 30 fps, but that cadence describes presentation timestamps. It does not imply 30 distinct source views. The cut combined long-hold Software WebKit recordings, 124-pixel-wide route crops, animated stills, and captures with very different camera positions. At a −56 dB comparison threshold, frame analysis found 15 completed holds totaling 10.70 seconds. The longest measured hold was 1.93 seconds. A gameplay notice remained visible in the Platte sequence. The lower flyway cuts and Lodge stacks broke into short, unrelated views. Shot changes and uneven framing also made the repeated captions harder to follow. [Whole-film contact sheet](evidence/first-impressions/original-contact.jpg) · [Original encode](evidence/first-impressions/original-encoding.json) · [Freeze detection](evidence/first-impressions/original-freezes.txt)
@@ -26,7 +28,7 @@ The app releases the movie URL and video source before loading or returning to t
 
 ## Visual quality pass
 
-The new title keeps Hunt prominent and hides the player identity and XP strip on a fresh profile. Established destinations, returning-player records and settings remain available. The terrain pass softens the repeating water highlight without changing the shoreline geometry, crossing footprint, trail layout or Gauntlet collision. Review remaining geometric bank and ridge work explicitly in the evidence register.
+The new title keeps Hunt prominent and hides the player identity and XP strip on a fresh profile. Established destinations, returning-player records and settings remain available. The terrain pass softens the repeating water highlight without changing the shoreline geometry, crossing footprint, trail layout or Gauntlet collision. The evidence register includes matched Gulf Coast, Platte and Foothills frames, plus matched Cypress frames for the three fixed graphics presets. More varied trail surfaces, organic shoreline geometry and less angular alpine ridges remain open.
 
 ## Automated and simulation checks
 
@@ -36,13 +38,43 @@ All 272 regression tests passed during implementation. The three historical sign
 
 ## Browser playback and update checks
 
-Chromium was checked at 320 × 568, 390 × 844 and 430 × 932. First playback was observed before the renderer loaded. Immediate Skip, mid-film Skip, full playback, silent playback, a sound gesture, offline Settings replay, reduced motion, unloading the source, a background-style suspend and the handoff into Hunt all ran against the application. The published build upgraded after an interrupted required download, and the two stored fixture profiles matched byte for byte afterward. The optional film resumed after an interrupted transfer.
+Chromium was checked at 320 × 568, 390 × 844 and 430 × 932. First playback was observed before the renderer loaded. Immediate Skip, mid-film Skip, full playback, silent playback, a sound gesture, offline Settings replay, reduced motion, unloading the source, a background-style suspend and the handoff into Hunt all ran against the application. The published build upgraded after an interrupted required download, and the two stored fixture profiles matched byte for byte afterward. The optional film completed after retrying an interrupted transfer. An individual incomplete film is fetched again and verified as a whole.
 
 An explicit invalid video payload exercised the decoder path. Testing revealed that changing a `preload=none` source alone did not start decoding. The revised check actually starts that decoder. The player now handles both the native media error and an unsupported playback rejection, with a startup watchdog. The test reached the static title with the video source released. [Decoder fallback](evidence/first-impressions/browser/decoder-fallback/decoder-fallback-title.jpg)
 
-Shared software Chrome completed the new full edit at 390 × 844. In that run it recorded 217 dropped frames out of 891 frame opportunities near the end. The later fallback/replay pass under less contention recorded 2 out of 132. The browser numbers vary with concurrent software rendering. The encoded holds are a separate measurement. Linux WebKit stopped during the first-playback path, leaving successful Safari playback and hardware decoder performance open for iPhone review.
+Shared software Chrome completed the new full edit at 390 × 844. In that run it recorded 217 dropped frames out of 891 frame opportunities near the end. The later fallback/replay pass under less contention recorded 2 out of 132. The browser numbers vary with concurrent software rendering. The encoded holds are a separate measurement. Linux WebKit stopped during the first-playback path. Both files also failed in a standalone Blob video check on the same host. Safari playback and hardware decoder performance remain open for iPhone review. [Linux WebKit attempt](evidence/first-impressions/browser/webkit-attempt.json)
+
+The browser measured roughly 4.3 to 12.4 seconds from opening Settings replay through 0.2 seconds of playback. That interval includes UI navigation and, on cold paths, downloading and verifying the film. The 390 × 844 completed playback showed zero `waiting` events after startup. The induced-fallback/replay pass showed one. Its browser JavaScript heap samples were 25.0 MB before playback, 42.8 MB during and 21.6 MB afterward. The game releases the video source and object URL. The JavaScript counters exclude native decoder surfaces and GPU memory. Acoustic timing is encoded with the edit and the delivery measured −17 LUFS integrated with a −4 dB true peak. Check sound, time to first picture and visible skips on a physical iPhone.
+
+In the published-build comparison, 14 changed files accounted for 1.48 MB of changed required bytes and 15.25 MB including the optional film. The measured transfer estimates are uncompressed changed manifest assets. Actual transfer can vary with compression and the browser cache.
 
 [320 × 568 run](evidence/first-impressions/browser/chromium-320/result.json) · [390 × 844 run](evidence/first-impressions/browser/chromium-390/result.json) · [430 × 932 upgrade](evidence/first-impressions/browser/chromium-430/result.json) · [Decoder retest](evidence/first-impressions/browser/decoder-fallback/result.json)
+
+## Application interaction and repeat resources
+
+Ordinary Hunt with a connection, offline Hunt, pause and resume, and Play Again reported `migration-30-gauntlet-1`. The menu review visited Lodge, Trophy Room, Field Honors, Career, Kennel, Journal, Worldwide Camp, Settings, feedback and the guide. The share preview rendered from a real offline Hunt Over result. The application tests used an isolated fixture profile and local service responses.
+
+Four accelerated short hunts each settled at 47 geometries, 12 textures and 19 programs. Two guided medium hunts each settled at 78 geometries, 13 textures and 24 programs. An earlier medium attempt only reached 23.75 simulated seconds inside the two-minute test budget under contention. The completed retest allowed more wall time and used the same game clock, graphics preset and resource checks. These measurements leave native restart presentation, fern preparation and longer wildlife-residency behavior open.
+
+[Mobile menu review](evidence/first-impressions/REVIEW.md#application-captures-and-defect-register) · [Short restart test](evidence/first-impressions/gameplay/restarts-short.json) · [Medium restart test](evidence/first-impressions/gameplay/restarts-medium.json) · [Required and optional update bytes](evidence/first-impressions/upgrade-byte-counts.json)
+
+## Continuous offline renderer run
+
+Seed 7 reached **10:35.167**, covered all 15 territories and ran **3:05.167** of Endless. The 320 × 568 Chromium Low run used 869 guided inputs and took 18:37 of wall time including setup. The same browser context played the newly encoded film, sought to the end and confirmed that the video source was removed before starting the isolated offline harness. The full-film playback and ordinary Hunt handoff were exercised separately. The soak used local build `2424e5a` with the same delivery and game code as the draft. The decoder fallback follow-up was tested in another build.
+
+| Measurement | Accelerated software run | Previous RC.12.2 software run |
+| --- | ---: | ---: |
+| Peak geometries / textures | 108 / 14 | 108 / 14 |
+| Peak draw calls / triangles | 77 / 201,260 | 78 / 203,420 |
+| Shader programs at finish | 30 | 30 |
+| Average CPU / presentation interval | 13.30 / 374.65 ms | 12.21 / 387.08 ms |
+| Worst CPU / presentation interval | 5,573.0 / 8,358.4 ms | 5,916.5 / 5,928.1 ms |
+| Presentation intervals above 20 / 33.3 / 50 ms | 2,643 / 2,616 / 2,581 | 2,496 / 2,475 / 2,441 |
+| Startup readiness / first-frame submission | 12,424.1 / 1,064.9 ms | 8,800.5 / 2,519.2 ms |
+
+The unchanged 130-geometry gate passed. The precise clock recorded zero discarded samples in this run. Its callback sampling is different from the previous harness, and host contention and automation affected wall-clock measurements. The long intervals are real software observations. Native frame pacing, sustained performance and restart presentation remain open. The final Low snapshot reported seven decoded audio buffers (12.54 MB), zero active voices and zero resident wildlife rigs. Its 17 rig fallbacks were classified as battery saver. This run does not verify wildlife residency on High or reproduction of the native fern interruptions.
+
+[Rendered run metrics](evidence/first-impressions/gameplay/offline-soak.json) · [Resource timeline](evidence/first-impressions/gameplay/resource-curve.json) · [All 15 territory captures](evidence/first-impressions/gameplay/territory-contact.jpg) · [First 15 seconds of Endless](evidence/first-impressions/gameplay/endless-15.jpg) · [10:35 capture](evidence/first-impressions/gameplay/soak-finish.jpg) · [Prior renderer run](GREAT_MIGRATION_REPORT.md)
 
 ## Pre-beta and native checks
 

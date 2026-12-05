@@ -49,3 +49,46 @@ Use Node 22+, Playwright Chromium, FFmpeg, Python with Pillow, NumPy and SciPy, 
 ## Game and rollback evidence
 
 [Deterministic stress runs](deterministic-stress.json) · [Six-seed difficulty comparison](difficulty-comparison.json) · [Historical signed replay reproduction](historical-replays.ndjson) · [Verified prior release manifest](great-migration-6957665-manifest.json) · [Rollback archive checksum](rollback.sha256)
+
+## Application captures and defect register
+
+[Menu contact sheet](menu-audit.jpg) · [Title](browser/chromium-390/title.jpg) · [Trophy Room](browser/chromium-390/collection.jpg) · [Field Honors](browser/chromium-390/trophies.jpg) · [Career](browser/chromium-390/career.jpg) · [Kennel](browser/chromium-390/kennel.jpg) · [Journal](browser/chromium-390/journal.jpg) · [Worldwide Camp](browser/chromium-390/worldwide.jpg) · [On-device guide](browser/chromium-390/visual-guide.jpg) · [Hunt Over](browser/chromium-390/hunt-over.jpg) · [Settings](browser/chromium-390/settings.jpg) · [Player feedback dialog](browser/chromium-390/feedback.jpg) · [Offline share image](browser/chromium-390/share-preview.jpg)
+
+[Hunting Shack](lodges/lodge-1.jpg) · [Retriever’s Cabin](lodges/lodge-2.jpg) · [Waterfowl Lodge](lodges/lodge-3.jpg) · [Flyway Estate](lodges/lodge-4.jpg) · [Master Hunter’s Lodge](lodges/lodge-5.jpg)
+
+| Area | Finding | Status |
+| --- | --- | --- |
+| Fresh title | Identity, rank and an XP prompt competed with Hunt before the first completed run. | Fresh rank and identity strip suppressed. The first-use priority is Hunt and the existing destinations. |
+| Film and download failures | The presentation needed a clean way into the game both before a download and after a decode failure. | Core and film installed independently. First launch exercises Skip and the decoder fallback. |
+| Lodge and career | Existing earned displays and secondary detail screens have clear purposes. Deeper career and inventory details still involve scrolling. | Retained during this pass. Review first-time discoverability in the uncoached tasks. |
+| Worldwide and feedback | The fixture build shows unconfigured Worldwide service and locally opened feedback. | Backend behavior stays owner-controlled. The fixture used neither public ranking submission nor a feedback send. |
+| Water, trails and mountains | The most distracting repeating water glints were softened. Straight bank sections and the sharper alpine ridges are still visible. | Shader-only correction. The three paired captures below use seed 7 and identical Low graphics, route camera and territory checkpoints. |
+
+[Gulf Coast before](water/before/gulf-15.jpg) · [Gulf Coast after](water/after/gulf-15.jpg)
+[Platte River before](water/before/platte-15.jpg) · [Platte River after](water/after/platte-15.jpg)
+[Foothills before](water/before/foothills-15.jpg) · [Foothills after](water/after/foothills-15.jpg)
+
+The Cypress captures use the same seed and checkpoint in three fixed graphics presets. These are visual spot checks. [Low](gameplay/presets/low-cypress.jpg) · [Balanced](gameplay/presets/balanced-cypress.jpg) · [High](gameplay/presets/high-cypress.jpg) · [Capture state](gameplay/presets/report.json)
+
+## Territory review at running speed
+
+The gallery samples one checkpoint per territory from the same continuous Low graphics run. HUD visibility was disabled for these reference frames. The guided run used seed 7. [All 15 territory frames](gameplay/territory-contact.jpg)
+
+| Area | Review observation |
+| --- | --- |
+| Gulf Coast, Mississippi Delta | Minor. Dawn and the wetland horizons read clearly. Straight sections still make the path and some channels look uniform. |
+| Cypress Swamp, Arkansas Flooded Timber | Satisfactory in this sample. Canopy, color and depth distinguish the two forests. The original artwork remains in place. |
+| Ozark, Platte, Northern Dakota, Manitoba | Moderate. Long bank edges in the selected views still look parallel to the trail. Reflections changed. Bank geometry remains a separate art task. |
+| Farm Country, Sandhills, Prairie Potholes | Minor. Field structures and landforms establish each region. Repeated ground patterns are still visible on the forward trail. |
+| Saskatchewan Parklands, Boreal | Satisfactory in the selected views. The aspen foliage and conifer canopy distinguish the regions. |
+| Foothills, Mountain Wilderness | Moderate. Evergreen and snow transitions are clear, with visible sharp ridges and parallel shorelines. Native contrast in bright snow and during weather remains open. |
+
+These captures document the views used for comparison. They cannot establish when a human player will recognize a hazard.
+
+[Offline rendered run](gameplay/offline-soak.json) · [Resource timeline](gameplay/resource-curve.json) · [Endless entry](gameplay/endless-0.jpg) · [At +15 seconds](gameplay/endless-15.jpg) · [At +30 seconds](gameplay/endless-30.jpg) · [At +60 seconds](gameplay/endless-60.jpg) · [At +150 seconds](gameplay/endless-150.jpg) · [10:35 capture](gameplay/soak-finish.jpg)
+
+To reproduce the continuous run with the deployed-style build and optional film available:
+
+```sh
+FIELD_BUILD=dist FIELD_QA_OUTPUT=/tmp/fi-route node scripts/phase-three-browser.mjs chromium   soak gauntlet offline precise fast fast-long low small after-cinematic jpeg   territory-evidence gauntlet-evidence clean-scenes seconds=635
+```
