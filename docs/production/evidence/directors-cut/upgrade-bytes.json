@@ -1,0 +1,13 @@
+{
+  "installedBuild": {
+    "version": "1.0.0-rc.12.2a",
+    "id": "065a65d"
+  },
+  "reviewBuild": {
+    "version": "1.0.0-rc.12.3",
+    "id": "e6052b8"
+  },
+  "changedFiles": 13,
+  "changedRequiredBytes": 1387661,
+  "allChangedBytes": 31086181
+}

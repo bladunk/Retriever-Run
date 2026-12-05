@@ -1,6 +1,6 @@
 # First Impressions review package
 
-[Published RC.12.2 film](https://raw.githubusercontent.com/bladunk/Retriever-Run/f632142964097b72696709ffd4ac5d3857b0e0a0/public/cinematic/great-migration-1.mp4) · [Replacement mobile film](../../../../public/cinematic/first-impressions.mp4) · [1080-class replacement master](first-impressions-master.mp4)
+[Published RC.12.2 film](https://raw.githubusercontent.com/bladunk/Retriever-Run/f632142964097b72696709ffd4ac5d3857b0e0a0/public/cinematic/great-migration-1.mp4) · [Replacement mobile film](https://raw.githubusercontent.com/bladunk/Retriever-Run/99343141708d6da609027b6d3c5e5cac94d8f870/public/cinematic/first-impressions.mp4) · [1080-class replacement master](first-impressions-master.mp4)
 
 ## Editorial and visual review
 

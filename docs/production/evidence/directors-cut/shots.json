@@ -1,0 +1,173 @@
+[
+  {
+    "from": 0.0,
+    "until": 4.0,
+    "take": "dawn",
+    "subjects": null,
+    "source": {
+      "fps": 24,
+      "seconds": 4.2,
+      "viewport": {
+        "width": 540,
+        "height": 960
+      },
+      "quality": "balanced",
+      "params": {
+        "territory": 1,
+        "camera": "shore",
+        "light": "dawn",
+        "offset": 5
+      },
+      "camera": {
+        "Yaw": -0.97,
+        "Elevation": -0.25
+      }
+    }
+  },
+  {
+    "from": 4.0,
+    "until": 8.5,
+    "take": "companion",
+    "subjects": null,
+    "source": {
+      "fps": 24,
+      "seconds": 4.7,
+      "viewport": {
+        "width": 540,
+        "height": 960
+      },
+      "quality": "balanced",
+      "params": {
+        "territory": 2,
+        "director-camera": "companion",
+        "view": "dog",
+        "motion": "Run",
+        "vest": "marsh-vest",
+        "neckwear": "brass-collar",
+        "offset": 11,
+        "light": "mist"
+      }
+    }
+  },
+  {
+    "from": 8.5,
+    "until": 12.0,
+    "take": "crane-close",
+    "subjects": null,
+    "source": {
+      "fps": 24,
+      "seconds": 3.65,
+      "viewport": {
+        "width": 540,
+        "height": 960
+      },
+      "quality": "balanced",
+      "params": {
+        "territory": 7,
+        "view": "wildlife",
+        "species": "crane",
+        "motion": "Glide",
+        "camera": "side",
+        "light": "dawn"
+      }
+    }
+  },
+  {
+    "from": 12.0,
+    "until": 17.5,
+    "take": "route",
+    "subjects": [
+      "Gulf Coast Marsh",
+      "Southern Cypress Swamp",
+      "Mississippi Delta",
+      "Arkansas Flooded Timber",
+      "Ozark River Country",
+      "Midwest Farm Country",
+      "Platte River Valley",
+      "Nebraska Sandhills",
+      "Dakota Prairie Potholes",
+      "Northern Dakota Wetlands",
+      "Manitoba Marshlands",
+      "Saskatchewan Parklands",
+      "Canadian Boreal Forest",
+      "Canadian Rocky Mountain Foothills",
+      "Canadian Mountain Wilderness"
+    ],
+    "source": null
+  },
+  {
+    "from": 17.5,
+    "until": 23.166666666666668,
+    "take": "lodges",
+    "subjects": [
+      "Hunting Shack",
+      "Retriever\u2019s Cabin",
+      "Waterfowl Lodge",
+      "Flyway Estate",
+      "Master Hunter\u2019s Lodge"
+    ],
+    "source": null
+  },
+  {
+    "from": 23.166666666666668,
+    "until": 26.916666666666668,
+    "take": "alpine",
+    "subjects": null,
+    "source": {
+      "fps": 24,
+      "seconds": 4.3,
+      "viewport": {
+        "width": 540,
+        "height": 960
+      },
+      "quality": "balanced",
+      "params": {
+        "territory": 15,
+        "camera": "trail",
+        "light": "dawn",
+        "offset": 14
+      }
+    }
+  },
+  {
+    "from": 26.916666666666668,
+    "until": 30.416666666666668,
+    "take": "challenge",
+    "subjects": null,
+    "source": {
+      "fps": 24,
+      "seconds": 3.5,
+      "from": 449,
+      "inputs": 6,
+      "seed": 7
+    }
+  },
+  {
+    "from": 30.416666666666668,
+    "until": 35.5,
+    "take": "portrait",
+    "subjects": null,
+    "source": {
+      "fps": 24,
+      "seconds": 5.4,
+      "viewport": {
+        "width": 540,
+        "height": 960
+      },
+      "quality": "balanced",
+      "params": {
+        "territory": 15,
+        "view": "dog",
+        "motion": "Sit",
+        "camera": "portrait",
+        "vest": "master-vest",
+        "neckwear": "master-buckle",
+        "offset": 12,
+        "light": "dawn"
+      },
+      "camera": {
+        "Distance": 1.27
+      }
+    }
+  }
+]

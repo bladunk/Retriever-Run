@@ -30,8 +30,8 @@ import { productionSession } from './production-session.js'
 import { createWakeLock } from './mobile-lifecycle.js'
 import { runningBuild } from './build-info.js'
 import { createPerformanceProbe } from './performance-probe.js'
-import { openLodge, saveKey } from './lodge-save.js'
-import { introPresentation } from './migration-intro-preference.js'
+import { openLodge } from './lodge-save.js'
+import { cinematicMessage } from './cinematic-media.js'
 import { createMigrationIntro } from './migration-intro.js'
 import { createCampTransport } from './camp-transport.js'
 import { createWorldwideCamp } from './worldwide-camp.js'
@@ -50,7 +50,7 @@ import {
 } from './runner.js'
 import { expeditionRegions, regionAt } from './expedition.js'
 import { challengeDirector, courseStages, director, distanceAtTime, localDirector, masteryDirector, speedAtTime, stageAt } from './difficulty.js'
-import { challengeCourseRuleset, challengeReplayVersion, gauntletCourseRuleset, gauntletReplayVersion, localCourseRuleset, masteryCourseRuleset, personalCourseScore, selectHuntCourse } from './ruleset.js'
+import { challengeCourseRuleset, challengeReplayVersion, gauntletCourseRuleset, gauntletReplayVersion, localCourseRuleset, masteryCourseRuleset, personalCourseScore, selectHuntCourse, usesMasteryMovement } from './ruleset.js'
 import { challengePressure, createChallengeCourse } from './challenge-course.js'
 import { createGauntletCourse, gauntletPressure, gauntletPreviewTimes } from './gauntlet-course.js'
 import { createMasteryCourse } from './mastery-course.js'
@@ -199,8 +199,6 @@ const previewElapsed = studioSeconds ? studioSeconds : previewRegion ? previewRe
 const collisionRequested = flags.get('debug') === 'collision' &&
   (import.meta.env.DEV || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))
 const diagnosticsRequested = Boolean(previewRegion) || collisionRequested
-const openingFilm = diagnosticsRequested || import.meta.env.MODE === 'art-studio' ? 'studio'
-  : introPresentation({ getItem: key => localStorage.getItem(key) }, saveKey)
 const lodge = openLodge(undefined, undefined, { practice: diagnosticsRequested })
 const breed = collisionRequested || studioRequested ? inspectionBreed(true, flags.get('breed')) : lodge.current().kennel.breed
 const campfire = createCampfire(diagnosticsRequested ? () => undefined : undefined)
@@ -232,7 +230,6 @@ let signSeed = 7
 let setTerrainSeed = () => {}
 let currentTerritory = null
 let audioGesture = false
-let introPresented = false
 
 let mode = 'title'
 function syncCamp() {
@@ -424,6 +421,7 @@ function initialize() {
   let studio
   let studioTime = 0
   let cinematicFrame
+  const directorCamera = studioRequested && flags.get('director-camera')
   let studioEvent
   const studioTarget = {}
   const studioAnimalPose = {}
@@ -731,6 +729,11 @@ function initialize() {
           display.jump = action === 'Jump' && cycle < jumpDuration ? jumpDuration - cycle : 0
           body.depth = action === 'Slide' ? .92 : 0
           landing = action === 'Land' ? Math.exp(-cycle * 6) : 0
+        }
+        if (cinematicFrame && directorCamera === 'companion') {
+          const sway = Math.sin(studioTime * .65)
+          camera.position.set(body.x + 3.95 + .24 * sway, ground + 1.48, body.z - 3.62)
+          camera.lookAt(body.x, ground + .88, body.z - .37)
         }
       }
       landing *= Math.exp(-12 * dt)
@@ -1353,7 +1356,7 @@ function setMode(value, options = {}) {
   ui['title-career'].hidden = !title
   ui['title-rooms'].hidden = !title
   ui['tutorial-entry'].hidden = !title
-  ui['title-intro'].hidden = !title || openingFilm !== 'offer' || introPresented
+  ui['title-intro'].hidden = !title || diagnosticsRequested
   ui['pause-actions'].hidden = !paused
   if (!title) ui['title-milestone'].hidden = true
   ui['running-version'].hidden = !title
@@ -1501,7 +1504,7 @@ function reportRankedResult() {
   if (!runPermit) return
   const trace = runTrace?.finish(ticks)
   const posting = rankedCamp.finish(runPermit, trace)
-  const limit = runPermit.course === masteryCourseRuleset ? '60 minutes and 8,192 accepted moves' : '15 minutes and 2,048 accepted moves'
+  const limit = usesMasteryMovement(runPermit.course) ? '60 minutes and 8,192 accepted moves' : '15 minutes and 2,048 accepted moves'
   const local = !trace ? 'Local result saved · Ranked verification covers up to ' + limit + '.' :
     posting.status === 'expired' ? 'Local result saved · Ranked entry expired.' :
     posting.status === 'queue_full' ? 'Local result saved · The ranked submission queue is full.' :
@@ -1607,16 +1610,18 @@ function bindInput() {
     reduced: reduceMotion,
     volume: () => profile.masterVolume * profile.musicVolume,
     onOpen() {
-      introPresented = true
-      ui['title-intro'].hidden = true
+      ui['title-film-note'].textContent = ''
       sound.suspend()
     },
     onClose(trigger, destination) {
       if (destination === 'guide') ui['tutorial-entry'].click()
-      else if (trigger === ui['settings-intro']) {
+      else if (destination === 'unavailable') {
+        ui['title-film-note'].textContent = cinematicMessage(destination)
+        ui['title-intro'].focus({ preventScroll: true })
+      } else if (trigger === ui['settings-intro']) {
         ui.preferences.showModal()
         trigger.focus({ preventScroll: true })
-      } else ui.primary.focus({ preventScroll: true })
+      } else (trigger ?? ui.primary).focus({ preventScroll: true })
       if (audioGesture && !document.hidden) sound.selectScene(mode, { gesture: true })
     },
   })

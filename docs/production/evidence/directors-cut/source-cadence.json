@@ -1,0 +1,26 @@
+{
+  "dawn": {
+    "frames": 96,
+    "exactDuplicateSuccessors": 0
+  },
+  "companion": {
+    "frames": 108,
+    "exactDuplicateSuccessors": 0
+  },
+  "crane-close": {
+    "frames": 84,
+    "exactDuplicateSuccessors": 0
+  },
+  "alpine": {
+    "frames": 90,
+    "exactDuplicateSuccessors": 0
+  },
+  "challenge": {
+    "frames": 84,
+    "exactDuplicateSuccessors": 0
+  },
+  "portrait": {
+    "frames": 122,
+    "exactDuplicateSuccessors": 0
+  }
+}

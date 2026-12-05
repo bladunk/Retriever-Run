@@ -920,12 +920,32 @@ try {
     const precise = args.includes('precise')
     const autoTest = args.includes('clarity-auto')
     if (autoTest) assert.ok(precise && quality === 'auto' && duration >= 18)
+    let introPlays = 0
     if (args.includes('after-cinematic')) {
       await page.goto(origin + prefix + '?perf=1')
       if (await page.locator('#content-screen').isVisible()) await page.locator('#content-download').tap()
-      await page.waitForFunction(() => document.querySelector('#intro-video')?.currentTime > 1, null, { timeout: 60000 })
-      await page.locator('#intro-video').evaluate(video => { video.currentTime = video.duration - .3 })
-      await page.waitForFunction(() => !document.querySelector('#intro-video')?.hasAttribute('src'))
+      const filmEnded = () => page.waitForFunction(() =>
+        !document.querySelector('#migration-intro')?.open && !document.querySelector('#intro-video')?.hasAttribute('src'),
+        null, { timeout: 90000 })
+      const watch = () => page.waitForFunction(() => document.querySelector('#intro-video')?.currentTime > 1,
+        null, { timeout: 90000 })
+      await watch()
+      if (args.includes('whole-film')) await page.locator('#intro-video').evaluate(video => {
+        video.addEventListener('ended', () => { window.phaseThreeQA.filmCompleted = true }, { once:true })
+      })
+      else await page.locator('#intro-skip').tap()
+      await filmEnded()
+      if (args.includes('whole-film')) assert.equal(await page.evaluate(() => window.phaseThreeQA.filmCompleted),true)
+      introPlays++
+      if (args.includes('after-replays')) {
+        for (let cycle = 0; cycle < 3; cycle++) {
+          await page.locator('#title-intro').tap()
+          await watch()
+          await page.locator('#intro-skip').tap()
+          await filmEnded()
+          introPlays++
+        }
+      }
     }
     if (precise) await openAt(start, seed)
     else await runAt(start, seed)
@@ -971,7 +991,7 @@ try {
     const soak = await page.evaluate(() => ({ ...window.phaseThreeQA.soak, state: window.retrieverDebug }))
     const endPerformance = await page.evaluate(() => window.retrieverPerformance())
     await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from,
-      offline: args.includes('offline'), quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
+      offline: args.includes('offline'), introPlays, quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
       videoStart, videoEnd:videoStart === null ? null : (performance.now() - recordingStarted) / 1000,
       renderedEnd: endPerformance }, null, 2) + '\n')
     assert.equal(soak.state.mode, 'running', JSON.stringify(soak.state))

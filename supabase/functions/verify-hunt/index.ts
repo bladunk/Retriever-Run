@@ -1,6 +1,7 @@
 import { huntHandler } from './handler.js'
 
 Deno.serve(huntHandler({
+  authorizeGauntlet: Deno.env.get('RR_ENABLE_GAUNTLET') === 'true',
   authorizeMastery: Deno.env.get('RR_ENABLE_MASTERY') === 'true',
   origin: Deno.env.get('SUPABASE_URL') ?? '',
   publishable: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
