@@ -1,0 +1,26 @@
+{
+  "stalls": 0,
+  "rendererDeferred": true,
+  "decoderFallback": false,
+  "auditedMenus": true,
+  "engineName": "chromium",
+  "viewportLabel": "390x844",
+  "firstFrameMs": 9934,
+  "suiteMs": 252510,
+  "offlineNoNetwork": true,
+  "verifiedGameInstalledWithoutFilm": true,
+  "filmRequests": 1,
+  "releasePreservedFixtures": false,
+  "mediaReleased": true,
+  "fullPlayback": true,
+  "videoSample": {
+    "duration": 32,
+    "frames": 891,
+    "dropped": 217
+  },
+  "availableJsHeap": [
+    29805235,
+    19204713,
+    19455709
+  ]
+}

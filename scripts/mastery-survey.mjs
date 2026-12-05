@@ -96,6 +96,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
   const metrics = { score:score(run), distance:Math.floor(run.distance), duration:Math.round(run.elapsed*1000),
     retrieves:run.retrieves, combo:run.bestStreak, nearMisses:run.nearMisses, cleanStreak:run.bestCleanStreak }
   return { seed, ticks, peak, spawns, style, results, metrics, elapsed: run.elapsed,
+    pose: { x:run.x, lane:run.lane, jump:run.jump, slide:run.slide },
     contact: collision ? { ...contact, row: collision.rowId, pattern: collision.pattern } : null, trace: { course:gauntlet ? gauntletCourseRuleset : challenge ? challengeCourseRuleset : masteryCourseRuleset, season:gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion : masteryReplayVersion, ticks, actions } }
 }
 

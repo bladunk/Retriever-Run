@@ -41,7 +41,7 @@ const engine = args.includes('webkit') ? webkit : chromium
 const source = process.env.FIELD_SOURCE ?? '.'
 const fromSource = name => import(pathToFileURL(resolve(source, 'src', name + '.js')).href)
 const { expeditionRegions } = await fromSource('expedition')
-const { distanceAtTime, speedAtTime, courseStages, stageAt, localDirector } = await fromSource('difficulty')
+const { distanceAtTime, speedAtTime, courseStages, stageAt, localDirector, challengeDirector } = await fromSource('difficulty')
 const { advance, createCourse, newRun, reactionWindow } = await fromSource('runner')
 const { firstContact, laneWidth } = await fromSource('collision')
 const { tickSeconds } = await fromSource('timing')
@@ -200,7 +200,7 @@ try {
     window.requestAnimationFrame = callback => native(ms => {
       // A single display clock is shared by the game and other rAF callers.
       // Advancing it on both callbacks would double the scripted cadence.
-      if (qa.soak?.autoTest) {
+      if (qa.soak?.precise) {
         if (autoNativeAt === ms) return callback(stamp)
         autoNativeAt = ms
       }
@@ -779,7 +779,7 @@ try {
           next:0, nextSample:0, samples:[] }
       },{inputs,duration,medium})
       await page.locator(cycle ? '#run-again' : '#primary').click()
-      await page.locator('#field-report').waitFor({ timeout: 120_000 }).catch(async error => {
+      await page.locator('#field-report').waitFor({ timeout: medium ? 450_000 : 120_000 }).catch(async error => {
         console.error(await page.evaluate(() => ({ mode:window.retrieverDebug?.mode, elapsed:window.retrieverDebug?.elapsed,
           hunt:window.retrieverPerformance()?.hunt, errors:document.querySelector('#content-screen')?.open })))
         throw error
@@ -810,6 +810,39 @@ try {
       await runAt(distance,7)
       await capture(label,{seed:7,drawingBuffer:await page.locator('#trail').evaluate(canvas => [canvas.width,canvas.height])})
     }
+  } else if (args.includes('cinematic-motion')) {
+    assert.ok(gauntlet)
+    const { simulateMastery } = await import('./mastery-survey.mjs')
+    const seed = 7
+    const fps = 24
+    const length = 3.5
+    const from = [449,449.5,450,451,452,453,454,455,456,457,458].find(time => {
+      const { pose } = simulateMastery(seed,time,{gauntlet:true})
+      return pose.lane === 0 && Math.abs(pose.x)<.03 && !pose.jump && !pose.slide
+    })
+    assert.ok(from, 'No neutral tracked point near Endless entry')
+    const distance = distanceAtTime(from, challengeDirector)
+    const inputs = simulateMastery(seed,from+length+.1,{gauntlet:true}).trace.actions
+      .filter(action=>Math.floor(action/4) >= from*120)
+      .map(action=>({ at:Math.floor(action/4)/120, key:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action%4] }))
+    await openAt(distance,seed)
+    await page.evaluate(({ inputs,from,length }) => {
+      window.phaseThreeQA.soak = { inputs, duration:from+length+1, precise:true, ticksPerCallback:5,
+        firstTick:from*120, stopTick:0, next:0, nextSample:Infinity, samples:[] }
+    },{ inputs,from,length })
+    await page.locator('#primary').tap()
+    await settle(distance,quality)
+    await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
+    for (let index=0; index<length*fps; index++) {
+      const target = (index+1)*5
+      await page.evaluate(stop => { window.phaseThreeQA.soak.stopTick=stop },target)
+      await page.waitForFunction(tick => window.retrieverSimulationState().ticks >= tick ||
+        window.retrieverDebug?.mode === 'over',target,{timeout:60000})
+      assert.equal(await page.evaluate(()=>window.retrieverDebug?.mode),'running')
+      await page.screenshot({path:resolve(output,String(index).padStart(4,'0')+'.jpg'),type:'jpeg',quality:93,scale:'css'})
+      if (index%fps === 0) console.log('Filmed Gauntlet frame '+index)
+    }
+    await writeFile(resolve(output,'take.json'),JSON.stringify({fps,seconds:length,from,inputs:inputs.length,seed})+'\n')
   } else if (args.includes('heartland-motion-frames') || args.includes('motion-frames')) {
     const seed = Number(args.find(arg => arg.startsWith('seed='))?.slice(5) ?? 7)
     const from = Number(args.find(arg => arg.startsWith('from-seconds='))?.slice(13) ?? 187)

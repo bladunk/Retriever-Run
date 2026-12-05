@@ -78,7 +78,6 @@ import './masterpiece.css'
 import './mastery.css'
 import './wild-heritage.css'
 import './masters-challenge.css'
-import './migration-intro.css'
 
 const ui = Object.fromEntries([...document.querySelectorAll('[id]')].map((element) => [element.id, element]))
 addDestinationIcons(ui)
@@ -424,6 +423,7 @@ function initialize() {
   let titleWeather
   let studio
   let studioTime = 0
+  let cinematicFrame
   let studioEvent
   const studioTarget = {}
   const studioAnimalPose = {}
@@ -534,6 +534,16 @@ function initialize() {
       sound,
     })
     restartStudio()
+    if (flags.get('frames') === '1') {
+      window.retrieverCinematicFrame = time => new Promise((resolve, reject) => {
+        if (cinematicFrame || !Number.isFinite(time) || time < 0 || time > 8) {
+          reject(new Error('Invalid cinematic time or a frame is already queued'))
+          return
+        }
+        cinematicFrame = { time, resolve }
+        needsRedraw = true
+      })
+    }
   })
 
   function restartStudio() {
@@ -585,7 +595,7 @@ function initialize() {
     performanceProbe?.animationCallback(renderStart)
     const wall = previousTime === undefined ? 0 : (ms - previousTime) / 1000
     previousTime = ms
-    if (!contextReady) return
+    if (!contextReady || ui['migration-intro'].open) return
     const replaying = Boolean(playback)
     if (replaying && !document.hidden) {
       playback.time += Math.min(.10, Math.max(0, wall)) * .48
@@ -637,8 +647,15 @@ function initialize() {
     }
     const inspecting = mode === 'studio'
     if (inspecting && !document.hidden) {
-      studioTime += Math.min(.10, Math.max(0, wall)) * studio.speed
-      if (studio.moving && terrain.readyAt(run.distance)) {
+      if (cinematicFrame) {
+        studioTime = cinematicFrame.time
+        const drift = studio.take === 'Wildlife' ? 0 : studio.take === 'Dog' ? .17 : .34
+        run.elapsed = previewElapsed + studioTime * drift
+        run.distance = distanceAtTime(run.elapsed, runRules)
+        needsRedraw = true
+      } else if (flags.get('frames') === '1') return
+      else studioTime += Math.min(.10, Math.max(0, wall)) * studio.speed
+      if (!cinematicFrame && studio.moving && terrain.readyAt(run.distance)) {
         run.elapsed = Math.min(previewElapsed + 18, run.elapsed + Math.max(0, Math.min(.20, wall)) * studio.speed)
         run.distance = distanceAtTime(run.elapsed, runRules)
         for (let i = entities.length - 1; i >= 0; i--) {
@@ -689,7 +706,7 @@ function initialize() {
         camera.lookAt(follow.tx, follow.ty, follow.tz)
       }
       if (inspecting) {
-        if (studioEvent) studioEvent.previewClock = studio.moving ? 0 : studioTime % 3.5
+        if (studioEvent) studioEvent.previewClock = cinematicFrame ? studioTime : studio.moving ? 0 : studioTime % 3.5
         if (studioEvent && studio.framing === 'animal' && !studioEvent.migration) {
           const animal = fieldSpecies[studioEvent.species]
           encounterPose(studioEvent, animal, studioEvent.distance - distance, visualTime, 0, studioAnimalPose)
@@ -704,7 +721,8 @@ function initialize() {
             studio.yaw || studio.pitch || studio.zoom !== 1) {
           const radius = (studio.take === 'Dog' ? 3.8 : studioEvent ? 4.8 : 6.6) * studio.zoom
           const { x, y, z } = studioTarget
-          camera.position.set(x + Math.sin(studio.yaw) * radius, y + 1.25 + studio.pitch, z + Math.cos(studio.yaw) * radius)
+          const yaw = studio.yaw + (cinematicFrame ? .095 * Math.sin(studioTime * .6) : 0)
+          camera.position.set(x + Math.sin(yaw) * radius, y + 1.25 + studio.pitch, z + Math.cos(yaw) * radius)
           camera.lookAt(x, y, studio.take === 'Trail' ? -12 : z)
         }
         if (studio.take === 'Dog') {
@@ -813,6 +831,12 @@ function initialize() {
         const beforeDraw = performanceProbe && { textures:memory.textures, geometries:memory.geometries,
           programs:programs?.length ?? 0 }
         renderer.render(scene, camera)
+        if (cinematicFrame && terrain.readyAt(run.distance + 73) && terrain.readyAt(run.distance - 23) &&
+            (studio.take !== 'Dog' || dog.modelReady())) {
+          const frame = cinematicFrame
+          cinematicFrame = undefined
+          frame.resolve(renderer.domElement.toDataURL('image/jpeg', .94))
+        }
         if (mode === 'running' && performanceProbe) {
           const submitted = performanceProbe.stamp()
           for (const input of acceptedInputs) input.submittedAt ??= submitted
@@ -1193,7 +1217,9 @@ function updateHud() {
 function showTitleRecord() {
   const player = lodge.current()
   const career = careerStanding(player.career)
+  ui['current-runner'].hidden = !player.enrollment && !player.stats.runs
   ui['current-runner'].textContent = 'Playing as ' + player.nickname + (player.enrollment === 'guest' ? ' · Guest Camp' : '')
+  ui['title-career'].hidden = career.xp <= 0
   ui['title-rank'].textContent = careerLine(player)
   ui['title-xp'].max = career.span
   ui['title-xp'].value = career.within
@@ -1204,8 +1230,7 @@ function showTitleRecord() {
   ui.record.textContent = [record, 'Longest run ' + format.format(profile.farthest) + ' m'].filter(Boolean).join('  ·  ')
   const next = career.nextRank
   const remaining = next ? xpAt(next.level) - career.xp : Infinity
-  const milestone = !player.stats.runs ? 'Your first hunt earns career XP.'
-    : next?.id !== 'master-hunter' && remaining <= 500 ? format.format(remaining) + ' XP to ' + next.name : ''
+  const milestone = player.stats.runs && next?.id !== 'master-hunter' && remaining <= 500 ? format.format(remaining) + ' XP to ' + next.name : ''
   ui['title-milestone'].textContent = milestone
   ui['title-milestone'].hidden = !milestone
 }
@@ -1339,7 +1364,7 @@ function setMode(value, options = {}) {
   else ui.record.hidden = true
   ui.eyebrow.textContent = title ? 'THE GREAT MIGRATION' : regionAt(run.elapsed).name.toUpperCase()
   ui['menu-title'].innerHTML = title ? 'Retriever <em>Run</em>' : '<em>Paused</em>'
-  ui['menu-copy'].textContent = title ? 'Run with your Labrador from the Gulf Coast to the Canadian Rockies.'
+  ui['menu-copy'].textContent = title ? 'Follow your Labrador from the southern marshes to the Canadian Rockies.'
     : 'Your run is held at ' + Math.floor(run.distance) + ' m.'
   ui.primary.textContent = title ? trailReady ? 'Hunt' : 'Preparing trail…' : 'Resume run'
   if (!running) {
@@ -1601,7 +1626,6 @@ function bindInput() {
     intro.open(ui['settings-intro'])
   })
   ui['title-intro'].addEventListener('click', () => intro.open(ui['title-intro']))
-  if (openingFilm === 'first') queueMicrotask(() => intro.open())
   let tutorialTrigger
   for (const id of ['tutorial-entry', 'settings-tutorial']) ui[id].addEventListener('click', event => {
     tutorialTrigger = event.currentTarget

@@ -1,6 +1,6 @@
 # Proving Grounds review protocol
 
-Use a reviewed private candidate with the game and opening film installed. Invite roughly 20–30 independent volunteers if recruitment allows. Include people new to endless runners, experienced players, outdoors enthusiasts, and players on older supported iPhones. Have the owner approve recruitment and consent. Use device classes and anonymous session codes in review notes. Participation and feedback are optional. Ask before taking recordings or receiving a diagnostic export.
+Start after owner iPhone acceptance of First Impressions. Use a reviewed private candidate with the game and opening film installed. Invite roughly 20–30 independent volunteers if recruitment allows. Include people new to endless runners, experienced players, outdoors enthusiasts, and players on older supported iPhones. Have the owner approve recruitment and consent. Use device classes and anonymous session codes in review notes. Participation and feedback are optional. Ask before taking recordings or receiving a diagnostic export.
 
 ## First session
 
@@ -20,4 +20,4 @@ End with open questions about confusing controls, the reason for the last death,
 
 Document the tested Safari versions and device models in the review record. Confirm that worldwide competition is closed, local profiles work without sign-in and Save Export is available in Settings. Install using Download & Play, watch the opening film once through the Settings replay if it has not been saved, and test airplane-mode startup and replay. Report through Settings → Player feedback or the owner’s private review channel.
 
-Use the rollback artifact linked in the Great Migration report if the candidate upgrade stops. Export saves before reverting. Public competition, production record changes, backend deployment and beta recruitment remain owner-controlled.
+Use the published-build rollback artifact in the First Impressions report if the candidate upgrade stops. Export saves before reverting. Public competition, production record changes, backend deployment and beta recruitment remain owner-controlled.

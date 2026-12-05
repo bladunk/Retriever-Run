@@ -168,7 +168,10 @@ export const marshWater = new T.ShaderMaterial({
       vec3 mirrored = mix(waterHorizon, waterSky, skyGradient) * mix(.27, .55, skyGradient) * vec3(.68,.83,.90)
         * waterLightness * (1.0 - waterProfile.x * .24);
       float facingSun = max(0., dot(reflected, waterSun));
-      float shine = pow(facingSun, 44.) * (.045 + .19 * smoothstep(.14,.91, crossWave + .32 * ripple));
+      // Break the distant specular stripe with the same sediment lens
+      // already used on the bank. Crossings keep a readable wet surface.
+      float shine = pow(facingSun, 44.) * (.037 + .16 * smoothstep(.19,.93, crossWave + .25 * ripple));
+      shine *= mix(.82 + .18 * strand, 1., crossing);
       float shimmer = pow(facingSun, 170.) * .12;
       float seam = sin(p.x * 1.23 + ripple*.27) * cos(p.x * .60 - .8 + sin(p.y * .32) * .44);
       float foliage = smoothstep(-.15,.60, seam + .23*crossWave) * clamp(bankCanopy,0.,1.);
@@ -213,7 +216,7 @@ export const marshWater = new T.ShaderMaterial({
         color += ribbons * waterProfile.y * vec3(.078,.076,.053);
         float driftLine = sin(dot(p, vec2(.43,.83))*3.4 + waterClock*1.9 + sediment*.64);
         float surfaceStreak = smoothstep(.78, .97, driftLine) * smoothstep(.25,.73, sediment);
-        color += stream * surfaceStreak * fade * (.004 + rim*.013) * vec3(1.,1.04,.93);
+        color += stream * surfaceStreak * fade * (.002 + rim*.008) * vec3(1.,1.04,.93);
       }
       if (waterDetail > .5 && waterWeather > .40) {
         vec2 grid = p * 1.8;

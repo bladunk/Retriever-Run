@@ -1,0 +1,17 @@
+{
+  "engine": "Playwright Linux WebKit (WPE)",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scenario": "Fresh verified install and first playback",
+  "outcome": "Target closed before reaching two seconds of playback",
+  "error": "page.waitForFunction: Target page, context or browser has been closed",
+  "device": "Cloud software renderer",
+  "nativeSafariTested": false,
+  "standaloneBlobComparison": {
+    "reportedH264Support": "probably",
+    "publishedFilm": "target closed during playback setup",
+    "replacementFilm": "media decoder error at position zero"
+  }
+}

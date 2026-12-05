@@ -15,7 +15,8 @@ import { normalizeLegacyHistory, recordLegacyMilestones } from './legacy-history
 import { availableFinish, completeMigrations, lodgeChanges, lodgeProgress, normalizeLodgeDisplay, recordLodgeGear, trophyFor, trophyLimit } from './lodge-progress.js'
 import { normalizeDiscoveries, recordDiscoveries } from './environment-discoveries.js'
 
-export const saveKey = 'retriever-run.record'
+import { saveKey } from './save-key.js'
+export { saveKey }
 export const saveVersion = 7
 
 export const legacyTerritoryNames = ['Gulf Coast Marsh', 'Southern Cypress Swamp', 'Mississippi Flyway',
