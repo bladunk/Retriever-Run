@@ -81,7 +81,7 @@ The baseline is the published First Impressions water pass. The candidate uses 3
 
 The guided offline migration captures cover all 15 territories using the gameplay camera with the HUD hidden. These frames use the Low preset and a reduced software rendering scale. Cypress and Flooded Timber retain the depth of their forest canopies. The broad straight banks remain visible in Ozark and Manitoba. In the high country, crisp snowy banks sometimes read as lines and individual mountain peaks are still angular. These are remaining environment-art issues. Collision and warning readability across all graphics settings still need native review. [All 15 territory captures](environment/territories-low-contact.jpg)
 
-[First full offline run](gameplay/full/result.json) · [First 15 seconds of Endless](gameplay/full/endless-15.jpg) · [One minute into Endless](gameplay/full/endless-60.jpg) · [10:35 finish](gameplay/full/soak-finish.jpg)
+[First full offline run](gameplay/full/result.json) · [Full offline run after three manual replays](gameplay/replays/result.json) · [Full offline run in the film document](gameplay/same-document/result.json) · [First 15 seconds of Endless](gameplay/full/endless-15.jpg) · [One minute into Endless](gameplay/full/endless-60.jpg) · [10:35 finish](gameplay/full/soak-finish.jpg)
 
 ## Launch stills
 
