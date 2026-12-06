@@ -31,7 +31,7 @@
 
 ## Reproduce the capture and edit
 
-Install project packages. The media workflow requires Playwright Chromium, FFmpeg, Python with Pillow and NumPy, and Liberation and DejaVu fonts. Use `RETRIEVER_CHROMIUM` and `FIELD_CHROMIUM` for an explicitly installed executable. Studio and the guided capture are local-only and use isolated review data.
+Install project packages. The media workflow requires Playwright Chromium, FFmpeg, Python with Pillow, NumPy and SciPy, and Liberation and DejaVu fonts. Use `RETRIEVER_CHROMIUM` and `FIELD_CHROMIUM` for an explicitly installed executable. Studio and the guided capture are local-only and use isolated review data.
 
 ```sh
 npm run build -- --mode art-studio --outDir /tmp/rr-director-studio
@@ -49,3 +49,30 @@ CINEMATIC_TAKES=lodge-1,lodge-2,lodge-3,lodge-4,lodge-5 node scripts/cinematic/c
 ## Verified rollback
 
 The archive contains the previously published build and matching worker for RC.12.2a `065a65d`. All 320 release-manifest entries were verified before packaging. Export saves privately before an owner-approved deployment rollback. [Archive](first-impressions-065a65d.tar.gz) · [SHA-256](rollback.sha256) · [Manifest](first-impressions-065a65d-manifest.json) · [Launch procedure](../../LAUNCH_RUNBOOK.md)
+
+
+## Opening page and app evidence
+
+[Immediate Skip](browser/chromium-390/auto-immediate-skip.jpg) · [Watch Intro after Skip](browser/chromium-390/title-after-skip.jpg) · [After natural completion](browser/chromium-390/title-after-completion.jpg) · [After ten replays](browser/chromium-390/title-after-repeated-replays.jpg) · [After a hunt](browser/chromium-390/title-after-hunt.jpg) · [Offline automatic playback](browser/chromium-390/offline-automatic.jpg) · [Retry after decode error](browser/chromium-320-runtime/title-after-decode-error.jpg)
+
+[Hunt Over](browser/chromium-390/hunt-over.jpg) · [A real offline share preview](browser/chromium-390/offline-share.jpg) · [Kennel](browser/chromium-390/data-entrykennel.jpg) · [Lodge](browser/chromium-390/open-lodge.jpg) · [Trophy Room](browser/chromium-390/trophies.jpg) · [Field Honors](browser/chromium-390/collection.jpg) · [Career](browser/chromium-390/career.jpg) · [Journal](browser/chromium-390/data-entryjournal.jpg) · [Migration map](browser/chromium-390/migration.jpg) · [Worldwide](browser/chromium-390/open-worldwide.jpg) · [Settings](browser/chromium-390/settings.jpg) · [Field guide](browser/chromium-390/tutorial.jpg) · [Feedback](browser/chromium-390/feedback.jpg)
+
+| Severity | Finding | Status |
+| --- | --- | --- |
+| Blocking | A prior view hid the only title-level replay action. | The preference gate is gone. The real title was checked after each of ten replays, Skip, natural completion, menu navigation and a hunt. |
+| Major | The workprint’s room crop admitted dialog controls on two tiers. | The final footage uses a clean capture plane with the applied exhibit layers. |
+| Major | Optional media failure must leave a usable game. | Download and decode interruption tested. The title has a retry action and availability message. |
+| Moderate | Braided water highlights and repeated diagonal trail patches stood out at a low camera height. | Adjusted rendering only. Angular banks, some repeated textures and alpine silhouette work are still visible. |
+| Pending | Native Safari, physical readability, animation, battery and native resource stability. | Owner check required. Linux WebKit stopped during its initial playback. |
+
+## Matched water and trail evidence
+
+The baseline is the published First Impressions water pass. The candidate uses the same Low preset, deterministic seed and 15-second regional checkpoints. The narrow strip highlights in the Gulf and Platte are reduced close to the banks. Grass and gravel patterns vary across the trail surface. Visible straight bank geometry and stable obstacle footprints account for some remaining straight edges.
+
+| Location | Published First Impressions | Director’s Cut |
+| --- | --- | --- |
+| Gulf Coast Marsh | [Previous](../first-impressions/water/after/gulf-15.jpg) | [Candidate](environment/gulf-15.jpg) |
+| Platte River Valley | [Previous](../first-impressions/water/after/platte-15.jpg) | [Candidate](environment/platte-15.jpg) |
+| Canadian Rocky Mountain Foothills | [Previous](../first-impressions/water/after/foothills-15.jpg) | [Candidate](environment/foothills-15.jpg) |
+
+[Interrupted optional transfer and retry](browser/chromium-320-runtime/result.json) · [Slow transfer still starts automatically](browser/slow-transfer/result.json) · [Paused hunt update protection](browser/update-safety/production-test.json)

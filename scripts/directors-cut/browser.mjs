@@ -14,11 +14,13 @@ const types = { '.mp4':'video/mp4','.html':'text/html','.js':'text/javascript','
   '.json':'application/json','.webp':'image/webp','.woff2':'font/woff2','.jpg':'image/jpeg' }
 const faults = process.env.FILM_FAULTS === '1'
 const autoplayDenial = process.env.AUTOPLAY_DENIAL === '1'
+const throttle = process.env.THROTTLE_FILM === '1'
 const audit = process.env.APP_AUDIT === '1'
 const sweeps = Number(process.env.REPLAYS ?? (audit ? 10 : 2))
 let serving = prior ? resolve(prior) : root
 let unavailable = faults
 let filmRequests = 0
+let transferElapsed
 let failedAssets = false
 let interrupted = 0
 const server = createServer(async (request,response) => {
@@ -37,6 +39,21 @@ const server = createServer(async (request,response) => {
         response.writeHead(200,{'Content-Type':'video/mp4','Content-Length':bytes.length})
         response.write(bytes.subarray(0,65536))
         return setTimeout(() => response.destroy(),30)
+      }
+      if (throttle && filmRequests === 1) {
+        const entered = performance.now()
+        let offset = 0
+        response.writeHead(200,{'Content-Type':'video/mp4','Content-Length':bytes.length})
+        const send = () => {
+          const end = Math.min(offset + 4_000_000,bytes.length)
+          response.write(bytes.subarray(offset,end))
+          offset = end
+          if (end === bytes.length) {
+            transferElapsed = performance.now() - entered
+            response.end()
+          } else setTimeout(() => { if (!response.destroyed) send() },3000)
+        }
+        return send()
       }
     }
     response.writeHead(200,{'Content-Type':types[extname(path)] ?? 'application/octet-stream','Content-Length':bytes.length}).end(bytes)
@@ -195,6 +212,10 @@ try {
   await allowPlayback()
   await playFrame()
   evidence.firstFrame = await movie()
+  if (throttle) {
+    assert.ok(transferElapsed >= 15000)
+    evidence.activeTransferMs = Math.round(transferElapsed)
+  }
   assert.equal(evidence.firstFrame.muted,true)
   evidence.skipMs = await skip()
   await title()

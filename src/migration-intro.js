@@ -20,6 +20,12 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose }) {
   const listen = (target, event, handler) => target.addEventListener(event, handler, { signal: listeners.signal })
   const cancelStall = () => { clearTimeout(stall); stall = undefined }
 
+  function watchPreparation() {
+    if (!automatic) return
+    clearTimeout(preparationDeadline)
+    preparationDeadline = setTimeout(() => dismiss('unavailable'), 15_000)
+  }
+
   function showPlaybackState() {
     play.textContent = video.paused ? video.currentTime ? 'Resume' : 'Play film' : 'Pause'
     const level = volume()
@@ -60,6 +66,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose }) {
       if (installed.missing.length) {
         if (!navigator.onLine) throw new Error('Offline')
         await store.prepare(manifest, ({ received, complete, total, retrying }) => {
+          if (received > 0) watchPreparation()
           meter.max = total
           meter.value = received + complete
           status.textContent = retrying ? 'Retrying the film download…'
@@ -106,7 +113,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose }) {
     status.textContent = ''
     showPlaybackState()
     if (reduced()) return
-    if (automatic) preparationDeadline = setTimeout(() => dismiss('unavailable'), 15_000)
+    watchPreparation()
     void prepare({ withSound: !automatic })
   }
 

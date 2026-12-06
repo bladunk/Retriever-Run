@@ -1,0 +1,39 @@
+{
+  "browser": "chromium",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "menuReturns": [
+    "#open-lodge",
+    "[data-entry=kennel]",
+    "[data-entry=journal]",
+    "#open-worldwide"
+  ],
+  "replays": [
+    {
+      "startAndSkipMs": 2093,
+      "heap": 59603531,
+      "created": 2,
+      "removed": 2,
+      "ended": 0
+    }
+  ],
+  "waits": 1,
+  "exactTwoProfiles": true,
+  "mutedAutoplayDenialRecovered": true,
+  "firstFrame": {
+    "time": 0.282411,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:39551/9b4a8077-b79b-42ec-8dee-9335b577cdf8",
+    "ready": 4,
+    "decoded": 11,
+    "dropped": 1,
+    "heap": 71656059
+  },
+  "skipMs": 3480,
+  "audioGesture": true,
+  "profileSwitch": true,
+  "offlineWithoutFilmRequests": true
+}

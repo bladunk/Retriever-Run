@@ -1,0 +1,111 @@
+{
+  "browser": "chromium",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "menuReturns": [
+    "#open-lodge",
+    "[data-entry=kennel]",
+    "[data-entry=journal]",
+    "#open-worldwide"
+  ],
+  "replays": [
+    {
+      "startAndSkipMs": 4787,
+      "heap": 52671099,
+      "created": 2,
+      "removed": 2,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 3052,
+      "heap": 57583043,
+      "created": 3,
+      "removed": 3,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 2533,
+      "heap": 25785653,
+      "created": 4,
+      "removed": 4,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1913,
+      "heap": 25806957,
+      "created": 5,
+      "removed": 5,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 2208,
+      "heap": 56418001,
+      "created": 6,
+      "removed": 6,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1491,
+      "heap": 56367128,
+      "created": 7,
+      "removed": 7,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1967,
+      "heap": 56410208,
+      "created": 8,
+      "removed": 8,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1634,
+      "heap": 56437312,
+      "created": 9,
+      "removed": 9,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 2173,
+      "heap": 56466404,
+      "created": 10,
+      "removed": 10,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1325,
+      "heap": 56514672,
+      "created": 11,
+      "removed": 11,
+      "ended": 0
+    }
+  ],
+  "waits": 0,
+  "firstFrame": {
+    "time": 0.317869,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:36175/3a9f7c2e-c378-46f1-911d-c752e498c8a6",
+    "ready": 4,
+    "decoded": 11,
+    "dropped": 2,
+    "heap": 61995188
+  },
+  "skipMs": 3652,
+  "fullPlayback": {
+    "time": 30.040962,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:36175/c09a0327-40f0-4dc7-8d83-a914541ca238",
+    "ready": 4,
+    "decoded": 725,
+    "dropped": 38,
+    "heap": 9903092
+  },
+  "naturalEnd": 1,
+  "audioGesture": true,
+  "landscape": true,
+  "offlineWithoutFilmRequests": true
+}

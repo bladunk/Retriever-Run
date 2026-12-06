@@ -1,0 +1,9 @@
+{
+  "engine": "Linux Playwright WebKit",
+  "viewport": [
+    390,
+    844
+  ],
+  "outcome": "The target closed during the initial playback check",
+  "nativeiPhoneTested": false
+}
