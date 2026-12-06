@@ -1,0 +1,32 @@
+{
+  "browser": "chromium",
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "menuReturns": [],
+  "replays": [
+    {
+      "startAndSkipMs": 3599,
+      "heap": 53164194,
+      "created": 2,
+      "removed": 2,
+      "ended": 0
+    }
+  ],
+  "waits": 1,
+  "firstFrame": {
+    "time": 0.431044,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:39327/18549681-830a-422d-9d52-0856589786d0",
+    "ready": 4,
+    "decoded": 14,
+    "dropped": 3,
+    "heap": 62148283
+  },
+  "activeTransferMs": 21018,
+  "skipMs": 4828,
+  "audioGesture": true,
+  "offlineWithoutFilmRequests": true
+}

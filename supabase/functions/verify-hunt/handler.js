@@ -1,6 +1,6 @@
 import { masteryReplayVersion, rankedCourse, rankedVersion, validMasteryTrace, validRankedTrace,
-  verifyMasteryReplay, verifyRankedReplay } from '../../../src/ranked-replay.js'
-import { masteryCourseRuleset } from '../../../src/ruleset.js'
+  validGauntletTrace, verifyGauntletReplay, verifyMasteryReplay, verifyRankedReplay } from '../../../src/ranked-replay.js'
+import { masteryCourseRuleset, gauntletCourseRuleset, gauntletReplayVersion } from '../../../src/ruleset.js'
 
 const maxBodyBytes = 20 * 1024
 const maxMasteryBodyBytes = 80 * 1024
@@ -34,7 +34,7 @@ async function boundedBody(request, limit) {
   finally { reader.releaseLock() }
 }
 
-export function huntHandler({ origin = '', publishable = '', service = '', authorizeMastery = false, fetcher = fetch } = {}) {
+export function huntHandler({ origin = '', publishable = '', service = '', authorizeMastery = false, authorizeGauntlet = false, fetcher = fetch } = {}) {
   async function rpc(name, body) {
     const response = await fetcher(origin + '/rest/v1/rpc/' + name, {
       method: 'POST', headers: { 'Content-Type': 'application/json', apikey: service, Authorization: 'Bearer ' + service },
@@ -51,12 +51,14 @@ export function huntHandler({ origin = '', publishable = '', service = '', autho
     const bearer = request.headers.get('Authorization')
     if (!bearer || !/^Bearer [\w.-]{20,4000}$/i.test(bearer)) return reply(200, { status: 'auth_required' })
     if (!origin || !publishable || !service) return reply(503, { status: 'unavailable' })
-    const packet = await boundedBody(request, authorizeMastery ? maxMasteryBodyBytes : maxBodyBytes)
+    const packet = await boundedBody(request, (authorizeMastery || authorizeGauntlet) ? maxMasteryBodyBytes : maxBodyBytes)
     const input = packet?.value
     const mastery = authorizeMastery && input?.course === masteryCourseRuleset && input?.season === masteryReplayVersion
+    const gauntlet = authorizeGauntlet && input?.course === gauntletCourseRuleset && input?.season === gauntletReplayVersion
+    const modern = gauntlet || mastery
     const legacy = packet?.bytes <= maxBodyBytes && input?.course === rankedCourse && input?.season === rankedVersion
     if (typeof input?.ticket !== 'string' || !idPattern.test(input.ticket) ||
-        !(mastery ? validMasteryTrace(input) : legacy && validRankedTrace(input)))
+        !(gauntlet ? validGauntletTrace(input) : mastery ? validMasteryTrace(input) : legacy && validRankedTrace(input)))
       return reply(200, { status: 'invalid_run' })
     try {
       const auth = await fetcher(origin + '/auth/v1/user', {
@@ -67,12 +69,12 @@ export function huntHandler({ origin = '', publishable = '', service = '', autho
       const user = await auth.json()
       if (user.is_anonymous !== true || !idPattern.test(user.id)) return reply(200, { status: 'auth_required' })
       const ticket = { p_player: user.id, p_ticket: input.ticket }
-      const claim = await rpc(mastery ? 'rr_mastery_claim' : 'rr_ranked_claim', { ...ticket, p_ticks: input.ticks })
+      const claim = await rpc(modern ? 'rr_mastery_claim' : 'rr_ranked_claim', { ...ticket, p_ticks: input.ticks })
       if (claim.status !== 'ok') return reply(200, claim)
-      if (mastery && (claim.course !== masteryCourseRuleset || claim.season !== masteryReplayVersion))
+      if (modern && (claim.course !== input.course || claim.season !== input.season))
         return reply(200, { status: 'invalid_run' })
-      const metrics = mastery ? verifyMasteryReplay(claim.seed, input) : verifyRankedReplay(claim.seed, input)
-      return reply(200, await rpc(mastery ? 'rr_mastery_commit' : 'rr_ranked_commit',
+      const metrics = gauntlet ? verifyGauntletReplay(claim.seed, input) : mastery ? verifyMasteryReplay(claim.seed, input) : verifyRankedReplay(claim.seed, input)
+      return reply(200, await rpc(modern ? 'rr_mastery_commit' : 'rr_ranked_commit',
         { ...ticket, p_lease: claim.lease, p_metrics: metrics }))
     } catch {
       return reply(503, { status: 'unavailable' })

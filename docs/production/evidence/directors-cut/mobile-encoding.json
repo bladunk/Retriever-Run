@@ -1,0 +1,36 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "profile": "Main",
+            "width": 720,
+            "height": 1280,
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "color_space": "bt709",
+            "r_frame_rate": "24/1",
+            "bit_rate": "6489867",
+            "nb_frames": "852"
+        },
+        {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "bit_rate": "192915",
+            "nb_frames": "1666"
+        }
+    ],
+    "format": {
+        "duration": "35.500000",
+        "size": "29681085",
+        "bit_rate": "6688695"
+    }
+}

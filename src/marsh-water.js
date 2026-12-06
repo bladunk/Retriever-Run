@@ -190,10 +190,14 @@ export const marshWater = new T.ShaderMaterial({
       }
       vec3 reflectedLight = mirrored + waterLight * (shine + shimmer) * (1. - waterWeather * .76) *
         (1. - coast * .28) * (1. - swamp * .81);
-      float reflectivity = fresnel * mix(.31, .72, deep) * mix(1., .64, crossing) * (.58 + waterProfile.z * .67);
+      // The shallow band reads as sediment. Avoid a bright, continuous rim
+      // along muddy sides without changing the visible surface of crossings.
+      float wetBank = stain * (.64 + .36 * sediment);
+      float reflectivity = fresnel * mix(.31, .72, deep) * (1. - .23 * wetBank) * mix(1., .64, crossing) * (.58 + waterProfile.z * .67);
       vec3 color = mix(lake, reflectedLight, reflectivity);
       color += alpine * twilight * graze * deep * (1.-crossing) * vec3(.012,.039,.025) * (.39+.36*broad);
-      color += braid*(1.-crossing)*graze*(.021+.027*smoothstep(.37,.88,crossWave))*waterSky;
+      color += braid*(1.-crossing)*graze*(.013+.022*smoothstep(.41,.90,crossWave))*
+        mix(waterSky,vec3(.29,.31,.22),.27*wetBank);
       float wave = smoothstep(.40,.93, crossWave*.7 + broad*.3);
       float fade = 1. - smoothstep(.16,.43,length(fwidth(p)));
       color += coast * fade * (rim*.020 + deep * wave * graze * .016) *

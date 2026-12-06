@@ -1,12 +1,17 @@
 import { campNickname, runIdPattern } from './camp-rules.js'
 import { honorById } from './field-honors.js'
-import { masteryCourseRuleset } from './ruleset.js'
-import { masteryReplayVersion, validMasteryTrace, rankedCourse, rankedVersion, validRankedTrace } from './ranked-replay.js'
+import { gauntletCourseRuleset, gauntletReplayVersion, masteryCourseRuleset } from './ruleset.js'
+import { masteryReplayVersion, validMasteryTrace, rankedCourse, rankedVersion, validGauntletTrace, validRankedTrace } from './ranked-replay.js'
 
-export const rankedSeasons = { [rankedVersion]: rankedCourse, [masteryReplayVersion]: masteryCourseRuleset }
+export const rankedSeasons = {
+  [rankedVersion]: rankedCourse,
+  [masteryReplayVersion]: masteryCourseRuleset,
+  [gauntletReplayVersion]: gauntletCourseRuleset,
+}
 const knownCourse = (season, course) => Object.hasOwn(rankedSeasons, season) && rankedSeasons[season] === course
 const validSubmission = body => knownCourse(body?.season, body?.course) &&
-  (body.course === masteryCourseRuleset ? validMasteryTrace(body) : validRankedTrace(body))
+  (body.course === gauntletCourseRuleset ? validGauntletTrace(body)
+    : body.course === masteryCourseRuleset ? validMasteryTrace(body) : validRankedTrace(body))
 
 export const rankedMetrics = Object.freeze({
   score: 'Highest Score', distance: 'Longest Distance', duration: 'Longest Hunt', retrieves: 'Most Retrieves', combo: 'Longest Combo',

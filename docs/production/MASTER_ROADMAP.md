@@ -180,6 +180,10 @@ The release candidate implements a 31-second portrait opening with scenery from 
 
 The owner declined the RC.12.2 opening. The reconstruction uses fixed-frame captures, a new score, separate portrait master and mobile delivery and a first-launch player that opens before game rendering. Confirm the revised cut, skip and offline replay on iPhone. Independent beta remains gated on that review and the existing Gauntlet readability and native-performance checks. [First Impressions report](FIRST_IMPRESSIONS_REPORT.md)
 
+## RC.12.3 · The Director’s Cut
+
+The draft rebuilds the opening and makes Watch Intro a permanent title action. Each fresh application document attempts the film once. Active hunts and ordinary menu returns stay in their established session. Owner iPhone review and independent gameplay feedback remain required before distribution. The new ranked Gauntlet season is closed by default and hosted verification, backup, fresh-start scope and activation require separate approval. [Director’s Cut report](DIRECTORS_CUT_REPORT.md) · [Launch runbook](LAUNCH_RUNBOOK.md) · [Competitive activation](COMPETITIVE_ACTIVATION_CHECKLIST.md)
+
 ## RC.13 · Proving Grounds
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |

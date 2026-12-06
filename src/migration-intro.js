@@ -1,7 +1,7 @@
 import { createContentStore, loadContentManifest } from './content-store.js'
-import { cinematicPath, cinematicPoster, rememberIntro } from './migration-intro-preference.js'
+import { cinematicPath, cinematicPoster } from './cinematic-media.js'
 
-export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exitOnMediaError = false }) {
+export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose }) {
   const dialog = ui['migration-intro']
   const video = ui['intro-video']
   const status = ui['intro-status']
@@ -14,9 +14,17 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
   let returnTo
   let destination
   let stall
+  let preparationDeadline
+  let automatic
   const listeners = new AbortController()
   const listen = (target, event, handler) => target.addEventListener(event, handler, { signal: listeners.signal })
   const cancelStall = () => { clearTimeout(stall); stall = undefined }
+
+  function watchPreparation() {
+    if (!automatic) return
+    clearTimeout(preparationDeadline)
+    preparationDeadline = setTimeout(() => dismiss('unavailable'), 15_000)
+  }
 
   function showPlaybackState() {
     play.textContent = video.paused ? video.currentTime ? 'Resume' : 'Play film' : 'Pause'
@@ -28,6 +36,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
 
   function clearMedia() {
     cancelStall()
+    clearTimeout(preparationDeadline)
     pending?.abort()
     pending = undefined
     meter.hidden = true
@@ -40,7 +49,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
     source = undefined
   }
 
-  async function prepare(autoplay) {
+  async function prepare({ withSound = false } = {}) {
     if (pending || source) return
     const request = pending = new AbortController()
     meter.hidden = false
@@ -57,6 +66,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
       if (installed.missing.length) {
         if (!navigator.onLine) throw new Error('Offline')
         await store.prepare(manifest, ({ received, complete, total, retrying }) => {
+          if (received > 0) watchPreparation()
           meter.max = total
           meter.value = received + complete
           status.textContent = retrying ? 'Retrying the film download…'
@@ -69,10 +79,15 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
       source = URL.createObjectURL(blob.type === 'video/mp4' ? blob : new Blob([blob], { type: 'video/mp4' }))
       video.src = source
       status.textContent = ''
-      if (autoplay && !reduced()) await startPlayback()
-      showPlaybackState()
+      clearTimeout(preparationDeadline)
+      await startPlayback(withSound)
+      if (pending === request && dialog.open) showPlaybackState()
     } catch {
       if (request.signal.aborted) return
+      if (automatic) {
+        dismiss(navigator.onLine ? 'unavailable' : 'offline-film')
+        return
+      }
       status.textContent = navigator.onLine ? 'The film couldn’t load. Try again or continue to the trail.'
         : 'The film hasn’t been saved on this device. Reconnect to download it, or continue to the trail.'
       play.textContent = 'Try again'
@@ -85,23 +100,25 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
     }
   }
 
-  function open(trigger) {
+  function open(trigger, options = {}) {
     if (dialog.open) return
     returnTo = trigger
+    automatic = Boolean(options.automatic)
     destination = undefined
     video.poster = new URL(cinematicPoster, scope).href
     video.muted = true
     dialog.showModal()
     ui['intro-skip'].focus({ preventScroll: true })
-    rememberIntro({ setItem: (key, value) => localStorage.setItem(key, value) })
     onOpen()
     status.textContent = ''
     showPlaybackState()
     if (reduced()) return
-    void prepare(true)
+    watchPreparation()
+    void prepare({ withSound: !automatic })
   }
 
-  function dismiss() {
+  function dismiss(action) {
+    if (typeof action === 'string') destination = action
     clearMedia()
     dialog.close()
   }
@@ -116,9 +133,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
     dismiss()
   })
   listen(play, 'click', () => {
-    if (!source) void prepare(true).then(() => {
-      if (reduced() && dialog.open) void startPlayback()
-    })
+    if (!source) void prepare()
     else if (video.paused) void startPlayback()
     else video.pause()
   })
@@ -131,31 +146,36 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
     showPlaybackState()
   })
   for (const event of ['play', 'pause']) listen(video, event, showPlaybackState)
+  listen(video, 'playing', () => { status.textContent = '' })
   function mediaError() {
-    if (!source) return
-    if (exitOnMediaError) {
-      dismiss()
-      return
-    }
-    clearMedia()
-    showPlaybackState()
-    play.textContent = 'Try again'
-    play.hidden = false
-    status.textContent = 'The film stopped. You can retry or return to the game.'
+    if (source) dismiss('unavailable')
   }
   function watchStall() {
     cancelStall()
     stall = setTimeout(mediaError, 6000)
   }
-  function startPlayback() {
+  async function startPlayback(withSound = false) {
     const current = source
     if (!current || document.hidden) return
+    if (withSound && volume() > 0 && navigator.userActivation?.isActive) {
+      video.volume = volume()
+      video.muted = false
+    }
     watchStall()
-    return video.play().catch(error => {
+    try {
+      await video.play()
+    } catch (error) {
       if (source !== current) return
       cancelStall()
-      if (video.error || !['AbortError', 'NotAllowedError'].includes(error.name)) mediaError()
-    })
+      if (error.name === 'NotAllowedError') {
+        if (!video.muted) {
+          video.muted = true
+          return startPlayback()
+        }
+        status.textContent = 'Select Play film to start.'
+        showPlaybackState()
+      } else if (video.error || error.name !== 'AbortError') mediaError()
+    }
   }
   listen(video, 'waiting', () => {
     if (source && !video.paused && !document.hidden) watchStall()
@@ -177,7 +197,7 @@ export function createMigrationIntro(ui, { reduced, volume, onOpen, onClose, exi
   listen(window, 'pagehide', suspend)
   return { open, dispose() {
     listeners.abort()
-    cancelStall()
+    clearMedia()
   } }
 
 }

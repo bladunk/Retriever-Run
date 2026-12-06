@@ -1,3 +1,4 @@
+import { gauntletReplayVersion } from './ruleset.js'
 import { careerStanding } from './career.js'
 import { completeMigrations } from './lodge-progress.js'
 import { masteryReplayVersion, rankedVersion } from './ranked-replay.js'
@@ -33,6 +34,11 @@ const messages = {
 }
 const feedback = response => messages[response.status] ?? 'Camp could not complete that request.'
 const playedAt = new Intl.DateTimeFormat(undefined, { dateStyle: 'short', timeStyle: 'short' })
+const seasonNames = {
+  [gauntletReplayVersion]: 'The Gauntlet',
+  [masteryReplayVersion]: 'Mastery',
+  [rankedVersion]: 'Great Migration 1',
+}
 function moveValue(metric, value) {
   if (metric === 'duration') {
     const minutes = Math.floor(value / 60_000)
@@ -111,7 +117,12 @@ function recordRows(records) {
       records[key] > 0).map(([key, label]) => [label, moveValue(key, records[key])]))
 }
 
-function ranking(camp, player, scope, campId, onReady, season = masteryReplayVersion) {
+async function currentPublicProfile(camp, nickname) {
+  const current = await camp.publicProfile(nickname, gauntletReplayVersion)
+  return current.status === 'not_found' ? camp.publicProfile(nickname, masteryReplayVersion) : current
+}
+
+function ranking(camp, player, scope, campId, onReady, season = gauntletReplayVersion) {
   const worldwide = scope === 'worldwide'
   const { section, status } = shell(worldwide ? 'Worldwide standings' :
     scope === 'friends' ? 'Friends standings' : 'Private Camp standings')
@@ -195,8 +206,14 @@ function ranking(camp, player, scope, campId, onReady, season = masteryReplayVer
     }
     next.disabled = true
     status.textContent = 'Loading verified rankings…'
-    const result = await camp.board(player.id, metric, scope, campId, from, refresh, season)
+    let result = await camp.board(player.id, metric, scope, campId, from, refresh, from ? currentSeason : season)
+    if (!from && season === gauntletReplayVersion && result.status === 'wrong_version')
+      result = await camp.board(player.id, metric, scope, campId, from, refresh, masteryReplayVersion)
     if (stamp !== request || !section.isConnected) return
+    if (season === masteryReplayVersion && result.legacyFallback && result.season !== season) {
+      section.hidden = true
+      return
+    }
     next.disabled = false
     next.hidden = result.status !== 'ok' || !result.has_more || Boolean(result.stale)
     onReady?.(result)
@@ -207,8 +224,8 @@ function ranking(camp, player, scope, campId, onReady, season = masteryReplayVer
       compatibility.textContent = result.scoresOnly
         ? 'Official score rankings are available. The other verified bests are temporarily unavailable.'
         : 'Official rank follows verified score. Each column shows a separate personal best.'
-      const name = (result.season === masteryReplayVersion ? 'Mastery' : 'Great Migration 1') +
-        (season === rankedVersion ? ' · Archived' : result.open ? ' · Open' : ' · Competition closed')
+      const name = seasonNames[result.season] +
+        (season !== gauntletReplayVersion ? ' · Archived' : result.open ? ' · Open' : ' · Competition closed')
       const details = node('details')
       details.append(node('summary','Season details'), node('p', result.course))
       if (result.as_of && Number.isFinite(Date.parse(result.as_of))) details.append(node('p','Last synced ' + playedAt.format(new Date(result.as_of))))
@@ -284,7 +301,7 @@ function worldwide(camp, player, start) {
     if (response.status === 'ok') {
       ticket = response
       state.textContent = 'Entry ready. Ranked verification covers up to ' +
-        (response.season === masteryReplayVersion ? '60 minutes or 8,192 accepted moves.' : '15 minutes or 2,048 accepted moves.') +
+        (response.season !== rankedVersion ? '60 minutes or 8,192 accepted moves.' : '15 minutes or 2,048 accepted moves.') +
         ' Longer hunts continue locally.'
       ranked.textContent = 'Start ranked hunt'
     } else state.textContent = feedback(response)
@@ -307,10 +324,10 @@ function worldwide(camp, player, start) {
       ticket = undefined
       ranked.textContent = 'Prepare a ranked hunt'
     }
-    ranked.hidden = !result.open || result.season !== masteryReplayVersion || !camp.member(player.id) ||
+    ranked.hidden = !result.open || result.season === rankedVersion || !camp.member(player.id) ||
       Boolean(result.stale || result.authStatus)
     state.textContent = result.stale || result.status !== 'ok' || result.authStatus ? '' : result.open ?
-      (result.season !== masteryReplayVersion ? 'Mastery entry is awaiting server setup.' : camp.member(player.id)
+      (result.season === rankedVersion ? 'The current ranked season is awaiting server setup.' : camp.member(player.id)
         ? 'Get a connected ticket to qualify. Ordinary hunts and Play Again save local records.'
         : 'Join in Competitive profile to enter.') : messages.closed
   })
@@ -345,11 +362,11 @@ function friends(camp, player) {
         const details = entry.querySelector('.friend-profile') ?? node('div','', 'friend-profile')
         entry.append(details)
         details.textContent = 'Loading profile…'
-        const response = await camp.publicProfile(friend.nickname,masteryReplayVersion)
+        const response = await currentPublicProfile(camp,friend.nickname)
         details.replaceChildren()
-        if (response.status !== 'ok') details.textContent = 'No published Mastery career or verified records yet.'
+        if (response.status !== 'ok') details.textContent = 'No published career or verified records yet.'
         else {
-          details.append(...recordRows(response.records))
+          details.append(node('p',seasonNames[response.season], 'room-note'),...recordRows(response.records))
           if (response.career) details.append(node('p','Shared local level ' + response.career.level +
             (response.career.migration_complete ? ' · Great Migration completed' : '') + ' · Unverified', 'room-note'))
         }
@@ -483,12 +500,13 @@ function competitiveProfile(camp, legacy, player, onJoin, onErase) {
   publicResult.setAttribute('role','status')
   profileLookup.append(inputForm('Look up a public nickname','Find profile',async nickname => {
     publicResult.textContent = 'Reading public profile…'
-    const response = await camp.publicProfile(nickname,masteryReplayVersion)
+    const response = await currentPublicProfile(camp,nickname)
     if (!profileLookup.isConnected) return false
     publicResult.replaceChildren()
     if (response.status !== 'ok') publicResult.textContent = feedback(response)
     else {
-      publicResult.append(node('h4',response.nickname),...recordRows(response.records))
+      publicResult.append(node('h4',response.nickname), node('p',seasonNames[response.season], 'room-note'),
+        ...recordRows(response.records))
       if (response.career) publicResult.append(node('p','Shared local level ' + response.career.level +
         (response.career.migration_complete ? ' · Great Migration completed' : '') + ' · Unverified','room-note'))
     }
@@ -522,7 +540,8 @@ export function rankedRoom(room, camp, legacy, player, { start, navigate, onJoin
   }
   if (room === 'camp-history') {
     const archive = node('div')
-    archive.append(ranking(camp,player,'worldwide',null,undefined,rankedVersion).section,
+    archive.append(ranking(camp,player,'worldwide',null,undefined,masteryReplayVersion).section,
+      ranking(camp,player,'worldwide',null,undefined,rankedVersion).section,
       action('Earlier archives', () => navigate('camp-archives')), action('Back to Worldwide', () => navigate('worldwide')))
     return archive
   }

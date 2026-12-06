@@ -1,0 +1,36 @@
+[
+  {
+    "scope": "worldwide",
+    "requestSeason": "great-migration-1",
+    "http": 404,
+    "code": "PGRST202"
+  },
+  {
+    "scope": "worldwide",
+    "requestSeason": "one-more-hunt-1",
+    "http": 404,
+    "code": "PGRST202"
+  },
+  {
+    "scope": "worldwide",
+    "requestSeason": "the-gauntlet-1",
+    "http": 404,
+    "code": "PGRST202"
+  },
+  {
+    "rpc": "rr_worldwide_standings",
+    "http": 200,
+    "status": "ok",
+    "course": "migration-30-phase-05",
+    "open": false,
+    "total_ranked": 0
+  },
+  {
+    "rpc": "rr_ranked_board",
+    "http": 200,
+    "status": "ok",
+    "course": "migration-30-phase-05",
+    "open": false,
+    "total_ranked": 0
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "results": [
+    {
+      "seed": 7,
+      "duration": 635,
+      "survived": 635,
+      "acceptedInputs": 868,
+      "durationMs": 2226
+    },
+    {
+      "seed": 11,
+      "duration": 635,
+      "survived": 635,
+      "acceptedInputs": 868,
+      "durationMs": 2377
+    },
+    {
+      "seed": 29,
+      "duration": 635,
+      "survived": 635,
+      "acceptedInputs": 874,
+      "durationMs": 1930
+    },
+    {
+      "seed": 7,
+      "duration": 1800,
+      "survived": 1800,
+      "acceptedInputs": 3158,
+      "durationMs": 5046
+    },
+    {
+      "seed": 11,
+      "duration": 3600,
+      "survived": 3600,
+      "acceptedInputs": 6668,
+      "durationMs": 10916
+    },
+    {
+      "seed": 29,
+      "duration": 7200,
+      "survived": 7200,
+      "acceptedInputs": 13778,
+      "durationMs": 11121
+    }
+  ],
+  "verifier": [
+    {
+      "duration": 635.4312159412401,
+      "moves": 868,
+      "bodyBytes": 6005,
+      "contact": true,
+      "structurallyAccepted": true,
+      "canonical": {
+        "score": 30429,
+        "distance": 16977,
+        "duration": 635431,
+        "retrieves": 32,
+        "combo": 96,
+        "nearMisses": 0,
+        "cleanStreak": 199
+      },
+      "warmWallMs": 859.9660890000014,
+      "cpuMs": 598.115
+    },
+    {
+      "duration": 1801.2625890647905,
+      "moves": 3158,
+      "bodyBytes": 22036,
+      "contact": true,
+      "structurallyAccepted": true,
+      "canonical": {
+        "score": 73579,
+        "distance": 51055,
+        "duration": 1801263,
+        "retrieves": 92,
+        "combo": 96,
+        "nearMisses": 0,
+        "cleanStreak": 975
+      },
+      "warmWallMs": 1748.0929210000031,
+      "cpuMs": 882.822
+    },
+    {
+      "duration": 3581.180433548388,
+      "moves": 6658,
+      "bodyBytes": 49479,
+      "contact": true,
+      "structurallyAccepted": true,
+      "canonical": {
+        "score": 139697,
+        "distance": 103253,
+        "duration": 3581180,
+        "retrieves": 185,
+        "combo": 96,
+        "nearMisses": 0,
+        "cleanStreak": 2159
+      },
+      "warmWallMs": 3501.757709999998,
+      "cpuMs": 1826.395
+    }
+  ]
+}

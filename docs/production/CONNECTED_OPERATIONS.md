@@ -1,5 +1,7 @@
 # Connected owner runbook
 
+For RC.12.3 and any future Gauntlet activation, use the [current competitive checklist](COMPETITIVE_ACTIVATION_CHECKLIST.md) and [launch runbook](LAUNCH_RUNBOOK.md). The Mastery procedures below document the historical RC.12 plan. The current season, course and gates differ.
+
 ## Review environments
 
 Production currently runs RC.11 and the historical closed season. The RC.12 draft contains SQL and an Edge entry point for independent review. In an approved disposable Supabase project, use separate synthetic Auth users and clean seeds. Connecting a review build requires only `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. The service-role key belongs inside Supabase, and the deployment token belongs in the restricted GitHub environment. Never use either one in Vite or a browser.

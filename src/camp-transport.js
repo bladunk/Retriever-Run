@@ -1,4 +1,4 @@
-import { masteryCourseRuleset } from './ruleset.js'
+import { usesMasteryMovement } from './ruleset.js'
 
 export const campPublicConfig = typeof __CAMP_PUBLIC_CONFIG__ === 'undefined' ? null : __CAMP_PUBLIC_CONFIG__
 const rpcMissing = error => ['PGRST202', '42883'].includes(error.cause?.code)
@@ -132,7 +132,7 @@ export function createCampTransport(settings = campPublicConfig, {
     async rankedTicket(profile, owner, course) {
       const membership = await asMember(profile, owner)
       if (!membership) return { status: 'reconnect' }
-      try { return await rpc(membership.api, course === masteryCourseRuleset ? 'rr_mastery_ticket' : 'rr_ranked_ticket', { p_course: course }) }
+      try { return await rpc(membership.api, usesMasteryMovement(course) ? 'rr_mastery_ticket' : 'rr_ranked_ticket', { p_course: course }) }
       catch (error) {
         if (rpcMissing(error)) return { status: 'schema_missing' }
         throw error
