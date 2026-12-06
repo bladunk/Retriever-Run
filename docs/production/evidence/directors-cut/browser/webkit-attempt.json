@@ -1,9 +1,41 @@
 {
-  "engine": "Linux Playwright WebKit",
-  "viewport": [
-    390,
-    844
-  ],
-  "outcome": "The target closed during the initial playback check",
-  "nativeiPhoneTested": false
+  "build": "40cbf1f",
+  "engine": "Linux Playwright WebKit / WPE",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "status": "failed first-frame check",
+  "timeoutMs": 90000,
+  "reached": "automatic opening dialog and visible Skip",
+  "separateProbe": {
+    "support": {
+      "mp4": "maybe",
+      "main": "probably",
+      "aac": "probably",
+      "delivered": "probably",
+      "webm": "probably"
+    },
+    "play": "NotSupportedError: The operation is not supported.",
+    "events": [
+      [
+        "waiting",
+        1480,
+        0
+      ],
+      [
+        "error",
+        3238,
+        0
+      ]
+    ],
+    "time": 0,
+    "width": 0,
+    "error": {
+      "code": 4,
+      "message": ""
+    },
+    "ready": 0
+  },
+  "nativeSafari": "unverified"
 }

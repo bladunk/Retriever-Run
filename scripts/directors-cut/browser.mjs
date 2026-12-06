@@ -87,6 +87,32 @@ await context.addInitScript(deny => {
     }
   }
   window.filmResources = { created:0, removed:0, ended:0 }
+  const showModal = HTMLDialogElement.prototype.showModal
+  HTMLDialogElement.prototype.showModal = function () {
+    if (this.id === 'migration-intro') window.filmTiming = { opened:performance.now() }
+    return showModal.call(this)
+  }
+  const close = HTMLDialogElement.prototype.close
+  HTMLDialogElement.prototype.close = function (...arguments_) {
+    const value = close.apply(this,arguments_)
+    if (this.id === 'migration-intro' && window.filmTiming?.skipInput !== undefined)
+      window.filmTiming.skipToCloseMs = performance.now() - window.filmTiming.skipInput
+    return value
+  }
+  document.addEventListener('click',event => {
+    if (event.target.closest?.('#intro-skip')) window.filmTiming.skipInput = performance.now()
+  },true)
+  document.addEventListener('loadstart',event => {
+    const video = event.target
+    const timing = window.filmTiming
+    if (video.id !== 'intro-video' || !timing || !video.getAttribute('src')?.startsWith('blob:')) return
+    const sourceAt = performance.now()
+    timing.openToSourceMs = sourceAt - timing.opened
+    video.requestVideoFrameCallback?.(time => {
+      timing.openToFirstVideoFrameMs = time - timing.opened
+      timing.sourceToFirstVideoFrameMs = time - sourceAt
+    })
+  },true)
   document.addEventListener('ended', event => {
     if (event.target.id === 'intro-video') window.filmResources.ended++
   }, true)
@@ -212,12 +238,14 @@ try {
   await allowPlayback()
   await playFrame()
   evidence.firstFrame = await movie()
+  evidence.firstPlaybackTiming = await page.evaluate(() => window.filmTiming)
   if (throttle) {
     assert.ok(transferElapsed >= 15000)
     evidence.activeTransferMs = Math.round(transferElapsed)
   }
   assert.equal(evidence.firstFrame.muted,true)
   evidence.skipMs = await skip()
+  evidence.skipToDialogCloseMs = await page.evaluate(() => window.filmTiming.skipToCloseMs)
   await title()
   await shot('title-after-skip')
 

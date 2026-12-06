@@ -272,10 +272,17 @@ try {
     })
   }, { quality, mastery, vest: args.includes('vest') })
 
-  async function openAt(distance, seed, sceneQuality = quality) {
+  function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    await page.goto(origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : ''),
-      { waitUntil: 'domcontentloaded' })
+    return origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
+  }
+
+  async function openAt(distance, seed, sceneQuality = quality) {
+    await page.goto(previewUrl(distance, seed, sceneQuality), { waitUntil: 'domcontentloaded' })
+    await readyForPractice()
+  }
+
+  async function readyForPractice() {
     if (await page.locator('#content-screen').isVisible()) {
       if (args.includes('offline')) {
         await page.locator('#content-download').tap({ timeout: 40_000 })
@@ -921,6 +928,8 @@ try {
     const autoTest = args.includes('clarity-auto')
     if (autoTest) assert.ok(precise && quality === 'auto' && duration >= 18)
     let introPlays = 0
+    const sameDocument = args.includes('same-document')
+    if (sameDocument) assert.ok(precise && args.includes('after-cinematic') && !args.includes('after-replays'))
     if (args.includes('after-cinematic')) {
       await page.goto(origin + prefix + '?perf=1')
       if (await page.locator('#content-screen').isVisible()) await page.locator('#content-download').tap()
@@ -930,6 +939,9 @@ try {
       const watch = () => page.waitForFunction(() => document.querySelector('#intro-video')?.currentTime > 1,
         null, { timeout: 90000 })
       await watch()
+      // Install the existing localhost-only practice selector before the title
+      // imports the renderer. Keep the document that actually played the film.
+      if (sameDocument) await page.evaluate(url => history.replaceState(history.state, '', url), previewUrl(start,seed))
       if (args.includes('whole-film')) await page.locator('#intro-video').evaluate(video => {
         video.addEventListener('ended', () => { window.phaseThreeQA.filmCompleted = true }, { once:true })
       })
@@ -947,7 +959,8 @@ try {
         }
       }
     }
-    if (precise) await openAt(start, seed)
+    if (sameDocument) await readyForPractice()
+    else if (precise) await openAt(start, seed)
     else await runAt(start, seed)
     await page.evaluate(({ inputs, duration, fast, precise, autoTest, from, ticksPerCallback }) => {
       window.phaseThreeQA.soak = { inputs, duration, fast, precise, autoTest,
@@ -991,7 +1004,7 @@ try {
     const soak = await page.evaluate(() => ({ ...window.phaseThreeQA.soak, state: window.retrieverDebug }))
     const endPerformance = await page.evaluate(() => window.retrieverPerformance())
     await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from,
-      offline: args.includes('offline'), introPlays, quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
+      offline: args.includes('offline'), introPlays, sameDocument, quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
       videoStart, videoEnd:videoStart === null ? null : (performance.now() - recordingStarted) / 1000,
       renderedEnd: endPerformance }, null, 2) + '\n')
     assert.equal(soak.state.mode, 'running', JSON.stringify(soak.state))

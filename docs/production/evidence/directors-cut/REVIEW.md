@@ -63,16 +63,18 @@ The archive contains the previously published build and matching worker for RC.1
 | Major | The workprint’s room crop admitted dialog controls on two tiers. | The final footage uses a clean capture plane with the applied exhibit layers. |
 | Major | Optional media failure must leave a usable game. | Download and decode interruption tested. The title has a retry action and availability message. |
 | Moderate | Braided water highlights and repeated diagonal trail patches stood out at a low camera height. | Adjusted rendering only. Angular banks, some repeated textures and alpine silhouette work are still visible. |
-| Pending | Native Safari, physical readability, animation, battery and native resource stability. | Owner check required. Linux WebKit stopped during its initial playback. |
+| Pending | Native Safari, physical readability, animation, battery and native resource stability. | Owner check required. Linux WebKit timed out before its first video frame. The standalone decoder returned media error 4. |
 
 ## Matched water and trail evidence
 
-The baseline is the published First Impressions water pass. The candidate uses the same Low preset, deterministic seed and 15-second regional checkpoints. The narrow strip highlights in the Gulf and Platte are reduced close to the banks. Grass and gravel patterns vary across the trail surface. Visible straight bank geometry and stable obstacle footprints account for some remaining straight edges.
+The baseline is the published First Impressions water pass. The candidate uses 390 × 844, the same Low preset, seed 7 and the same 15-second regional checkpoints. The narrow strip highlights in the Gulf and Platte are reduced close to the banks. Grass and gravel patterns vary across the trail surface. Visible straight bank geometry and stable obstacle footprints account for some remaining straight edges.
 
 | Location | Published First Impressions | Director’s Cut |
 | --- | --- | --- |
 | Gulf Coast Marsh | [Previous](../first-impressions/water/after/gulf-15.jpg) | [Candidate](environment/gulf-15.jpg) |
 | Platte River Valley | [Previous](../first-impressions/water/after/platte-15.jpg) | [Candidate](environment/platte-15.jpg) |
 | Canadian Rocky Mountain Foothills | [Previous](../first-impressions/water/after/foothills-15.jpg) | [Candidate](environment/foothills-15.jpg) |
+
+[Actual 3.5-second guided Gauntlet clip](gameplay/guided-gauntlet.mp4) · [Capture timing and seed](gameplay/guided-gauntlet.json)
 
 [Interrupted optional transfer and retry](browser/chromium-320-runtime/result.json) · [Slow transfer still starts automatically](browser/slow-transfer/result.json) · [Paused hunt update protection](browser/update-safety/production-test.json)
