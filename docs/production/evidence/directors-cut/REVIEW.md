@@ -78,3 +78,26 @@ The baseline is the published First Impressions water pass. The candidate uses 3
 [Actual 3.5-second guided Gauntlet clip](gameplay/guided-gauntlet.mp4) · [Capture timing and seed](gameplay/guided-gauntlet.json)
 
 [Interrupted optional transfer and retry](browser/chromium-320-runtime/result.json) · [Slow transfer still starts automatically](browser/slow-transfer/result.json) · [Paused hunt update protection](browser/update-safety/production-test.json)
+
+The guided offline migration captures cover all 15 territories using the gameplay camera with the HUD hidden. These frames use the Low preset and a reduced software rendering scale. Cypress and Flooded Timber retain the depth of their forest canopies. The broad straight banks remain visible in Ozark and Manitoba. In the high country, crisp snowy banks sometimes read as lines and individual mountain peaks are still angular. These are remaining environment-art issues. Collision and warning readability across all graphics settings still need native review. [All 15 territory captures](environment/territories-low-contact.jpg)
+
+[First full offline run](gameplay/full/result.json) · [First 15 seconds of Endless](gameplay/full/endless-15.jpg) · [One minute into Endless](gameplay/full/endless-60.jpg) · [10:35 finish](gameplay/full/soak-finish.jpg)
+
+## Launch stills
+
+[Cover image](launch-image.jpg) · [Hunt landing](browser/chromium-390/title-after-completion.jpg) · [Actual gameplay](gameplay/guided-gauntlet.mp4) · [Labrador equipment](browser/chromium-390/data-entrykennel.jpg) · [Lodge](browser/chromium-390/open-lodge.jpg) · [Field Honors](browser/chromium-390/collection.jpg)
+
+## Reproduce browser verification
+
+Run the production build and its manifest verification. Using an isolated local installation and a portrait browser viewport, the first command repeats the title and media lifecycle checks. The gameplay commands use valid guided inputs through the existing course, with the production renderer and the browser context offline during gameplay. They advance game time faster than real time. The same-document case selects the localhost practice route before the renderer loads, keeping the document that just played the film.
+
+```sh
+npm run build
+npm run verify:production
+APP_AUDIT=1 REPLAYS=10 node scripts/directors-cut/browser.mjs dist /tmp/rr-director-browser 390x844
+FIELD_BUILD=dist FIELD_QA_OUTPUT=/tmp/rr-director-full node scripts/phase-three-browser.mjs chromium soak gauntlet offline precise fast fast-long low small after-cinematic whole-film jpeg territory-evidence gauntlet-evidence clean-scenes seconds=635
+FIELD_BUILD=dist FIELD_QA_OUTPUT=/tmp/rr-director-replays node scripts/phase-three-browser.mjs chromium soak gauntlet offline precise fast fast-long low small after-cinematic after-replays jpeg territory-evidence gauntlet-evidence clean-scenes seconds=635 seed=11
+FIELD_BUILD=dist FIELD_QA_OUTPUT=/tmp/rr-director-handoff node scripts/phase-three-browser.mjs chromium soak gauntlet offline precise fast fast-long low small after-cinematic whole-film same-document jpeg clean-scenes seconds=635 seed=29
+```
+
+Set `THROTTLE_FILM=1` to exercise a slow optional transfer or `FILM_FAULTS=1` to exercise unavailable media and decode failures. The browser script accepts a fourth positional argument containing an unpacked previous release for update checks. Use Chromium with the usual media codecs for the film comparison. Linux WebKit support varies with the installed media stack.
