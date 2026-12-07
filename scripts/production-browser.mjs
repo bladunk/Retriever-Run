@@ -26,7 +26,7 @@ const output = resolve(process.env.FIELD_QA_OUTPUT ?? 'qa-output')
 const prefix = '/Retriever-Run/'
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json',
   '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary',
-  '.png': 'image/png' }
+  '.png': 'image/png', '.mp4': 'video/mp4' }
 const hits = new Map()
 const manifest = baseline ? null : JSON.parse(await readFile(resolve(root, 'content-manifest.json'), 'utf8'))
 const openingManifest = upgrade ? JSON.parse(await readFile(resolve(original, 'content-manifest.json'), 'utf8')) : manifest
@@ -135,6 +135,10 @@ try {
   }
   const log = { engine: safari ? 'webkit' : 'chromium', baseline, upgrade: phaseThree ? 'phase-three' : phaseTwo ? 'phase-two' : upgrade ? 'phase-one' : false }
   const ready = async (tab = page) => {
+    await tab.waitForFunction(() => document.querySelector('#migration-intro')?.open ||
+      !document.querySelector('#game').hidden, null, { timeout: 65000 })
+    const skip = tab.locator('#intro-skip')
+    if (await skip.isVisible()) await skip.tap()
     await tab.waitForFunction(() => !document.querySelector('#game').hidden && !document.querySelector('#primary').disabled,
       null, { timeout: 65_000 }).catch(async error => {
       console.error(await tab.evaluate(() => ({ content: document.querySelector('#content-status')?.textContent,

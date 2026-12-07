@@ -3,8 +3,7 @@ import { createContentManifest } from './content-manifest.js'
 import { createContentStore, loadContentManifest } from './content-store.js'
 import { createFieldNotes } from './field-notes.js'
 import { createMigrationIntro } from './migration-intro.js'
-import { introPresentation } from './migration-intro-preference.js'
-import { saveKey } from './save-key.js'
+import { cinematicMessage, cinematicProfile } from './cinematic-media.js'
 import './migration-intro.css'
 import { productionSession } from './production-session.js'
 import './production.css'
@@ -37,6 +36,7 @@ let inspected
 let task
 let launch
 let opening
+let introAttempted = false
 let registration
 let pendingPrompt
 let lockTimer
@@ -94,23 +94,23 @@ async function enterTitle() {
   closeScreen()
   const query = new URLSearchParams(location.search)
   let destination
-  if (!launch && import.meta.env.PROD && import.meta.env.MODE === 'production' && !query.has('debug') &&
-      introPresentation({ getItem: key => localStorage.getItem(key) }, saveKey) === 'first') {
+  if (!introAttempted && import.meta.env.PROD && import.meta.env.MODE === 'production' && !query.has('debug')) {
+    introAttempted = true
+    const profile = cinematicProfile({ getItem: key => localStorage.getItem(key) })
     const ui = Object.fromEntries([...document.querySelector('#migration-intro').querySelectorAll('[id]')]
       .map(element => [element.id, element]))
     ui['migration-intro'] = select('migration-intro')
     destination = await new Promise(resolve => {
       const intro = createMigrationIntro(ui, {
-        reduced: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
-        volume: () => .5,
+        reduced: () => profile.motion || matchMedia('(prefers-reduced-motion: reduce)').matches,
+        volume: () => profile.masterVolume * profile.musicVolume,
         onOpen() {},
         onClose(_trigger, action) {
           intro.dispose()
           resolve(action)
         },
-        exitOnMediaError: true,
       })
-      intro.open()
+      intro.open(undefined, { automatic: true })
     })
   }
   game.hidden = false
@@ -118,6 +118,7 @@ async function enterTitle() {
   launch ??= import('./main.js')
   try {
     await launch
+    select('title-film-note').textContent = cinematicMessage(destination)
     if (destination === 'guide') select('tutorial-entry').click()
   } catch (error) {
     if (import.meta.env.DEV || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) console.error(error)

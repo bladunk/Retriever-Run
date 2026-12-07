@@ -1,0 +1,342 @@
+{
+  "build": {
+    "version": "1.0.0-rc.12.3",
+    "id": "40cbf1f"
+  },
+  "seed": 11,
+  "quality": "low",
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "seconds": 635.1666666666667,
+  "guidedInputs": 868,
+  "wallSeconds": 2089,
+  "introPlays": 4,
+  "softwareRenderer": "Chromium SwiftShader",
+  "accelerated": true,
+  "offline": true,
+  "peaks": {
+    "geometry": 108,
+    "textures": 14,
+    "drawCalls": 75,
+    "triangles": 198441,
+    "tiles": 7,
+    "packs": 2
+  },
+  "territories": 15,
+  "deviceScaleFactor": 0.32,
+  "sameDocument": false,
+  "geometryLimit": 130,
+  "wallTiming": "Complete command including install, intro, captures and browser teardown",
+  "finish": {
+    "programs": 30,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 14,
+      "peakGeometries": 108,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 5689.60000000149,
+        "over20": 2658,
+        "over33_3": 2641,
+        "over50": 2602,
+        "averageMs": 725.54
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 2591.7999999970198,
+        "over20": 244,
+        "over33_3": 213,
+        "over50": 40,
+        "averageMs": 15.29
+      },
+      "averageFPS": 1.4
+    },
+    "session": {
+      "id": null,
+      "discarded": 0,
+      "peakTextures": 14,
+      "peakGeometries": 108,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 5689.60000000149,
+        "over20": 2658,
+        "over33_3": 2641,
+        "over50": 2602,
+        "averageMs": 725.54
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 2591.7999999970198,
+        "over20": 244,
+        "over33_3": 213,
+        "over50": 40,
+        "averageMs": 15.29
+      },
+      "averageFPS": 1.4
+    },
+    "restart": 1043.5,
+    "ready": 4888.39999999851,
+    "audio": {
+      "voices": 0,
+      "buffers": 7,
+      "beds": 7,
+      "decodedBytes": 12537132
+    },
+    "wildlifeModels": {
+      "resident": 0,
+      "preparing": null,
+      "loadMs": 0,
+      "releasedBoneTextures": 0,
+      "hits": 0,
+      "misses": 0,
+      "evictions": 0,
+      "limit": 2,
+      "models": [],
+      "rigEncounters": 0,
+      "fallbackEncounters": 21,
+      "proceduralEncounters": 121,
+      "fallbackReasons": {
+        "battery saver": 21
+      },
+      "rigBySpecies": {
+        "mallard": {
+          "rig": 0,
+          "fallback": 13
+        },
+        "eagle": {
+          "rig": 0,
+          "fallback": 3
+        },
+        "deer": {
+          "rig": 0,
+          "fallback": 5
+        }
+      }
+    },
+    "fernResidency": {
+      "requested": false,
+      "ready": false,
+      "lastDemand": null
+    },
+    "rockResidency": {
+      "active": 2,
+      "idle": 6,
+      "evictions": 66,
+      "limit": 6
+    },
+    "presentationMs": {
+      "samples": 720,
+      "median": 723.7,
+      "p95": 1504,
+      "p99": 2003.6,
+      "max": 2745.7,
+      "over16_7": 691,
+      "over20": 684,
+      "over33_3": 680,
+      "over50": 671,
+      "slow": 680,
+      "average": 745.26
+    },
+    "cpuMs": {
+      "samples": 720,
+      "median": 5.2,
+      "p95": 40.4,
+      "p99": 49.2,
+      "max": 60.9,
+      "over16_7": 74,
+      "over20": 67,
+      "over33_3": 59,
+      "over50": 6,
+      "slow": 59,
+      "average": 8.92
+    },
+    "startupPhases": {
+      "shellMs": 409.9,
+      "workerRequestMs": null,
+      "workerReadyMs": null,
+      "manifestReadyMs": null,
+      "verificationStartMs": null,
+      "verificationReadyMs": null,
+      "verificationMissingMs": null,
+      "controlled": false,
+      "navigationType": "navigate",
+      "responseStartMs": 8.5,
+      "moduleRequestMs": 410.1,
+      "moduleMs": 709.2,
+      "rendererReadyMs": 925.6,
+      "firstSceneSubmitMs": 1227.1,
+      "readyMs": 4888.4,
+      "opener": []
+    },
+    "activeHunt": {
+      "ruleset": "migration-30-gauntlet-1",
+      "course": "migration-30-gauntlet-1",
+      "difficultyVersion": "migration-30-gauntlet-1",
+      "replayVersion": "the-gauntlet-1",
+      "rankedEligible": false,
+      "seed": 11,
+      "elapsed": 635.1749999999998,
+      "speed": 29.107746081858156,
+      "stage": 30,
+      "endlessElapsed": 185.17499999999984,
+      "endlessPhase": "The High Pass",
+      "pressure": {
+        "phase": "The High Pass",
+        "pressure": 0.38166640902767024,
+        "familyCount": 15,
+        "stringLength": 18,
+        "relief": 0.051336682640284445,
+        "decisionGap": 1.0080166950069562,
+        "gateGap": 1.431298345957644,
+        "fullSweep": 0.9305333127222136,
+        "restrictedJump": 1,
+        "splitExit": 0
+      },
+      "generatedPatterns": {
+        "rows": 282,
+        "occupiedLanes": 806,
+        "gateRows": 245,
+        "lateralSwipes": 471,
+        "recoveryRows": 29,
+        "splitRows": 3,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "earliestModeledReserve": 0.4751810501691398,
+        "generatedThrough": 639.9045550464067,
+        "recent": [
+          {
+            "time": 623.3910210249406,
+            "lane": 1,
+            "occupied": 2,
+            "family": "ridge-and-draw",
+            "gate": null,
+            "lastTestedGateStart": null,
+            "exits": 1,
+            "reserve": 0.5160589255671448
+          },
+          {
+            "time": 624.8696327988995,
+            "lane": -1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "slide",
+            "lastTestedGateStart": 624.4846327988995,
+            "exits": 1,
+            "reserve": 0.8736117739588463
+          },
+          {
+            "time": 626.3869005096942,
+            "lane": 1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "jump",
+            "lastTestedGateStart": 625.9769005096941,
+            "exits": 1,
+            "reserve": 0.5222677107947266
+          },
+          {
+            "time": 627.8888415223191,
+            "lane": -1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "jump",
+            "lastTestedGateStart": 627.478841522319,
+            "exits": 1,
+            "reserve": 0.4819410126249113
+          },
+          {
+            "time": 629.4051932928578,
+            "lane": 1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "slide",
+            "lastTestedGateStart": 629.0201932928578,
+            "exits": 1,
+            "reserve": 0.5213517705386767
+          },
+          {
+            "time": 630.8641178088479,
+            "lane": -1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "slide",
+            "lastTestedGateStart": 630.479117808848,
+            "exits": 1,
+            "reserve": 0.48892451599013387
+          },
+          {
+            "time": 632.3749712424558,
+            "lane": 1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "jump",
+            "lastTestedGateStart": 631.9649712424557,
+            "exits": 1,
+            "reserve": 0.5158534336078492
+          },
+          {
+            "time": 633.8549113690185,
+            "lane": -1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "slide",
+            "lastTestedGateStart": 633.4699113690185,
+            "exits": 1,
+            "reserve": 0.4849401265627239
+          },
+          {
+            "time": 635.3575842423908,
+            "lane": 1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "slide",
+            "lastTestedGateStart": 634.9725842423908,
+            "exits": 1,
+            "reserve": 0.5326728733722621
+          },
+          {
+            "time": 636.865235323235,
+            "lane": -1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "jump",
+            "lastTestedGateStart": 636.4552353232349,
+            "exits": 1,
+            "reserve": 0.5126510808441981
+          },
+          {
+            "time": 638.4075013192273,
+            "lane": 1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "jump",
+            "lastTestedGateStart": 637.9975013192272,
+            "exits": 1,
+            "reserve": 0.5222659959923521
+          },
+          {
+            "time": 639.9045550464067,
+            "lane": -1,
+            "occupied": 3,
+            "family": "ridge-and-draw",
+            "gate": "slide",
+            "lastTestedGateStart": 639.5195550464067,
+            "exits": 1,
+            "reserve": 0.5020537271793774
+          }
+        ]
+      },
+      "pickupRules": "wildlife-only \u00b7 Good Boy retired"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    }
+  }
+}

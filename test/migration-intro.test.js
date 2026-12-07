@@ -3,24 +3,28 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { createContentStore, digestKey } from '../src/content-store.js'
 import { installation } from '../src/content-manifest.js'
-import { cinematicPath, cinematicPreference, introPresentation, rememberIntro } from '../src/migration-intro-preference.js'
+import { cinematicPath, cinematicProfile } from '../src/cinematic-media.js'
 
 const save = 'retriever-run.record'
 
-test('fresh devices see the opening once, and existing saves receive an offer', () => {
-  const data = new Map()
-  const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) }
-  assert.equal(introPresentation(storage, save), 'first')
-  data.set('retriever-run.great-migration-intro.v1', 'presented')
-  assert.equal(introPresentation(storage, save), 'offer')
-  data.delete('retriever-run.great-migration-intro.v1')
-  data.set(save, '{"players":[1,2]}')
-  assert.equal(introPresentation(storage, save), 'offer')
-  rememberIntro(storage)
-  assert.equal(data.get(save), '{"players":[1,2]}')
-  assert.equal(data.get(cinematicPreference), 'presented')
-  assert.equal(introPresentation(storage, save), 'replay')
-  assert.equal(introPresentation({ getItem() { throw new Error('disabled') } }, save), 'offer')
+test('the startup film uses only the active profile settings and ignores legacy viewed flags', () => {
+  const serialized = JSON.stringify({ active: 2, players: [
+    { id: 1, profile: { musicVolume: 1 } },
+    { id: 2, profile: { musicVolume: 0, masterVolume: .7, motion: true }, career: { xp: 82900 } },
+  ] })
+  for (const viewingState of [null, 'presented', 'skipped', 'completed']) {
+    const storage = new Map([
+      [save, serialized],
+      ['retriever-run.great-migration-intro.v1', viewingState],
+      ['retriever-run.great-migration-intro.v2', viewingState],
+    ])
+    const profile = cinematicProfile({ getItem: key => storage.get(key) })
+    assert.equal(profile.musicVolume, 0)
+    assert.equal(profile.masterVolume, .7)
+    assert.equal(profile.motion, true)
+    assert.equal(storage.get(save), serialized)
+  }
+  assert.equal(cinematicProfile({ getItem() { throw new Error('disabled') } }).motion, false)
 })
 
 test('the verified optional film can retry or be aborted without blocking game installation', async () => {

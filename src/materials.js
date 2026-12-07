@@ -124,7 +124,8 @@ export function createFieldMaterial() {
               scanUV *= onBark ? vec2(1.15,.69) : onMetal ? vec2(2.2,1.) : vec2(1.,.89);
             } else {
               // Relief and residue break up the longitudinal repetition on a trail.
-              scanUV = vec2(surfaceUV.x * 1.07 + surfaceUV.y * .12, surfaceUV.y * .91 - surfaceUV.x * .16);
+              float drift = sin(surfaceUV.y * .47 + 1.5 * sin(surfaceUV.x * .86));
+              scanUV = vec2(surfaceUV.x * 1.07 + .13 * drift, surfaceUV.y * .91 - surfaceUV.x * .10 + .09 * drift);
             }
             vec2 dx = dFdx(scanUV), dy = dFdy(scanUV);
             float footprint = max(length(dx), length(dy));

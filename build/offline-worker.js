@@ -1,4 +1,4 @@
-import { cinematicPath, cinematicPoster } from '../src/migration-intro-preference.js'
+import { cinematicPath, cinematicPoster } from '../src/cinematic-media.js'
 import { fieldLessons } from '../src/visual-tutorial.js'
 import { sportingArt } from '../src/lodge-art.js'
 import { kennelItems } from '../src/kennel-catalog.js'

@@ -44,16 +44,30 @@ const takes = [
 try {
   for (const [name, settings, seconds] of takes) {
     if (process.env.CINEMATIC_TAKES && !process.env.CINEMATIC_TAKES.split(',').includes(name)) continue
-    const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1,
-      recordVideo: { dir: folder, size }, serviceWorkers: 'block' })
+    const lodgeTake = name.startsWith('lodge-')
+    const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: lodgeTake ? 2 : 1,
+      ...(!lodgeTake && { recordVideo: { dir: folder, size } }), serviceWorkers: 'block' })
     const page = await ctx.newPage()
     const parameters = new URLSearchParams({ studio: '1', seed: '7', quality: 'high', ...settings })
     await page.goto('http://127.0.0.1:' + server.address().port + '/index.html?' + parameters)
-    if (name.startsWith('lodge-')) {
+    if (lodgeTake) {
       const plate = page.locator('.sporting-plate-layout')
       await plate.waitFor({ timeout: 40000 })
-      await plate.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode().catch(() => {}))))
-      await plate.screenshot({ path: resolve(folder, name + '.jpg'), quality: 94, type: 'jpeg' })
+      await plate.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())))
+      // Keep the real display layers. Put them on a fixed capture plane so
+      // responsive dialog layout and controls cannot intersect the image.
+      await plate.evaluate(layer => {
+        const dialog = document.querySelector('#lodge')
+        const room = layer.closest('.sporting-cabin').cloneNode(false)
+        dialog.replaceChildren(room)
+        room.append(layer)
+        dialog.style.cssText = 'inset:0 auto auto 0!important; margin:0!important; padding:0!important; '+
+          'width:576px!important;height:384px!important;max-width:none;max-height:none;'+
+          'border:0!important; transform:none!important;overflow:hidden!important'
+        room.style.cssText = 'width:576px;height:384px;border:0;border-radius:0;position:relative'
+        layer.style.cssText = 'position:relative;inset:auto;transform:none;width:100%;height:100%'
+      })
+      await plate.screenshot({ path: resolve(folder, name + '.jpg'), animations:'disabled', quality: 94, type: 'jpeg' })
       await ctx.close()
       console.log(name, 'earned display')
       continue
