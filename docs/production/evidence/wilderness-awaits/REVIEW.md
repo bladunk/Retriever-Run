@@ -45,6 +45,10 @@ python scripts/wilderness-awaits/edit.py docs/production/evidence/wilderness-awa
 
 Use `--mode delivery` for the shipping encode and `--mode stills` to generate the full-resolution representative frames. The Master mode uses a higher quality quantizer at the same 1080 × 1920 resolution and 30 Hz frame clock. The capture harness uses practice saves and fixed seeds. It never needs a connected account. Original art remains cinematic-only.
 
+## Offline renderer evidence
+
+[Same-document 10:35 result](gameplay/result.json) · [Resource samples](gameplay/resources.json) · [Cypress Swamp](gameplay/journey-cypress.jpg) · [Manitoba Marshlands](gameplay/journey-manitoba.jpg) · [Canadian Boreal Forest](gameplay/journey-boreal.jpg) · [Canadian Mountain Wilderness](gameplay/journey-mountain.jpg) · [All territory captures](gameplay/) · [Endless at 15 seconds](gameplay/endless-15.jpg) · [Finish](gameplay/soak-finish.jpg)
+
 ## Browser verification
 
 [Immediate Skip](playback/chromium-390/auto-immediate-skip.jpg) · [Offline automatic playback](playback/chromium-390/offline-automatic.jpg) · [Watch Intro after skipping](playback/chromium-390/title-after-skip.jpg) · [After ten replays](playback/chromium-390/title-after-repeated-replays.jpg) · [After a hunt](playback/chromium-390/title-after-hunt.jpg) · [After full natural completion](playback/chromium-430/title-after-completion.jpg) · [After a decode error](playback/chromium-320/title-after-decode-error.jpg)
@@ -55,6 +59,9 @@ npm test
 npm run verify:production
 APP_AUDIT=1 REPLAYS=10 node scripts/directors-cut/browser.mjs dist /tmp/rr-wilderness-browser 390x844
 FILM_FAULTS=1 REPLAYS=2 node scripts/directors-cut/browser.mjs dist /tmp/rr-wilderness-faults 320x568
+mkdir -p /tmp/rr-published-director
+tar -xzf docs/production/evidence/wilderness-awaits/directors-cut-f557fd9.tar.gz -C /tmp/rr-published-director
+APP_AUDIT=1 FULL_FILM=1 AUTOPLAY_DENIAL=1 REPLAYS=1 node scripts/directors-cut/browser.mjs dist /tmp/rr-wilderness-upgrade 430x932 /tmp/rr-published-director
 FIELD_BUILD=dist FIELD_QA_OUTPUT=/tmp/rr-wilderness-hunt node scripts/phase-three-browser.mjs chromium soak gauntlet offline precise fast fast-long low small after-cinematic whole-film same-document jpeg territory-evidence gauntlet-evidence clean-scenes seconds=635
 ```
 
