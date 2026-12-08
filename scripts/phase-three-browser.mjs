@@ -157,7 +157,8 @@ function guidedInputs(seed, duration, start = 0) {
 }
 
 try {
-  const viewport = args.includes('wide') ? { width: 844, height: 470 }
+  const viewport = args.includes('portrait-film') ? { width: 540, height: 960 }
+    : args.includes('wide') ? { width: 844, height: 470 }
     : args.includes('small') ? { width: 320, height: 568 } : { width: 390, height: 844 }
   const context = await browser.newContext({ ...devices['iPhone 13'], viewport, deviceScaleFactor: args.includes('film-capture') ? 1 : args.includes('retina') ? 2 : args.includes('fast') ? .32 : .70,
     ...(args.includes('video') ? { recordVideo: { dir: output, size: viewport } } : {}) })
@@ -820,34 +821,39 @@ try {
   } else if (args.includes('cinematic-motion')) {
     assert.ok(gauntlet)
     const { simulateMastery } = await import('./mastery-survey.mjs')
-    const seed = 7
-    const fps = 24
-    const length = 3.5
-    const from = [449,449.5,450,451,452,453,454,455,456,457,458].find(time => {
+    const option = (name, fallback) => Number(args.find(argument => argument.startsWith(name + '='))?.split('=')[1] ?? fallback)
+    const seed = option('seed', 7)
+    const fps = option('film-fps', 24)
+    const length = option('seconds', 3.5)
+    const requested = option('from-seconds', 449)
+    assert.ok([24, 30, 60].includes(fps))
+    assert.ok(Number.isFinite(length) && length > 0 && length <= 10)
+    const ticksPerFrame = 120 / fps
+    const from = Array.from({length:19}, (_,index) => requested + index/2).find(time => {
       const { pose } = simulateMastery(seed,time,{gauntlet:true})
       return pose.lane === 0 && Math.abs(pose.x)<.03 && !pose.jump && !pose.slide
     })
-    assert.ok(from, 'No neutral tracked point near Endless entry')
+    assert.ok(Number.isFinite(from), 'No neutral tracked point near the requested shot')
     const distance = distanceAtTime(from, challengeDirector)
     const inputs = simulateMastery(seed,from+length+.1,{gauntlet:true}).trace.actions
       .filter(action=>Math.floor(action/4) >= from*120)
       .map(action=>({ at:Math.floor(action/4)/120, key:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action%4] }))
     await openAt(distance,seed)
-    await page.evaluate(({ inputs,from,length }) => {
-      window.phaseThreeQA.soak = { inputs, duration:from+length+1, precise:true, ticksPerCallback:5,
+    await page.evaluate(({ inputs,from,length,ticksPerFrame }) => {
+      window.phaseThreeQA.soak = { inputs, duration:from+length+1, precise:true, ticksPerCallback:ticksPerFrame,
         firstTick:from*120, stopTick:0, next:0, nextSample:Infinity, samples:[] }
-    },{ inputs,from,length })
+    },{ inputs,from,length,ticksPerFrame })
     await page.locator('#primary').tap()
     await settle(distance,quality)
     await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
-    for (let index=0; index<length*fps; index++) {
-      const target = (index+1)*5
+    for (let index=0; index<Math.round(length*fps); index++) {
+      const target = (index+1)*ticksPerFrame
       await page.evaluate(stop => { window.phaseThreeQA.soak.stopTick=stop },target)
       await page.waitForFunction(tick => window.retrieverSimulationState().ticks >= tick ||
         window.retrieverDebug?.mode === 'over',target,{timeout:60000})
       assert.equal(await page.evaluate(()=>window.retrieverDebug?.mode),'running')
       await page.screenshot({path:resolve(output,String(index).padStart(4,'0')+'.jpg'),type:'jpeg',quality:93,scale:'css'})
-      if (index%fps === 0) console.log('Filmed Gauntlet frame '+index)
+      if (index%fps === 0) console.log('Filmed guided frame '+index)
     }
     await writeFile(resolve(output,'take.json'),JSON.stringify({fps,seconds:length,from,inputs:inputs.length,seed})+'\n')
   } else if (args.includes('heartland-motion-frames') || args.includes('motion-frames')) {

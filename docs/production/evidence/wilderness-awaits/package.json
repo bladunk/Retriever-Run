@@ -1,0 +1,18 @@
+{
+  "from": {
+    "version": "1.0.0-rc.12.3",
+    "id": "f557fd9"
+  },
+  "build": {
+    "version": "1.0.0-rc.12.3a",
+    "id": "2265c00"
+  },
+  "manifest": "0fde2f282a91f786f3dd",
+  "completeBytes": 71233002,
+  "requiredFiles": 317,
+  "requiredBytes": 21841681,
+  "modifiedFiles": 13,
+  "changedBytes": 50619168,
+  "changedRequiredBytes": 1422874,
+  "filmBytes": 49178859
+}

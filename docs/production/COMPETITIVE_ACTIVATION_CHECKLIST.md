@@ -2,6 +2,10 @@
 
 The candidate targets season `the-gauntlet-1`, course `migration-30-gauntlet-1` and the replay contract of the same season name. Ordinary Hunt remains an offline-compatible Gauntlet run. Ranked entry requires an online ticket and prepared content.
 
+## Current launch gate
+
+Wilderness Awaits cinematic acceptance and native iPhone playback are pending. The ranked season, hosted benchmarks, restore rehearsal and any approved fresh-start work remain distinct from film delivery. [Current review and pending work](WILDERNESS_AWAITS_REPORT.md)
+
 ## Prepared architecture and pending verification
 
 - The existing Edge verifier recognized only the historical course and opt-in Original Mastery. The draft adds Gauntlet dispatch behind `RR_ENABLE_GAUNTLET`, disabled by default. The additive SQL registers a closed season and returns its exact course on admission. The ranked endpoint still derives the identity from Auth, obtains a server seed and recalculates canonical results from accepted inputs. Browser scores have no write authority.

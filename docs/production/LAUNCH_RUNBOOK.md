@@ -2,6 +2,10 @@
 
 RC.12.3 is an owner-review draft. Merging the client, provisioning hosted verification, activating a season, resetting any data and distributing the game are separate decisions.
 
+## Current film review
+
+The candidate is RC.12.3a. Confirm the approved Wilderness Awaits cut, immediate Skip and Watch Intro on a physical iPhone before proceeding. The published Director’s Cut rollback artifact is the complete RC.12.3 build `f557fd9` with verified manifest `b3f1977e8efeb7454bea`. Export owner saves privately before an approved rollback. Retain the earlier archive for historical recovery. [Film review](evidence/wilderness-awaits/REVIEW.md) · [Verified RC.12.3 archive](evidence/wilderness-awaits/directors-cut-f557fd9.tar.gz) · [Digest](evidence/wilderness-awaits/rollback.sha256)
+
 ## Before changing production
 
 1. Review the Director’s Cut on a physical iPhone in Safari and from the Home Screen. Verify fresh-open playback, immediate Skip, permanent Watch Intro, offline playback, existing saves and the Gauntlet. Get separate owner confirmation of cinematic quality and human hazard readability. [Director’s Cut report](DIRECTORS_CUT_REPORT.md)
@@ -24,7 +28,7 @@ If the owner instead chooses a launch-specific progression namespace, approve a 
 | --- | --- | --- |
 | 1 | Accept final film, automatic launch, immediate Skip and permanent Watch Intro on iPhone. | Owner approval pending. |
 | 2 | Accept physical gameplay, difficulty, thermal behavior and offline operation. | Owner approval pending. |
-| 3 | Confirm final artifact and exact deployed build after separately approved client deployment. | Candidate checks in report. Published RC.12.2a recorded. |
+| 3 | Confirm final artifact and exact deployed build after separately approved client deployment. | Candidate checks in report. Published RC.12.3 recorded. |
 | 4 | Export owner save, secure database and configuration backup, and verify private restore. | Prior client artifact preserved. Private operation pending. |
 | 5 | Verify approved Gauntlet course, privacy boundaries, current quotas and likely traffic. | Source and local database checks available. Hosted gates pending. |
 | 6 | Apply only the reviewed missing additive migrations, with every production season still closed. | Approval required. |

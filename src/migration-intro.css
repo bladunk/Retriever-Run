@@ -28,34 +28,43 @@
 .intro-header {
   top: 0;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-top: max(8px, env(safe-area-inset-top));
   padding-bottom: 6px;
-  background: linear-gradient(#111d18ed, #111d1800);
+  pointer-events: none;
 }
-.intro-header h2 { margin: 0; font: 600 clamp(1rem, 4vw, 1.35rem)/1.15 Georgia, serif; }
+/* Keep the dialog's accessible name while leaving the film frame clear. */
+.intro-header h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: -1px;
+}
 .intro-footer {
   bottom: 0;
   flex-direction: column;
   padding-top: 4px;
   padding-bottom: max(8px, env(safe-area-inset-bottom));
-  background: linear-gradient(#111d1800, #111d18ed 48%);
+  background: linear-gradient(#0d191200, #0d19127a);
 }
 #intro-status { margin: 0; text-shadow: 0 1px 7px #090e09; }
 #intro-status:empty { display: none; }
 #intro-progress { width: 100%; accent-color: #c8a774; }
-.intro-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .34rem; }
+.intro-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .34rem; }
 #migration-intro button {
   min-height: 44px;
   padding: .4rem .65rem;
   border: 1px solid #c8ae7d85;
   border-radius: .38rem;
-  background: #1c2922f0;
+  background: #17241bd9;
   color: #f9efd8;
   font-size: .83rem;
 }
 #migration-intro button:focus-visible { outline: 2px solid #f8dfae; outline-offset: 2px; }
-#intro-skip { min-width: 55px; }
+#intro-skip { min-width: 60px; pointer-events: auto; }
 @media (orientation: landscape) {
   #migration-intro { width: min(100vw, 130dvh); }
 }
