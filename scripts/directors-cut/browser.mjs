@@ -192,6 +192,10 @@ try {
       localStorage.setItem('retriever-run.great-migration-intro.v2','presented')
     },{fixture,saveKey})
     await page.reload()
+    // The published Director's Cut autoplays on a reload, while older builds
+    // can return to title based on their saved viewing preference.
+    await page.locator('#intro-skip:visible, #primary:visible').first().waitFor({timeout:90000})
+    if (await byId('intro-skip').isVisible()) await skip()
     await visible('primary')
     const saved = await page.evaluate(key => localStorage.getItem(key),saveKey)
     serving = root

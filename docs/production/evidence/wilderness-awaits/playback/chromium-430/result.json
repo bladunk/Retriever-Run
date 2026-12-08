@@ -1,0 +1,74 @@
+{
+  "browser": "chromium",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "menuReturns": [
+    "#open-lodge",
+    "[data-entry=kennel]",
+    "[data-entry=journal]",
+    "#open-worldwide"
+  ],
+  "replays": [
+    {
+      "startAndSkipMs": 2143,
+      "heap": 28432031,
+      "created": 2,
+      "removed": 2,
+      "ended": 0
+    }
+  ],
+  "waits": 0,
+  "exactTwoProfiles": true,
+  "openingLayout": {
+    "skip": {
+      "left": 358,
+      "top": 8,
+      "right": 418,
+      "bottom": 52,
+      "height": 44
+    },
+    "video": {
+      "inline": true,
+      "fit": "contain"
+    },
+    "viewport": {
+      "width": 430,
+      "height": 932
+    }
+  },
+  "mutedAutoplayDenialRecovered": true,
+  "firstFrame": {
+    "time": 0.320389,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:33103/fc23adf1-8c53-4e06-a888-b3ea46ff204c",
+    "ready": 4,
+    "decoded": 13,
+    "dropped": 2,
+    "heap": 99096975
+  },
+  "firstPlaybackTiming": {
+    "opened": 2343,
+    "openToSourceMs": 2720.2000000001863,
+    "openToFirstVideoFrameMs": 2885.5,
+    "sourceToFirstVideoFrameMs": 165.29999999981374
+  },
+  "skipMs": 175,
+  "skipToDialogCloseMs": 1.099999999627471,
+  "fullPlayback": {
+    "time": 30.065984,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:33103/dba30946-6112-4674-be03-a3fafd513e67",
+    "ready": 4,
+    "decoded": 907,
+    "dropped": 53,
+    "heap": 15309396
+  },
+  "naturalEnd": 1,
+  "audioGesture": true,
+  "profileSwitch": true,
+  "offlineWithoutFilmRequests": true
+}

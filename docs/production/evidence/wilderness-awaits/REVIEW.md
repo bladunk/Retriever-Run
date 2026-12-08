@@ -28,7 +28,7 @@ The [rough cut contact sheet](rough-contact.jpg) covers the entire first edit. I
 
 [Full-resolution opening](frames/marsh.jpg) · [Cypress Labrador](frames/companion.jpg) · [Braided Platte](frames/cranes.jpg) · [Completed atlas](frames/atlas.jpg) · [Final Lodge](frames/lodge-5.jpg) · [High country](frames/boreal.jpg) · [Gameplay](frames/gauntlet.jpg) · [Closing frame](frames/summit.jpg)
 
-[Source cadence](source-cadence.json) · [Delivery specifications](encoding.json) · [Loudness](loudness.txt) · [Release payloads](package.json)
+[Source cadence](source-cadence.json) · [Output presentation timestamps](cadence-report.json) · [Map motion](atlas-motion.json) · [Canonical route order](route-order.json) · [Delivery specifications](encoding.json) · [Loudness](loudness.txt) · [Release payloads](package.json)
 
 ## Reproduce the final master
 
@@ -46,6 +46,9 @@ python scripts/wilderness-awaits/edit.py docs/production/evidence/wilderness-awa
 Use `--mode delivery` for the shipping encode and `--mode stills` to generate the full-resolution representative frames. The Master mode uses a higher quality quantizer at the same 1080 × 1920 resolution and 30 Hz frame clock. The capture harness uses practice saves and fixed seeds. It never needs a connected account. Original art remains cinematic-only.
 
 ## Browser verification
+
+[Immediate Skip](playback/chromium-390/auto-immediate-skip.jpg) · [Offline automatic playback](playback/chromium-390/offline-automatic.jpg) · [Watch Intro after skipping](playback/chromium-390/title-after-skip.jpg) · [After ten replays](playback/chromium-390/title-after-repeated-replays.jpg) · [After a hunt](playback/chromium-390/title-after-hunt.jpg) · [After full natural completion](playback/chromium-430/title-after-completion.jpg) · [After a decode error](playback/chromium-320/title-after-decode-error.jpg)
+
 
 ```sh
 npm test
