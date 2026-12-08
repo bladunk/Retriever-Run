@@ -3,6 +3,7 @@ import { createServer } from 'node:http'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve, extname, sep } from 'node:path'
 import { chromium, webkit } from 'playwright'
+import { cinematicPath } from '../../src/cinematic-media.js'
 
 const [build, output, dimensions = '390x844', prior] = process.argv.slice(2)
 const root = resolve(build)
@@ -31,7 +32,7 @@ const server = createServer(async (request,response) => {
     return response.writeHead(503).end('interrupted game update')
   try {
     const bytes = await readFile(path)
-    if (path.endsWith('/cinematic/directors-cut.mp4')) {
+    if (path.endsWith('/'+cinematicPath)) {
       filmRequests++
       if (unavailable) {
         interrupted++
@@ -191,6 +192,10 @@ try {
       localStorage.setItem('retriever-run.great-migration-intro.v2','presented')
     },{fixture,saveKey})
     await page.reload()
+    // The published Director's Cut autoplays on a reload, while older builds
+    // can return to title based on their saved viewing preference.
+    await page.locator('#intro-skip:visible, #primary:visible').first().waitFor({timeout:90000})
+    if (await byId('intro-skip').isVisible()) await skip()
     await visible('primary')
     const saved = await page.evaluate(key => localStorage.getItem(key),saveKey)
     serving = root
@@ -210,6 +215,17 @@ try {
   }
   assert.equal(await page.evaluate(() => typeof window.retrieverPerformance),'undefined')
   await shot('auto-immediate-skip')
+  evidence.openingLayout = await page.evaluate(() => {
+    const skip = document.querySelector('#intro-skip').getBoundingClientRect()
+    const video = document.querySelector('#intro-video')
+    return { skip:{left:skip.left,top:skip.top,right:skip.right,bottom:skip.bottom,height:skip.height},
+      video:{inline:video.playsInline,fit:getComputedStyle(video).objectFit},viewport:{width:innerWidth,height:innerHeight} }
+  })
+  const layout = evidence.openingLayout
+  assert.ok(layout.skip.height >= 44 && layout.skip.top >= 0 && layout.skip.right <= layout.viewport.width &&
+    layout.skip.left >= 0 && layout.skip.bottom <= layout.viewport.height)
+  assert.equal(layout.video.inline,true)
+  assert.equal(layout.video.fit,'contain')
   if (faults) {
     await title()
     assert.ok(interrupted >= 1)

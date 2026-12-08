@@ -1,0 +1,124 @@
+{
+  "browser": "chromium",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "menuReturns": [
+    "#open-lodge",
+    "[data-entry=kennel]",
+    "[data-entry=journal]",
+    "#open-worldwide"
+  ],
+  "replays": [
+    {
+      "startAndSkipMs": 2629,
+      "heap": 22918827,
+      "created": 2,
+      "removed": 2,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 3075,
+      "heap": 73975273,
+      "created": 3,
+      "removed": 3,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1539,
+      "heap": 76001773,
+      "created": 4,
+      "removed": 4,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1849,
+      "heap": 26600851,
+      "created": 5,
+      "removed": 5,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1611,
+      "heap": 26597383,
+      "created": 6,
+      "removed": 6,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 2236,
+      "heap": 75811174,
+      "created": 7,
+      "removed": 7,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 3100,
+      "heap": 75851126,
+      "created": 8,
+      "removed": 8,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 2608,
+      "heap": 75897158,
+      "created": 9,
+      "removed": 9,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1953,
+      "heap": 75923190,
+      "created": 10,
+      "removed": 10,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 1996,
+      "heap": 76714995,
+      "created": 11,
+      "removed": 11,
+      "ended": 0
+    }
+  ],
+  "waits": 1,
+  "openingLayout": {
+    "skip": {
+      "left": 318,
+      "top": 8,
+      "right": 378,
+      "bottom": 52,
+      "height": 44
+    },
+    "video": {
+      "inline": true,
+      "fit": "contain"
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "firstFrame": {
+    "time": 0.273291,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:35173/7c6dd085-774f-4e6c-8865-ff1dd005f411",
+    "ready": 4,
+    "decoded": 12,
+    "dropped": 3,
+    "heap": 101076893
+  },
+  "firstPlaybackTiming": {
+    "opened": 22316.799999999814,
+    "openToSourceMs": 2296.2000000001863,
+    "openToFirstVideoFrameMs": 2960.6000000001877,
+    "sourceToFirstVideoFrameMs": 664.4000000000015
+  },
+  "skipMs": 6195,
+  "skipToDialogCloseMs": 6.2999999998137355,
+  "audioGesture": true,
+  "landscape": true,
+  "offlineWithoutFilmRequests": true
+}

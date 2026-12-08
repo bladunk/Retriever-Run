@@ -1,0 +1,8 @@
+{
+  "engine": "Linux Playwright WPE WebKit",
+  "fixture": "Actual H.264/AAC encoded film served as a same-origin Blob",
+  "diagnostic": "GStreamer libav 1.26.2 extracted into the test workspace",
+  "publishedCandidate": {"bytes": 49178859, "result": "Browser target closed before playback could be observed"},
+  "roughCut": {"result": "NotSupportedError", "mediaError": 4, "currentTime": 0, "videoWidth": 0},
+  "physicalIPhone": "Unverified"
+}

@@ -1,6 +1,6 @@
 # Director’s Cut review package
 
-[Previous 32-second film](https://raw.githubusercontent.com/bladunk/Retriever-Run/99343141708d6da609027b6d3c5e5cac94d8f870/public/cinematic/first-impressions.mp4) · [Director’s Cut mobile release](../../../../public/cinematic/directors-cut.mp4) · [Release report](../../DIRECTORS_CUT_REPORT.md)
+[Previous 32-second film](https://raw.githubusercontent.com/bladunk/Retriever-Run/99343141708d6da609027b6d3c5e5cac94d8f870/public/cinematic/first-impressions.mp4) · [Director’s Cut mobile release](https://raw.githubusercontent.com/bladunk/Retriever-Run/e89d42ba608a7a5f5f7cce726902890aba0f522a/public/cinematic/directors-cut.mp4) · [Release report](../../DIRECTORS_CUT_REPORT.md)
 
 [Portrait master](directors-cut-master.mp4) · [Final contact sheet](final-contact.jpg) · [Previous contact sheet](previous-contact.jpg) · [Launch image](launch-image.jpg) · [Delivered encode](mobile-encoding.json) · [Master encode](master-encoding.json) · [Sound measurements](loudness.txt)
 

@@ -1,8 +1,8 @@
 import { normalizeProfile } from './profile.js'
 import { saveKey } from './save-key.js'
 
-export const cinematicPath = 'cinematic/directors-cut.mp4'
-export const cinematicPoster = 'cinematic/directors-cut.webp'
+export const cinematicPath = 'cinematic/wilderness-awaits.mp4'
+export const cinematicPoster = 'cinematic/wilderness-awaits.webp'
 export const cinematicMessage = action => action === 'offline-film'
   ? 'Reconnect to prepare the opening film for offline viewing.'
   : action === 'unavailable' ? 'The opening film couldn’t play. Use Watch Intro to try again.' : ''

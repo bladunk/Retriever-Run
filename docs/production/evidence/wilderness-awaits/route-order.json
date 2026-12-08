@@ -1,0 +1,95 @@
+{
+  "description": "Editorial waypoints for the fictional route, in game order",
+  "territories": [
+    {
+      "key": "gulf",
+      "name": "Gulf Coast Marsh",
+      "approximateLongitude": -91.4,
+      "approximateLatitude": 29.2
+    },
+    {
+      "key": "cypress",
+      "name": "Southern Cypress Swamp",
+      "approximateLongitude": -91.2,
+      "approximateLatitude": 30.5
+    },
+    {
+      "key": "flyway",
+      "name": "Mississippi Delta",
+      "approximateLongitude": -90.4,
+      "approximateLatitude": 33.0
+    },
+    {
+      "key": "timber",
+      "name": "Arkansas Flooded Timber",
+      "approximateLongitude": -91.4,
+      "approximateLatitude": 34.7
+    },
+    {
+      "key": "ozark",
+      "name": "Ozark River Country",
+      "approximateLongitude": -93.1,
+      "approximateLatitude": 36.6
+    },
+    {
+      "key": "farm",
+      "name": "Midwest Farm Country",
+      "approximateLongitude": -94.6,
+      "approximateLatitude": 40.6
+    },
+    {
+      "key": "platte",
+      "name": "Platte River Valley",
+      "approximateLongitude": -99.0,
+      "approximateLatitude": 41.3
+    },
+    {
+      "key": "sandhills",
+      "name": "Nebraska Sandhills",
+      "approximateLongitude": -101.6,
+      "approximateLatitude": 42.4
+    },
+    {
+      "key": "prairie",
+      "name": "Dakota Prairie Potholes",
+      "approximateLongitude": -100.7,
+      "approximateLatitude": 44.9
+    },
+    {
+      "key": "dakota",
+      "name": "Northern Dakota Wetlands",
+      "approximateLongitude": -99.7,
+      "approximateLatitude": 47.1
+    },
+    {
+      "key": "manitoba",
+      "name": "Manitoba Marshlands",
+      "approximateLongitude": -99.1,
+      "approximateLatitude": 49.8
+    },
+    {
+      "key": "parklands",
+      "name": "Saskatchewan Parklands",
+      "approximateLongitude": -104.6,
+      "approximateLatitude": 51.6
+    },
+    {
+      "key": "boreal",
+      "name": "Canadian Boreal Forest",
+      "approximateLongitude": -108.1,
+      "approximateLatitude": 54.0
+    },
+    {
+      "key": "foothills",
+      "name": "Canadian Rocky Mountain Foothills",
+      "approximateLongitude": -114.4,
+      "approximateLatitude": 52.0
+    },
+    {
+      "key": "mountain",
+      "name": "Canadian Mountain Wilderness",
+      "approximateLongitude": -117.1,
+      "approximateLatitude": 52.2
+    }
+  ]
+}

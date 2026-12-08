@@ -1,0 +1,24 @@
+{
+  "gauntlet": {
+    "capture": {
+      "fps": 30,
+      "seconds": 3.9,
+      "from": 449,
+      "inputs": 6,
+      "seed": 7
+    },
+    "frames": 117,
+    "adjacentIdenticalSourceFrames": 0
+  },
+  "run": {
+    "capture": {
+      "fps": 30,
+      "seconds": 2.8,
+      "from": 45.5,
+      "inputs": 1,
+      "seed": 11
+    },
+    "frames": 84,
+    "adjacentIdenticalSourceFrames": 0
+  }
+}

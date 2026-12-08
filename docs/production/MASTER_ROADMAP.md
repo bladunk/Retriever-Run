@@ -184,6 +184,10 @@ The owner declined the RC.12.2 opening. The reconstruction uses fixed-frame capt
 
 The draft rebuilds the opening and makes Watch Intro a permanent title action. Each fresh application document attempts the film once. Active hunts and ordinary menu returns stay in their established session. Owner iPhone review and independent gameplay feedback remain required before distribution. The new ranked Gauntlet season is closed by default and hosted verification, backup, fresh-start scope and activation require separate approval. [Director’s Cut report](DIRECTORS_CUT_REPORT.md) · [Launch runbook](LAUNCH_RUNBOOK.md) · [Competitive activation](COMPETITIVE_ACTIVATION_CHECKLIST.md)
 
+## RC.12.3a · The Wilderness Awaits
+
+The cinematic reconstruction uses original illustrated motion plates, an accurate relief atlas, the real Lodge and equipment art and guided gameplay footage. It retains launch playback, Skip and the permanent Watch Intro button. The published Director’s Cut artifact is verified and archived. The new film and native iPhone playback require owner approval before Opening Day, distribution or Worldwide activation. Hosted Gauntlet staging, approved backups, approved fresh-start scope and the launch controls remain separate work. [Release report](WILDERNESS_AWAITS_REPORT.md) · [Owner review](evidence/wilderness-awaits/REVIEW.md)
+
 ## RC.13 · Proving Grounds
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |
