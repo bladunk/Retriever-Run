@@ -33,10 +33,8 @@ jobs:
     steps:
       - name: Check GitHub configuration without calling Supabase
         env:
-          STAGING_REF_CONFIGURED: ${{ vars.FIRST_FLIGHT_STAGE_REF != '' }}
           STAGING_TOKEN_CONFIGURED: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN != '' }}
         run: |
-          printf 'Staging project ref configured: %s\n' "$STAGING_REF_CONFIGURED"
           printf 'Staging token configured: %s\n' "$STAGING_TOKEN_CONFIGURED"
 
   setup:
@@ -44,16 +42,21 @@ jobs:
     environment: first-flight-staging
     concurrency: first-flight-staging
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     env:
       FIRST_FLIGHT_CONFIRM: ${{ inputs.confirmation }}
-      FIRST_FLIGHT_STAGE_REF: ${{ vars.FIRST_FLIGHT_STAGE_REF }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
+      - name: Resolve or create the Free staging project
+        id: staging
+        env:
+          FIRST_FLIGHT_STAGE_REF: ${{ vars.FIRST_FLIGHT_STAGE_REF }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
+        run: node scripts/opening-day-staging-setup.mjs resolve
       - run: npm ci
       - run: node scripts/prepare-camp-deployment.mjs "$RUNNER_TEMP/rr-staging-edge"
       - uses: supabase/setup-cli@v1
@@ -61,15 +64,18 @@ jobs:
           version: 2.58.5
       - name: Prepare the closed staging database
         env:
+          FIRST_FLIGHT_STAGE_REF: ${{ steps.staging.outputs.ref }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
         run: node scripts/opening-day-staging-setup.mjs prepare
       - name: Deploy the staged verifier
         env:
+          FIRST_FLIGHT_STAGE_REF: ${{ steps.staging.outputs.ref }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
         run: |
           cd "$RUNNER_TEMP/rr-staging-edge"
           supabase functions deploy verify-hunt --project-ref "$FIRST_FLIGHT_STAGE_REF" --use-api
       - name: Verify staging endpoint and closed controls
         env:
+          FIRST_FLIGHT_STAGE_REF: ${{ steps.staging.outputs.ref }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
         run: node scripts/opening-day-staging-setup.mjs check

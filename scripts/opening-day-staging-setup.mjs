@@ -1,25 +1,38 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { randomBytes } from 'node:crypto'
+import { appendFile, readFile } from 'node:fs/promises'
 import { setTimeout as pause } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import { gauntletCourseRuleset, gauntletReplayVersion } from '../src/ruleset.js'
 
-const liveProjects = new Set(['ftmewkquoghnqgteuvjq', 'knifhjdbzvabgrgxskwb'])
+const replacementProduction = 'knifhjdbzvabgrgxskwb'
+const liveProjects = new Set(['ftmewkquoghnqgteuvjq', replacementProduction])
+const stagingName = 'retriever-run-staging'
+const projectRef = /^[a-z]{20}$/
 const course = gauntletCourseRuleset
 const season = gauntletReplayVersion
 
-export function configuredTarget(env) {
-  const ref = env.FIRST_FLIGHT_STAGE_REF
-  const token = env.SUPABASE_ACCESS_TOKEN
-  if (env.FIRST_FLIGHT_CONFIRM !== 'verify isolated staging'
-      || !/^[a-z]{20}$/.test(ref ?? '') || liveProjects.has(ref) || !token?.trim()) {
-    throw new Error('Set an approved disposable staging project and the protected Supabase token. Both live project refs are blocked.')
+function authorizedToken(env) {
+  if (env.FIRST_FLIGHT_CONFIRM !== 'verify isolated staging' || !env.SUPABASE_ACCESS_TOKEN?.trim()) {
+    throw new Error('Set the protected Supabase token and confirm isolated staging')
   }
-  return { ref, token }
+  return env.SUPABASE_ACCESS_TOKEN.trim()
 }
 
-function management({ ref, token }, fetcher) {
-  const base = 'https://api.supabase.com/v1/projects/' + ref
+function assertStagingRef(ref) {
+  if (!projectRef.test(ref ?? '') || liveProjects.has(ref)) {
+    throw new Error('Use an approved disposable staging project. Both live project refs are blocked.')
+  }
+}
+
+export function configuredTarget(env) {
+  const ref = env.FIRST_FLIGHT_STAGE_REF
+  assertStagingRef(ref)
+  return { ref, token: authorizedToken(env) }
+}
+
+function managementApi(token, fetcher) {
+  const base = 'https://api.supabase.com/v1'
   return async (path, method = 'GET', body) => {
     const headers = { Authorization: 'Bearer ' + token }
     if (body) headers['Content-Type'] = 'application/json'
@@ -35,6 +48,61 @@ function management({ ref, token }, fetcher) {
     const content = await response.text()
     return content ? JSON.parse(content) : null
   }
+}
+
+function management({ ref, token }, fetcher) {
+  assertStagingRef(ref)
+  const request = managementApi(token, fetcher)
+  return (path, method, body) => request('/projects/' + ref + path, method, body)
+}
+
+export async function resolveStaging(env, fetcher = fetch, wait = pause) {
+  const request = managementApi(authorizedToken(env), fetcher)
+  const configured = env.FIRST_FLIGHT_STAGE_REF
+  if (configured) assertStagingRef(configured)
+
+  const production = await request('/projects/' + replacementProduction)
+  assert.equal(production.ref, replacementProduction, 'Production organization lookup returned a different project')
+  const organization = production.organization_slug
+  assert.ok(organization, 'Supabase did not return the organization slug')
+  const owner = await request('/organizations/' + encodeURIComponent(organization))
+  assert.equal(owner.plan, 'free', 'Staging setup requires the existing Supabase organization to be on the Free plan')
+
+  const projects = (await request('/projects')).filter(project =>
+    project.organization_slug === organization && project.status !== 'REMOVED')
+  let stage
+  if (configured) {
+    stage = projects.find(project => project.ref === configured)
+    assert.ok(stage && stage.name === stagingName, 'The supplied ref must belong to the separate staging project in this Free organization')
+  } else {
+    const matches = projects.filter(project => project.name === stagingName)
+    assert.ok(matches.length <= 1, 'More than one staging project exists. Configure its exact ref.')
+    stage = matches[0]
+    if (!stage) {
+      assert.ok(projects.length < 2, 'The Free organization already has two projects. Keep both and resolve staging with the owner.')
+      stage = await request('/projects', 'POST', {
+        organization_slug: organization,
+        name: stagingName,
+        region: production.region,
+        db_pass: randomBytes(32).toString('hex'),
+        data_api_exposed_schemas: ['public'],
+      })
+    }
+  }
+
+  const ref = stage.ref
+  assertStagingRef(ref)
+  for (let attempt = 0; attempt < 48; attempt++) {
+    if (stage.status === 'ACTIVE_HEALTHY') return ref
+    if (!['COMING_UP', 'RESTORING', 'RESIZING', 'RESTARTING'].includes(stage.status)) {
+      throw new Error('Staging project ' + ref + ' is ' + stage.status + '. Check it in the Supabase dashboard.')
+    }
+    await wait(5000)
+    stage = await request('/projects/' + ref)
+    assert.ok(stage.ref === ref && stage.organization_slug === organization,
+      'Staging project moved or was replaced while provisioning')
+  }
+  throw new Error('Staging project ' + ref + ' is still provisioning. Retry after Supabase marks it healthy.')
 }
 
 export async function prepareStaging(target, fetcher = fetch) {
@@ -100,11 +168,17 @@ async function checkStaging(target) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const target = configuredTarget(process.env)
     const task = process.argv[2]
-    assert.ok(task === 'prepare' || task === 'check', 'Specify prepare or check')
-    if (task === 'check') await pause(1500)
-    console.log(JSON.stringify(await (task === 'prepare' ? prepareStaging(target) : checkStaging(target))))
+    if (task === 'resolve') {
+      const stagingRef = await resolveStaging(process.env)
+      if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'ref=' + stagingRef + '\n')
+      console.log(JSON.stringify({ stagingRef }))
+    } else {
+      assert.ok(task === 'prepare' || task === 'check', 'Specify resolve, prepare, or check')
+      const target = configuredTarget(process.env)
+      if (task === 'check') await pause(1500)
+      console.log(JSON.stringify(await (task === 'prepare' ? prepareStaging(target) : checkStaging(target))))
+    }
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1

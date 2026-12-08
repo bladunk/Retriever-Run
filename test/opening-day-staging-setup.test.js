@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PGlite } from '@electric-sql/pglite'
-import { configuredTarget, prepareStaging } from '../scripts/opening-day-staging-setup.mjs'
+import { configuredTarget, prepareStaging, resolveStaging } from '../scripts/opening-day-staging-setup.mjs'
 
 const env = {
   FIRST_FLIGHT_CONFIRM: 'verify isolated staging',
@@ -52,4 +52,65 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
   await db.exec("update retriever_camp.ranked_control set active=true where season='the-gauntlet-1'")
   await assert.rejects(prepareStaging(target, fetcher), /open staging/)
   assert.equal(writes.length, 5)
+})
+
+const unconfigured = { ...env, FIRST_FLIGHT_STAGE_REF: '' }
+const production = {
+  ref: 'knifhjdbzvabgrgxskwb', name: 'retriever-run-prod', organization_slug: 'retriever-run', region: 'us-east-1',
+}
+const stage = {
+  ref: 'zyxwvutsrqponmlkjihg', name: 'retriever-run-staging',
+  organization_slug: production.organization_slug, status: 'ACTIVE_HEALTHY',
+}
+const mockProvision = ({ plan = 'free', projects = [production] } = {}) => {
+  const writes = []
+  const reads = []
+  return {
+    writes, reads,
+    fetcher: async (url, init) => {
+      const path = new URL(url).pathname
+      if (init.method === 'POST') {
+        assert.equal(path, '/v1/projects')
+        const { db_pass: password, ...config } = JSON.parse(init.body)
+        assert.match(password, /^[0-9a-f]{64}$/)
+        writes.push(config)
+        return Response.json({ ...stage, status: 'COMING_UP' }, { status: 201 })
+      }
+      assert.equal(init.method, 'GET')
+      reads.push(path)
+      if (path === '/v1/projects/' + production.ref) return Response.json(production)
+      if (path === '/v1/organizations/' + production.organization_slug) return Response.json({ plan })
+      if (path === '/v1/projects') return Response.json(projects)
+      assert.equal(path, '/v1/projects/' + stage.ref)
+      return Response.json(stage)
+    },
+  }
+}
+
+test('staging discovery reads the Free plan before creating one isolated project and waiting for readiness', async () => {
+  const { fetcher, reads, writes } = mockProvision()
+  const delays = []
+  const ref = await resolveStaging(unconfigured, fetcher, async duration => { delays.push(duration) })
+  assert.equal(ref, stage.ref)
+  assert.deepEqual(delays, [5000])
+  assert.deepEqual(reads, [
+    '/v1/projects/' + production.ref, '/v1/organizations/retriever-run', '/v1/projects', '/v1/projects/' + ref,
+  ])
+  assert.deepEqual(writes, [{ organization_slug: 'retriever-run', name: stage.name,
+    region: production.region, data_api_exposed_schemas: ['public'] }])
+})
+
+test('staging discovery reuses its existing project and refuses paid plans, full organizations and live targets', async () => {
+  const existing = mockProvision({ projects: [production, stage] })
+  assert.equal(await resolveStaging(unconfigured, existing.fetcher), stage.ref)
+  assert.equal(existing.writes.length, 0)
+  const paid = mockProvision({ plan: 'pro' })
+  await assert.rejects(resolveStaging(unconfigured, paid.fetcher), /Free plan/)
+  assert.equal(paid.writes.length, 0)
+  const full = mockProvision({ projects: [production, { ...stage, name: 'another-project' }] })
+  await assert.rejects(resolveStaging(unconfigured, full.fetcher), /already has two projects/)
+  assert.equal(full.writes.length, 0)
+  const live = mockProvision()
+  await assert.rejects(resolveStaging({ ...env, FIRST_FLIGHT_STAGE_REF: production.ref }, live.fetcher), /Both live/)
+  assert.equal(live.reads.length + live.writes.length, 0)
 })
