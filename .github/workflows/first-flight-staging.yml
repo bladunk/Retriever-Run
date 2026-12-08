@@ -4,18 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: Type "verify isolated staging"
+        description: Type "check staging access" or "verify isolated staging"
         required: true
         type: string
       mode:
-        description: Acceptance suite
+        description: Select ranked to prepare staging with intake and rankings closed
         required: true
         type: choice
         options:
           - ranked
           - feedback
       coast_seconds:
-        description: Ranked coast point in seconds (8 for smoke, up to 3480 for long review)
+        description: Retained for compatibility with the main-branch acceptance workflow
         required: true
         default: "8"
         type: string
@@ -24,12 +24,30 @@ permissions:
   contents: read
 
 jobs:
-  hosted:
-    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'verify isolated staging'
+  check-access:
+    if: github.ref == 'refs/heads/codex/opening-day-assisted-staging' && inputs.confirmation == 'check staging access'
     environment: first-flight-staging
     concurrency: first-flight-staging
-    timeout-minutes: 65
     runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check GitHub configuration without calling Supabase
+        env:
+          STAGING_REF_CONFIGURED: ${{ vars.FIRST_FLIGHT_STAGE_REF != '' }}
+          STAGING_TOKEN_CONFIGURED: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN != '' }}
+        run: |
+          printf 'Staging project ref configured: %s\n' "$STAGING_REF_CONFIGURED"
+          printf 'Staging token configured: %s\n' "$STAGING_TOKEN_CONFIGURED"
+
+  setup:
+    if: github.ref == 'refs/heads/codex/opening-day-assisted-staging' && inputs.confirmation == 'verify isolated staging' && inputs.mode == 'ranked'
+    environment: first-flight-staging
+    concurrency: first-flight-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      FIRST_FLIGHT_CONFIRM: ${{ inputs.confirmation }}
+      FIRST_FLIGHT_STAGE_REF: ${{ vars.FIRST_FLIGHT_STAGE_REF }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -37,14 +55,21 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Verify isolated hosted competition or feedback
+      - run: node scripts/prepare-camp-deployment.mjs "$RUNNER_TEMP/rr-staging-edge"
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.58.5
+      - name: Prepare the closed staging database
         env:
-          FIRST_FLIGHT_CONFIRM: ${{ inputs.confirmation }}
-          FIRST_FLIGHT_STAGE_REF: ${{ vars.FIRST_FLIGHT_STAGE_REF }}
-          FIRST_FLIGHT_STAGE_URL: ${{ vars.FIRST_FLIGHT_STAGE_URL }}
-          FIRST_FLIGHT_STAGE_KEY: ${{ secrets.FIRST_FLIGHT_STAGE_KEY }}
-          FIRST_FLIGHT_DEVELOPER_EMAIL: ${{ secrets.FIRST_FLIGHT_DEVELOPER_EMAIL }}
-          FIRST_FLIGHT_DEVELOPER_PASSWORD: ${{ secrets.FIRST_FLIGHT_DEVELOPER_PASSWORD }}
-          FIRST_FLIGHT_MODE: ${{ inputs.mode }}
-          FIRST_FLIGHT_COAST: ${{ inputs.coast_seconds }}
-        run: node scripts/first-flight-staging.mjs "$FIRST_FLIGHT_MODE" "$FIRST_FLIGHT_COAST"
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
+        run: node scripts/opening-day-staging-setup.mjs prepare
+      - name: Deploy the staged verifier
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/rr-staging-edge"
+          supabase functions deploy verify-hunt --project-ref "$FIRST_FLIGHT_STAGE_REF" --use-api
+      - name: Verify staging endpoint and closed controls
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
+        run: node scripts/opening-day-staging-setup.mjs check
