@@ -1,5 +1,7 @@
 # Developer Command Center · Owner runbook
 
+**First Flight handoff.** The public support status returns PGRST202. Catalog reconciliation, private backup, staging role checks and separately approved intake are open. Follow the [canonical launch sequence](LAUNCH_RUNBOOK.md). With intake closed or unavailable, invitees can reply directly to the owner.
+
 ## Access from iPhone
 
 The deployed game URL gains a private dashboard entry with `?command=1`. Bookmark the route on the approved staging build first. Enter the approved developer email and password using the browser password manager, and sign out on shared devices. The page checks Supabase Auth and the server-side developer allowlist. A bookmark or private incident link alone grants no access.
@@ -28,13 +30,15 @@ For a live Worldwide check, open Worldwide → Check Worldwide in the dashboard.
 
 ```sql
 insert into rr_support.developers(user_id)
-values ('PASTE-AUTH-USER-UUID-HERE'::uuid);
+values ('PASTE-AUTH-USER-UUID-HERE'::uuid)
+on conflict (user_id) do nothing;
 ```
 
 4. Use a staging browser to check denial before signing in. Sign in as a developer and confirm the inbox works. If anonymous sign-ins are off, review the existing Auth signup rate limits and safeguards before approving any change. After separate privacy and intake approval run the following SQL in the approved environment.
 
 ```sql
-update rr_support.control set accepting = true where singleton;
+update rr_support.control set accepting = true where singleton
+returning accepting;
 ```
 
 Use browser fixtures for screenshots or failure cases until isolated hosted access is authorized. Keep demonstration reports out of production.

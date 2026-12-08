@@ -1,0 +1,11 @@
+{
+  "app": {
+    "version": "1.0.0-rc.12.3a",
+    "id": "862d36b"
+  },
+  "manifest": "cb137eeeba55e69909b9",
+  "verifiedAssets": 320,
+  "requiredAssets": 317,
+  "fileBytes": 71233128,
+  "requiredAssetBytes": 21841807
+}

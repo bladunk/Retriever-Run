@@ -200,6 +200,10 @@ The cinematic reconstruction uses original illustrated motion plates, an accurat
 | 73 | Formal acceptance and artistic standards | Implemented; evidence required per release | Player First Charter and release checklist | Record physical acceptance separately with evidence and owner sign-off. |
 | 74 | Regular cleanup and performance verification | Ongoing | Resource diagnostics and measured benchmarks | Investigate measured failures, maintain bounded resources and avoid lowering real quality. |
 
+## RC.13.1 · First Flight
+
+The owner accepted the published Wilderness Awaits film. Main includes the Opening Day and Wilderness Awaits changes, and the client uses the existing Gauntlet. First Flight adds a read-only inventory, restricted hosted acceptance tooling and a verified public rollback. Production currently exposes only the closed historical board. Actual isolated hosted acceptance, native smoke, a private backup, approval of any fresh start, and separate Gauntlet and feedback approvals remain open. Initial distribution follows these gates. [First Flight evidence](FIRST_FLIGHT_REPORT.md) · [Launch sequence](LAUNCH_RUNBOOK.md)
+
 ## RC.14 · Gold Master
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |
