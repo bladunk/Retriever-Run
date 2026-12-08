@@ -1,50 +1,44 @@
-# Owner-controlled launch runbook
+# First Flight launch runbook
 
-RC.12.3 is an owner-review draft. Merging the client, provisioning hosted verification, activating a season, resetting any data and distributing the game are separate decisions.
+Production serves [Retriever Run](https://bladunk.github.io/Retriever-Run/) at RC.12.3a build **862d36b**, manifest **cb137eeeba55e69909b9**. The owner accepted the cinematic for distribution. The published historical board is closed. The [readiness matrix](FIRST_FLIGHT_REPORT.md#launch-readiness) records the open gates.
 
-## Current film review
+## Canonical execution order
 
-The candidate is RC.12.3a. Confirm the approved Wilderness Awaits cut, immediate Skip and Watch Intro on a physical iPhone before proceeding. The published Director’s Cut rollback artifact is the complete RC.12.3 build `f557fd9` with verified manifest `b3f1977e8efeb7454bea`. Export owner saves privately before an approved rollback. Retain the earlier archive for historical recovery. [Film review](evidence/wilderness-awaits/REVIEW.md) · [Verified RC.12.3 archive](evidence/wilderness-awaits/directors-cut-f557fd9.tar.gz) · [Digest](evidence/wilderness-awaits/rollback.sha256)
-
-## Before changing production
-
-1. Review the Director’s Cut on a physical iPhone in Safari and from the Home Screen. Verify fresh-open playback, immediate Skip, permanent Watch Intro, offline playback, existing saves and the Gauntlet. Get separate owner confirmation of cinematic quality and human hazard readability. [Director’s Cut report](DIRECTORS_CUT_REPORT.md)
-2. Record the approved client commit, verified artifact digest and manifest. Confirm the published URL serves that exact expected build after any separately approved deployment. Check an existing save, a new solo hunt, offline Journal and Kennel, and share fallback.
-3. Export the owner save in Settings and keep it private. Store the current published artifact, manifest, visible build identifier and hash together. The review evidence includes the prior RC.12.2a package. [Verified rollback package](evidence/directors-cut/)
-4. In an owner-approved private environment, collect a restricted database backup including public game schemas, Auth user relationships, season controls, run receipts, rankings, friendships, Camp ownership, career visibility and applicable separate feedback data. Save deployment configuration and secret **names** separately from version control. Record privilege grants and backup checksums. Use the project’s authorized backup tooling and rehearse a restore into a disposable database, including the Auth linkage. A SQL schema-only export is insufficient. A free project may lack automatic backups. [Supabase backup and restore](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore)
-5. Review the backend, expected usage, privacy settings and exact season switch. Keep hosted submission and ambient public exposure closed during client review. [Competitive activation checklist](COMPETITIVE_ACTIVATION_CHECKLIST.md)
-
-## Fresh-start proposal v1
-
-Start the approved Gauntlet season with an empty leaderboard in its distinct namespace. Retain the old closed seasons, verified bests, awarded honors and receipts. Keep optional existing competitive identities, friendships and private Camps. Solo records and progression live on the device separately from hosted scores.
-
-The preferred personal fresh-start method is an explicit **new local profile**, leaving playtest saves recoverable. Preserve career XP, equipment, awards, Lodge tiers, wildlife, personal records, names and preferences in original profiles. A chosen new profile begins its own progression under existing game rules. There is no rollout or automatic account rebinding in this candidate.
-
-If the owner instead chooses a launch-specific progression namespace, approve a new migration design with the exact affected keys, export format, fallback, restoration test and compatibility with multiple local profiles. Stage it against sanitized fixture saves before approval. Exclude feedback, privacy settings and Auth identities from any bulk cleanup. Any later deletion requires its own authorized scope and an independent backup and restore rehearsal. A server-side reset cannot cleanly reset offline browser saves.
-
-## Launch order
-
-| Order | Step | Status at branch review |
+| Order | Owner action and expected result | Stop or recovery |
 | --- | --- | --- |
-| 1 | Accept final film, automatic launch, immediate Skip and permanent Watch Intro on iPhone. | Owner approval pending. |
-| 2 | Accept physical gameplay, difficulty, thermal behavior and offline operation. | Owner approval pending. |
-| 3 | Confirm final artifact and exact deployed build after separately approved client deployment. | Candidate checks in report. Published RC.12.3 recorded. |
-| 4 | Export owner save, secure database and configuration backup, and verify private restore. | Prior client artifact preserved. Private operation pending. |
-| 5 | Verify approved Gauntlet course, privacy boundaries, current quotas and likely traffic. | Source and local database checks available. Hosted gates pending. |
-| 6 | Apply only the reviewed missing additive migrations, with every production season still closed. | Approval required. |
-| 7 | Deploy the approved verifier to staging and run hosted acceptance with synthetic accounts. | Staging credentials and project approval required. |
-| 8 | After staging passes, approve deployment of the exact verifier artifact, keeping Gauntlet disabled until activation. | Approval required. |
-| 9 | Review the fresh-start scope and, if chosen, authorize it separately. | Proposal only. |
-| 10 | Authorize and open only the final Gauntlet season. Play one genuine eligible test hunt and verify receipt, rank, independent bests and social boundaries. | Approval required. |
-| 11 | Confirm Worldwide, Friends, Private Camps, sharing, offline operation and emergency closure in the approved launch environment. | Hosted and physical acceptance pending. |
-| 12 | Share the game with an owner-approved initial group. Record voluntary feedback and address launch blockers before a wider release. | Distribution pending. |
+| 1 | Review the First Flight draft and explicitly approve its merge. On GitHub, open **Pull requests** and check the candidate's required Actions checks. After an approved merge, check **Actions → GitHub Pages** and confirm the game serves the expected build and manifest. | Keep the existing release if a check fails or the published artifact differs unexpectedly. |
+| 2 | On iPhone, check an existing save in Safari and from the Home Screen. Fresh launch should open the film. Skip, Watch Intro, Hunt, pause/resume, Play Again, save persistence, gear, Lodge, Journal, offline play and sharing fallback should work. Play several unrecorded hunts and export diagnostics privately. | Report the build and first failed step before moving on. Use the existing private support channel until hosted feedback is available. |
+| 3 | In the [production Supabase SQL Editor](https://supabase.com/dashboard/project/ftmewkquoghnqgteuvjq/sql/new), paste the complete [read-only inventory SQL](../../scripts/first-flight-inventory.sql) and tap **Run**. Keep the results private with the operator. It shows installed signatures, Execute privileges, recorded migration versions, season controls and developer count. | Missing objects support a missing-migration diagnosis. Existing objects with public 404s require schema-cache and API-role review. SQL applied manually may leave no recorded migration version. The inventory writes no data. |
+| 4 | Export the owner save and create a private production database backup before migration or fresh-start changes. Verify the backup and rehearse restoration in isolation. The public client rollback package is verified. | A missing dump, failed validation or broken Auth linkage blocks operations that need recovery guarantees. |
+| 5 | Approve an isolated Supabase project and its short and long acceptance jobs. Run ranked, Friends and Private Camps, then Command Center acceptance after staging intake approval. Record real receipts, rank and Edge workload. [Preparation](COMPETITIVE_ACTIVATION_CHECKLIST.md#prepare-migrations-and-verifier) | Any provider, permission, canonical score, private access or long-run failure leaves the production season closed. |
+| 6 | Approve the precise missing production migrations and reviewed verifier bundle. Apply only the reconciled changes and run the inventory again. Verify the function endpoint and confirm the Gauntlet row remains closed. | A migration or deployment failure stops the sequence. Keep gates closed and review logs before retry. Restore the previous reviewed verifier if required. |
+| 7 | Approve the fresh-start scope below separately, or explicitly decline a reset. Verify selected starting profiles, historical archives and zero initial Gauntlet rankings. | Leave any disputed profile or relationship untouched. |
+| 8 | After hosted acceptance, approve Worldwide activation separately. Open only the exact Gauntlet row. Run one genuine eligible owner hunt and verify the receipt, independent bests and rank. Check Friends and Private Camps. [Activation and closure](COMPETITIVE_ACTIVATION_CHECKLIST.md#activate-and-smoke-test-after-approval) | Close the named season immediately if live verification fails. Keep the records and continue solo play. |
+| 9 | Confirm the separately approved hosted feedback intake and server-authorized developer access. Check a report and receipt where a controlled production smoke is approved. Verify rapid closure and capacity safeguards. [Feedback operations](COMMAND_CENTER_OPERATIONS.md) | Close intake independently on a privacy failure. Keep affected reports private. |
+| 10 | Send the game to 10–25 initial players after the launch gates pass. Use the [copy-ready introduction](PLAYER_QUICK_START.md#ready-to-send) and optional inaugural Camp. | Pause invitations on a launch blocker, private access failure or approaching provider quotas. |
+
+## What to back up
+
+1. On iPhone open **Settings → Game and installation → Export local save**. Save privately to Files. Check that the export exists and is readable. Record the profiles visible before any separately approved change. The client archive cannot recover player saves.
+2. From a computer or approved private runner, use a direct/session database connection from **Supabase → Connect**. Use an existing authorized backup tool or a compatible PostgreSQL client. Copy a project backup where the plan exposes one. Otherwise use a dump of **public**, **retriever_camp**, **auth** and **rr_support** if that last schema is present. Keep database URLs and passwords in the operator's secure session.
+3. For the manual PostgreSQL path, set **RR_APPROVED_BACKUP_DSN** privately, then run the commands below. Append **--schema=rr_support** to the first command only when the inventory shows that schema exists. Keep the dump, contents list and hash in private operational storage.
+4. Record the deployed function version, flags, project ref, provider permissions and secret names. Keep their values in the existing secure store. Restore into an authorized disposable database with compatible extension versions and Auth roles. Verify identity links, historical record counts, friendship and Camp ownership, developer authorization and closed control rows. Use the provider's Auth restore process for managed objects. [Supabase backup and restore](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore)
+
+        umask 077
+        pg_dump --format=custom --schema=public --schema=retriever_camp --schema=auth --file=retriever-private.dump "$RR_APPROVED_BACKUP_DSN"
+        pg_restore --list retriever-private.dump > retriever-private.contents
+        sha256sum retriever-private.dump
+
+## Fresh-start option v1
+
+Prefer archived original local profiles and a distinct, empty Gauntlet season. Preserve historical seasons, records, receipts, verified honors, Auth identities, Friends and Private Camps. Preserve audio, graphics, accessibility, privacy, offline installation and private developer access.
+
+For an owner clean start, export first, then explicitly create a new local profile in Settings on the intended device. The new profile starts its own career. The original keeps its XP, gear, honors, trophies, Lodge, discoveries and records. Decide player and dog names in profile setup. Decide separately whether to keep the connected identity and its relationships on the original profile or use a new nickname with the new one. Updates and reloads never execute this profile operation. The proposed public starting state uses the distinct Gauntlet row with zero verified entries. Pilot scores, if discovered, need a reviewed archive decision before activation.
+
+If a release-wide namespace or relationship reset is requested, approve the exact fields, version, archive and restore test before implementing it. A server-side operation cannot reset offline local profiles. First Flight has no reset approval or execution.
 
 ## Rollback
 
-- Close the named Gauntlet season first if verification or privacy fails. Confirm unsigned public reads show that season closed and solo Hunt still starts. Keep historical scores and receipts.
-- Restore a verified prior client artifact and its matching worker through the authorized Pages procedure. Confirm the outgoing and incoming manifests, update safety and save compatibility. Gate any application of a database backup on the reviewed affected scope.
-- The Director’s Cut reads existing audio and motion settings. It leaves the previous intro flags and save schema intact. A rolled-back release interprets its own old viewing preference.
-- If the verifier needs rollback, redeploy the reviewed previous revision once production authorization is obtained. Leave the additive season row closed and retain receipts for review.
-- Use the owner’s exported save only through an explicitly approved recovery. Keep backups, access credentials and private records out of the repo and public evidence.
+Use the [verified public archive and digest](evidence/first-flight/) for exact client recovery through the authorized GitHub Pages workflow. Verify the archived build, manifest and service worker together before publishing. Keep owner save exports private. Verify active and paused hunt update safety during an approved rollback. [Earlier rollback package](WILDERNESS_AWAITS_REPORT.md)
 
-[Player instructions](PLAYER_QUICK_START.md) · [Independent feedback protocol](PROVING_GROUNDS_PROTOCOL.md)
+First close the affected [season](COMPETITIVE_ACTIVATION_CHECKLIST.md#activate-and-smoke-test-after-approval) or [feedback intake](COMMAND_CENTER_OPERATIONS.md) if gameplay, security or privacy warrants it. Closure preserves records and leaves solo play available. If needed, redeploy a previous approved Edge revision after reviewing its course compatibility. Keep additive schemas and historical rows. A private restore needs its own authorization and verified recovery data.

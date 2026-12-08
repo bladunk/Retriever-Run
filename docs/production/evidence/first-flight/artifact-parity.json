@@ -1,0 +1,11 @@
+{
+  "app": {
+    "version": "1.0.0-rc.12.3a",
+    "id": "862d36b"
+  },
+  "manifest": "cb137eeeba55e69909b9",
+  "identicalManifest": true,
+  "identicalWorker": true,
+  "identicalIndex": true,
+  "matchingAssetEntries": 320
+}

@@ -1,0 +1,37 @@
+{
+  "localTests": {
+    "tests": 275,
+    "passed": 275
+  },
+  "verifierBundle": {
+    "bytes": 325525,
+    "sha256": "100a3d36bf1ac302587503633e3850089a621f557b0dae0f71da573b5745e7ff"
+  },
+  "shortFixtures": [
+    {
+      "seed": 0,
+      "ticks": 1540,
+      "score": 403
+    },
+    {
+      "seed": 7,
+      "ticks": 1186,
+      "score": 363
+    },
+    {
+      "seed": 11,
+      "ticks": 1143,
+      "score": 358
+    },
+    {
+      "seed": 29,
+      "ticks": 1176,
+      "score": 442
+    },
+    {
+      "seed": 4294967295,
+      "ticks": 1547,
+      "score": 484
+    }
+  ]
+}

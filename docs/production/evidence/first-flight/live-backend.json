@@ -1,0 +1,48 @@
+{
+  "inspectedAt": "2026-12-08T19:24:24.983Z",
+  "build": {
+    "version": "1.0.0-rc.12.3a",
+    "id": "862d36b"
+  },
+  "manifest": "cb137eeeba55e69909b9",
+  "project": "ftmewkquoghnqgteuvjq",
+  "anonymousAuth": {
+    "http": 200,
+    "enabled": true,
+    "signupDisabled": false
+  },
+  "worldwide": {
+    "http": 200,
+    "status": "ok",
+    "season": "great-migration-1",
+    "course": "migration-30-phase-05",
+    "open": false,
+    "totalRanked": 0,
+    "rows": 0
+  },
+  "legacy": {
+    "http": 200,
+    "status": "ok",
+    "season": "great-migration-1",
+    "course": "migration-30-phase-05",
+    "open": false,
+    "totalRanked": 0,
+    "rows": 0
+  },
+  "gauntlet": {
+    "http": 404,
+    "code": "PGRST202"
+  },
+  "mastery": {
+    "http": 404,
+    "code": "PGRST202"
+  },
+  "feedback": {
+    "http": 404,
+    "code": "PGRST202"
+  },
+  "verifier": {
+    "http": 404,
+    "code": "NOT_FOUND"
+  }
+}

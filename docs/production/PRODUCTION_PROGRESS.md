@@ -2,6 +2,10 @@
 
 ## Resume here
 
+The published handoff is Wilderness Awaits RC.12.3a build **862d36b**. The owner accepted its film. First Flight is an operations candidate. Production serves the closed historical board while the Gauntlet, Friends, Private Camps and Command Center hosted checks remain pending. [First Flight report](FIRST_FLIGHT_REPORT.md) · [Canonical launch order](LAUNCH_RUNBOOK.md)
+
+### Historical checkpoints
+
 - Northern Frontier PR #44 merged at `0d21b72e0f744d157bd841fd95fb52855d9901c3`. The public Pages manifest reported `1.0.0-rc.5 · 41f414c` at the Living World handoff. [Northern Frontier report](WILDERNESS_NORTHERN_FRONTIER_REPORT.md) · [Merged PR #44](https://github.com/bladunk/Retriever-Run/pull/44)
 - Living World RC.6 reworks animal movement, adds the Platte crane passage to the existing discovery ledger and adopts Canadian Rocky Mountain Foothills as the official display name. [Living World report](LIVING_WORLD_REPORT.md) · [Visual evidence](evidence/living/REVIEW.md)
 - Gun Dog follows Living World review. The 92-item master roadmap remains the reference for approved release scope. [Master roadmap](MASTER_ROADMAP.md) · [Acceptance and rollback](RELEASE_CHECKLIST.md)

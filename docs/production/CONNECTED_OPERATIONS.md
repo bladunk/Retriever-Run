@@ -1,5 +1,7 @@
 # Connected owner runbook
 
+**First Flight handoff.** The deployed Connected standings RPC and verifier are currently unavailable. Follow the [canonical launch sequence](LAUNCH_RUNBOOK.md) and [current Gauntlet staging steps](COMPETITIVE_ACTIVATION_CHECKLIST.md#prepare-migrations-and-verifier). The Original Mastery notes below remain historical compatibility guidance.
+
 For RC.12.3 and any future Gauntlet activation, use the [current competitive checklist](COMPETITIVE_ACTIVATION_CHECKLIST.md) and [launch runbook](LAUNCH_RUNBOOK.md). The Mastery procedures below document the historical RC.12 plan. The current season, course and gates differ.
 
 ## Review environments
