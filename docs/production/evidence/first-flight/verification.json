@@ -33,5 +33,27 @@
       "ticks": 1547,
       "score": 484
     }
+  ],
+  "activationSql": {
+    "database": "PGlite",
+    "olderActiveSeasonBlocksOpening": true,
+    "namedSeasonOpenedAndClosed": true,
+    "duplicateOpenDidNotChangeRow": true
+  },
+  "nearLimitLocalFixtures": [
+    {
+      "seed": 7,
+      "seconds": 3481.7316003487285,
+      "inputs": 6468,
+      "replayBytes": 47959,
+      "localVerificationMs": 1759
+    },
+    {
+      "seed": 29,
+      "seconds": 3480.904081804077,
+      "inputs": 6430,
+      "replayBytes": 47680,
+      "localVerificationMs": 1772
+    }
   ]
 }
