@@ -9,14 +9,21 @@ assert.ok(folder && ['capture', 'measure'].includes(action), 'Use capture or mea
 
 if (action === 'capture') {
   await mkdir(folder, { recursive: true })
-  const cases = [10, 30, 45, 58, 60].flatMap(targetMinutes =>
-    (targetMinutes === 60 ? [7, 29, 83] : [7]).map(seed => ({ targetMinutes, seed })))
+  const cases = [10, 30, 45, 58].map(targetMinutes => ({ targetMinutes, seed: 7 }))
   for (const { targetMinutes, seed } of cases) {
     const end = targetMinutes * 60
     const run = simulateMastery(seed, Math.min(3600, end + 1), { gauntlet: true, coastAt: end - 4 })
     assert.ok(run.contact && run.ticks <= 432000 && run.elapsed >= end - 5)
     await writeFile(join(folder, targetMinutes + '-' + seed + '.json'),
       JSON.stringify({ targetMinutes, seed, trace: run.trace, expected: run.metrics, peakEntities: run.peak }))
+  }
+  const exactFixtures = new URL('../test/fixtures/hosted-verifier/', import.meta.url)
+  for (const file of await readdir(exactFixtures)) {
+    const saved = await readFile(new URL(file, exactFixtures), 'utf8')
+    const { seed, trace, expected } = JSON.parse(saved)
+    assert.equal(trace.ticks, 432000)
+    assert.deepEqual(verifyGauntletReplay(seed, trace), expected)
+    await writeFile(join(folder, file), saved)
   }
 } else {
   assert.ok(globalThis.gc, 'Use node --expose-gc to sample retained memory')

@@ -112,7 +112,9 @@ jobs:
 
 
   verifier-profile:
-    if: github.ref == 'refs/heads/codex/opening-day-assisted-staging' && inputs.confirmation == 'profile isolated verifier' && inputs.mode == 'ranked'
+    if: >-
+      github.ref == 'refs/heads/codex/opening-day-assisted-staging' && inputs.mode == 'ranked' &&
+      (inputs.confirmation == 'profile isolated verifier' || inputs.confirmation == 'profile optimized verifier')
     environment: first-flight-staging
     concurrency: first-flight-staging
     runs-on: ubuntu-latest
@@ -121,6 +123,7 @@ jobs:
       FIRST_FLIGHT_CONFIRM: verify isolated staging
       FIRST_FLIGHT_STAGE_REF: wmmrkshzbkvljldopvaj
       VERIFIER_BASELINE: 0a5807f4b59ad9aabf1fca52882ca8d31dcc5490
+      VERIFIER_PROFILE_MODE: ${{ inputs.confirmation }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -146,7 +149,9 @@ jobs:
         run: |
           target=$(node scripts/opening-day-staging-setup.mjs resolve | node -pe 'JSON.parse(require("node:fs").readFileSync(0)).stagingRef')
           test "$target" = "$FIRST_FLIGHT_STAGE_REF"
-          for phase in baseline candidate; do
+          phases=candidate
+          if [ "$VERIFIER_PROFILE_MODE" = 'profile isolated verifier' ]; then phases='baseline candidate'; fi
+          for phase in $phases; do
             (cd "$RUNNER_TEMP/rr-$phase" && supabase functions deploy verify-hunt --project-ref "$target" --use-api)
             sleep 3
             node scripts/profile-hosted-ranked.mjs "$RUNNER_TEMP/rr-capacity-replays" "$phase"

@@ -11,7 +11,8 @@ assert.ok(folder && ['baseline', 'candidate', 'release'].includes(phase))
 const target = configuredTarget(process.env)
 assert.equal(target.ref, 'wmmrkshzbkvljldopvaj')
 assert.equal(await resolveStaging(process.env), target.ref)
-const files = phase === 'release' ? ['60-83.json'] : (await readdir(folder)).sort()
+const files = phase === 'release' ? ['60-20.json'] : (await readdir(folder)).sort()
+  .filter(file => phase !== 'baseline' || !file.startsWith('60-') || file === '60-4.json')
 const cases = await Promise.all(files.map(async file =>
   JSON.parse(await readFile(join(folder, file), 'utf8'))))
 
@@ -41,7 +42,7 @@ await runClosedStagingSmoke(target, async config => {
   const cohort = randomBytes(3).toString('hex')
   // A resource-stopped baseline worker keeps its lease until it expires.
   // Give baseline fixtures separate owners so later cases still get measured.
-  const owners = phase === 'baseline' ? ['A', 'B', 'C', 'D', 'E', 'F', 'G'] : ['A', 'B']
+  const owners = phase === 'baseline' ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B']
   const people = await Promise.all(owners.map(async id => {
     const nickname = 'Bench ' + cohort + ' ' + id
     const enrolled = await client.nickname(id, nickname)
@@ -93,8 +94,8 @@ await runClosedStagingSmoke(target, async config => {
       assert.equal(board.mine.bests[metric] ?? 0, person.bests[metric], 'Canonical independent best: ' + metric)
     }
   }
-  if (phase === 'candidate') assert.ok(ticksAtCap.length >= 3 && ticksAtCap.every(ticks => ticks >= 431400))
-  if (phase === 'release') assert.ok(ticksAtCap[0] >= 431400)
+  if (phase === 'candidate') assert.ok(ticksAtCap.length >= 3 && ticksAtCap.every(ticks => ticks === 432000))
+  if (phase === 'release') assert.equal(ticksAtCap[0], 432000)
   console.log(JSON.stringify({ phase, overBudget, ticksAtCap,
     checked: cases.length, match: 'canonical replays and independent bests validated for every accepted fixture' }))
 })
