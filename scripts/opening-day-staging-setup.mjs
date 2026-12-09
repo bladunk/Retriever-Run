@@ -100,7 +100,7 @@ export async function resolveStaging(env, fetcher = fetch, wait = pause) {
   assertStagingRef(ref)
   for (let attempt = 0; attempt < 48; attempt++) {
     if (stage.status === 'ACTIVE_HEALTHY') return ref
-    if (!['COMING_UP', 'RESTORING', 'RESIZING', 'RESTARTING'].includes(stage.status)) {
+    if (!['UNKNOWN', 'COMING_UP', 'ACTIVE_UNHEALTHY', 'RESTORING', 'RESIZING', 'RESTARTING'].includes(stage.status)) {
       throw new Error('Staging project ' + ref + ' is ' + stage.status + '. Check it in the Supabase dashboard.')
     }
     await wait(5000)

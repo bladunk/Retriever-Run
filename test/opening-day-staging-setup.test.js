@@ -74,7 +74,7 @@ const mockProvision = ({ plan = 'free', projects = [production], orgStatus = 200
         const { db_pass: password, ...config } = JSON.parse(init.body)
         assert.match(password, /^[0-9a-f]{64}$/)
         writes.push(config)
-        return Response.json({ ...stage, status: 'COMING_UP' }, { status: 201 })
+        return Response.json({ ...stage, status: 'UNKNOWN' }, { status: 201 })
       }
       assert.equal(init.method, 'GET')
       reads.push(path)
