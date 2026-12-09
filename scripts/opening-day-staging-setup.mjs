@@ -204,7 +204,7 @@ export async function ageLongReplayFixture(target, { ticket, player, seed, elaps
   assert.deepEqual(result, [{ staged: true }], 'Set the clock only for the newly issued staging test ticket')
 }
 
-export async function runIsolatedFeedbackSmoke(target, run, fetcher = fetch) {
+export async function runIsolatedFeedbackSmoke(target, run, fetcher = fetch, wait = pause) {
   assert.equal(target.ref, stagingAcceptanceProject, 'Feedback fixtures are restricted to the disposable staging project')
   const request = management(target, fetcher)
   const project = await request('')
@@ -223,11 +223,21 @@ export async function runIsolatedFeedbackSmoke(target, run, fetcher = fetch) {
   const password = randomBytes(32).toString('hex')
   const { mailer_autoconfirm: autoconfirm } = await request('/config/auth')
   assert.equal(typeof autoconfirm, 'boolean', 'Read the prior staging email-confirmation policy')
+  const waitForAuthPolicy = async expected => {
+    for (let attempt = 0; attempt < 15; attempt++) {
+      const result = await fetcher(url + '/auth/v1/settings', {
+        headers: { apikey: key }, signal: AbortSignal.timeout(10000),
+      })
+      if (result.ok && (await result.json()).mailer_autoconfirm === expected) return
+      await wait(1000)
+    }
+    throw new Error('Live staging Auth did not report the expected email-confirmation policy')
+  }
   let developer
   try {
     // Use a fixture address on the staging project domain and verify that no confirmation email is needed.
     if (!autoconfirm) await request('/config/auth', 'PATCH', { mailer_autoconfirm: true })
-    assert.equal((await request('/config/auth')).mailer_autoconfirm, true, 'Confirm mail-free signup before creating the fixture')
+    await waitForAuthPolicy(true)
     const response = await fetcher(url + '/auth/v1/signup', {
       method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }), signal: AbortSignal.timeout(15000),
@@ -238,11 +248,14 @@ export async function runIsolatedFeedbackSmoke(target, run, fetcher = fetch) {
       throw new Error('Staging developer fixture signup returned HTTP ' + response.status + code)
     }
     const session = await response.json()
-    developer = session.user
+    developer = session.user ?? session
     assert.ok(developer?.id && developer.email_confirmed_at && !developer.is_anonymous,
       'The staging developer fixture must be confirmed and non-anonymous')
   } finally {
-    if (!autoconfirm) await request('/config/auth', 'PATCH', { mailer_autoconfirm: false })
+    if (!autoconfirm) {
+      await request('/config/auth', 'PATCH', { mailer_autoconfirm: false })
+      await waitForAuthPolicy(false)
+    }
   }
 
   const developerIds = [developer.id]

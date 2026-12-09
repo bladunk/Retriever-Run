@@ -94,6 +94,7 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
   await assert.rejects(ageLongReplayFixture(staged, replay, fixtureFetch), /newly issued/)
   let autoconfirm = false
   const feedbackFetch = async (url, init) => {
+    if (url.endsWith('/auth/v1/settings')) return Response.json({ mailer_autoconfirm: autoconfirm })
     if (url.endsWith('/auth/v1/signup')) {
       const fields = JSON.parse(init.body)
       assert.equal(autoconfirm, true)
