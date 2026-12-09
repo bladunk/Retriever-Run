@@ -1,0 +1,231 @@
+{
+  "project": "wmmrkshzbkvljldopvaj",
+  "planVerifiedBeforeProvisioning": "free",
+  "methods": "Short hunts used elapsed ticket time. Long fixtures accelerated only the disposable staging ticket issuance timestamp. The hosted verifier processed and scored the full gameplay replay. Reported call times are round trips.",
+  "releaseGate": "The published 60-minute ranked allowance exceeds the demonstrated hosted workload budget. Production activation remains blocked.",
+  "runs": {
+    "setup": {
+      "conclusion": "success",
+      "headSha": "c6811db45924ac07d7a682accc51cd6a5f8e53c8",
+      "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48219462586",
+      "requestedGameplaySeconds": null,
+      "closureVerified": true,
+      "sanitizedResults": [
+        {
+          "stagingRef": "wmmrkshzbkvljldopvaj"
+        },
+        {
+          "installed": true,
+          "rankedClosed": true,
+          "feedbackClosed": true,
+          "gauntlet": "migration-30-gauntlet-1"
+        },
+        {
+          "verifierHttp": 204,
+          "ranked": "closed",
+          "feedback": "closed"
+        }
+      ]
+    },
+    "shortRanked": {
+      "conclusion": "success",
+      "headSha": "5b03205ddc7522d6610d62a81e919be72ad8814a",
+      "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48219745636",
+      "requestedGameplaySeconds": 8,
+      "closureVerified": true,
+      "sanitizedResults": [
+        {
+          "covered": [
+            "auth",
+            "tickets",
+            "verifier",
+            "duplicate receipt",
+            "canonical metrics",
+            "personal and public rank",
+            "pagination",
+            "historical isolation",
+            "Friends",
+            "Private Camps"
+          ],
+          "results": [
+            {
+              "replayBytes": 150,
+              "roundTripMs": 2089,
+              "seconds": 12.939871866699802,
+              "rank": 1,
+              "metrics": {
+                "score": 620,
+                "distance": 160,
+                "duration": 12940,
+                "retrieves": 1,
+                "combo": 14,
+                "nearMisses": 0,
+                "cleanStreak": 1
+              }
+            },
+            {
+              "replayBytes": 150,
+              "roundTripMs": 588,
+              "seconds": 14.423665634072536,
+              "rank": 2,
+              "metrics": {
+                "score": 501,
+                "distance": 181,
+                "duration": 14424,
+                "retrieves": 2,
+                "combo": 8,
+                "nearMisses": 0,
+                "cleanStreak": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ranked30min": {
+      "conclusion": "success",
+      "headSha": "f34c5e9ef8a291cfc8e75da60f3a0220780f1f1c",
+      "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48220738329",
+      "requestedGameplaySeconds": 1800,
+      "closureVerified": true,
+      "sanitizedResults": [
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "ok",
+          "providerCallMs": 558
+        },
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "duplicate",
+          "providerCallMs": 253
+        },
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "ok",
+          "providerCallMs": 1500
+        },
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "duplicate",
+          "providerCallMs": 314
+        },
+        {
+          "covered": [
+            "auth",
+            "tickets",
+            "verifier",
+            "duplicate receipt",
+            "canonical metrics",
+            "personal and public rank",
+            "pagination",
+            "historical isolation",
+            "Friends",
+            "Private Camps"
+          ],
+          "results": [
+            {
+              "replayBytes": 150,
+              "roundTripMs": 559,
+              "seconds": 9.728174307408999,
+              "fixtureClock": false,
+              "rank": 5,
+              "metrics": {
+                "score": 361,
+                "distance": 117,
+                "duration": 9728,
+                "retrieves": 1,
+                "combo": 9,
+                "nearMisses": 0,
+                "cleanStreak": 2
+              }
+            },
+            {
+              "replayBytes": 21936,
+              "roundTripMs": 1501,
+              "seconds": 1801.147781114221,
+              "fixtureClock": true,
+              "rank": 1,
+              "metrics": {
+                "score": 73298,
+                "distance": 51052,
+                "duration": 1801148,
+                "retrieves": 86,
+                "combo": 94,
+                "nearMisses": 0,
+                "cleanStreak": 954
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ranked45min": {
+      "conclusion": "failure",
+      "headSha": "b4351be56a9446693fee4f180b93238fca71bd34",
+      "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48221106996",
+      "requestedGameplaySeconds": 2700,
+      "closureVerified": true,
+      "sanitizedResults": [
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "ok",
+          "providerCallMs": 780
+        },
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "duplicate",
+          "providerCallMs": 197
+        },
+        {
+          "verifierHttp": 546,
+          "verifierCode": "WORKER_RESOURCE_LIMIT",
+          "providerCallMs": 2859
+        }
+      ]
+    },
+    "ranked58min": {
+      "conclusion": "failure",
+      "headSha": "1ca51675eef9e6e06ddb0e1846e8b7a7273c8fa8",
+      "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48220471662",
+      "requestedGameplaySeconds": 3480,
+      "closureVerified": true,
+      "sanitizedResults": [
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "ok",
+          "providerCallMs": 739
+        },
+        {
+          "verifierHttp": 200,
+          "verifierStatus": "duplicate",
+          "providerCallMs": 186
+        },
+        {
+          "verifierHttp": 546,
+          "verifierCode": "WORKER_RESOURCE_LIMIT",
+          "providerCallMs": 2548
+        }
+      ]
+    },
+    "feedback": {
+      "conclusion": "success",
+      "headSha": "b4351be56a9446693fee4f180b93238fca71bd34",
+      "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48221061528",
+      "requestedGameplaySeconds": null,
+      "closureVerified": true,
+      "sanitizedResults": [
+        {
+          "covered": [
+            "feedback status",
+            "anonymous submit",
+            "screenshot and diagnostic consent",
+            "duplicate receipt",
+            "developer allowlist",
+            "ordinary account denial",
+            "private triage and receipt update"
+          ]
+        }
+      ]
+    }
+  }
+}
