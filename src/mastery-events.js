@@ -55,12 +55,12 @@ function setContactPose(pose, run, x, lane, jump, slide) {
   pose.slide = slide
 }
 
-export function createSkillTracker() {
-  const pending = new Map()
+export function createSkillTracker(checkpoint) {
+  const pending = new Map(checkpoint?.pending)
   const before = {}
   const after = {}
-  let decided = -1
-  return (previous, run, entities, earned = discardSkillEvent) => {
+  let decided = checkpoint?.decided ?? -1
+  const track = (previous, run, entities, earned = discardSkillEvent) => {
     for (const item of entities) {
       const { rowId, distance } = item
       if (!item.hazard || rowId <= decided || item.type === 'goose' || item.type === 'washout' ||
@@ -110,4 +110,6 @@ export function createSkillTracker() {
       }
     }
   }
+  track.checkpoint = () => ({ decided, pending: [...pending] })
+  return track
 }

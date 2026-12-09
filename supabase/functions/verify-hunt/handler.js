@@ -1,5 +1,5 @@
 import { masteryReplayVersion, rankedCourse, rankedVersion, validMasteryTrace, validRankedTrace,
-  validGauntletTrace, verifyGauntletReplay, verifyMasteryReplay, verifyRankedReplay } from '../../../src/ranked-replay.js'
+  validGauntletTrace, verifyGauntletReplay, verifyGauntletSegment, verifyMasteryReplay, verifyRankedReplay } from '../../../src/ranked-replay.js'
 import { masteryCourseRuleset, gauntletCourseRuleset, gauntletReplayVersion } from '../../../src/ruleset.js'
 
 const maxBodyBytes = 20 * 1024
@@ -36,7 +36,14 @@ async function boundedBody(request, limit) {
   finally { reader.releaseLock() }
 }
 
-export function huntHandler({ origin = '', publishable = '', service = '', authorizeMastery = false, authorizeGauntlet = false, fetcher = fetch } = {}) {
+async function replayFingerprint(input) {
+  const bytes = new TextEncoder().encode(JSON.stringify([input.course, input.season, input.ticks, input.actions]))
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+  return Array.from(digest, value => value.toString(16).padStart(2, '0')).join('')
+}
+
+export function huntHandler({ origin = '', publishable = '', service = '', authorizeMastery = false,
+  authorizeGauntlet = false, gauntletCheckpoints = false, fetcher = fetch } = {}) {
   async function rpc(name, body) {
     const response = await fetcher(origin + '/rest/v1/rpc/' + name, {
       method: 'POST', headers: { 'Content-Type': 'application/json', apikey: service, Authorization: 'Bearer ' + service },
@@ -71,17 +78,28 @@ export function huntHandler({ origin = '', publishable = '', service = '', autho
       const user = await auth.json()
       if (user.is_anonymous !== true || !idPattern.test(user.id)) return reply(200, { status: 'auth_required' })
       const ticket = { p_player: user.id, p_ticket: input.ticket }
-      const claim = await rpc(modern ? 'rr_mastery_claim' : 'rr_ranked_claim', { ...ticket, p_ticks: input.ticks })
+      const segmented = gauntlet && gauntletCheckpoints
+      const fingerprint = segmented ? await replayFingerprint(input) : null
+      const claim = segmented
+        ? await rpc('rr_gauntlet_claim', { ...ticket, p_ticks: input.ticks, p_hash: fingerprint })
+        : await rpc(modern ? 'rr_mastery_claim' : 'rr_ranked_claim', { ...ticket, p_ticks: input.ticks })
       if (claim.status !== 'ok') return reply(200, claim)
       if (modern && (claim.course !== input.course || claim.season !== input.season))
         return reply(200, { status: 'invalid_run' })
       const profile = typeof __RR_STAGE_VERIFIER_PROFILE__ !== 'undefined' && __RR_STAGE_VERIFIER_PROFILE__ && origin === stagingOrigin
       const started = profile ? performance.now() : 0
-      const metrics = gauntlet ? verifyGauntletReplay(claim.seed, input) : mastery ? verifyMasteryReplay(claim.seed, input) : verifyRankedReplay(claim.seed, input)
+      const verified = segmented ? verifyGauntletSegment(claim.seed, input, claim.checkpoint)
+        : gauntlet ? verifyGauntletReplay(claim.seed, input)
+        : mastery ? verifyMasteryReplay(claim.seed, input) : verifyRankedReplay(claim.seed, input)
       const computeMs = profile ? performance.now() - started : 0
       const memory = profile ? globalThis.Deno?.memoryUsage?.() : undefined
-      const result = reply(200, await rpc(modern ? 'rr_mastery_commit' : 'rr_ranked_commit',
-        { ...ticket, p_lease: claim.lease, p_metrics: metrics }))
+      const lease = { ...ticket, p_lease: claim.lease }
+      const committed = segmented
+        ? verified?.checkpoint
+          ? await rpc('rr_gauntlet_continue', { ...lease, p_hash: fingerprint, p_checkpoint: verified.checkpoint })
+          : await rpc('rr_gauntlet_finish', { ...lease, p_hash: fingerprint, p_metrics: verified })
+        : await rpc(modern ? 'rr_mastery_commit' : 'rr_ranked_commit', { ...lease, p_metrics: verified })
+      const result = reply(200, committed)
       if (typeof __RR_STAGE_VERIFIER_PROFILE__ !== 'undefined' && __RR_STAGE_VERIFIER_PROFILE__ && profile) {
         result.headers.set('server-timing', 'replay;dur=' + computeMs.toFixed(1))
         const worker = globalThis.Deno?.env?.get('SB_EXECUTION_ID')

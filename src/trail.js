@@ -47,11 +47,13 @@ export function surfaceAt(distance) {
   return 'dirt'
 }
 
-export function seededRandom(seed) {
-  return () => {
+export function seededRandom(seed, checkpoint = false) {
+  const random = () => {
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
     return seed / 4294967296
   }
+  if (checkpoint) random.checkpoint = () => seed
+  return random
 }
 
 export function trailHeight(distance, lateral, basis) {

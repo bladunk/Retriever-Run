@@ -94,22 +94,32 @@ export function verifyGauntletReplay(seed,trace) {
   return verifyTrace(seed,trace,gauntletCourseRuleset)
 }
 
-function verifyTrace(seed, trace, course) {
+// Each invocation verifies at most ten minutes of Gauntlet simulation.
+// The server stores this state and binds it to the authenticated ticket and replay.
+export const gauntletVerificationStep = 72000
+
+export function verifyGauntletSegment(seed, trace, checkpoint = null) {
+  const end = Math.min(trace?.ticks, (checkpoint?.tick ?? 0) + gauntletVerificationStep)
+  return verifyTrace(seed, trace, gauntletCourseRuleset, checkpoint, end)
+}
+
+function verifyTrace(seed, trace, course, checkpoint = null, end = trace?.ticks) {
   const mastery = usesMasteryMovement(course)
   const gauntlet = course === gauntletCourseRuleset
   const challenge = course === challengeCourseRuleset || gauntlet
   const valid = gauntlet ? validGauntletTrace : challenge ? validChallengeTrace : mastery ? validMasteryTrace : validRankedTrace
   if (!valid(trace) || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) return null
   const rules = challenge ? challengeDirector : mastery ? masteryDirector : undefined
-  const run = newRun(rules)
-  const skill = mastery ? createSkillTracker() : undefined
+  const run = checkpoint?.run ?? newRun(rules)
+  if (checkpoint && run.lastLaneAt === null) run.lastLaneAt = -Infinity
+  const skill = mastery ? createSkillTracker(checkpoint?.skill) : undefined
   const previous = {}
   const hit = {}
-  const next = gauntlet ? createGauntletCourse(seed) : challenge ? createChallengeCourse(seed) : mastery ? createMasteryCourse(seed) : createCourse(seed)
-  const entities = []
-  let row = next()
-  let action = 0
-  for (let tick = 0; tick < trace.ticks; tick++) {
+  const next = gauntlet ? createGauntletCourse(seed, checkpoint?.course) : challenge ? createChallengeCourse(seed) : mastery ? createMasteryCourse(seed) : createCourse(seed)
+  const entities = checkpoint?.entities ?? []
+  let row = checkpoint?.row ?? next()
+  let action = checkpoint?.action ?? 0
+  for (let tick = checkpoint?.tick ?? 0; tick < end; tick++) {
     // Authored Gauntlet rows place entities at or after row.at. In Endless
     // the largest forward interaction is the three-meter collision sweep.
     // Eight meters covers that sweep and the next fixed step without
@@ -146,6 +156,12 @@ function verifyTrace(seed, trace, course) {
         entities.splice(index--, 1)
       }
     }
+  }
+  if (gauntlet && end < trace.ticks) {
+    return { checkpoint: {
+      tick: end, action, row, entities, course: next.checkpoint(), skill: skill.checkpoint(),
+      run: { ...run, lastLaneAt: Number.isFinite(run.lastLaneAt) ? run.lastLaneAt : null },
+    } }
   }
   return null
 }
