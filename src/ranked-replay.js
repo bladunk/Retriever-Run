@@ -8,6 +8,7 @@ import { createChallengeCourse } from './challenge-course.js'
 import { createMasteryCourse } from './mastery-course.js'
 import { collectMastery, createSkillTracker, sweptPickup } from './mastery-events.js'
 import { samplePose, tickSeconds } from './timing.js'
+import { masteryStart } from './mastery-pace.js'
 
 export const rankedVersion = 'great-migration-1'
 export const rankedCourse = courseRuleset
@@ -109,7 +110,12 @@ function verifyTrace(seed, trace, course) {
   let row = next()
   let action = 0
   for (let tick = 0; tick < trace.ticks; tick++) {
-    while (row.at < run.distance + 102) {
+    // Authored Gauntlet rows place entities at or after row.at. In Endless
+    // the largest forward interaction is the three-meter collision sweep.
+    // Eight meters covers that sweep and the next fixed step without
+    // retaining render-distance rows. The course generator and order stay the same.
+    const lookahead = gauntlet && run.elapsed >= masteryStart ? 8 : 102
+    while (row.at < run.distance + lookahead) {
       entities.push(...row.entities)
       row = next()
     }

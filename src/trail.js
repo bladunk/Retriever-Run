@@ -14,10 +14,24 @@ export function headingAt(distance) {
   return -Math.atan(slopeAt(distance))
 }
 
-export function placeOnTrail(target, distance, laneOffset, origin) {
+export function sampleTrailBasis(basis, distance) {
+  if (Object.is(basis.distance, distance)) return basis
   const angle = headingAt(distance)
-  target.x = centerAt(distance) - centerAt(origin) + Math.cos(angle) * laneOffset
-  target.z = origin - distance - Math.sin(angle) * laneOffset
+  basis.distance = distance
+  basis.angle = angle
+  basis.cos = Math.cos(angle)
+  basis.sin = Math.sin(angle)
+  basis.center = centerAt(distance)
+  basis.height = .042 * Math.sin(distance * .089)
+  return basis
+}
+
+export function placeOnTrail(target, distance, laneOffset, origin, local, reference) {
+  const angle = local ? local.angle : headingAt(distance)
+  const center = local ? local.center : centerAt(distance)
+  const originCenter = reference ? reference.center : centerAt(origin)
+  target.x = center - originCenter + (local ? local.cos : Math.cos(angle)) * laneOffset
+  target.z = origin - distance - (local ? local.sin : Math.sin(angle)) * laneOffset
   return angle
 }
 
@@ -40,6 +54,6 @@ export function seededRandom(seed) {
   }
 }
 
-export function trailHeight(distance, lateral) {
-  return .042 * Math.sin(distance * .089) + .027 * Math.sin(distance * .245 + lateral * .42)
+export function trailHeight(distance, lateral, basis) {
+  return (basis ? basis.height : .042 * Math.sin(distance * .089)) + .027 * Math.sin(distance * .245 + lateral * .42)
 }
