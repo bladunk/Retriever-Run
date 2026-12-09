@@ -26,7 +26,7 @@ export function stagingConfig(env) {
 }
 
 const status = (result, expected, operation) => {
-  assert.equal(result?.status, expected, operation)
+  assert.equal(result?.status, expected, operation + ' returned ' + (result?.status ?? 'no status'))
   return result
 }
 const browserStore = () => {
@@ -39,7 +39,22 @@ const boardArgs = (scope = 'worldwide', camp = null, seasonName = season, offset
 
 export async function ranked(config, cohort, coast, { setFixtureTicketAge } = {}) {
   const storage = browserStore()
-  let transport = createCampTransport(config, { storage: () => storage })
+  const observedFetch = async (resource, options) => {
+    const started = performance.now()
+    const response = await fetch(resource, options)
+    if (String(resource).endsWith('/functions/v1/verify-hunt')) {
+      const result = await response.clone().json().catch(() => null)
+      console.log(JSON.stringify({
+        verifierHttp: response.status,
+        verifierCode: /^[A-Za-z0-9_]+$/.test(result?.code ?? '') ? result.code : undefined,
+        verifierStatus: /^[A-Za-z0-9_]+$/.test(result?.status ?? '') ? result.status : undefined,
+        providerCallMs: Math.round(performance.now() - started),
+      }))
+    }
+    return response
+  }
+  const makeTransport = () => createCampTransport(config, { storage: () => storage, fetcher: observedFetch })
+  let transport = makeTransport()
   const current = status(await transport.rankedBoard('public', null, boardArgs()), 'ok', 'Gauntlet public standings')
   assert.equal(current.course, course)
   assert.equal(current.season, season)
@@ -76,7 +91,7 @@ export async function ranked(config, cohort, coast, { setFixtureTicketAge } = {}
   }))
 
   // Recreate the transport with its persisted test sessions before sending the retained replay.
-  transport = createCampTransport(config, { storage: () => storage })
+  transport = makeTransport()
   const results = []
   for (const { p, requestedAt, body, metrics, elapsed, seed } of attempts.sort((a, b) => a.elapsed - b.elapsed)) {
     const fixtureClock = Boolean(setFixtureTicketAge && elapsed >= 3480)
@@ -137,15 +152,16 @@ export async function ranked(config, cohort, coast, { setFixtureTicketAge } = {}
     'pagination', 'historical isolation', 'Friends', 'Private Camps'], results }
 }
 
-async function feedback(config, cohort) {
+export async function feedback(config, cohort, {
+  email = process.env.FIRST_FLIGHT_DEVELOPER_EMAIL,
+  password = process.env.FIRST_FLIGHT_DEVELOPER_PASSWORD,
+} = {}) {
   const newClient = () => createClient(config.url, config.key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, db: { retry: false },
   })
   const publicApi = newClient()
   const developer = newClient()
   const player = newClient()
-  const email = process.env.FIRST_FLIGHT_DEVELOPER_EMAIL
-  const password = process.env.FIRST_FLIGHT_DEVELOPER_PASSWORD
   assert.ok(email && password, 'Authorized staging developer login is required')
   const rpc = async (client, name, args = {}, expected = 'ok') => {
     const { data, error } = await client.rpc('rr_support_' + name, args)

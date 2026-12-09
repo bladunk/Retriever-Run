@@ -81,7 +81,10 @@ jobs:
         run: node scripts/opening-day-staging-setup.mjs check
 
   smoke:
-    if: github.ref == 'refs/heads/codex/opening-day-assisted-staging' && inputs.confirmation == 'run isolated ranked smoke' && inputs.mode == 'ranked'
+    if: >-
+      github.ref == 'refs/heads/codex/opening-day-assisted-staging' &&
+      ((inputs.confirmation == 'run isolated ranked smoke' && inputs.mode == 'ranked') ||
+      (inputs.confirmation == 'run isolated feedback smoke' && inputs.mode == 'feedback'))
     environment: first-flight-staging
     concurrency: first-flight-staging
     runs-on: ubuntu-latest
@@ -93,10 +96,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Run the hosted Gauntlet test and close the staging season
+      - name: Run hosted acceptance and restore closed staging controls
         env:
           FIRST_FLIGHT_CONFIRM: verify isolated staging
           FIRST_FLIGHT_STAGE_REF: wmmrkshzbkvljldopvaj
           SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
+          FIRST_FLIGHT_MODE: ${{ inputs.mode }}
           FIRST_FLIGHT_COAST: ${{ inputs.coast_seconds }}
-        run: node scripts/opening-day-staging-setup.mjs smoke "$FIRST_FLIGHT_COAST"
+        run: |
+          if [ "$FIRST_FLIGHT_MODE" = feedback ]; then
+            node scripts/opening-day-staging-setup.mjs feedback
+          else
+            node scripts/opening-day-staging-setup.mjs smoke "$FIRST_FLIGHT_COAST"
+          fi

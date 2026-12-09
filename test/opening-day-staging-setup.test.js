@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PGlite } from '@electric-sql/pglite'
-import { ageLongReplayFixture, configuredTarget, prepareStaging, resolveStaging, runClosedStagingSmoke } from '../scripts/opening-day-staging-setup.mjs'
+import { ageLongReplayFixture, configuredTarget, prepareStaging, resolveStaging, runClosedStagingSmoke, runIsolatedFeedbackSmoke } from '../scripts/opening-day-staging-setup.mjs'
 
 const env = {
   FIRST_FLIGHT_CONFIRM: 'verify isolated staging',
@@ -92,6 +92,40 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
   )).rows
   assert.equal(oldEnough, true)
   await assert.rejects(ageLongReplayFixture(staged, replay, fixtureFetch), /newly issued/)
+  let autoconfirm = false
+  const feedbackFetch = async (url, init) => {
+    if (url.endsWith('/auth/v1/signup')) {
+      const fields = JSON.parse(init.body)
+      assert.equal(autoconfirm, true)
+      assert.match(fields.email, /@example\.org$/)
+      assert.ok(fields.password.length > 30)
+      return Response.json({ user: { id: player, email_confirmed_at: 'now', is_anonymous: false } })
+    }
+    const path = url.split(staged.ref).at(-1)
+    if (path === '') return Response.json({ ref: staged.ref, name: 'retriever-run-staging' })
+    if (path === '/config/auth') {
+      if (init.method === 'PATCH') autoconfirm = JSON.parse(init.body).mailer_autoconfirm
+      return Response.json({ mailer_autoconfirm: autoconfirm })
+    }
+    if (path === '/database/query') {
+      const body = JSON.parse(init.body)
+      return Response.json((await db.query(body.query, body.parameters)).rows)
+    }
+    return fetcher(url.replace(staged.ref, target.ref), init)
+  }
+  await assert.rejects(runIsolatedFeedbackSmoke(target, async () => {}, feedbackFetch), /disposable staging/)
+  const checked = await runIsolatedFeedbackSmoke(staged, async (config, credentials) => {
+    assert.equal(config.key, 'sb_publishable_fixture')
+    assert.match(credentials.email, /@example\.org$/)
+    assert.equal(autoconfirm, false)
+    assert.equal((await db.query('select accepting from rr_support.control')).rows[0].accepting, true)
+    assert.equal((await db.query('select count(*) as n from rr_support.developers')).rows[0].n, 1)
+    return 'tested'
+  }, feedbackFetch)
+  assert.equal(checked, 'tested')
+  assert.equal((await db.query('select accepting from rr_support.control')).rows[0].accepting, false)
+  assert.equal((await db.query('select count(*) as n from rr_support.developers')).rows[0].n, 0)
+
 })
 
 const unconfigured = { ...env, FIRST_FLIGHT_STAGE_REF: '' }

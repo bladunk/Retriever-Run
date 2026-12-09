@@ -8,7 +8,7 @@ import { gauntletCourseRuleset, gauntletReplayVersion } from '../src/ruleset.js'
 const replacementProduction = 'knifhjdbzvabgrgxskwb'
 const liveProjects = new Set(['ftmewkquoghnqgteuvjq', replacementProduction])
 const stagingName = 'retriever-run-staging'
-const replayFixtureProject = 'wmmrkshzbkvljldopvaj'
+const stagingAcceptanceProject = 'wmmrkshzbkvljldopvaj'
 const projectRef = /^[a-z]{20}$/
 const course = gauntletCourseRuleset
 const season = gauntletReplayVersion
@@ -188,7 +188,7 @@ export async function runClosedStagingSmoke(target, run, fetcher = fetch) {
 // The isolated verifier still gets the real ticket, seed and entire 58-minute
 // gameplay replay. Only the issuance timestamp of this fresh test ticket changes.
 export async function ageLongReplayFixture(target, { ticket, player, seed, elapsed }, fetcher = fetch) {
-  assert.equal(target.ref, replayFixtureProject, 'The replay clock fixture is restricted to the disposable staging project')
+  assert.equal(target.ref, stagingAcceptanceProject, 'The replay clock fixture is restricted to the disposable staging project')
   assert.ok(Number.isFinite(elapsed) && elapsed >= 3480 && elapsed < 3600, 'The fixture requires a full long gameplay replay')
   const request = management(target, fetcher)
   const result = await request('/database/query', 'POST', {
@@ -202,6 +202,66 @@ export async function ageLongReplayFixture(target, { ticket, player, seed, elaps
     read_only: false,
   })
   assert.deepEqual(result, [{ staged: true }], 'Set the clock only for the newly issued staging test ticket')
+}
+
+export async function runIsolatedFeedbackSmoke(target, run, fetcher = fetch) {
+  assert.equal(target.ref, stagingAcceptanceProject, 'Feedback fixtures are restricted to the disposable staging project')
+  const request = management(target, fetcher)
+  const project = await request('')
+  assert.equal(project.ref, target.ref, 'Feedback staging target changed')
+  assert.equal(project.name, stagingName, 'Use the disposable staging project')
+  const key = await publishableStagingKey(request)
+  assert.ok(key, 'The staging publishable key is unavailable')
+  const url = 'https://' + target.ref + '.supabase.co'
+  const query = (sql, readOnly, parameters = []) =>
+    request('/database/query', 'POST', { query: sql, read_only: readOnly, parameters })
+  assert.deepEqual(await query(
+    'select accepting from rr_support.control where singleton', true,
+  ), [{ accepting: false }], 'Start with feedback closed')
+
+  const email = 'rr-staging-' + randomBytes(8).toString('hex') + '@example.org'
+  const password = randomBytes(32).toString('hex')
+  const { mailer_autoconfirm: autoconfirm } = await request('/config/auth')
+  assert.equal(typeof autoconfirm, 'boolean', 'Read the prior staging email-confirmation policy')
+  let developer
+  try {
+    // Reserved fixture address. Auto-confirming the signup avoids sending mail.
+    if (!autoconfirm) await request('/config/auth', 'PATCH', { mailer_autoconfirm: true })
+    const response = await fetcher(url + '/auth/v1/signup', {
+      method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }), signal: AbortSignal.timeout(15000),
+    })
+    if (!response.ok) throw new Error('Staging developer fixture signup returned HTTP ' + response.status)
+    const session = await response.json()
+    developer = session.user
+    assert.ok(developer?.id && developer.email_confirmed_at && !developer.is_anonymous,
+      'The staging developer fixture must be confirmed and non-anonymous')
+  } finally {
+    if (!autoconfirm) await request('/config/auth', 'PATCH', { mailer_autoconfirm: false })
+  }
+
+  const developerIds = [developer.id]
+  assert.deepEqual(await query(
+    'insert into rr_support.developers(user_id) values ($1::uuid) returning true as enrolled',
+    false, developerIds,
+  ), [{ enrolled: true }])
+  try {
+    assert.deepEqual(await query(
+      'update rr_support.control set accepting=true where singleton and not accepting returning accepting', false,
+    ), [{ accepting: true }])
+    return await run({ url, key }, { email, password })
+  } finally {
+    try {
+      assert.deepEqual(await query(
+        'update rr_support.control set accepting=false where singleton returning accepting', false,
+      ), [{ accepting: false }])
+    } finally {
+      assert.deepEqual(await query(
+        'delete from rr_support.developers where user_id=$1::uuid returning true as revoked', false, developerIds,
+      ), [{ revoked: true }])
+    }
+    console.log('Staging feedback intake closed and temporary developer access revoked')
+  }
 }
 
 async function checkStaging(target) {
@@ -239,7 +299,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'ref=' + stagingRef + '\n')
       console.log(JSON.stringify({ stagingRef }))
     } else {
-      assert.ok(['prepare', 'check', 'smoke'].includes(task), 'Specify resolve, prepare, check, or smoke')
+      assert.ok(['prepare', 'check', 'smoke', 'feedback'].includes(task), 'Specify resolve, prepare, check, smoke, or feedback')
       const target = configuredTarget(process.env)
       if (task === 'smoke') {
         assert.equal(await resolveStaging(process.env), target.ref)
@@ -249,6 +309,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const fixture = coast === 3480 ? { setFixtureTicketAge: replay => ageLongReplayFixture(target, replay) } : {}
         const result = await runClosedStagingSmoke(target,
           config => ranked(config, randomBytes(4).toString('hex'), coast, fixture))
+        console.log(JSON.stringify(result))
+      } else if (task === 'feedback') {
+        assert.equal(await resolveStaging(process.env), target.ref)
+        const { feedback } = await import('./first-flight-staging.mjs')
+        const result = await runIsolatedFeedbackSmoke(target,
+          (config, credentials) => feedback(config, randomBytes(4).toString('hex'), credentials))
         console.log(JSON.stringify(result))
       } else {
         if (task === 'check') await pause(1500)
