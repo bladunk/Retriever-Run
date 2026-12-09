@@ -43,12 +43,24 @@ export function collectMastery(run, item, collect) {
   return { ...result, milestone, points: result.points + extra }
 }
 
-export function createSkillTracker() {
-  const pending = new Map()
+const discardSkillEvent = () => {}
+
+// Hypothetical contacts have no witness. Their collision frames use only
+// these five fields, so copying the rest of the live run is unnecessary.
+function setContactPose(pose, run, x, lane, jump, slide) {
+  pose.distance = run.distance
+  pose.x = x
+  pose.lane = lane
+  pose.jump = jump
+  pose.slide = slide
+}
+
+export function createSkillTracker(checkpoint) {
+  const pending = new Map(checkpoint?.pending)
   const before = {}
   const after = {}
-  let decided = -1
-  return (previous, run, entities, earned = () => {}) => {
+  let decided = checkpoint?.decided ?? -1
+  const track = (previous, run, entities, earned = discardSkillEvent) => {
     for (const item of entities) {
       const { rowId, distance } = item
       if (!item.hazard || rowId <= decided || item.type === 'goose' || item.type === 'washout' ||
@@ -58,20 +70,25 @@ export function createSkillTracker() {
         row = { distance, clear: false, near: false }
         pending.set(rowId, row)
       }
-      if (run.jump || run.slide || previous.jump || previous.slide) {
-        Object.assign(before, previous, { jump: 0, slide: 0 })
-        Object.assign(after, run, { jump: 0, slide: 0 })
-        row.clear ||= Boolean(traceContact(before, after, item))
+      if (!row.clear && (run.jump || run.slide || previous.jump || previous.slide)) {
+        setContactPose(before, previous, previous.x, previous.lane, 0, 0)
+        setContactPose(after, run, run.x, run.lane, 0, 0)
+        row.clear = traceContact(before, after, item)
       }
       if (!item.wide && run.elapsed - run.lastLaneAt <= 1.15 && run.lastLaneFrom === item.lane) {
-        Object.assign(before, previous, { x: item.lane * laneWidth, lane: item.lane })
-        Object.assign(after, run, { x: before.x, lane: item.lane })
-        row.clear ||= Boolean(traceContact(before, after, item))
+        const laneX = item.lane * laneWidth
+        if (!row.clear) {
+          setContactPose(before, previous, laneX, item.lane, previous.jump, previous.slide)
+          setContactPose(after, run, laneX, item.lane, run.jump, run.slide)
+          row.clear = traceContact(before, after, item)
+        }
         if (!row.near) {
-          const offset = Math.sign(item.lane * laneWidth - run.x) * .18
-          Object.assign(before, previous, { x: previous.x + offset })
-          Object.assign(after, run, { x: run.x + offset })
-          row.near = Boolean(offset && traceContact(before, after, item))
+          const offset = Math.sign(laneX - run.x) * .18
+          if (offset) {
+            setContactPose(before, previous, previous.x + offset, previous.lane, previous.jump, previous.slide)
+            setContactPose(after, run, run.x + offset, run.lane, run.jump, run.slide)
+            row.near = traceContact(before, after, item)
+          }
         }
       }
     }
@@ -93,4 +110,6 @@ export function createSkillTracker() {
       }
     }
   }
+  track.checkpoint = () => ({ decided, pending: [...pending] })
+  return track
 }

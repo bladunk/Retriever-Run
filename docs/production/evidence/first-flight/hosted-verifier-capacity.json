@@ -1,0 +1,1390 @@
+{
+  "date": "2026-12-09",
+  "stageProject": "wmmrkshzbkvljldopvaj",
+  "plan": "free",
+  "sourceBaseline": "0a5807f4b59ad9aabf1fca52882ca8d31dcc5490",
+  "workerLimits": {
+    "cpuMsPerWorker": 2000,
+    "wallSeconds": 150,
+    "memoryMiB": 256,
+    "source": "https://supabase.com/docs/guides/functions/limits"
+  },
+  "methods": {
+    "scope": "Synthetic authenticated staging fixtures only",
+    "clock": "A real authenticated ticket was assigned the fixture seed and aged in staging. The verifier processed every replay tick.",
+    "compute": "Measured synchronous replay compute, not the provider CPU counter. Heap is sampled after a slice; hosted RSS was returned as zero.",
+    "worker": "Profiled workloads used fresh deployment revisions. The production-equivalent workloads all used one deployment with diagnostic headers compiled out."
+  },
+  "baselineBeforeSegmentation": {
+    "conclusion": "failure",
+    "headSha": "71db9b31a2cb31f95888a959bcc26847bd18efb6",
+    "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48232872638",
+    "rows": [
+      {
+        "phase": "baseline",
+        "targetMinutes": 10,
+        "seed": 7,
+        "ticks": 71583,
+        "gameplayMs": 596522,
+        "replayBytes": 5514,
+        "actions": 791,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 1279,
+        "computeMs": 800.3,
+        "worker": "5caddf1e-35b5-40ad-bb2e-8e281223c8ac",
+        "memory": {
+          "heapUsed": 21178736,
+          "heapTotal": 24375296,
+          "rss": 0
+        }
+      },
+      {
+        "phase": "baseline",
+        "targetMinutes": 30,
+        "seed": 7,
+        "ticks": 215611,
+        "gameplayMs": 1796753,
+        "replayBytes": 22035,
+        "actions": 3151,
+        "verdict": "unavailable",
+        "http": 546,
+        "code": "WORKER_RESOURCE_LIMIT",
+        "roundTripMs": 2333
+      },
+      {
+        "phase": "baseline",
+        "targetMinutes": 45,
+        "seed": 7,
+        "ticks": 323616,
+        "gameplayMs": 2696793,
+        "replayBytes": 35655,
+        "actions": 4924,
+        "verdict": "unavailable",
+        "http": 546,
+        "code": "WORKER_RESOURCE_LIMIT",
+        "roundTripMs": 2314
+      },
+      {
+        "phase": "baseline",
+        "targetMinutes": 58,
+        "seed": 7,
+        "ticks": 417258,
+        "gameplayMs": 3477142,
+        "replayBytes": 47935,
+        "actions": 6459,
+        "verdict": "unavailable",
+        "http": 546,
+        "code": "WORKER_RESOURCE_LIMIT",
+        "roundTripMs": 3311
+      },
+      {
+        "phase": "baseline",
+        "targetMinutes": 60,
+        "seed": 4,
+        "ticks": 432000,
+        "gameplayMs": 3599997,
+        "replayBytes": 49783,
+        "actions": 6693,
+        "verdict": "unavailable",
+        "http": 546,
+        "code": "WORKER_RESOURCE_LIMIT",
+        "roundTripMs": 3648
+      },
+      {
+        "phase": "baseline",
+        "overBudget": 4,
+        "ticksAtCap": [],
+        "checked": 5,
+        "match": "canonical replays and independent bests validated for every accepted fixture"
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 10,
+        "seed": 7,
+        "ticks": 71583,
+        "gameplayMs": 596522,
+        "replayBytes": 5514,
+        "actions": 791,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 951,
+        "computeMs": 673.2,
+        "worker": "ebf194ba-fa59-4d40-b4d0-22f498176848",
+        "memory": {
+          "heapUsed": 22040264,
+          "heapTotal": 24113152,
+          "rss": 0
+        }
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 30,
+        "seed": 7,
+        "ticks": 215611,
+        "gameplayMs": 1796753,
+        "replayBytes": 22035,
+        "actions": 3151,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 2014,
+        "computeMs": 1573.3,
+        "worker": "988f9df8-65c7-4569-a509-a08ed778429f",
+        "memory": {
+          "heapUsed": 22577960,
+          "heapTotal": 24899584,
+          "rss": 0
+        }
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 45,
+        "seed": 7,
+        "ticks": 323616,
+        "gameplayMs": 2696793,
+        "replayBytes": 35655,
+        "actions": 4924,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 1769,
+        "computeMs": 1449.1,
+        "worker": "a5b4576d-7eb5-4658-8cb3-64479bc9f13d",
+        "memory": {
+          "heapUsed": 20824504,
+          "heapTotal": 22802432,
+          "rss": 0
+        }
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 58,
+        "seed": 7,
+        "ticks": 417258,
+        "gameplayMs": 3477142,
+        "replayBytes": 47935,
+        "actions": 6459,
+        "verdict": "unavailable",
+        "http": 546,
+        "code": "WORKER_RESOURCE_LIMIT",
+        "roundTripMs": 2928
+      },
+      {
+        "providerLimitLogEvents": []
+      }
+    ],
+    "confirmedClosure": 2
+  },
+  "checkpointedHosted": {
+    "conclusion": "success",
+    "headSha": "a2acf694893b74b1d7b7f73eb1cebdba3e045723",
+    "url": "https://github.com/bladunk/Retriever-Run/actions/runs/48233928127",
+    "rows": [
+      {
+        "stagingCheckpointMigrationInstalled": true,
+        "added": true
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 10,
+        "seed": 7,
+        "ticks": 71583,
+        "gameplayMs": 596522,
+        "replayBytes": 5514,
+        "actions": 791,
+        "retries": 0,
+        "totalElapsedMs": 910,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 909,
+        "computeMs": 449.6,
+        "savedCheckpoint": false,
+        "worker": "d2955474-57d0-49d9-adaa-61afa565458c",
+        "memory": {
+          "heapUsed": 21500696,
+          "heapTotal": 24117248,
+          "rss": 0
+        },
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 909,
+            "computeMs": 449.6,
+            "savedCheckpoint": false,
+            "worker": "d2955474-57d0-49d9-adaa-61afa565458c",
+            "memory": {
+              "heapUsed": 21500696,
+              "heapTotal": 24117248,
+              "rss": 0
+            }
+          }
+        ]
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 30,
+        "seed": 7,
+        "ticks": 215611,
+        "gameplayMs": 1796753,
+        "replayBytes": 22035,
+        "actions": 3151,
+        "retries": 0,
+        "totalElapsedMs": 2195,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 706,
+        "computeMs": 327.7,
+        "savedCheckpoint": false,
+        "worker": "880dd88e-53a7-4a3e-a816-20c018727bb2",
+        "memory": {
+          "heapUsed": 16160088,
+          "heapTotal": 19398656,
+          "rss": 0
+        },
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 936,
+            "computeMs": 450,
+            "savedCheckpoint": true,
+            "worker": "009dc8c3-cb8a-4871-b706-6cf56962f6fe",
+            "memory": {
+              "heapUsed": 20948256,
+              "heapTotal": 24117248,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 552,
+            "computeMs": 256.9,
+            "savedCheckpoint": true,
+            "worker": "009dc8c3-cb8a-4871-b706-6cf56962f6fe",
+            "memory": {
+              "heapUsed": 21476440,
+              "heapTotal": 24379392,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 706,
+            "computeMs": 327.7,
+            "savedCheckpoint": false,
+            "worker": "880dd88e-53a7-4a3e-a816-20c018727bb2",
+            "memory": {
+              "heapUsed": 16160088,
+              "heapTotal": 19398656,
+              "rss": 0
+            }
+          }
+        ]
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 45,
+        "seed": 7,
+        "ticks": 323616,
+        "gameplayMs": 2696793,
+        "replayBytes": 35655,
+        "actions": 4924,
+        "retries": 0,
+        "totalElapsedMs": 3078,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 389,
+        "computeMs": 125.8,
+        "savedCheckpoint": false,
+        "worker": "782bff96-dec9-4d54-8ed6-26d75ca8dfd6",
+        "memory": {
+          "heapUsed": 16541080,
+          "heapTotal": 19398656,
+          "rss": 0
+        },
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 921,
+            "computeMs": 456.6,
+            "savedCheckpoint": true,
+            "worker": "72cdc87f-081b-4e75-95f1-5a5f1259de17",
+            "memory": {
+              "heapUsed": 21264856,
+              "heapTotal": 23855104,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 534,
+            "computeMs": 258.7,
+            "savedCheckpoint": true,
+            "worker": "72cdc87f-081b-4e75-95f1-5a5f1259de17",
+            "memory": {
+              "heapUsed": 21795552,
+              "heapTotal": 24903680,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 565,
+            "computeMs": 278.3,
+            "savedCheckpoint": true,
+            "worker": "72cdc87f-081b-4e75-95f1-5a5f1259de17",
+            "memory": {
+              "heapUsed": 21969912,
+              "heapTotal": 24903680,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 668,
+            "computeMs": 321.6,
+            "savedCheckpoint": true,
+            "worker": "782bff96-dec9-4d54-8ed6-26d75ca8dfd6",
+            "memory": {
+              "heapUsed": 16190824,
+              "heapTotal": 19136512,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 389,
+            "computeMs": 125.8,
+            "savedCheckpoint": false,
+            "worker": "782bff96-dec9-4d54-8ed6-26d75ca8dfd6",
+            "memory": {
+              "heapUsed": 16541080,
+              "heapTotal": 19398656,
+              "rss": 0
+            }
+          }
+        ]
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 58,
+        "seed": 7,
+        "ticks": 417258,
+        "gameplayMs": 3477142,
+        "replayBytes": 47935,
+        "actions": 6459,
+        "retries": 0,
+        "totalElapsedMs": 4600,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 557,
+        "computeMs": 195.9,
+        "savedCheckpoint": false,
+        "worker": "9ab2315a-29c5-49c3-875b-603b32b8ba26",
+        "memory": {
+          "heapUsed": 14987632,
+          "heapTotal": 19136512,
+          "rss": 0
+        },
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 1157,
+            "computeMs": 462.7,
+            "savedCheckpoint": true,
+            "worker": "1b90d3e6-21d1-49ff-bf60-4649faf7d23a",
+            "memory": {
+              "heapUsed": 21389664,
+              "heapTotal": 23855104,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 731,
+            "computeMs": 255,
+            "savedCheckpoint": true,
+            "worker": "1b90d3e6-21d1-49ff-bf60-4649faf7d23a",
+            "memory": {
+              "heapUsed": 21904712,
+              "heapTotal": 24379392,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 792,
+            "computeMs": 280.7,
+            "savedCheckpoint": true,
+            "worker": "1b90d3e6-21d1-49ff-bf60-4649faf7d23a",
+            "memory": {
+              "heapUsed": 22884680,
+              "heapTotal": 25427968,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 790,
+            "computeMs": 371.9,
+            "savedCheckpoint": true,
+            "worker": "9ab2315a-29c5-49c3-875b-603b32b8ba26",
+            "memory": {
+              "heapUsed": 16212256,
+              "heapTotal": 18874368,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 569,
+            "computeMs": 246.6,
+            "savedCheckpoint": true,
+            "worker": "9ab2315a-29c5-49c3-875b-603b32b8ba26",
+            "memory": {
+              "heapUsed": 16429256,
+              "heapTotal": 18874368,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 557,
+            "computeMs": 195.9,
+            "savedCheckpoint": false,
+            "worker": "9ab2315a-29c5-49c3-875b-603b32b8ba26",
+            "memory": {
+              "heapUsed": 14987632,
+              "heapTotal": 19136512,
+              "rss": 0
+            }
+          }
+        ]
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 60,
+        "seed": 14,
+        "ticks": 432000,
+        "gameplayMs": 3600000,
+        "replayBytes": 49710,
+        "actions": 6679,
+        "retries": 0,
+        "totalElapsedMs": 4844,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 663,
+        "computeMs": 236.4,
+        "savedCheckpoint": false,
+        "worker": "c10a3207-7b58-4a0d-b3e7-399a63de8949",
+        "memory": {
+          "heapUsed": 15808240,
+          "heapTotal": 19136512,
+          "rss": 0
+        },
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 1415,
+            "computeMs": 475.2,
+            "savedCheckpoint": true,
+            "worker": "b14d7608-d627-4b2c-a2f4-97f8cd56af09",
+            "memory": {
+              "heapUsed": 22165184,
+              "heapTotal": 24641536,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 612,
+            "computeMs": 288.5,
+            "savedCheckpoint": true,
+            "worker": "b14d7608-d627-4b2c-a2f4-97f8cd56af09",
+            "memory": {
+              "heapUsed": 22140192,
+              "heapTotal": 25165824,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 666,
+            "computeMs": 262.6,
+            "savedCheckpoint": true,
+            "worker": "b14d7608-d627-4b2c-a2f4-97f8cd56af09",
+            "memory": {
+              "heapUsed": 23430968,
+              "heapTotal": 25427968,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 828,
+            "computeMs": 298.8,
+            "savedCheckpoint": true,
+            "worker": "c10a3207-7b58-4a0d-b3e7-399a63de8949",
+            "memory": {
+              "heapUsed": 16595928,
+              "heapTotal": 19398656,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 658,
+            "computeMs": 240.3,
+            "savedCheckpoint": true,
+            "worker": "c10a3207-7b58-4a0d-b3e7-399a63de8949",
+            "memory": {
+              "heapUsed": 16339640,
+              "heapTotal": 19660800,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 663,
+            "computeMs": 236.4,
+            "savedCheckpoint": false,
+            "worker": "c10a3207-7b58-4a0d-b3e7-399a63de8949",
+            "memory": {
+              "heapUsed": 15808240,
+              "heapTotal": 19136512,
+              "rss": 0
+            }
+          }
+        ]
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 60,
+        "seed": 20,
+        "ticks": 432000,
+        "gameplayMs": 3599997,
+        "replayBytes": 49824,
+        "actions": 6692,
+        "retries": 0,
+        "totalElapsedMs": 3841,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 558,
+        "computeMs": 249.6,
+        "savedCheckpoint": false,
+        "worker": "59c65ff5-2b40-4f5d-80eb-20a89acceff6",
+        "memory": {
+          "heapUsed": 15572616,
+          "heapTotal": 19136512,
+          "rss": 0
+        },
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 995,
+            "computeMs": 440.4,
+            "savedCheckpoint": true,
+            "worker": "5fe2e5d3-76b8-4c76-acd4-8b896921857e",
+            "memory": {
+              "heapUsed": 22260352,
+              "heapTotal": 24379392,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 499,
+            "computeMs": 263.1,
+            "savedCheckpoint": true,
+            "worker": "5fe2e5d3-76b8-4c76-acd4-8b896921857e",
+            "memory": {
+              "heapUsed": 22100008,
+              "heapTotal": 24903680,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 688,
+            "computeMs": 309.5,
+            "savedCheckpoint": true,
+            "worker": "59c65ff5-2b40-4f5d-80eb-20a89acceff6",
+            "memory": {
+              "heapUsed": 16467536,
+              "heapTotal": 18874368,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 592,
+            "computeMs": 256.1,
+            "savedCheckpoint": true,
+            "worker": "5fe2e5d3-76b8-4c76-acd4-8b896921857e",
+            "memory": {
+              "heapUsed": 22752200,
+              "heapTotal": 25427968,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 507,
+            "computeMs": 252.5,
+            "savedCheckpoint": true,
+            "worker": "5fe2e5d3-76b8-4c76-acd4-8b896921857e",
+            "memory": {
+              "heapUsed": 23290992,
+              "heapTotal": 25690112,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 558,
+            "computeMs": 249.6,
+            "savedCheckpoint": false,
+            "worker": "59c65ff5-2b40-4f5d-80eb-20a89acceff6",
+            "memory": {
+              "heapUsed": 15572616,
+              "heapTotal": 19136512,
+              "rss": 0
+            }
+          }
+        ]
+      },
+      {
+        "phase": "candidate",
+        "targetMinutes": 60,
+        "seed": 4,
+        "ticks": 432000,
+        "gameplayMs": 3599997,
+        "replayBytes": 49783,
+        "actions": 6693,
+        "retries": 0,
+        "totalElapsedMs": 3737,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 482,
+        "computeMs": 257.6,
+        "savedCheckpoint": false,
+        "worker": "ffee7013-082a-425e-9251-4ed185531908",
+        "memory": {
+          "heapUsed": 22001040,
+          "heapTotal": 24903680,
+          "rss": 0
+        },
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 865,
+            "computeMs": 441,
+            "savedCheckpoint": true,
+            "worker": "ffee7013-082a-425e-9251-4ed185531908",
+            "memory": {
+              "heapUsed": 21116896,
+              "heapTotal": 24117248,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 669,
+            "computeMs": 331.3,
+            "savedCheckpoint": true,
+            "worker": "812e2a97-cf11-4a4a-8b0a-726b2e727a99",
+            "memory": {
+              "heapUsed": 16633904,
+              "heapTotal": 18874368,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 505,
+            "computeMs": 253.4,
+            "savedCheckpoint": true,
+            "worker": "812e2a97-cf11-4a4a-8b0a-726b2e727a99",
+            "memory": {
+              "heapUsed": 16515720,
+              "heapTotal": 19398656,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 537,
+            "computeMs": 254.5,
+            "savedCheckpoint": true,
+            "worker": "812e2a97-cf11-4a4a-8b0a-726b2e727a99",
+            "memory": {
+              "heapUsed": 15519608,
+              "heapTotal": 19398656,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 677,
+            "computeMs": 302.7,
+            "savedCheckpoint": true,
+            "worker": "156a87c1-cb27-4c15-bd06-812f1eaadd6e",
+            "memory": {
+              "heapUsed": 16476632,
+              "heapTotal": 18612224,
+              "rss": 0
+            }
+          },
+          {
+            "http": 200,
+            "roundTripMs": 482,
+            "computeMs": 257.6,
+            "savedCheckpoint": false,
+            "worker": "ffee7013-082a-425e-9251-4ed185531908",
+            "memory": {
+              "heapUsed": 22001040,
+              "heapTotal": 24903680,
+              "rss": 0
+            }
+          }
+        ]
+      },
+      {
+        "phase": "candidate",
+        "overBudget": 0,
+        "ticksAtCap": [
+          432000,
+          432000,
+          432000
+        ],
+        "checked": 7,
+        "match": "canonical replays and independent bests validated for every accepted fixture"
+      },
+      {
+        "providerLimitLogEvents": []
+      },
+      {
+        "phase": "release",
+        "targetMinutes": 60,
+        "seed": 14,
+        "ticks": 432000,
+        "gameplayMs": 3600000,
+        "replayBytes": 49710,
+        "actions": 6679,
+        "retries": 0,
+        "totalElapsedMs": 3810,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 525,
+        "savedCheckpoint": false,
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 952,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 563,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 737,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 504,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 526,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 525,
+            "savedCheckpoint": false
+          }
+        ]
+      },
+      {
+        "phase": "release",
+        "targetMinutes": 60,
+        "seed": 20,
+        "ticks": 432000,
+        "gameplayMs": 3599997,
+        "replayBytes": 49824,
+        "actions": 6692,
+        "retries": 0,
+        "totalElapsedMs": 3801,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 549,
+        "savedCheckpoint": false,
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 664,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 574,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 681,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 658,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 672,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 549,
+            "savedCheckpoint": false
+          }
+        ]
+      },
+      {
+        "phase": "release",
+        "targetMinutes": 60,
+        "seed": 4,
+        "ticks": 432000,
+        "gameplayMs": 3599997,
+        "replayBytes": 49783,
+        "actions": 6693,
+        "retries": 0,
+        "totalElapsedMs": 3401,
+        "verdict": "ok",
+        "http": 200,
+        "roundTripMs": 486,
+        "savedCheckpoint": false,
+        "segments": [
+          {
+            "http": 200,
+            "roundTripMs": 657,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 640,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 637,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 510,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 467,
+            "savedCheckpoint": true
+          },
+          {
+            "http": 200,
+            "roundTripMs": 486,
+            "savedCheckpoint": false
+          }
+        ]
+      },
+      {
+        "phase": "release",
+        "overBudget": 0,
+        "ticksAtCap": [
+          432000,
+          432000,
+          432000
+        ],
+        "checked": 3,
+        "match": "canonical replays and independent bests validated for every accepted fixture"
+      }
+    ],
+    "confirmedClosure": 2
+  },
+  "maxObservedSliceComputeMs": 475.2,
+  "maxObservedPostSliceHeapUsedBytes": 23430968,
+  "localMonolithicProfiling": {
+    "notes": "Matched Node traces before vs after collision changes, before introducing checkpoint RPCs. Not hosted Edge measurements.",
+    "before": [
+      {
+        "targetMinutes": 10,
+        "seed": 7,
+        "seconds": 596.522,
+        "ticks": 71583,
+        "actions": 791,
+        "bytes": 5466,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 544,
+            "cpuMs": 972,
+            "heapDeltaBytes": 25696128,
+            "retainedDeltaBytes": 10885920,
+            "processPeakRssKiB": 123752
+          },
+          {
+            "wallMs": 303,
+            "cpuMs": 376,
+            "heapDeltaBytes": 15268752,
+            "retainedDeltaBytes": 16744,
+            "processPeakRssKiB": 123880
+          },
+          {
+            "wallMs": 381,
+            "cpuMs": 562,
+            "heapDeltaBytes": 3024224,
+            "retainedDeltaBytes": 66680,
+            "processPeakRssKiB": 124692
+          }
+        ]
+      },
+      {
+        "targetMinutes": 30,
+        "seed": 7,
+        "seconds": 1796.753,
+        "ticks": 215611,
+        "actions": 3151,
+        "bytes": 21987,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 815,
+            "cpuMs": 866,
+            "heapDeltaBytes": 14404616,
+            "retainedDeltaBytes": 37680,
+            "processPeakRssKiB": 124948
+          },
+          {
+            "wallMs": 911,
+            "cpuMs": 1120,
+            "heapDeltaBytes": 13888840,
+            "retainedDeltaBytes": 63320,
+            "processPeakRssKiB": 124948
+          },
+          {
+            "wallMs": 840,
+            "cpuMs": 940,
+            "heapDeltaBytes": 2263576,
+            "retainedDeltaBytes": 63456,
+            "processPeakRssKiB": 125356
+          }
+        ]
+      },
+      {
+        "targetMinutes": 45,
+        "seed": 7,
+        "seconds": 2696.793,
+        "ticks": 323616,
+        "actions": 4924,
+        "bytes": 35607,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 1279,
+            "cpuMs": 1473,
+            "heapDeltaBytes": 11294736,
+            "retainedDeltaBytes": 63040,
+            "processPeakRssKiB": 125484
+          },
+          {
+            "wallMs": 1260,
+            "cpuMs": 1330,
+            "heapDeltaBytes": 5659528,
+            "retainedDeltaBytes": 59696,
+            "processPeakRssKiB": 125484
+          },
+          {
+            "wallMs": 1310,
+            "cpuMs": 1484,
+            "heapDeltaBytes": 17196088,
+            "retainedDeltaBytes": 60080,
+            "processPeakRssKiB": 125484
+          }
+        ]
+      },
+      {
+        "targetMinutes": 58,
+        "seed": 7,
+        "seconds": 3477.142,
+        "ticks": 417258,
+        "actions": 6459,
+        "bytes": 47887,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 1630,
+            "cpuMs": 1699,
+            "heapDeltaBytes": 2816320,
+            "retainedDeltaBytes": 43200,
+            "processPeakRssKiB": 125612
+          },
+          {
+            "wallMs": 1647,
+            "cpuMs": 1853,
+            "heapDeltaBytes": 17529032,
+            "retainedDeltaBytes": 75024,
+            "processPeakRssKiB": 125612
+          },
+          {
+            "wallMs": 1566,
+            "cpuMs": 1637,
+            "heapDeltaBytes": 4428368,
+            "retainedDeltaBytes": 42152,
+            "processPeakRssKiB": 125868
+          }
+        ]
+      },
+      {
+        "targetMinutes": 60,
+        "seed": 29,
+        "seconds": 3596.535,
+        "ticks": 431585,
+        "actions": 6659,
+        "bytes": 49512,
+        "peakEntities": 31,
+        "samples": [
+          {
+            "wallMs": 1741,
+            "cpuMs": 1976,
+            "heapDeltaBytes": 4446168,
+            "retainedDeltaBytes": 648472,
+            "processPeakRssKiB": 125868
+          },
+          {
+            "wallMs": 1633,
+            "cpuMs": 1722,
+            "heapDeltaBytes": 6433488,
+            "retainedDeltaBytes": 56648,
+            "processPeakRssKiB": 126292
+          },
+          {
+            "wallMs": 1702,
+            "cpuMs": 1938,
+            "heapDeltaBytes": 2060664,
+            "retainedDeltaBytes": 80696,
+            "processPeakRssKiB": 126292
+          }
+        ]
+      },
+      {
+        "targetMinutes": 60,
+        "seed": 7,
+        "seconds": 3597.628,
+        "ticks": 431716,
+        "actions": 6691,
+        "bytes": 49743,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 2045,
+            "cpuMs": 2161,
+            "heapDeltaBytes": 4018680,
+            "retainedDeltaBytes": 49400,
+            "processPeakRssKiB": 126388
+          },
+          {
+            "wallMs": 1743,
+            "cpuMs": 1985,
+            "heapDeltaBytes": 982104,
+            "retainedDeltaBytes": 81832,
+            "processPeakRssKiB": 126388
+          },
+          {
+            "wallMs": 1669,
+            "cpuMs": 1795,
+            "heapDeltaBytes": 6012384,
+            "retainedDeltaBytes": 72184,
+            "processPeakRssKiB": 126408
+          }
+        ]
+      },
+      {
+        "targetMinutes": 60,
+        "seed": 83,
+        "seconds": 3597.76,
+        "ticks": 431732,
+        "actions": 6698,
+        "bytes": 49781,
+        "peakEntities": 26,
+        "samples": [
+          {
+            "wallMs": 1764,
+            "cpuMs": 1958,
+            "heapDeltaBytes": 16889920,
+            "retainedDeltaBytes": 355408,
+            "processPeakRssKiB": 126492
+          },
+          {
+            "wallMs": 1714,
+            "cpuMs": 1828,
+            "heapDeltaBytes": 1474336,
+            "retainedDeltaBytes": 70232,
+            "processPeakRssKiB": 127152
+          },
+          {
+            "wallMs": 1781,
+            "cpuMs": 1976,
+            "heapDeltaBytes": 17235288,
+            "retainedDeltaBytes": 79264,
+            "processPeakRssKiB": 127152
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "targetMinutes": 10,
+        "seed": 7,
+        "seconds": 596.522,
+        "ticks": 71583,
+        "actions": 791,
+        "bytes": 5466,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 531,
+            "cpuMs": 913,
+            "heapDeltaBytes": 18856040,
+            "retainedDeltaBytes": 10920400,
+            "processPeakRssKiB": 102868
+          },
+          {
+            "wallMs": 316,
+            "cpuMs": 482,
+            "heapDeltaBytes": 16402120,
+            "retainedDeltaBytes": 7800,
+            "processPeakRssKiB": 103136
+          },
+          {
+            "wallMs": 352,
+            "cpuMs": 570,
+            "heapDeltaBytes": 10870296,
+            "retainedDeltaBytes": 84000,
+            "processPeakRssKiB": 103904
+          }
+        ]
+      },
+      {
+        "targetMinutes": 30,
+        "seed": 7,
+        "seconds": 1796.753,
+        "ticks": 215611,
+        "actions": 3151,
+        "bytes": 21987,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 647,
+            "cpuMs": 745,
+            "heapDeltaBytes": 12826376,
+            "retainedDeltaBytes": 34512,
+            "processPeakRssKiB": 104032
+          },
+          {
+            "wallMs": 701,
+            "cpuMs": 891,
+            "heapDeltaBytes": 7831432,
+            "retainedDeltaBytes": 68768,
+            "processPeakRssKiB": 104032
+          },
+          {
+            "wallMs": 641,
+            "cpuMs": 735,
+            "heapDeltaBytes": 12062240,
+            "retainedDeltaBytes": 44536,
+            "processPeakRssKiB": 104760
+          }
+        ]
+      },
+      {
+        "targetMinutes": 45,
+        "seed": 7,
+        "seconds": 2696.793,
+        "ticks": 323616,
+        "actions": 4924,
+        "bytes": 35607,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 1019,
+            "cpuMs": 1216,
+            "heapDeltaBytes": 15249352,
+            "retainedDeltaBytes": 77624,
+            "processPeakRssKiB": 104760
+          },
+          {
+            "wallMs": 879,
+            "cpuMs": 949,
+            "heapDeltaBytes": 9797776,
+            "retainedDeltaBytes": 48848,
+            "processPeakRssKiB": 104888
+          },
+          {
+            "wallMs": 1040,
+            "cpuMs": 1265,
+            "heapDeltaBytes": 7357040,
+            "retainedDeltaBytes": 70352,
+            "processPeakRssKiB": 105016
+          }
+        ]
+      },
+      {
+        "targetMinutes": 58,
+        "seed": 7,
+        "seconds": 3477.142,
+        "ticks": 417258,
+        "actions": 6459,
+        "bytes": 47887,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 1109,
+            "cpuMs": 1154,
+            "heapDeltaBytes": 5922448,
+            "retainedDeltaBytes": 22544,
+            "processPeakRssKiB": 105144
+          },
+          {
+            "wallMs": 1193,
+            "cpuMs": 1403,
+            "heapDeltaBytes": 8269392,
+            "retainedDeltaBytes": 83048,
+            "processPeakRssKiB": 105144
+          },
+          {
+            "wallMs": 1113,
+            "cpuMs": 1183,
+            "heapDeltaBytes": 745512,
+            "retainedDeltaBytes": 36664,
+            "processPeakRssKiB": 105272
+          }
+        ]
+      },
+      {
+        "targetMinutes": 60,
+        "seed": 29,
+        "seconds": 3596.535,
+        "ticks": 431585,
+        "actions": 6659,
+        "bytes": 49512,
+        "peakEntities": 31,
+        "samples": [
+          {
+            "wallMs": 1245,
+            "cpuMs": 1451,
+            "heapDeltaBytes": 9060112,
+            "retainedDeltaBytes": 639368,
+            "processPeakRssKiB": 105528
+          },
+          {
+            "wallMs": 1172,
+            "cpuMs": 1285,
+            "heapDeltaBytes": 8649064,
+            "retainedDeltaBytes": 43952,
+            "processPeakRssKiB": 105528
+          },
+          {
+            "wallMs": 1305,
+            "cpuMs": 1561,
+            "heapDeltaBytes": 9761512,
+            "retainedDeltaBytes": 84824,
+            "processPeakRssKiB": 105528
+          }
+        ]
+      },
+      {
+        "targetMinutes": 60,
+        "seed": 7,
+        "seconds": 3597.628,
+        "ticks": 431716,
+        "actions": 6691,
+        "bytes": 49743,
+        "peakEntities": 29,
+        "samples": [
+          {
+            "wallMs": 1161,
+            "cpuMs": 1252,
+            "heapDeltaBytes": 6426192,
+            "retainedDeltaBytes": 71096,
+            "processPeakRssKiB": 105912
+          },
+          {
+            "wallMs": 1252,
+            "cpuMs": 1455,
+            "heapDeltaBytes": 15308592,
+            "retainedDeltaBytes": 92384,
+            "processPeakRssKiB": 105912
+          },
+          {
+            "wallMs": 1167,
+            "cpuMs": 1279,
+            "heapDeltaBytes": 7592248,
+            "retainedDeltaBytes": 60520,
+            "processPeakRssKiB": 105912
+          }
+        ]
+      },
+      {
+        "targetMinutes": 60,
+        "seed": 83,
+        "seconds": 3597.76,
+        "ticks": 431732,
+        "actions": 6698,
+        "bytes": 49781,
+        "peakEntities": 26,
+        "samples": [
+          {
+            "wallMs": 1251,
+            "cpuMs": 1441,
+            "heapDeltaBytes": 11307696,
+            "retainedDeltaBytes": 367400,
+            "processPeakRssKiB": 106396
+          },
+          {
+            "wallMs": 1206,
+            "cpuMs": 1345,
+            "heapDeltaBytes": 10457552,
+            "retainedDeltaBytes": 65856,
+            "processPeakRssKiB": 106396
+          },
+          {
+            "wallMs": 1370,
+            "cpuMs": 1588,
+            "heapDeltaBytes": 8118704,
+            "retainedDeltaBytes": 89720,
+            "processPeakRssKiB": 106396
+          }
+        ]
+      }
+    ],
+    "baselineHotspotMilliseconds": {
+      "sweptBox": 409,
+      "traceContact": 248,
+      "skillTracking": 183,
+      "garbageCollection": 96
+    },
+    "processPeakRssKiB": {
+      "before": 127152,
+      "after": 106396
+    }
+  },
+  "coldWorkerExperiment": {
+    "source": "https://github.com/bladunk/Retriever-Run/actions/runs/48232872638",
+    "finding": "The optimized single-pass worker handled 45 minutes from a fresh deploy, then exceeded the resource limit on the separately deployed 58-minute case."
+  }
+}
