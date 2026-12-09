@@ -152,9 +152,7 @@ jobs:
           phases=candidate
           if [ "$VERIFIER_PROFILE_MODE" = 'profile isolated verifier' ]; then phases='baseline candidate'; fi
           for phase in $phases; do
-            (cd "$RUNNER_TEMP/rr-$phase" && supabase functions deploy verify-hunt --project-ref "$target" --use-api)
-            sleep 3
-            node scripts/profile-hosted-ranked.mjs "$RUNNER_TEMP/rr-capacity-replays" "$phase"
+            node scripts/profile-hosted-ranked.mjs "$RUNNER_TEMP/rr-capacity-replays" "$phase" "$RUNNER_TEMP/rr-$phase"
           done
       - name: Look for provider CPU, memory or wall-clock limit events
         if: always()
@@ -165,6 +163,4 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
         run: |
-          (cd "$RUNNER_TEMP/rr-release" && supabase functions deploy verify-hunt --project-ref "$FIRST_FLIGHT_STAGE_REF" --use-api)
-          sleep 3
-          node scripts/profile-hosted-ranked.mjs "$RUNNER_TEMP/rr-capacity-replays" release
+          node scripts/profile-hosted-ranked.mjs "$RUNNER_TEMP/rr-capacity-replays" release "$RUNNER_TEMP/rr-release"

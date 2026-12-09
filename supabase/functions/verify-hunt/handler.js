@@ -84,6 +84,8 @@ export function huntHandler({ origin = '', publishable = '', service = '', autho
         { ...ticket, p_lease: claim.lease, p_metrics: metrics }))
       if (typeof __RR_STAGE_VERIFIER_PROFILE__ !== 'undefined' && __RR_STAGE_VERIFIER_PROFILE__ && profile) {
         result.headers.set('server-timing', 'replay;dur=' + computeMs.toFixed(1))
+        const worker = globalThis.Deno?.env?.get('SB_EXECUTION_ID')
+        if (worker) result.headers.set('x-rr-profile-worker', worker)
         if (memory) result.headers.set('x-rr-profile-memory',
           JSON.stringify({ heapUsed: memory.heapUsed, heapTotal: memory.heapTotal, rss: memory.rss }))
       }

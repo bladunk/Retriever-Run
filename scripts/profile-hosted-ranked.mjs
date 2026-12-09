@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { readFile, readdir } from 'node:fs/promises'
+import { execFile } from 'node:child_process'
+import { readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { setTimeout as pause } from 'node:timers/promises'
+import { promisify } from 'node:util'
 import { createCampTransport } from '../src/camp-transport.js'
 import { gauntletCourseRuleset as course, gauntletReplayVersion as season } from '../src/ruleset.js'
 import { ageLongReplayFixture, configuredTarget, resolveStaging, runClosedStagingSmoke } from './opening-day-staging-setup.mjs'
 
-const [folder, phase] = process.argv.slice(2)
-assert.ok(folder && ['baseline', 'candidate', 'release'].includes(phase))
+const [folder, phase, bundle] = process.argv.slice(2)
+assert.ok(folder && bundle && ['baseline', 'candidate', 'release'].includes(phase))
 const target = configuredTarget(process.env)
 assert.equal(target.ref, 'wmmrkshzbkvljldopvaj')
 assert.equal(await resolveStaging(process.env), target.ref)
@@ -15,6 +18,19 @@ const files = phase === 'release' ? ['60-20.json'] : (await readdir(folder)).sor
   .filter(file => phase !== 'baseline' || !file.startsWith('60-') || file === '60-4.json')
 const cases = await Promise.all(files.map(async file =>
   JSON.parse(await readFile(join(folder, file), 'utf8'))))
+const entry = join(bundle, 'supabase/functions/verify-hunt/index.ts')
+const originalEntry = await readFile(entry, 'utf8')
+const shell = promisify(execFile)
+
+async function deployFreshWorker(label) {
+  // The nonce changes only the staged revision. It prevents a previous case's
+  // CPU spend on the same Edge worker from contaminating this measurement.
+  await writeFile(entry, originalEntry + '\n// staging replay profile ' + label + ' ' + randomBytes(8).toString('hex') + '\n')
+  await shell('supabase', ['functions', 'deploy', 'verify-hunt', '--project-ref', target.ref, '--use-api'], {
+    cwd: bundle, timeout: 90000,
+  })
+  await pause(3500)
+}
 
 await runClosedStagingSmoke(target, async config => {
   const values = new Map()
@@ -34,7 +50,7 @@ await runClosedStagingSmoke(target, async config => {
     const compute = response.headers.get('server-timing')?.match(/replay;dur=([\d.]+)/)
     const memory = response.headers.get('x-rr-profile-memory')
     call = { http: response.status, code: body?.code, roundTripMs: Math.round(performance.now() - start),
-      computeMs: compute ? Number(compute[1]) : undefined, memory: memory ? JSON.parse(memory) : undefined }
+      computeMs: compute ? Number(compute[1]) : undefined, worker: response.headers.get('x-rr-profile-worker') ?? undefined, memory: memory ? JSON.parse(memory) : undefined }
     return response
   }
   const transport = () => createCampTransport(config, { storage: () => storage, fetcher })
@@ -53,6 +69,7 @@ await runClosedStagingSmoke(target, async config => {
   const ticksAtCap = []
   for (const [i, fixture] of cases.entries()) {
     const { targetMinutes, seed, trace, expected } = fixture
+    await deployFreshWorker(phase + '-' + targetMinutes + '-' + seed)
     const person = people[i % people.length]
     const ticket = await client.rankedTicket(person.id, person.identity, course)
     assert.equal(ticket.status, 'ok')
