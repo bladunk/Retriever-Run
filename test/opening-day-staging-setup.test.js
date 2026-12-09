@@ -97,7 +97,7 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
     if (url.endsWith('/auth/v1/signup')) {
       const fields = JSON.parse(init.body)
       assert.equal(autoconfirm, true)
-      assert.match(fields.email, /@example\.org$/)
+      assert.ok(fields.email.endsWith('@' + staged.ref + '.supabase.co'))
       assert.ok(fields.password.length > 30)
       return Response.json({ user: { id: player, email_confirmed_at: 'now', is_anonymous: false } })
     }
@@ -116,7 +116,7 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
   await assert.rejects(runIsolatedFeedbackSmoke(target, async () => {}, feedbackFetch), /disposable staging/)
   const checked = await runIsolatedFeedbackSmoke(staged, async (config, credentials) => {
     assert.equal(config.key, 'sb_publishable_fixture')
-    assert.match(credentials.email, /@example\.org$/)
+    assert.ok(credentials.email.endsWith('@' + staged.ref + '.supabase.co'))
     assert.equal(autoconfirm, false)
     assert.equal((await db.query('select accepting from rr_support.control')).rows[0].accepting, true)
     assert.equal((await db.query('select count(*) as n from rr_support.developers')).rows[0].n, 1)

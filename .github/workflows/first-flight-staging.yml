@@ -15,7 +15,7 @@ on:
           - ranked
           - feedback
       coast_seconds:
-        description: Use 8 for short smoke or 3480 for the accelerated staging long verifier
+        description: Use 8 for short smoke or 1800–3480 for an accelerated staging long verifier
         required: true
         default: "8"
         type: string

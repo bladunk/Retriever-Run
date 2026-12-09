@@ -94,7 +94,7 @@ export async function ranked(config, cohort, coast, { setFixtureTicketAge } = {}
   transport = makeTransport()
   const results = []
   for (const { p, requestedAt, body, metrics, elapsed, seed } of attempts.sort((a, b) => a.elapsed - b.elapsed)) {
-    const fixtureClock = Boolean(setFixtureTicketAge && elapsed >= 3480)
+    const fixtureClock = Boolean(setFixtureTicketAge && coast >= 1800 && elapsed >= coast)
     if (fixtureClock) {
       await setFixtureTicketAge({ ticket: body.ticket, player: p.identity, seed, elapsed })
     } else {

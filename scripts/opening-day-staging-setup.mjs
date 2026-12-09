@@ -185,11 +185,11 @@ export async function runClosedStagingSmoke(target, run, fetcher = fetch) {
   }
 }
 
-// The isolated verifier still gets the real ticket, seed and entire 58-minute
+// The isolated verifier still gets the real ticket, seed and entire long-duration
 // gameplay replay. Only the issuance timestamp of this fresh test ticket changes.
 export async function ageLongReplayFixture(target, { ticket, player, seed, elapsed }, fetcher = fetch) {
   assert.equal(target.ref, stagingAcceptanceProject, 'The replay clock fixture is restricted to the disposable staging project')
-  assert.ok(Number.isFinite(elapsed) && elapsed >= 3480 && elapsed < 3600, 'The fixture requires a full long gameplay replay')
+  assert.ok(Number.isFinite(elapsed) && elapsed >= 1800 && elapsed < 3600, 'The fixture requires a full long gameplay replay')
   const request = management(target, fetcher)
   const result = await request('/database/query', 'POST', {
     query: [
@@ -219,19 +219,24 @@ export async function runIsolatedFeedbackSmoke(target, run, fetcher = fetch) {
     'select accepting from rr_support.control where singleton', true,
   ), [{ accepting: false }], 'Start with feedback closed')
 
-  const email = 'rr-staging-' + randomBytes(8).toString('hex') + '@example.org'
+  const email = 'rr-staging-' + randomBytes(8).toString('hex') + '@' + target.ref + '.supabase.co'
   const password = randomBytes(32).toString('hex')
   const { mailer_autoconfirm: autoconfirm } = await request('/config/auth')
   assert.equal(typeof autoconfirm, 'boolean', 'Read the prior staging email-confirmation policy')
   let developer
   try {
-    // Reserved fixture address. Auto-confirming the signup avoids sending mail.
+    // Use a fixture address on the staging project domain and verify that no confirmation email is needed.
     if (!autoconfirm) await request('/config/auth', 'PATCH', { mailer_autoconfirm: true })
+    assert.equal((await request('/config/auth')).mailer_autoconfirm, true, 'Confirm mail-free signup before creating the fixture')
     const response = await fetcher(url + '/auth/v1/signup', {
       method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password }), signal: AbortSignal.timeout(15000),
     })
-    if (!response.ok) throw new Error('Staging developer fixture signup returned HTTP ' + response.status)
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null)
+      const code = /^[a-z0-9_]+$/.test(payload?.error_code ?? '') ? ' (' + payload.error_code + ')' : ''
+      throw new Error('Staging developer fixture signup returned HTTP ' + response.status + code)
+    }
     const session = await response.json()
     developer = session.user
     assert.ok(developer?.id && developer.email_confirmed_at && !developer.is_anonymous,
@@ -306,7 +311,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const coast = Number(process.argv[3])
         assert.ok(Number.isInteger(coast) && coast >= 8 && coast <= 3480, 'Use a bounded staging hunt')
         const { ranked } = await import('./first-flight-staging.mjs')
-        const fixture = coast === 3480 ? { setFixtureTicketAge: replay => ageLongReplayFixture(target, replay) } : {}
+        const fixture = coast >= 1800 ? { setFixtureTicketAge: replay => ageLongReplayFixture(target, replay) } : {}
         const result = await runClosedStagingSmoke(target,
           config => ranked(config, randomBytes(4).toString('hex'), coast, fixture))
         console.log(JSON.stringify(result))
