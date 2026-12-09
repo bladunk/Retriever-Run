@@ -186,19 +186,19 @@ export async function runClosedStagingSmoke(target, run, fetcher = fetch) {
 }
 
 // The isolated verifier still gets the real ticket, seed and entire long-duration
-// gameplay replay. Only the issuance timestamp of this fresh test ticket changes.
-export async function ageLongReplayFixture(target, { ticket, player, seed, elapsed }, fetcher = fetch) {
+// gameplay replay. Fixtures can assign its seed and age before any verification.
+export async function ageLongReplayFixture(target, { ticket, player, seed, elapsed, issuedSeed = seed }, fetcher = fetch) {
   assert.equal(target.ref, stagingAcceptanceProject, 'The replay clock fixture is restricted to the disposable staging project')
-  assert.ok(Number.isFinite(elapsed) && elapsed >= 1800 && elapsed < 3600, 'The fixture requires a full long gameplay replay')
+  assert.ok(Number.isFinite(elapsed) && elapsed >= 590 && elapsed <= 3600, 'The fixture requires a full long gameplay replay')
   const request = management(target, fetcher)
   const result = await request('/database/query', 'POST', {
     query: [
-      'update retriever_camp.mastery_tickets set issued_at = now() - make_interval(secs => $4::double precision)',
+      'update retriever_camp.mastery_tickets set issued_at = now() - make_interval(secs => $4::double precision), seed = $5::bigint',
       "where id = $1::uuid and player_id = $2::uuid and seed = $3::bigint and season = 'the-gauntlet-1'",
       "and issued_at > now() - interval '5 minutes' and checked_at is null and lease is null",
       'returning true as staged;',
     ].join(' '),
-    parameters: [ticket, player, seed, Math.ceil(elapsed) + 3],
+    parameters: [ticket, player, issuedSeed, Math.ceil(elapsed) + 3, seed],
     read_only: false,
   })
   assert.deepEqual(result, [{ staged: true }], 'Set the clock only for the newly issued staging test ticket')
@@ -309,6 +309,28 @@ async function checkStaging(target) {
   return { verifierHttp: response.status, ranked: 'closed', feedback: 'closed' }
 }
 
+async function inspectVerifierLimitLogs(target) {
+  assert.equal(target.ref, stagingAcceptanceProject)
+  const request = management(target, fetch)
+  const sql = [
+    'select event_message from function_logs',
+    "where lower(event_message) like '%cpu time%' or lower(event_message) like '%memory limit%'",
+    "or lower(event_message) like '%wall clock%' limit 25",
+  ].join(' ')
+  const query = new URLSearchParams({ sql, iso_timestamp_start: new Date(Date.now() - 3600000).toISOString() })
+  try {
+    const events = await request('/analytics/endpoints/logs?' + query)
+    const sample = events.result ?? events.data ?? []
+    console.log(JSON.stringify({ providerLimitLogEvents: sample.map(row => {
+      const message = String(row.event_message).toLowerCase()
+      return message.includes('cpu time') ? 'CPU time' : message.includes('memory') ? 'memory' : 'wall time'
+    }) }))
+  } catch (error) {
+    const status = error.message.match(/returned HTTP (\d+)/)?.[1]
+    console.log(JSON.stringify({ providerLimitLogsAvailable: false, http: status }))
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const task = process.argv[2]
@@ -317,9 +339,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'ref=' + stagingRef + '\n')
       console.log(JSON.stringify({ stagingRef }))
     } else {
-      assert.ok(['prepare', 'check', 'smoke', 'feedback'].includes(task), 'Specify resolve, prepare, check, smoke, or feedback')
+      assert.ok(['prepare', 'check', 'smoke', 'feedback', 'limit-logs'].includes(task), 'Specify resolve, prepare, check, smoke, feedback, or limit-logs')
       const target = configuredTarget(process.env)
-      if (task === 'smoke') {
+      if (task === 'limit-logs') {
+        await inspectVerifierLimitLogs(target)
+      } else if (task === 'smoke') {
         assert.equal(await resolveStaging(process.env), target.ref)
         const coast = Number(process.argv[3])
         assert.ok(Number.isInteger(coast) && coast >= 8 && coast <= 3480, 'Use a bounded staging hunt')

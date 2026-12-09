@@ -12,6 +12,8 @@ const cors = {
   'Cache-Control': 'no-store',
 }
 const reply = (status, data) => Response.json(data, { status, headers: cors })
+// esbuild removes this instrumentation from the production verifier bundle.
+const stagingOrigin = 'https://wmmrkshzbkvljldopvaj.supabase.co'
 
 async function boundedBody(request, limit) {
   if (!request.body || Number(request.headers.get('content-length')) > limit) return null
@@ -73,9 +75,19 @@ export function huntHandler({ origin = '', publishable = '', service = '', autho
       if (claim.status !== 'ok') return reply(200, claim)
       if (modern && (claim.course !== input.course || claim.season !== input.season))
         return reply(200, { status: 'invalid_run' })
+      const profile = typeof __RR_STAGE_VERIFIER_PROFILE__ !== 'undefined' && __RR_STAGE_VERIFIER_PROFILE__ && origin === stagingOrigin
+      const started = profile ? performance.now() : 0
       const metrics = gauntlet ? verifyGauntletReplay(claim.seed, input) : mastery ? verifyMasteryReplay(claim.seed, input) : verifyRankedReplay(claim.seed, input)
-      return reply(200, await rpc(modern ? 'rr_mastery_commit' : 'rr_ranked_commit',
+      const computeMs = profile ? performance.now() - started : 0
+      const memory = profile ? globalThis.Deno?.memoryUsage?.() : undefined
+      const result = reply(200, await rpc(modern ? 'rr_mastery_commit' : 'rr_ranked_commit',
         { ...ticket, p_lease: claim.lease, p_metrics: metrics }))
+      if (typeof __RR_STAGE_VERIFIER_PROFILE__ !== 'undefined' && __RR_STAGE_VERIFIER_PROFILE__ && profile) {
+        result.headers.set('server-timing', 'replay;dur=' + computeMs.toFixed(1))
+        if (memory) result.headers.set('x-rr-profile-memory',
+          JSON.stringify({ heapUsed: memory.heapUsed, heapTotal: memory.heapTotal, rss: memory.rss }))
+      }
+      return result
     } catch {
       return reply(503, { status: 'unavailable' })
     }

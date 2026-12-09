@@ -13,7 +13,9 @@ const handler = new URL('supabase/functions/verify-hunt/handler.js', repository)
 // Vite already installs the pinned esbuild package. Keep the staged function
 // self-contained so the CLI needs no modules outside the function directory.
 await build({ entryPoints: [fileURLToPath(handler)], bundle: true, format: 'esm', platform: 'neutral',
-  mainFields: ['module', 'main'], target: 'es2022', minify: true, outfile: resolve(output,'handler.js') })
+  mainFields: ['module', 'main'], target: 'es2022', minify: true,
+  define: { __RR_STAGE_VERIFIER_PROFILE__: JSON.stringify(process.env.RR_STAGE_VERIFIER_PROFILE === 'wmmrkshzbkvljldopvaj') },
+  outfile: resolve(output,'handler.js') })
 await writeFile(resolve(output,'index.ts'), await readFile(new URL('supabase/functions/verify-hunt/index.ts',repository)))
 await writeFile(resolve(target,'supabase/config.toml'), await readFile(new URL('supabase/config.toml',repository)))
 const migrations = new URL('supabase/migrations/', repository)
