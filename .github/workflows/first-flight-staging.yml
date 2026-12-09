@@ -15,7 +15,7 @@ on:
           - ranked
           - feedback
       coast_seconds:
-        description: Retained for compatibility with the main-branch acceptance workflow
+        description: Use 8 for short smoke or 3480 for the accelerated staging long verifier
         required: true
         default: "8"
         type: string

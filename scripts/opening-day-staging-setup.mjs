@@ -8,6 +8,7 @@ import { gauntletCourseRuleset, gauntletReplayVersion } from '../src/ruleset.js'
 const replacementProduction = 'knifhjdbzvabgrgxskwb'
 const liveProjects = new Set(['ftmewkquoghnqgteuvjq', replacementProduction])
 const stagingName = 'retriever-run-staging'
+const replayFixtureProject = 'wmmrkshzbkvljldopvaj'
 const projectRef = /^[a-z]{20}$/
 const course = gauntletCourseRuleset
 const season = gauntletReplayVersion
@@ -184,6 +185,25 @@ export async function runClosedStagingSmoke(target, run, fetcher = fetch) {
   }
 }
 
+// The isolated verifier still gets the real ticket, seed and entire 58-minute
+// gameplay replay. Only the issuance timestamp of this fresh test ticket changes.
+export async function ageLongReplayFixture(target, { ticket, player, seed, elapsed }, fetcher = fetch) {
+  assert.equal(target.ref, replayFixtureProject, 'The replay clock fixture is restricted to the disposable staging project')
+  assert.ok(Number.isFinite(elapsed) && elapsed >= 3480 && elapsed < 3600, 'The fixture requires a full long gameplay replay')
+  const request = management(target, fetcher)
+  const result = await request('/database/query', 'POST', {
+    query: [
+      'update retriever_camp.mastery_tickets set issued_at = now() - make_interval(secs => $4::double precision)',
+      "where id = $1::uuid and player_id = $2::uuid and seed = $3::bigint and season = 'the-gauntlet-1'",
+      "and issued_at > now() - interval '5 minutes' and checked_at is null and lease is null",
+      'returning true as staged;',
+    ].join(' '),
+    parameters: [ticket, player, seed, Math.ceil(elapsed) + 3],
+    read_only: false,
+  })
+  assert.deepEqual(result, [{ staged: true }], 'Set the clock only for the newly issued staging test ticket')
+}
+
 async function checkStaging(target) {
   const base = 'https://' + target.ref + '.supabase.co'
   const request = management(target, fetch)
@@ -226,7 +246,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const coast = Number(process.argv[3])
         assert.ok(Number.isInteger(coast) && coast >= 8 && coast <= 3480, 'Use a bounded staging hunt')
         const { ranked } = await import('./first-flight-staging.mjs')
-        const result = await runClosedStagingSmoke(target, config => ranked(config, randomBytes(4).toString('hex'), coast))
+        const fixture = coast === 3480 ? { setFixtureTicketAge: replay => ageLongReplayFixture(target, replay) } : {}
+        const result = await runClosedStagingSmoke(target,
+          config => ranked(config, randomBytes(4).toString('hex'), coast, fixture))
         console.log(JSON.stringify(result))
       } else {
         if (task === 'check') await pause(1500)

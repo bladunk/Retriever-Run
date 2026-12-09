@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PGlite } from '@electric-sql/pglite'
-import { configuredTarget, prepareStaging, resolveStaging, runClosedStagingSmoke } from '../scripts/opening-day-staging-setup.mjs'
+import { ageLongReplayFixture, configuredTarget, prepareStaging, resolveStaging, runClosedStagingSmoke } from '../scripts/opening-day-staging-setup.mjs'
 
 const env = {
   FIRST_FLIGHT_CONFIRM: 'verify isolated staging',
@@ -71,6 +71,27 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
     throw new Error('fixture network failure')
   }, fetcher), /fixture network failure/)
   assert.equal(await gauntletActive(), false)
+
+  const player = '80000000-0000-4000-8000-000000000022'
+  const ticket = '80000000-0000-4000-8000-000000000023'
+  await db.query('insert into auth.users values ($1)', [player])
+  await db.query("insert into retriever_camp.players(player_id,nickname,renamed_at) values ($1,'Fixture Dog',now())", [player])
+  await db.query("insert into retriever_camp.mastery_tickets(id,player_id,season,seed,issued_at) values ($1,$2,'the-gauntlet-1',7,now())", [ticket,player])
+  const staged = { ...target, ref: 'wmmrkshzbkvljldopvaj' }
+  const replay = { ticket, player, seed: 7, elapsed: 3481.2 }
+  const fixtureFetch = async (url, init) => {
+    assert.ok(url.endsWith(staged.ref + '/database/query'))
+    const body = JSON.parse(init.body)
+    return Response.json((await db.query(body.query, body.parameters)).rows)
+  }
+  await assert.rejects(ageLongReplayFixture(target, replay, fixtureFetch), /disposable staging project/)
+  await assert.rejects(ageLongReplayFixture(staged, { ...replay, seed: 8 }, fixtureFetch), /newly issued/)
+  await ageLongReplayFixture(staged, replay, fixtureFetch)
+  const [{ old_enough: oldEnough }] = (await db.query(
+    "select issued_at < now() - interval '58 minutes' as old_enough from retriever_camp.mastery_tickets where id=$1", [ticket],
+  )).rows
+  assert.equal(oldEnough, true)
+  await assert.rejects(ageLongReplayFixture(staged, replay, fixtureFetch), /newly issued/)
 })
 
 const unconfigured = { ...env, FIRST_FLIGHT_STAGE_REF: '' }

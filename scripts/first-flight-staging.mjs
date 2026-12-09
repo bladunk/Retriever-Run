@@ -37,7 +37,7 @@ const browserStore = () => {
 const boardArgs = (scope = 'worldwide', camp = null, seasonName = season, offset = 0) =>
   ({ p_scope: scope, p_camp: camp, p_offset: offset, p_season: seasonName })
 
-export async function ranked(config, cohort, coast) {
+export async function ranked(config, cohort, coast, { setFixtureTicketAge } = {}) {
   const storage = browserStore()
   let transport = createCampTransport(config, { storage: () => storage })
   const current = status(await transport.rankedBoard('public', null, boardArgs()), 'ok', 'Gauntlet public standings')
@@ -72,15 +72,20 @@ export async function ranked(config, cohort, coast) {
     const body = { ...hunt.trace, ticket: ticket.id }
     const metrics = verifyGauntletReplay(ticket.seed, hunt.trace)
     assert.deepEqual(metrics, hunt.metrics)
-    return { p, requestedAt, body, metrics, elapsed: hunt.elapsed }
+    return { p, requestedAt, body, metrics, elapsed: hunt.elapsed, seed: ticket.seed }
   }))
 
   // Recreate the transport with its persisted test sessions before sending the retained replay.
   transport = createCampTransport(config, { storage: () => storage })
   const results = []
-  for (const { p, requestedAt, body, metrics, elapsed } of attempts.sort((a, b) => a.elapsed - b.elapsed)) {
-    const remaining = elapsed * 1000 + 1000 - (performance.now() - requestedAt)
-    if (remaining > 0) await pause(remaining)
+  for (const { p, requestedAt, body, metrics, elapsed, seed } of attempts.sort((a, b) => a.elapsed - b.elapsed)) {
+    const fixtureClock = Boolean(setFixtureTicketAge && elapsed >= 3480)
+    if (fixtureClock) {
+      await setFixtureTicketAge({ ticket: body.ticket, player: p.identity, seed, elapsed })
+    } else {
+      const remaining = elapsed * 1000 + 1000 - (performance.now() - requestedAt)
+      if (remaining > 0) await pause(remaining)
+    }
     const started = performance.now()
     const first = status(await transport.rankedVerify(p.local, p.identity, body), 'ok', 'Hosted replay verification')
     const roundTripMs = Math.round(performance.now() - started)
@@ -94,7 +99,7 @@ export async function ranked(config, cohort, coast) {
       assert.equal((standings.mine.bests[metric] ?? 0), metrics[metric], 'Canonical ' + metric)
     status(await transport.rankedProfile(p.nickname, season), 'ok', 'Public profile')
     results.push({ replayBytes: Buffer.byteLength(JSON.stringify(body)), roundTripMs,
-      seconds: elapsed, rank: standings.mine.rank, metrics })
+      seconds: elapsed, fixtureClock, rank: standings.mine.rank, metrics })
   }
   const publicBoard = status(await transport.rankedBoard('public', null, boardArgs()), 'ok', 'Updated public standings')
   assert.equal(publicBoard.total_ranked, current.total_ranked + 2)
