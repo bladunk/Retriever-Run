@@ -309,6 +309,24 @@ async function checkStaging(target) {
   return { verifierHttp: response.status, ranked: 'closed', feedback: 'closed' }
 }
 
+async function installStagingCheckpoints(target) {
+  assert.equal(target.ref, stagingAcceptanceProject)
+  const request = management(target, fetch)
+  const query = (sql, readOnly) => request('/database/query', 'POST', { query: sql, read_only: readOnly })
+  const [state] = await query(
+    "select to_regprocedure('public.rr_gauntlet_claim(uuid,uuid,integer,text)') is not null as ready," +
+    " not exists (select 1 from retriever_camp.ranked_control where active) as closed",
+    true,
+  )
+  assert.equal(state.closed, true, 'Close staging ranks before installing checkpoints')
+  if (!state.ready) {
+    const migration = new URL('../supabase/migrations/202612090001_gauntlet_checkpoints.sql', import.meta.url)
+    await query(await readFile(migration, 'utf8'), false)
+  }
+  await request('/secrets', 'POST', [{ name: 'RR_ENABLE_GAUNTLET_CHECKPOINTS', value: 'true' }])
+  console.log(JSON.stringify({ stagingCheckpointMigrationInstalled: true, added: !state.ready }))
+}
+
 async function inspectVerifierLimitLogs(target) {
   assert.equal(target.ref, stagingAcceptanceProject)
   const request = management(target, fetch)
@@ -339,9 +357,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'ref=' + stagingRef + '\n')
       console.log(JSON.stringify({ stagingRef }))
     } else {
-      assert.ok(['prepare', 'check', 'smoke', 'feedback', 'limit-logs'].includes(task), 'Specify resolve, prepare, check, smoke, feedback, or limit-logs')
+      assert.ok(['prepare', 'check', 'smoke', 'feedback', 'limit-logs', 'install-checkpoints'].includes(task), 'Specify resolve, prepare, check, smoke, feedback, limit-logs, or install-checkpoints')
       const target = configuredTarget(process.env)
-      if (task === 'limit-logs') {
+      if (task === 'install-checkpoints') {
+        assert.equal(await resolveStaging(process.env), target.ref)
+        await installStagingCheckpoints(target)
+      } else if (task === 'limit-logs') {
         await inspectVerifierLimitLogs(target)
       } else if (task === 'smoke') {
         assert.equal(await resolveStaging(process.env), target.ref)

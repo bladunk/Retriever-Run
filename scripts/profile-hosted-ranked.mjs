@@ -14,7 +14,8 @@ assert.ok(folder && bundle && ['baseline', 'candidate', 'release'].includes(phas
 const target = configuredTarget(process.env)
 assert.equal(target.ref, 'wmmrkshzbkvljldopvaj')
 assert.equal(await resolveStaging(process.env), target.ref)
-const files = phase === 'release' ? ['60-20.json'] : (await readdir(folder)).sort()
+const files = (await readdir(folder)).sort()
+  .filter(file => phase !== 'release' || file.startsWith('60-'))
   .filter(file => phase !== 'baseline' || !file.startsWith('60-') || file === '60-4.json')
 const cases = await Promise.all(files.map(async file =>
   JSON.parse(await readFile(join(folder, file), 'utf8'))))
@@ -37,6 +38,7 @@ await runClosedStagingSmoke(target, async config => {
   const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value),
     removeItem: key => values.delete(key) }
   let call
+  const segments = []
   let disconnect = false
   const fetcher = async (resource, init) => {
     if (!String(resource).endsWith('/functions/v1/verify-hunt')) return fetch(resource, init)
@@ -50,7 +52,9 @@ await runClosedStagingSmoke(target, async config => {
     const compute = response.headers.get('server-timing')?.match(/replay;dur=([\d.]+)/)
     const memory = response.headers.get('x-rr-profile-memory')
     call = { http: response.status, code: body?.code, roundTripMs: Math.round(performance.now() - start),
-      computeMs: compute ? Number(compute[1]) : undefined, worker: response.headers.get('x-rr-profile-worker') ?? undefined, memory: memory ? JSON.parse(memory) : undefined }
+      computeMs: compute ? Number(compute[1]) : undefined, savedCheckpoint: body?.resume === true,
+      worker: response.headers.get('x-rr-profile-worker') ?? undefined, memory: memory ? JSON.parse(memory) : undefined }
+    segments.push(call)
     return response
   }
   const transport = () => createCampTransport(config, { storage: () => storage, fetcher })
@@ -69,7 +73,7 @@ await runClosedStagingSmoke(target, async config => {
   const ticksAtCap = []
   for (const [i, fixture] of cases.entries()) {
     const { targetMinutes, seed, trace, expected } = fixture
-    await deployFreshWorker(phase + '-' + targetMinutes + '-' + seed)
+    if (phase !== 'release' || i === 0) await deployFreshWorker(phase + '-' + targetMinutes + '-' + seed)
     const person = people[i % people.length]
     const ticket = await client.rankedTicket(person.id, person.identity, course)
     assert.equal(ticket.status, 'ok')
@@ -85,11 +89,21 @@ await runClosedStagingSmoke(target, async config => {
       await assert.rejects(client.rankedVerify(person.id, person.identity, replay), /temporary disconnect/)
       client = transport()
     }
-    const result = await client.rankedVerify(person.id, person.identity, replay)
+    segments.length = 0
+    const started = performance.now()
+    let result = await client.rankedVerify(person.id, person.identity, replay)
+    let retries = 0
+    while (phase !== 'baseline' && ['pending', 'unavailable', 'rate_limited'].includes(result.status) && retries < 4) {
+      // The existing claim lease lasts 30 seconds after an interrupted worker.
+      await pause(32000)
+      retries++
+      client = transport()
+      result = await client.rankedVerify(person.id, person.identity, replay)
+    }
     const observed = call
     console.log(JSON.stringify({ phase, targetMinutes, seed, ticks: trace.ticks, gameplayMs: expected.duration,
-      replayBytes: Buffer.byteLength(JSON.stringify(replay)), actions: trace.actions.length,
-      verdict: result.status, ...observed }))
+      replayBytes: Buffer.byteLength(JSON.stringify(replay)), actions: trace.actions.length, retries,
+      totalElapsedMs: Math.round(performance.now() - started), verdict: result.status, ...observed, segments }))
     if (result.status !== 'ok' && phase === 'baseline' && observed?.http === 546) {
       overBudget++
       continue
@@ -97,6 +111,10 @@ await runClosedStagingSmoke(target, async config => {
     assert.equal(result.status, 'ok', 'Hosted replay verdict for ' + targetMinutes + ' minutes')
     if (phase !== 'release') assert.ok(Number.isFinite(observed?.computeMs), 'Staging verifier compute timing')
     else assert.equal(observed?.computeMs, undefined, 'Production-equivalent bundle emits no diagnostic profile')
+    if (phase !== 'baseline' && targetMinutes === 60) {
+      const observedCheckpoints = segments.filter(segment => segment.savedCheckpoint).length
+      assert.ok(observedCheckpoints > 0 && observedCheckpoints <= 5, 'Full replays advance through server checkpoints')
+    }
     if (targetMinutes === 60) ticksAtCap.push(trace.ticks)
     const duplicate = await client.rankedVerify(person.id, person.identity, replay)
     assert.equal(duplicate.status, 'duplicate')
@@ -112,7 +130,7 @@ await runClosedStagingSmoke(target, async config => {
     }
   }
   if (phase === 'candidate') assert.ok(ticksAtCap.length >= 3 && ticksAtCap.every(ticks => ticks === 432000))
-  if (phase === 'release') assert.equal(ticksAtCap[0], 432000)
+  if (phase === 'release') assert.deepEqual(ticksAtCap, [432000, 432000, 432000])
   console.log(JSON.stringify({ phase, overBudget, ticksAtCap,
     checked: cases.length, match: 'canonical replays and independent bests validated for every accepted fixture' }))
 })

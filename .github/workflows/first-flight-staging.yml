@@ -114,7 +114,7 @@ jobs:
   verifier-profile:
     if: >-
       github.ref == 'refs/heads/codex/opening-day-assisted-staging' && inputs.mode == 'ranked' &&
-      (inputs.confirmation == 'profile isolated verifier' || inputs.confirmation == 'profile optimized verifier')
+      inputs.confirmation == 'profile optimized verifier'
     environment: first-flight-staging
     concurrency: first-flight-staging
     runs-on: ubuntu-latest
@@ -122,8 +122,6 @@ jobs:
     env:
       FIRST_FLIGHT_CONFIRM: verify isolated staging
       FIRST_FLIGHT_STAGE_REF: wmmrkshzbkvljldopvaj
-      VERIFIER_BASELINE: 0a5807f4b59ad9aabf1fca52882ca8d31dcc5490
-      VERIFIER_PROFILE_MODE: ${{ inputs.confirmation }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -134,26 +132,17 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: 2.58.5
-      - name: Prepare identical baseline replay fixtures and both profiled bundles
+      - name: Prepare matched fixtures and optimized bundles
         run: |
-          git fetch --no-tags --depth 1 origin "$VERIFIER_BASELINE"
-          git restore --source="$VERIFIER_BASELINE" -- src/collision.js src/mastery-events.js src/ranked-replay.js src/trail.js
           node scripts/profile-ranked-verifier.mjs capture "$RUNNER_TEMP/rr-capacity-replays"
-          RR_STAGE_VERIFIER_PROFILE="$FIRST_FLIGHT_STAGE_REF" node scripts/prepare-camp-deployment.mjs "$RUNNER_TEMP/rr-baseline"
-          git restore --source=HEAD -- src/collision.js src/mastery-events.js src/ranked-replay.js src/trail.js
           RR_STAGE_VERIFIER_PROFILE="$FIRST_FLIGHT_STAGE_REF" node scripts/prepare-camp-deployment.mjs "$RUNNER_TEMP/rr-candidate"
           node scripts/prepare-camp-deployment.mjs "$RUNNER_TEMP/rr-release"
-      - name: Measure baseline and candidate on the isolated Free verifier
+      - name: Install and measure the isolated checkpointed verifier
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
         run: |
-          target=$(node scripts/opening-day-staging-setup.mjs resolve | node -pe 'JSON.parse(require("node:fs").readFileSync(0)).stagingRef')
-          test "$target" = "$FIRST_FLIGHT_STAGE_REF"
-          phases=candidate
-          if [ "$VERIFIER_PROFILE_MODE" = 'profile isolated verifier' ]; then phases='baseline candidate'; fi
-          for phase in $phases; do
-            node scripts/profile-hosted-ranked.mjs "$RUNNER_TEMP/rr-capacity-replays" "$phase" "$RUNNER_TEMP/rr-$phase"
-          done
+          node scripts/opening-day-staging-setup.mjs install-checkpoints
+          node scripts/profile-hosted-ranked.mjs "$RUNNER_TEMP/rr-capacity-replays" candidate "$RUNNER_TEMP/rr-candidate"
       - name: Look for provider CPU, memory or wall-clock limit events
         if: always()
         env:
