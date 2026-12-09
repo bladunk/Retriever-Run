@@ -62,7 +62,7 @@ const stage = {
   ref: 'zyxwvutsrqponmlkjihg', name: 'retriever-run-staging',
   organization_slug: production.organization_slug, status: 'ACTIVE_HEALTHY',
 }
-const mockProvision = ({ plan = 'free', projects = [production] } = {}) => {
+const mockProvision = ({ plan = 'free', projects = [production], orgStatus = 200 } = {}) => {
   const writes = []
   const reads = []
   return {
@@ -79,8 +79,10 @@ const mockProvision = ({ plan = 'free', projects = [production] } = {}) => {
       assert.equal(init.method, 'GET')
       reads.push(path)
       if (path === '/v1/projects/' + production.ref) return Response.json(production)
-      if (path === '/v1/organizations/' + production.organization_slug) return Response.json({ plan })
-      if (path === '/v1/projects') return Response.json(projects)
+      if (path === '/v1/organizations/' + production.organization_slug)
+        return Response.json({ plan }, { status: orgStatus })
+      if (path === '/v1/organizations/' + production.organization_slug + '/projects')
+        return Response.json({ projects, pagination: { count: projects.length } })
       assert.equal(path, '/v1/projects/' + stage.ref)
       return Response.json(stage)
     },
@@ -94,7 +96,7 @@ test('staging discovery reads the Free plan before creating one isolated project
   assert.equal(ref, stage.ref)
   assert.deepEqual(delays, [5000])
   assert.deepEqual(reads, [
-    '/v1/projects/' + production.ref, '/v1/organizations/retriever-run', '/v1/projects', '/v1/projects/' + ref,
+    '/v1/projects/' + production.ref, '/v1/organizations/retriever-run', '/v1/organizations/retriever-run/projects', '/v1/projects/' + ref,
   ])
   assert.deepEqual(writes, [{ organization_slug: 'retriever-run', name: stage.name,
     region: production.region, data_api_exposed_schemas: ['public'] }])
@@ -110,6 +112,9 @@ test('staging discovery reuses its existing project and refuses paid plans, full
   const full = mockProvision({ projects: [production, { ...stage, name: 'another-project' }] })
   await assert.rejects(resolveStaging(unconfigured, full.fetcher), /already has two projects/)
   assert.equal(full.writes.length, 0)
+  const denied = mockProvision({ orgStatus: 403 })
+  await assert.rejects(resolveStaging(unconfigured, denied.fetcher), /Organization settings: Read only/)
+  assert.equal(denied.writes.length, 0)
   const live = mockProvision()
   await assert.rejects(resolveStaging({ ...env, FIRST_FLIGHT_STAGE_REF: production.ref }, live.fetcher), /Both live/)
   assert.equal(live.reads.length + live.writes.length, 0)

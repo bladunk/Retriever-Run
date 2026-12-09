@@ -65,11 +65,17 @@ export async function resolveStaging(env, fetcher = fetch, wait = pause) {
   assert.equal(production.ref, replacementProduction, 'Production organization lookup returned a different project')
   const organization = production.organization_slug
   assert.ok(organization, 'Supabase did not return the organization slug')
-  const owner = await request('/organizations/' + encodeURIComponent(organization))
+  const organizationPath = '/organizations/' + encodeURIComponent(organization)
+  const owner = await request(organizationPath).catch(error => {
+    if (!error.message.includes('returned HTTP 403')) throw error
+    throw new Error('Supabase returned HTTP 403 for the Free-plan check. The staging token needs Organization settings: Read only on the replacement production organization.')
+  })
   assert.equal(owner.plan, 'free', 'Staging setup requires the existing Supabase organization to be on the Free plan')
 
-  const projects = (await request('/projects')).filter(project =>
-    project.organization_slug === organization && project.status !== 'REMOVED')
+  const { projects: organizationProjects, pagination } = await request(organizationPath + '/projects?limit=100')
+  assert.ok(Array.isArray(organizationProjects) && pagination?.count <= organizationProjects.length,
+    'Supabase did not return the complete list of projects for this organization')
+  const projects = organizationProjects.filter(project => !project.is_branch && project.status !== 'REMOVED')
   let stage
   if (configured) {
     stage = projects.find(project => project.ref === configured)
