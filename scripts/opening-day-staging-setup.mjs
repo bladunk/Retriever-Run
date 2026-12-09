@@ -144,15 +144,54 @@ export async function prepareStaging(target, fetcher = fetch) {
   return { installed, rankedClosed: true, feedbackClosed: true, gauntlet: course }
 }
 
+async function publishableStagingKey(request) {
+  const keys = await request('/api-keys?reveal=false')
+  return keys.find(entry => entry.type === 'publishable' && /^sb_publishable_[\w-]+$/.test(entry.api_key))?.api_key
+}
+
+export async function runClosedStagingSmoke(target, run, fetcher = fetch) {
+  const request = management(target, fetcher)
+  const project = await request('')
+  assert.equal(project.ref, target.ref, 'Staging project metadata did not match the test target')
+  assert.equal(project.name, stagingName, 'Use the disposable staging project')
+  const key = await publishableStagingKey(request)
+  assert.ok(key, 'The staging publishable key is unavailable')
+  const query = (sql, readOnly) => request('/database/query', 'POST', { query: sql, read_only: readOnly })
+  const [before] = await query(`
+    select not exists (
+      select 1 from retriever_camp.ranked_control where active or public_career_enabled
+    ) as closed,
+    (select accepting from rr_support.control where singleton) as feedback_open;
+  `, true)
+  assert.ok(before.closed && before.feedback_open === false, 'Start with staging closed')
+  try {
+    const result = await query(`
+      update retriever_camp.ranked_control set active = true
+      where season = 'the-gauntlet-1' and course = 'migration-30-gauntlet-1' and not active
+        and not exists (select 1 from retriever_camp.ranked_control where active or public_career_enabled)
+      returning active;
+    `, false)
+    assert.deepEqual(result, [{ active: true }], 'Open only the isolated Gauntlet test season')
+    return await run({ url: 'https://' + target.ref + '.supabase.co', key })
+  } finally {
+    const result = await query(`
+      update retriever_camp.ranked_control set active = false
+      where season = 'the-gauntlet-1' and course = 'migration-30-gauntlet-1'
+      returning active;
+    `, false)
+    assert.deepEqual(result, [{ active: false }], 'Close staging rankings after the test')
+    console.log('Staging Gauntlet rankings closed')
+  }
+}
+
 async function checkStaging(target) {
   const base = 'https://' + target.ref + '.supabase.co'
   const request = management(target, fetch)
-  const [keys, response] = await Promise.all([
-    request('/api-keys?reveal=false'),
+  const [key, response] = await Promise.all([
+    publishableStagingKey(request),
     fetch(base + '/functions/v1/verify-hunt', { method: 'OPTIONS', signal: AbortSignal.timeout(15000) }),
   ])
   assert.equal(response.status, 204, 'Deployed verifier OPTIONS')
-  const key = keys.find(entry => entry.type === 'publishable' && /^sb_publishable_[\w-]+$/.test(entry.api_key))?.api_key
   if (!key) return { verifierHttp: response.status, publicRpcChecks: 'provide staging publishable key' }
   const rpc = async (name, args) => {
     const result = await fetch(base + '/rest/v1/rpc/' + name, {
@@ -180,10 +219,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'ref=' + stagingRef + '\n')
       console.log(JSON.stringify({ stagingRef }))
     } else {
-      assert.ok(task === 'prepare' || task === 'check', 'Specify resolve, prepare, or check')
+      assert.ok(['prepare', 'check', 'smoke'].includes(task), 'Specify resolve, prepare, check, or smoke')
       const target = configuredTarget(process.env)
-      if (task === 'check') await pause(1500)
-      console.log(JSON.stringify(await (task === 'prepare' ? prepareStaging(target) : checkStaging(target))))
+      if (task === 'smoke') {
+        assert.equal(await resolveStaging(process.env), target.ref)
+        const coast = Number(process.argv[3])
+        assert.ok(Number.isInteger(coast) && coast >= 8 && coast <= 3480, 'Use a bounded staging hunt')
+        const { ranked } = await import('./first-flight-staging.mjs')
+        const result = await runClosedStagingSmoke(target, config => ranked(config, randomBytes(4).toString('hex'), coast))
+        console.log(JSON.stringify(result))
+      } else {
+        if (task === 'check') await pause(1500)
+        console.log(JSON.stringify(await (task === 'prepare' ? prepareStaging(target) : checkStaging(target))))
+      }
     }
   } catch (error) {
     console.error(error.message)

@@ -37,7 +37,7 @@ const browserStore = () => {
 const boardArgs = (scope = 'worldwide', camp = null, seasonName = season, offset = 0) =>
   ({ p_scope: scope, p_camp: camp, p_offset: offset, p_season: seasonName })
 
-async function ranked(config, cohort, coast) {
+export async function ranked(config, cohort, coast) {
   const storage = browserStore()
   let transport = createCampTransport(config, { storage: () => storage })
   const current = status(await transport.rankedBoard('public', null, boardArgs()), 'ok', 'Gauntlet public standings')

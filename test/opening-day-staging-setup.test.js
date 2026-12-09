@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { PGlite } from '@electric-sql/pglite'
-import { configuredTarget, prepareStaging, resolveStaging } from '../scripts/opening-day-staging-setup.mjs'
+import { configuredTarget, prepareStaging, resolveStaging, runClosedStagingSmoke } from '../scripts/opening-day-staging-setup.mjs'
 
 const env = {
   FIRST_FLIGHT_CONFIRM: 'verify isolated staging',
@@ -30,6 +30,9 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
     const path = url.split(target.ref).at(-1)
     assert.equal(init.headers.Authorization, 'Bearer ' + env.SUPABASE_ACCESS_TOKEN)
     if (path === '') return Response.json({ ref: target.ref, name: 'retriever-run-staging' })
+    if (path === '/api-keys?reveal=false') {
+      return Response.json([{ type: 'publishable', api_key: 'sb_publishable_fixture' }])
+    }
     const body = JSON.parse(init.body)
     if (path === '/database/query') {
       if (!body.read_only) writes.push('install')
@@ -52,6 +55,22 @@ test('assisted setup runs the guarded installer once and keeps rankings and feed
   await db.exec("update retriever_camp.ranked_control set active=true where season='the-gauntlet-1'")
   await assert.rejects(prepareStaging(target, fetcher), /open staging/)
   assert.equal(writes.length, 5)
+  await db.exec("update retriever_camp.ranked_control set active=false where season='the-gauntlet-1'")
+  const gauntletActive = async () => (await db.query(
+    "select active from retriever_camp.ranked_control where season='the-gauntlet-1'",
+  )).rows[0].active
+  const run = async config => {
+    assert.equal(config.key, 'sb_publishable_fixture')
+    assert.equal(await gauntletActive(), true)
+    return 'verified'
+  }
+  assert.equal(await runClosedStagingSmoke(target, run, fetcher), 'verified')
+  assert.equal(await gauntletActive(), false)
+  await assert.rejects(runClosedStagingSmoke(target, async () => {
+    assert.equal(await gauntletActive(), true)
+    throw new Error('fixture network failure')
+  }, fetcher), /fixture network failure/)
+  assert.equal(await gauntletActive(), false)
 })
 
 const unconfigured = { ...env, FIRST_FLIGHT_STAGE_REF: '' }

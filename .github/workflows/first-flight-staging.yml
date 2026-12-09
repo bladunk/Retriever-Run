@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: Type "check staging access" or "verify isolated staging"
+        description: Type "verify isolated staging" for setup or "run isolated ranked smoke" for gameplay
         required: true
         type: string
       mode:
@@ -79,3 +79,24 @@ jobs:
           FIRST_FLIGHT_STAGE_REF: ${{ steps.staging.outputs.ref }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
         run: node scripts/opening-day-staging-setup.mjs check
+
+  smoke:
+    if: github.ref == 'refs/heads/codex/opening-day-assisted-staging' && inputs.confirmation == 'run isolated ranked smoke' && inputs.mode == 'ranked'
+    environment: first-flight-staging
+    concurrency: first-flight-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run the hosted Gauntlet test and close the staging season
+        env:
+          FIRST_FLIGHT_CONFIRM: verify isolated staging
+          FIRST_FLIGHT_STAGE_REF: wmmrkshzbkvljldopvaj
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.FIRST_FLIGHT_STAGE_TOKEN }}
+          FIRST_FLIGHT_COAST: ${{ inputs.coast_seconds }}
+        run: node scripts/opening-day-staging-setup.mjs smoke "$FIRST_FLIGHT_COAST"
