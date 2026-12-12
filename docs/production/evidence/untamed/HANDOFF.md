@@ -24,3 +24,8 @@ All 36 collision runs completed on matched course hashes. Twelve updated alterna
 
 ## Checkpoint 7
 The second 635.07 s offline run passed. 108 geometries against 130, zero discarded samples. The following hunt started successfully. The extended clearance pass covered 148,072 rays. Zero near-tree hits. Two initially clipped left exit samples on one Foothills bend, 0.802 s lead after those samples. See foothills-projection.json. The highlight, Endless and matched turn videos passed capture cadence validation. Full-length encode and the final flight samples are still being checked.
+
+## Current handoff
+All remote film hashes verified. Full recording and hashes at 93d2588, shorter films at a9a06a8. No runtime changes since 5d2562f. The additional fixture filters affect local wildlife diagnostics only. The High eagle review retains the two missed right-bank approaches, the successful left-bank projection and the failed long left-bank search in animals/README.md. Consult ../../UNTAMED_REPORT.md for measured limits and REPRODUCE.md for the commands. The app, surveys, rollback data and videos are checked into draft PR 64. Scratch checkouts are unnecessary for review.
+
+**Next action.** Owner reviews the four films and paired gallery, then reviews a separately authorized candidate on a physical iPhone. Prioritize the 406.8 s Foothills bend, moving Delta and Boreal compound cues, camera comfort, the solo Endless switch, first-use pacing and warm restarts. Keep the old Gauntlet default and RC.14 reservation. No merge, deployment, live competition or save reset has occurred.

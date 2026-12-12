@@ -3,7 +3,7 @@
 ## Resume here
 
 Published Wild Frontier RC.13.2 build **815fb89** was independently retrieved at manifest
-`9c1025e726cf6cfda057`. [Untamed](UNTAMED_REPORT.md) is a draft on top of PR #62. Review the
+`9c1025e726cf6cfda057`. [Untamed](UNTAMED_REPORT.md) is a draft on top of PR #62 and Operation Forge #63. Candidate cc79ad5 and its [verification ledger](evidence/untamed/HANDOFF.md) are on codex/untamed. Review the
 [gallery](evidence/untamed/README.md), the separate solo Endless option under Settings → Controls and display,
 and physical iPhone checks before a merge decision. Competitive operations remain outside this change.
 Keep the existing [launch sequence](LAUNCH_RUNBOOK.md).

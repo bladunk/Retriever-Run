@@ -21,6 +21,7 @@ node scripts/untamed-survey.mjs > "$W/diversity.json"
 node scripts/untamed-lines.mjs > "$W/nearest.json"
 node scripts/untamed-sightlines.mjs "$BASE" > "$W/sightlines.json"
 node scripts/untamed-sightlines.mjs --sides > "$W/outer.json"
+node scripts/untamed-sightlines.mjs --probe > "$W/foothills-projection.json"
 node tools/forge/sample.mjs > "$W/director.jsonl"
 python3 tools/forge/routes.py "$W/director.jsonl" > "$W/default.json"
 ```
