@@ -2,7 +2,15 @@
 
 ## Resume here
 
-The published handoff is Wilderness Awaits RC.12.3a build **862d36b**. The owner accepted its film. First Flight is an operations candidate. Production serves the closed historical board while the Gauntlet, Friends, Private Camps and Command Center hosted checks remain pending. [First Flight report](FIRST_FLIGHT_REPORT.md) · [Canonical launch order](LAUNCH_RUNBOOK.md)
+Published Wild Frontier RC.13.2 build **815fb89** was independently retrieved at manifest
+`9c1025e726cf6cfda057`. [Untamed](UNTAMED_REPORT.md) is a draft on top of PR #62. Review the
+[gallery](evidence/untamed/README.md), the separate solo Endless option under Settings → Controls and display,
+and physical iPhone checks before a merge decision. Competitive operations remain outside this change.
+Keep the existing [launch sequence](LAUNCH_RUNBOOK.md).
+
+### Previous handoff
+
+The earlier published handoff was Wilderness Awaits RC.12.3a build **862d36b**. The owner accepted its film. First Flight is an operations candidate. Production serves the closed historical board while the Gauntlet, Friends, Private Camps and Command Center hosted checks remain pending. [First Flight report](FIRST_FLIGHT_REPORT.md) · [Canonical launch order](LAUNCH_RUNBOOK.md)
 
 ### Historical checkpoints
 
