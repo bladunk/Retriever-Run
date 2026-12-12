@@ -204,7 +204,10 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       body.position.y += breath * .012 - low * .88 - compression * .065 - .47 * sit
       const takeoff = Math.sin(2 * Math.PI * jumpPhase)
       const jumpPitch = -.156 * air * takeoff
-      const gaitNod = Math.sin(stride * 2 - .96) * grounded * (1 - low) * .022
+      // Stabilize the muzzle against the shoulder pitch. The tail lags the
+      // pelvis and counterbalances turns without displacing the actor.
+      const gaitNod = Math.sin(stride * 2 - .96) * grounded * (1 - low) * .014
+        - (.018 + .015 * effort) * gather * driving
       body.quaternion.premultiply(lean.setFromAxisAngle(pitchAxis, low * .105 + jumpPitch - .26 * sit + (.028 + .026 * effort) * gather * driving))
       body.quaternion.premultiply(lean.setFromAxisAngle(bankAxis, banking))
       head.quaternion.multiply(lean.setFromAxisAngle(up, -turn * .10 + idle * (.073 * Math.sin(time * .71) +
@@ -222,17 +225,19 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
         }
       }
       const activeEars = (1 - idle) * (1 - .82 * low)
-      const earRoll = activeEars * (.096 * Math.sin(stride * 2 - .79) + .041 * air + compression * .047)
+      const earRoll = activeEars * (.113 * Math.sin(stride * 2 - .79) + .047 * Math.sin(stride - .33)
+        + .064 * air + compression * .093)
       earFollow += (earRoll - earFollow) * -Math.expm1(-23 * dt)
       const turnFold = banking * .22 + activeEars * .018 * Math.sin(stride * 2 - 1.18)
       secondaryMotion[0].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
         earFollow + turnFold + idle * .021 * Math.sin(time * 2.1)))
       secondaryMotion[1].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
         earFollow - turnFold - idle * .022 * Math.sin(time * 1.6)))
-      const tailSway = idle * .045 * Math.sin(time * 2.6) + grounded * (1 - low) * (.051 * Math.sin(stride - .7) - .42 * banking)
+      const tailSway = idle * .045 * Math.sin(time * 2.6) + grounded * (1 - low) *
+        ((.075 + .032 * effort) * Math.sin(stride - 1.08) - .58 * banking)
       secondaryMotion[2].bone.quaternion.multiply(lean.setFromAxisAngle(up, tailSway))
       secondaryMotion[3].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
-        driving * (.046 + .029 * effort) * Math.sin(stride + .40) - .034 * air * takeoff - sit * .14))
+        driving * (.064 + .032 * effort) * Math.sin(stride + .18) - .073 * air * takeoff - sit * .14))
       secondaryMotion[4].bone.quaternion.multiply(lean.setFromAxisAngle(up,
         banking * -.32 + driving * .031 * Math.sin(stride + .4)))
       secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, sit * -.13))

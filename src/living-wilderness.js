@@ -251,13 +251,13 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
     count += slot.drawn
   }
   update.warmBreak = (renderer, camera, mode, detail, distance, events, allowRigs = detail > 0) => {
-    if (!allowRigs || mode === 'running') return
+    if (!allowRigs) return
     keys.length = 0
     if (active?.model) keys.push(active.event.species)
     if (departing?.model && keys.length < 2 && !keys.includes(departing.event.species)) keys.push(departing.event.species)
     if (mode === 'studio' && keys.length < 2 && events[0] && livingModels[events[0].species] && !keys.includes(events[0].species))
       keys.push(events[0].species)
-    if (mode === 'paused' || mode === 'title') {
+    if (mode === 'paused' || mode === 'title' || mode === 'running') {
       let nearest
       for (const event of events) {
         if (event.distance <= distance || event.id === active?.event.id || !livingModels[event.species]) continue
@@ -265,7 +265,11 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
       }
       if (nearest && keys.length < 2 && !keys.includes(nearest.species)) keys.push(nearest.species)
     }
-    for (const species of ['mallard', missedRig, 'deer']) {
+    // During a hunt keep the second rig resident until a known encounter
+    // actually requires its slot. Never evict a live or departing subject.
+    const choices = mode === 'running' ? ['mallard', 'deer', 'eagle'].filter(id => models.get(id))
+      : ['mallard', missedRig, 'deer']
+    for (const species of choices) {
       if (species && keys.length < 2 && !keys.includes(species)) keys.push(species)
     }
     models.retain(keys)

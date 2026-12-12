@@ -170,6 +170,11 @@ try {
   })
   const page = await context.newPage()
   const recordingStarted = performance.now()
+  if (args.includes('frames')) {
+    await mkdir(resolve(output, 'frames'), { recursive:true })
+    await page.exposeFunction('storeHuntFrame', (tick, url) =>
+      writeFile(resolve(output, 'frames', String(tick).padStart(7,'0')+'.jpg'), Buffer.from(url.split(',')[1], 'base64')))
+  }
   const errors = []
   page.on('pageerror', error => { errors.push(error.message); console.error(error.stack) })
   page.on('console', msg => { if (msg.type() === 'error' && /shader error|THREE.WebGLProgram/i.test(msg.text())) errors.push(msg.text()) })
@@ -245,6 +250,10 @@ try {
       const start = performance.now()
       callback(stamp)
       const frame = window.retrieverDebug
+      if (qa.soak && window.storeHuntFrame && frame?.mode === 'running' && qa.lastTick !== frame.ticks) {
+        qa.lastTick = frame.ticks
+        window.storeHuntFrame(frame.ticks,document.querySelector('#trail').toDataURL('image/jpeg',.92))
+      }
       if (qa.natural && frame?.mode === 'running' && frame.elapsed !== state?.elapsed) {
         qa.natural.samples.push({ t: frame.elapsed, ms, distance: frame.distance, jump: frame.jump,
           slide: frame.slide, lane: frame.lane, wildlife: frame.wildlife, cpu: performance.now() - start })
@@ -323,7 +332,7 @@ try {
       // capture still needs a redraw to let staged terrain finish attaching.
       if (!ready && (quality === 'low' || pausedCapture)) window.dispatchEvent(new Event('resize'))
       return ready
-    }, { distance, isPhaseThree, quality: sceneQuality, small: args.includes('small'), pausedCapture: args.includes('heritage-chapters') }, { polling: 300, timeout: 60_000 }).catch(async error => {
+    }, { distance, isPhaseThree, quality: sceneQuality, small: args.includes('small') || args.includes('frontier-pairs'), pausedCapture: args.includes('heritage-chapters') || args.includes('frontier-pairs') }, { polling: 300, timeout: 60_000 }).catch(async error => {
       console.error(await page.evaluate(() => ({ state: window.retrieverDebug, perf: window.retrieverPerformance?.() })))
       throw error
     })
@@ -1023,7 +1032,8 @@ try {
     }
     const soak = await page.evaluate(() => ({ ...window.phaseThreeQA.soak, state: window.retrieverDebug }))
     const endPerformance = await page.evaluate(() => window.retrieverPerformance())
-    await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from,
+    const wallSeconds = (performance.now()-recordingStarted)/1000
+    await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from, wallSeconds,
       offline: args.includes('offline'), introPlays, sameDocument, quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
       videoStart, videoEnd:videoStart === null ? null : (performance.now() - recordingStarted) / 1000,
       renderedEnd: endPerformance }, null, 2) + '\n')

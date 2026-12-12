@@ -290,20 +290,21 @@ export function buildTile(index, seed = 0) {
     for (let i = 0; i < colors.treesPerSide; i++) {
       const z = between(-29.12, -.86)
       const nearBank = i < Math.ceil(colors.treesPerSide * .58)
-      const x = side * (key === 'flyway' ? between(15.7, 41) : key === 'sandhills' ? between(36, 64)
+      const x = side * (key === 'sandhills' ? between(36, 64)
         : key === 'farm' ? between(17, 48) : key === 'platte' ? nearBank ? between(14, 23) : between(29, 43)
-        : key === 'manitoba' ? between(12.6, 39)
+        : key === 'manitoba' ? between(8.8, 43)
+        : key === 'flyway' ? nearBank ? between(6.3, 11.6) : between(17, 38)
         : key === 'mountain' ? nearBank ? between(7.8,19) : between(27,58)
         : nearBank ? between(5.7, 14.0) : between(16, 51))
       const at = start - z
       const ground = earth(at, x)
-      const wetRoots = ['swamp', 'hardwood'].includes(colors.kind)
+      const wetRoots = ['swamp', 'hardwood', 'levee'].includes(colors.kind)
       const shoreTree = ['willow', 'cottonwood'].includes(colors.species[i % 2])
       const lowest = wetRoots ? -1.53 : shoreTree ? -.62 : -.38
       if (ground < lowest || i > 1 && vegetationPocket(colors.kind, at, x) < -.39) continue
       if (key === 'parklands' && i > 2 && Math.sin(at*.035+side) + .43*Math.sin(x*.30) < -.37) continue
       if (key === 'boreal' && i > 3 && Math.sin(at*.025+side) > .78 && Math.abs(x)<14) continue
-      const height = colors.treeScale * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
+      const height = colors.treeScale * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
       const kind = (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
       trees.push(centerAt(at) - base + Math.cos(heading) * x, ground, z - Math.sin(heading) * x, height,
@@ -552,7 +553,7 @@ export function buildTile(index, seed = 0) {
       let planted = 0
       for (let patch = 0; patch < 5 && planted < gulfGrassCount / 2; patch++) {
         const run = start + 2.5 + patch * 5.4 + shoreline() * 2
-        const width = 4.1 + shoreline() * 3.8
+        const width = 4.6 + shoreline() * 5.2
         for (let stem = 0; stem < 5 && planted < gulfGrassCount / 2; stem++) {
           const at = run + (shoreline() - .5) * 3.2
           const x = side * (width + (shoreline() - .5) * 1.5)

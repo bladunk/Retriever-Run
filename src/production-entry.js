@@ -104,8 +104,9 @@ async function enterTitle() {
       const intro = createMigrationIntro(ui, {
         reduced: () => profile.motion || matchMedia('(prefers-reduced-motion: reduce)').matches,
         volume: () => profile.masterVolume * profile.musicVolume,
-        onOpen() {},
+        onOpen() { startupMark('intro-open') },
         onClose(_trigger, action) {
+          startupMark('intro-close')
           intro.dispose()
           resolve(action)
         },

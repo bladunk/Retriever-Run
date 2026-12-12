@@ -96,7 +96,34 @@ export function createTrailSigns(scene, makeCanvas = () => document.createElemen
     return { root, canvas, context: null, texture, plate, backing, supports, key: '', seen: false }
   })
 
+  let compiled = false
   return {
+    // Warm font metrics and allocate both backing stores at the title. A
+    // freshly painted notice gets a separate upload before reaching 64 m.
+    prepare(renderer, camera, opening) {
+      for (const slot of slots) {
+        if (!slot.context && opening) {
+          slot.context = slot.canvas.getContext('2d')
+          paint(slot.context, { style:'plank', line:'RETRIEVER RUN', maxLines:2 }, 1)
+          slot.texture.needsUpdate = true
+        }
+        if (!slot.context || slot.uploaded === slot.texture.version) continue
+        const started = probe?.stamp()
+        renderer.initTexture(slot.texture)
+        slot.uploaded = slot.texture.version
+        probe?.operation('sign-upload', opening ? 'opener' : slot.key, started)
+        return true
+      }
+      if (!compiled && opening) {
+        compiled = true
+        renderer.compileAsync(slots[0].plate, camera, scene).catch(() => { /* ordinary draw remains available */ })
+        return true
+      }
+    },
+    invalidateGPU() {
+      compiled = false
+      for (const slot of slots) slot.uploaded = undefined
+    },
     begin() {
       for (const slot of slots) slot.seen = false
     },

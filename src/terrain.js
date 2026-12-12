@@ -237,10 +237,20 @@ export function createTerrain(scene, showSign, probe) {
   let openingHits = 0
   const activeEncounters = []
 
+  const grassGPU = createInstancedPreparation(scene, 'Habitat / grass', probe)
+  const treeGPU = createInstancedPreparation(scene, 'Habitat / trees', probe)
+  const warmers = [fernGPU, grassGPU, treeGPU]
+
   function requestPack(key) {
     const start = probe?.stamp()
     probe?.operation('habitat-request', key)
     const pending = environmentAssets.request(key)
+    if (key === 'trees') pending.then(pack => {
+      if (pack && !cardsReady.has(pack)) {
+        settleTreeHaze(pack.material)
+        cardsReady.add(pack)
+      }
+    })
     if (probe) pending.then(pack => {
       if (pack) {
         for (const model of pack.models) probe.geometry(model, 'Habitat / ' + key)
@@ -293,7 +303,7 @@ export function createTerrain(scene, showSign, probe) {
     const northern = packet.northern
     tile.swamp = swamp
     for (const [index, mesh] of tile.forest.entries()) {
-      const compact = delta || heartland || northern && index === 1 || field.fieldDetail.value < 2
+      const compact = (heartland || northern) && index === 1 || field.fieldDetail.value < 2
       const trees = swamp ? cypressModel(index > 0 ? 2 : variant)
         : forestModel(variants[index], compact, Math.abs(packet.index + index) % 2)
       assignForestGeometry(mesh, trees)
@@ -302,12 +312,12 @@ export function createTerrain(scene, showSign, probe) {
     for (let n = 0; n < packet.trees.length / 7; n++) {
       const at = n * 7
       dummy.position.fromArray(packet.trees, at)
-      dummy.rotation.set(0, packet.trees[at + 4], 0)
+      dummy.rotation.set(.035 * Math.sin(at), packet.trees[at + 4], .044 * Math.cos(n * 1.91))
       const height = packet.trees[at + 3]
-      const width = height * (.80 + n % 5 * .087)
+      const width = height * (.82 + n % 5 * .109)
       // Outer-bank trees use a single lighter silhouette at every distance.
       // They never share a pivot or fade against a near-bank tree.
-      const outer = !swamp && !delta && !heartland && !northern && Math.abs(packet.trees[at]) > 26
+      const outer = !swamp && (!delta || cards) && !heartland && !northern && Math.abs(packet.trees[at]) > (delta ? 33 : 26)
       const batch = outer ? tile.trees : tile.forest[variants[0] === variants[1] ? 0 : packet.trees[at + 6]]
       dummy.scale.set(width, height, width)
       if (outer && cards) {
@@ -560,7 +570,17 @@ export function createTerrain(scene, showSign, probe) {
       }
     },
     count() { return tiles.reduce((count, tile) => count + Number(tile.index !== null), 0) },
-    prepareFerns(renderer, camera, prime, detail, distance) {
+    prepareHabitat(renderer, camera, prime, detail, distance) {
+      if (prime && distance < 120 && !requestedEnvironment) {
+        requestedEnvironment = true
+        requestPack('grass')
+        requestPack('trees')
+        return true
+      }
+      if (requestedEnvironment) {
+        if (grassGPU.step(renderer, camera, environmentAssets.get('grass'))) return true
+        if (treeGPU.step(renderer, camera, environmentAssets.get('trees'))) return true
+      }
       if (prime && detail > 0 && distance < 120 && !requestedFerns) {
         keepOpeningFerns = true
         requestedFerns = true
@@ -569,13 +589,16 @@ export function createTerrain(scene, showSign, probe) {
       }
       if (detail > 0 && requestedFerns) return fernGPU.step(renderer, camera, environmentAssets.get('ferns'))
     },
-    invalidateGPU: fernGPU.clear,
+    invalidateGPU() { for (const gpu of warmers) gpu.clear() },
     readyAt(distance) {
       const index = Math.floor(distance / segmentLength)
       return slot(index).index === index && slot(index).seed === seedAt(index)
     },
     update(distance, time, weather, detail, atlasDetail = detail, retainFerns = false) {
-      const usesHabitatPack = coverTypes.has(regionAtDistance(distance).key) ||
+      // Keep the opening packs through short gaps and rapid restarts. Avoid
+      // freeing and decoding the same atlases between the Gulf and Delta.
+      const usesHabitatPack = (requestedEnvironment && distance < expeditionRegions[3].marker) ||
+        coverTypes.has(regionAtDistance(distance).key) ||
         coverTypes.has(regionAtDistance(distance + 320).key)
       if (!requestedEnvironment && usesHabitatPack) {
         requestedEnvironment = true
@@ -651,8 +674,10 @@ export function createTerrain(scene, showSign, probe) {
           : vegetation[tile.plantType][richPlants]
         tile.reeds.count = Math.min(tile.reedTotal, i - center < 2 ? nearCount[detail] : farCount[detail])
       }
-      if (requestedEnvironment && !usesHabitatPack && tiles.every(tile => !tile.usesEnvironmentPack)) {
+      if (requestedEnvironment && !usesHabitatPack && !grassGPU.busy() && !treeGPU.busy() && tiles.every(tile => !tile.usesEnvironmentPack)) {
         const started = probe?.stamp()
+        treeGPU.clear()
+        grassGPU.clear()
         environmentAssets.release('trees')
         environmentAssets.release('grass')
         probe?.operation('habitat-release', 'trees and grass', started)

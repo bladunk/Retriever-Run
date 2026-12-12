@@ -1,13 +1,14 @@
 import * as T from 'three'
 import { landscapeMap, landscapeReady } from './landscape-atlas.js'
 import { fieldAtlasShader } from './field-atlas-shader.js'
+import { skyline, horizonShader } from './frontier-sky.js'
 import { dawnDirection } from './atmosphere.js'
 import { expeditionRegions } from './expedition.js'
 import { gulfMap, gulfProperties, gulfReady, gulfScans } from './gulf-surfaces.js'
 import { puddleWidths, puddleLengths, puddleMargin } from './puddle-art.js'
 
 const uniforms = T.UniformsUtils.clone(T.UniformsLib.fog)
-Object.assign(uniforms, {
+Object.assign(uniforms, { ...skyline,
   waterClock: { value: 0 }, waterDetail: { value: 1 }, waterWeather: { value: 0 }, waterFrost: { value: 0 },
   waterTint: { value: new T.Color(.049, .109, .113) },
   worldOrigin: { value: new T.Vector2() }, waterSky: { value: new T.Color(0xb4c3ba) },
@@ -40,7 +41,7 @@ export const marshWater = new T.ShaderMaterial({
       #include <fog_vertex>
     }
   `,
-  fragmentShader: `
+  fragmentShader: `${horizonShader}
     uniform float waterClock, waterDetail, waterWeather, waterFrost;
     uniform vec2 worldOrigin;
     uniform vec4 waterProfile;
@@ -107,16 +108,17 @@ export const marshWater = new T.ShaderMaterial({
       float ripple = 0.;
       if (waterDetail > .5) {
         float rippleFade = 1. - smoothstep(.11, .28, max(length(dFdx(p)), length(dFdy(p))));
-        ripple = sin(dot(p, vec2(6.6, 10.4)) - waterClock * 4.5 + crossWave * .9) * rippleFade;
+        ripple = (.72*sin(dot(drift, vec2(6.6, 10.4)) - waterClock * 4.5 + crossWave * .9)
+          + .46*cos(drift.x*16.1-drift.y*8.3+waterClock*2.7+broad)) * rippleFade;
       }
-      float chop = .34 + waterProfile.w * .70 + waterWind * .46;
+      float chop = .44 + waterProfile.w * .70 + waterWind * .46;
       chop *= (1. - swamp * .57) * (1. - southernWater * (.31 + coast*.12));
       vec3 normal = normalize(vec3((.021 * broad - .024 * crossWave) * chop,
         1., ((.041 + waterWeather * .033) * crossWave + .021 * broad + .017 * ripple) * chop));
       vec3 eye = normalize(cameraPosition - waterPoint);
       vec3 reflected = reflect(-eye, normal);
       float graze = 1. - max(0., dot(eye, normal));
-      float fresnel = .055 + .73 * graze * graze * graze;
+      float fresnel = .085 + .81 * graze * graze;
       float crossing = step(1., bedDepth);
       float depth = max(0., bedDepth - crossing + .012 * broad);
       float deep = smoothstep(.015, .83 - waterProfile.x * .54, depth);
@@ -167,6 +169,12 @@ export const marshWater = new T.ShaderMaterial({
       float waterLightness = mix(.30, .59, waterProfile.z);
       vec3 mirrored = mix(waterHorizon, waterSky, skyGradient) * mix(.27, .55, skyGradient) * vec3(.68,.83,.90)
         * waterLightness * (1.0 - waterProfile.x * .24);
+      if (crossing < .5 && twilight < .99) {
+        vec3 glint = distantLight(reflected, mirrored, waterWeather);
+        mirrored = mix(mirrored,glint, (.51+.41*graze)*(1.-twilight));
+        float bar = smoothstep(.12,.43,depth+.064*sediment);
+        lake *= mix(vec3(1.18,1.09,.91), vec3(.71,.89,.91), bar);
+      }
       float facingSun = max(0., dot(reflected, waterSun));
       // Break the distant specular stripe with the same sediment lens
       // already used on the bank. Crossings keep a readable wet surface.
@@ -183,7 +191,7 @@ export const marshWater = new T.ShaderMaterial({
       float trunks = smoothstep(.43,.79,.54 + .21*sin((p.x + broad*.10)*2.9 + .36*sin(p.y*.36)) + .17*seam);
       vec3 stand = mix(vec3(.046,.051,.034),vec3(.095,.093,.062),.65 - .65*trunks);
       float canopyImage = clamp(bankCanopy,0.,1.) * (1. - .54*crossing) * (.45 + graze*.44);
-      mirrored = mix(mirrored,stand,canopyImage * southernWater);
+      mirrored = mix(mirrored,stand,canopyImage * mix(.64,1.,southernWater));
       if (waterDetail > 1.5) {
         float wake = sin(dot(p, flow) * 5.7 + waterClock*2.17 + broad*1.16) * crossWave;
         mirrored *= .94 + wake * .11;

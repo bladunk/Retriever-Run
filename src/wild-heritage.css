@@ -23,14 +23,18 @@
 #migration-chapter {
   position: absolute; top: max(83px,calc(env(safe-area-inset-top) + 72px)); left: 50%;
   translate: -50% 0; z-index: 1; pointer-events: none; width: min(94%, 28rem);
-  display: grid; justify-items: center; padding: .35rem .5rem .5rem;
+  display: grid; justify-items: center; padding: .22rem .5rem .31rem;
   background: radial-gradient(ellipse at center, #132018df, #12201991 56%, #13201800 77%);
   color: #fff0d0; text-align: center; text-shadow: 0 1px 4px #07120f, 0 2px 13px #07120f;
 }
 #game:not([data-mode="running"]) #migration-chapter { display: none; }
 #chapter-series, #chapter-milestone { text-transform: uppercase; letter-spacing: .13em; color: #f4d093; font-size: .54rem; font-weight: 800; }
-#chapter-title { font: 660 clamp(1.08rem, 4.95vw, 1.91rem)/1.1 var(--field-display, Georgia, serif); margin-block: .19rem; }
+#chapter-title { font: 660 clamp(1rem, 4.22vw, 1.46rem)/1.1 var(--field-display, Georgia, serif); margin-block: .19rem; }
 #chapter-subtitle { font-size: .7rem; font-style: italic; }
+@media (max-height: 625px) {
+  #migration-chapter { top: max(73px,calc(env(safe-area-inset-top) + 68px)); }
+  #chapter-subtitle { display: none; }
+}
 #chapter-milestone:not(:empty) { margin-top: .26rem; }
 #callout { top: max(176px,calc(env(safe-area-inset-top) + 150px)); }
 #flight-warning { top: max(176px,calc(env(safe-area-inset-top) + 150px)); z-index: 2; }

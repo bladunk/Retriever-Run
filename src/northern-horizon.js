@@ -136,7 +136,7 @@ export function createNorthernHorizon(scene) {
     return { mountain, geometries }
   })
   let wasVisible = false
-  return (distance, northern, snow, color, detail, finish) => {
+  return (distance, northern, snow, color, detail, finish, vista = 0) => {
     haze.value.copy(color)
     frost.value = snow
     amount.value = northern
@@ -148,6 +148,7 @@ export function createNorthernHorizon(scene) {
       ridge.material.uniforms.horizonDetail.value = Number(detail > .80)
       ridge.material.uniforms.finish.value = finish
       ridge.visible = northern > 0
+      ridge.scale.y = 1 - vista * (index ? .75 : .83)
       ridge.material.uniforms.exposure.value = exposure
       ridge.rotation.y = turn * (index ? -1 : .65)
       const origin = horizonPosition(distance, index)

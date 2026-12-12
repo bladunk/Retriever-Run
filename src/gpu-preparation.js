@@ -46,10 +46,10 @@ export function createInstancedPreparation(scene, owner, probe) {
     ready: () => Boolean(work?.ready),
     clear() { work = undefined },
     step(renderer, camera, pack) {
-      if (!pack || work?.pending || work?.ready) return
+      if (!pack || work?.pending || (work?.ready && work.pack === pack)) return
       if (work?.pack !== pack) {
         const textures = [...new Set(Object.values(pack.material).filter(value => value?.isTexture))]
-        work = { pack, textures, index: 0, uploaded: false, ready: false, pending: false }
+        work = { pack, textures, index: 0, uploaded: 0, ready: false, pending: false }
       }
       const task = work
       const started = probe?.stamp()
@@ -57,9 +57,8 @@ export function createInstancedPreparation(scene, owner, probe) {
         const texture = task.textures[task.index++]
         renderer.initTexture(texture)
         probe?.operation('texture-preparation', owner + ' / ' + (texture.name || 'material map'), started)
-      } else if (!task.uploaded) {
-        uploadGeometry(renderer, pack.models[0])
-        task.uploaded = true
+      } else if (task.uploaded < pack.models.length) {
+        uploadGeometry(renderer, pack.models[task.uploaded++])
         probe?.operation('geometry-preparation', owner, started)
       } else {
         task.pending = true
