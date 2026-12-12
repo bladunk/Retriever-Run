@@ -310,6 +310,7 @@ export function buildTile(index, seed = 0) {
       const x = side * (key === 'sandhills' ? between(36, 64)
         : key === 'farm' ? between(17, 48) : key === 'platte' ? nearBank ? between(14, 23) : between(29, 43)
         : key === 'manitoba' ? between(8.8, 43)
+        : key === 'ozark' ? i < 3 ? between(7.3, 9.4) : nearBank ? between(16, 21) : between(21, 39)
         : key === 'flyway' ? nearBank ? between(7.8, 13.6) : between(17, 38)
         : key === 'boreal' ? nearBank ? between(7.6, 15.5) : between(16, 51)
         : key === 'mountain' ? nearBank ? between(7.8,19) : between(27,58)

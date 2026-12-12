@@ -84,9 +84,12 @@ function settleTreeHaze(material, wind = false) {
         if (leafVolume > .5) {
           vec4 canopyTexel = texture2D(map,vec2(-vMapUv.x, vMapUv.y));
           diffuseColor.a *= min(1.,canopyTexel.a*1.33);
-          diffuseColor.rgb *= .29 + canopyTexel.rgb*.93;
+          diffuseColor.rgb *= .25 + canopyTexel.rgb*1.14;
         } else if (solidWood < .5) {
           #include <map_fragment>
+          // Diffuse sky transmitted through a spray. Two-sided cutouts
+          // otherwise leave black chips where a facet turns away.
+          diffuseColor.rgb = diffuseColor.rgb*1.16 + vColor.rgb*.105;
         }
       `).replace('#include <color_fragment>', `
         #include <color_fragment>
@@ -322,7 +325,7 @@ export function createTerrain(scene, showSign, probe) {
       const width = height * (.81 + n % 5 * .093)
       // Outer-bank trees use a single lighter silhouette at every distance.
       // They never share a pivot or fade against a near-bank tree.
-      const outer = !swamp && (!delta || cards) && !heartland && !northern && Math.abs(packet.trees[at]) > (delta ? 33 : 26)
+      const outer = packet.territory !== 'ozark' && !swamp && (!delta || cards) && !heartland && !northern && Math.abs(packet.trees[at]) > (delta ? 33 : 26)
       const batch = outer ? tile.trees : tile.forest[variants[0] === variants[1] ? 0 : packet.trees[at + 6]]
       // One scale for the life of this tree. Never hide or swap a crown
       // because it crossed the screen centre during a turn.

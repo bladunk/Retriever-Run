@@ -47,7 +47,12 @@ export function shoreHeight(region, distance, x) {
       const shelf = .83 * dome((edge - 18 + bend * 2.7) / 6)
       const ridge = saturate((edge - 17 - inside * 6) / 33) ** .86
       const spans = 10.2 + 4.1 * Math.cos(distance * .057 + side) + 2.2 * bend
-      return [-.64 + ripple * .64 - bendWater + shelf + ridge * spans, width * (1.07 + inside * .36)]
+      // The inside bend deposits a low bench. A wooded scarp backs the
+      // opposite shore. Keep the channel below both shelves.
+      const bench = dome((edge - 7.6) / 3.6) * inside * 1.92
+      const scarp = saturate((edge - 13 - inside * 5 - bend * 2) / 5)
+      const bluff = scarp * (1 - inside) * (3.3 + .87 * Math.cos(distance * .18))
+      return [-.64 + ripple * .64 - bendWater + shelf + ridge * spans + bench + bluff, width * (1.07 + inside * .36)]
     }
     case 'field': {
       const wide = saturate((edge-8)/23)

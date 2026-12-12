@@ -5,6 +5,7 @@ import { seededRandom } from './trail.js'
 export const forestProfiles = Object.fromEntries(landscapeProfiles.map(region => [region.key, region.species]))
 
 const northernStands = {
+  ozark: [['oak','maple'], ['oak','bottomlandOak'], ['maple','oak'], ['oak','snag']],
   timber: [['bottomlandOak','willowOak'],['willowOak','bottomlandOak'],['bottomlandOak','tupelo']],
   parklands: [['aspen','birch'],['aspen','aspen'],['birch','aspen'],['aspen','snag']],
   boreal: [['blackSpruce','jackPine'],['fir','blackSpruce'],['blackSpruce','snag'],['spruce','blackSpruce'],['jackPine','tamarack']],
@@ -90,7 +91,8 @@ export function forestModel(kind, compact = false, form = 0) {
     uv.push(u, v)
     // Bake crown occlusion and brighter, sun-facing outer leaves into the
     // shared instanced geometry. No additional pass or per-tree material.
-    const light = .70 + .37*Math.max(0,y) + Math.min(.19, Math.hypot(x,z)*.56)
+    const reach = Math.hypot(x,z)
+    const light = .67 + .47*Math.max(0,y) + Math.min(.25,reach*.67)
     color.setHex(tint).multiplyScalar(value * light).toArray(colors, colors.length)
     return index
   }
@@ -121,9 +123,9 @@ export function forestModel(kind, compact = false, form = 0) {
     const sin = Math.sin(angle), cos = Math.cos(angle)
     for (let n = 0; n < points; n++) {
       const phase = n / points * Math.PI * 2
-      const scale = (.64 + random() * .59)
+      const scale = (.77 + random() * .34)
       const u = Math.cos(phase) * length * scale, v = Math.sin(phase) * width * scale
-      vertex(x + cos * u - sin * v, y + u * rise + v * roll + (random() - .5) * width * .35,
+      vertex(x + cos * u - sin * v, y + u * rise + v * roll + (random() - .65) * width * .26,
         z + sin * u + cos * v, tint, .75 + random() * .33,
         uCenter + Math.cos(phase) * .212, .492 + Math.sin(phase) * .212)
       indices.push(index, index + n + 1, index + (n + 1) % points + 1)
@@ -170,7 +172,7 @@ export function forestModel(kind, compact = false, form = 0) {
 
   if (kind === 'cypress' || oak || kind === 'tupelo') {
     for (let n = 0; n < 5; n++) {
-      const angle = n * 2.4
+      const angle = n * 2.4 + form * .67
       const reach = .069 + random() * (kind === 'cypress' ? .131 : .077)
       const x = Math.cos(angle) * reach, z = Math.sin(angle) * reach
       wood(root, [x, .006, z], diameter * .37, .008, bark, 5)
@@ -194,10 +196,10 @@ export function forestModel(kind, compact = false, form = 0) {
     const willow = kind === 'willow'
     const roundCrown = !conifer && !['cypress', 'snag'].includes(kind)
     const y = conifer ? trunkRatio + t * (.935 - trunkRatio) + Math.sin(n * 2.7) * .025 : roundCrown
-      ? (oak ? .49 : kind === 'willow' ? .38 : .54) + t*.29 + Math.sin(n*1.69)*.08
+      ? (oak ? .43 : kind === 'willow' ? .38 : .48) + t*.34 + Math.sin(n*1.69+form)*.104
       : trunkRatio + t * (.89 - trunkRatio)
     const h = willow ? -.052 + t * .142 : conifer ? (kind === 'blackSpruce' ? -.084 : kind === 'spruce' ? -.063 : kind === 'jackPine' ? .018 : -.029) * (1 - t)
-      + .067 * t : .080 + random() * .089
+      + .067 * t : .069 + random() * .122
     const radius = spread * (conifer ? (1 - t) ** (kind === 'fir' ? 1.05 : .78) + .10 : roundCrown
       ? Math.sqrt(Math.max(.14, 1 - ((y + h - .73) / .36) ** 2)) : .71 + Math.sin(t * Math.PI) * .29) *
       (.71 + random() * .35)
@@ -212,11 +214,11 @@ export function forestModel(kind, compact = false, form = 0) {
       continue
     }
     const tint = foliage[n % foliage.length]
-    const width = conifer ? radius * .56 + .026 : spread * .52 * (1 - t * .30)
+    const width = conifer ? radius * .56 + .026 : spread * .46 * (1 - t * .28)
     if (roundCrown) {
       // Interleaved sprigs trace real forks. Their ragged cutout edges and
       // differing planes supply the canopy shape at running-camera height.
-      if (n%2===0) crownCluster(twig[0]*.78,y+h,twig[2]*.78,width*1.07,width*.93,width*.79,angle,tint)
+      if (n%2===0) crownCluster(twig[0]*.77,y+h,twig[2]*.77,width*1.29,width*1.04,width*.94,angle,tint)
       const clusters = mobile ? 3 : 4
       for (let j = 0; j < clusters; j++) {
         const along = .52 + j * .18
@@ -226,8 +228,8 @@ export function forestModel(kind, compact = false, form = 0) {
         const w=width*(.78+random()*.35)
         const leaf=foliage[(n+j)%foliage.length]
         const yaw=angle+(j%2 ? .70 : -.57)
-        spray(...end,w*1.12,w*.93,yaw,willow ? -.64 : .34,leaf,8,j%2 ? .65 : -.48)
-        spray(end[0],end[1]-.012,end[2],w*.91,w*.83,yaw+1.2,j%2 ? .58 : -.51,
+        spray(...end,w*1.12,w*.93,yaw,willow ? -.60 : .23,leaf,8,j%2 ? .41 : -.38)
+        spray(end[0],end[1]-.012,end[2],w*.91,w*.83,yaw+1.2,j%2 ? .43 : -.34,
           foliage[(n+j+1)%foliage.length],7,j%2 ? -.40 : .58)
       }
       continue
