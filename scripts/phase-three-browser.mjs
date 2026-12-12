@@ -376,7 +376,56 @@ try {
     console.log(engine.name() + ' captured ' + label)
   }
 
-  if (args.includes('frontier-pairs')) {
+  if (args.includes('gesture-check')) {
+    await runAt(0, 7)
+    const swipe = async (dx,dy) => {
+      const x = viewport.width / 2
+      const y = viewport.height * .59
+      await page.mouse.move(x,y)
+      await page.mouse.down()
+      await page.mouse.move(x+dx,y+dy)
+      await page.mouse.up()
+    }
+    const through = async seconds => {
+      await page.evaluate(s => {
+        window.phaseThreeQA.advanceBy = 50
+        window.phaseThreeQA.limit = s
+      }, distanceAtTime(seconds, challengeDirector))
+      await page.waitForFunction(s => window.retrieverDebug.elapsed >= s-.02,seconds,{ timeout: 60000 })
+      await page.evaluate(() => { window.phaseThreeQA.limit = -1 })
+    }
+    // Queue both same-direction gestures between simulation ticks.
+    await swipe(-50,0)
+    await through(.15)
+    await swipe(50,0)
+    const secondAt = await page.evaluate(() => performance.now())
+    await swipe(50,0)
+    await through(.30)
+    // Gauntlet deliberately rejects two lane changes within 90 ms. The
+    // accepted event should still be attributed to the first pointer.
+    const burst = await page.evaluate(() => window.retrieverPerformance().fairness.recentInputs)
+    assert.deepEqual(burst.map(i=>i.move), ['left','right'])
+    assert.ok(burst[1].queuedAt <= secondAt)
+    await swipe(50,0)
+    await swipe(0,-55)
+    await through(1.25)
+    await swipe(0,55)
+    await swipe(-55,0)
+    await through(1.55)
+    const report = await page.evaluate(() => window.retrieverPerformance().fairness)
+    assert.deepEqual(report.recentInputs.map(entry=>entry.move), ['left','right','right','jump','slide','left'])
+    assert.ok(report.recentInputs.every(i => i.queuedAt <= i.acceptedAt && i.acceptedAt <= i.submittedAt))
+    assert.ok(report.recentInputs[1].queuedAt < report.recentInputs[2].queuedAt)
+    await page.evaluate(() => window.phaseThreeQA.setBackground(true))
+    await page.waitForFunction(() => document.querySelector('#game').dataset.mode === 'paused')
+    const paused = await page.evaluate(() => window.retrieverSimulationState().ticks)
+    await page.evaluate(() => window.phaseThreeQA.setBackground(false))
+    await page.locator('#primary').tap()
+    await page.waitForFunction(() => document.querySelector('#game').dataset.mode === 'running')
+    assert.equal(await page.evaluate(() => window.retrieverSimulationState().ticks),paused)
+    await writeFile(resolve(output,'gestures.json'),JSON.stringify({viewport,paused,report},null,2))
+    await capture('after-resume')
+  } else if (args.includes('frontier-pairs')) {
     const wanted = args.filter(arg => arg.startsWith('only=')).map(arg => arg.slice(5))
     const territories = [...expeditionRegions].reverse()
     const views = territories.map(region => [region.key, region.seconds + 13])

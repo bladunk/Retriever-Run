@@ -204,6 +204,14 @@ The cinematic reconstruction uses original illustrated motion plates, an accurat
 
 The owner accepted the published Wilderness Awaits film. Main includes the Opening Day and Wilderness Awaits changes, and the client uses the existing Gauntlet. First Flight adds a read-only inventory, restricted hosted acceptance tooling and a verified public rollback. Production currently exposes only the closed historical board. Actual isolated hosted acceptance, native smoke, a private backup, approval of any fresh start, and separate Gauntlet and feedback approvals remain open. Initial distribution follows these gates. [First Flight evidence](FIRST_FLIGHT_REPORT.md) · [Launch sequence](LAUNCH_RUNBOOK.md)
 
+## RC.13.2 · Wild Frontier
+
+[Candidate report](WILD_FRONTIER_REPORT.md) and [matched gameplay views](evidence/wild-frontier/README.md).
+The visual pass covers the migration, the six alpine landscapes, the Labrador rig and timber detail.
+Release still needs owner review of cold and warm iPhone frame intervals, gesture response, camera
+clearance, hazard visibility, heat and battery use. Keep the 130-geometry software gate. Worldwide
+operations remain deferred and follow the existing launch runbook separately.
+
 ## RC.14 · Gold Master
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |
