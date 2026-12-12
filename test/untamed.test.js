@@ -109,3 +109,31 @@ test('the sky and its reflection have a continuous world bearing through turns a
     assert.ok(Math.abs(skyline.horizonView.value.y-before)<.0001)
   }
 })
+
+test('inner foliage spans the leaf cutout and alpine snowmelt is continuous at tile boundaries',()=>{
+  for(const kind of ['willow','cottonwood','bottomlandOak','fir']) {
+    for(const compact of [true,false]) {
+      const {uv}=forestModel(kind,compact).attributes
+      const samples=[]
+      for(let i=0;i<uv.count;i++) if(uv.getX(i)<0) {
+        const u=-uv.getX(i)
+        assert.ok(kind==='fir' ? u>.5&&u<1 : u>0&&u<.5)
+        samples.push(uv.getY(i))
+      }
+      assert.ok(Math.max(...samples)-Math.min(...samples)>.35)
+    }
+  }
+  let previous=0
+  const bands=new Set()
+  for(let d=11000;d<22000;d++) {
+    const {from,to,blend}=alpineView(d)
+    const thaw=from.thaw + (to.thaw-from.thaw)*blend
+    assert.ok(thaw>=0&&thaw<=1&&Math.abs(previous-thaw)<.012)
+    if(blend===1) {
+      assert.ok(Math.abs(thaw-to.thaw)<1e-12)
+      bands.add(to.thaw)
+    }
+    previous=thaw
+  }
+  assert.equal(bands.size,9)
+})

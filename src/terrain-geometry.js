@@ -170,6 +170,7 @@ export function buildTile(index, seed = 0) {
     olive.setHex(zone.from.bank).lerp(otherTint.setHex(zone.to.bank), zone.blend)
     const {from,to,blend} = alpineView(distance)
     const bankMix = T.MathUtils.lerp(from.bankMix,to.bankMix,blend)
+    const thaw = T.MathUtils.lerp(from.thaw,to.thaw,blend)
     if (bankMix) alpineTint.setHex(from.bank).lerp(otherTint.setHex(to.bank),blend)
     for (let col = 0; col < offsets.length; col++) {
       const x = offsets[col]
@@ -196,8 +197,13 @@ export function buildTile(index, seed = 0) {
         tint.lerp(otherTint.setHex(0xc7ad81),braid*bar*.62)
       }
       const drifts = .5 + .24 * Math.sin(distance * .34 + x * 1.9) + .24 * Math.cos(distance * .087 - x * .58)
-      const snowWeight = edge>5 ? 1-bankMix*.56 : 1
+      // Break-up advances along the sunny bank first. Keep north-facing
+      // snow fingers across the intervening turf and dark exposed moraine.
+      const melt = thaw * T.MathUtils.smoothstep(edge,1.25,4.3) *
+        T.MathUtils.smoothstep(drifts+.16*Math.sign(x)+thaw*.42,.07,.74)
+      const snowWeight = (edge>5 ? 1-bankMix*.56 : 1)*(1-melt)
       tint.lerp(snowTint, snowWeight * snow * (.10 + .65 * edgeFade + (.18 + edgeFade * .10) * drifts))
+      if (melt) tint.lerp(alpineTint,melt*.94)
       if (bankMix && edge>4.8)
         tint.lerp(alpineTint,bankMix*edgeFade*T.MathUtils.smoothstep(edge,5,14))
       // Exposed stone, drifts and timberline on the real relief. The

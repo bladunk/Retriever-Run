@@ -81,7 +81,11 @@ function settleTreeHaze(material, wind = false) {
         varying vec3 barkPoint;
         varying float solidWood, leafVolume;
       ` + shader.fragmentShader.replace('#include <map_fragment>', `
-        if (leafVolume + solidWood < .5) {
+        if (leafVolume > .5) {
+          vec4 canopyTexel = texture2D(map,vec2(-vMapUv.x, vMapUv.y));
+          diffuseColor.a *= min(1.,canopyTexel.a*1.33);
+          diffuseColor.rgb *= .29 + canopyTexel.rgb*.93;
+        } else if (solidWood < .5) {
           #include <map_fragment>
         }
       `).replace('#include <color_fragment>', `

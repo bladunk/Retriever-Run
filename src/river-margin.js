@@ -31,7 +31,8 @@ export function riverMargin(index, seed, key, earth, landmark, sign, distant) {
   const [dry,rush,floor,forest,growth,density,groves] = ecotones[key]
   const vertices=[],uv=[],normal=[],tint=[],layers=[],indices=[]
   const base = centerAt(start)
-  const pass = alpineView(start+15).to
+  const {from,to:pass,blend} = alpineView(start+15)
+  const thaw = from.thaw + (pass.thaw-from.thaw)*blend
   function card(at, x, y, w, h, yaw, cell, light, flat=false) {
     const a = headingAt(at)
     const edge = Math.min(5.5,Math.abs(x))*Math.sign(x)
@@ -61,7 +62,7 @@ export function riverMargin(index, seed, key, earth, landmark, sign, distant) {
         if (y<-.7 || groves<3 && random()<.43) continue
         const high = key==='mountain'
         const h=(5.4+random()*7.4)*(high ? .85-pass.ridge*.6 : groves<3?.68:1)
-        const snow = high && random()<.67+pass.ridge
+        const snow = high && random()<.67+pass.ridge-.72*thaw
         card(at,x,y-h*.18,h*(1.04+random()*.68),h,side*(random()-.35),high?Number(snow):forest,.67+random()*.33)
       }
       continue
@@ -77,8 +78,8 @@ export function riverMargin(index, seed, key, earth, landmark, sign, distant) {
       if (y<-.88 || sign && Math.abs(at-sign.distance)<1.6 ||
           landmark && Math.abs(at-landmark.distance)<2.6 && Math.abs(x-landmark.x)<3.5) continue
       const wet=y<-.36
-      const h=(wet?1.34:growth)*(far?1.35:1)*(.48+pocket*.80)*(.69+random()*.56)
-      const cell=wet?rush:key==='mountain' && pass.bankMix>.57?6:dry
+      const h=(wet?1.34:growth+thaw*.36)*(far?1.35:1)*(.48+pocket*.80)*(.69+random()*.56)
+      const cell=wet?rush:thaw>.82 ? (n%3 ? 9 : 11) : thaw>.35 ? 6 : dry
       const w=Math.min(h*(1.42+random()),far?3.5:1.45)
       card(at,x,y-h*.14,w,h,(random()-.5)*1.84,cell,.66+.34*random())
       if (pocket>.53) card(at,x+.14*side,y-h*.16,w*.91,h*.79,side*1.14,cell,.76)

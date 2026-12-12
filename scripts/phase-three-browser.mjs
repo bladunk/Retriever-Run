@@ -174,7 +174,7 @@ try {
   if (args.includes('frames')) {
     await mkdir(resolve(output, 'frames'), { recursive:true })
     await page.exposeFunction('storeHuntFrame', (tick, url) =>
-      writeFile(resolve(output, 'frames', String(tick).padStart(7,'0')+'.jpg'), Buffer.from(url.split(',')[1], 'base64')))
+      writeFile(resolve(output, 'frames', String(tick).padStart(7,'0')+'.jpg'), Buffer.from(url.split(',')[1], 'base64'), {flag:'wx'}))
   }
   const errors = []
   page.on('pageerror', error => { errors.push(error.message); console.error(error.stack) })
@@ -254,7 +254,7 @@ try {
       const start = performance.now()
       callback(stamp)
       const frame = window.retrieverDebug
-      if (qa.soak && window.storeHuntFrame && frame?.mode === 'running' && qa.lastTick !== frame.ticks) {
+      if (qa.soak && !qa.stopCapture && window.storeHuntFrame && frame?.mode === 'running' && qa.lastTick !== frame.ticks) {
         qa.lastTick = frame.ticks
         window.storeHuntFrame(frame.ticks,document.querySelector('#trail').toDataURL('image/jpeg',.92))
       }
@@ -1140,6 +1140,8 @@ try {
           hunt:p.hunt, restart:p.restartTrace }
       })
       const finish = await snapshot()
+      // A second hunt reuses tick zero. Keep the continuous film immutable.
+      await page.evaluate(() => { window.phaseThreeQA.stopCapture = true })
       await page.locator('#pause').tap()
       await page.locator('#pause-menu').tap()
       await page.waitForFunction(() => window.retrieverDebug.mode === 'title' && !document.querySelector('#primary').disabled)

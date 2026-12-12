@@ -130,11 +130,12 @@ export function forestModel(kind, compact = false, form = 0) {
     }
   }
 
-  // A closed, irregular crown cluster at the tip of a woody branch. Leaf
-  // volume samples its baked pigment, while the shared atlas still supplies
-  // the bark and the fine sprays on conifers.
+  // Project the same leafy spray onto both faces of the branch core.
+  // A negative U marks the inner crown for denser leaf transmission.
+  // Break up the rim in both rings, with no extra faces or draw calls.
   function crownCluster(x, y, z, length, width, height, angle, tint) {
     const sides = mobile ? 5 : 7
+    const axis = conifer ? .75 : .247
     const first = positions.length / 3
     const sin = Math.sin(angle), cos = Math.cos(angle)
     for (let ring = 0; ring < 2; ring++) for (let n = 0; n < sides; n++) {
@@ -143,10 +144,11 @@ export function forestModel(kind, compact = false, form = 0) {
       const u = Math.cos(phase)*length*contour*(ring ? .82 : 1)
       const v = Math.sin(phase)*width*contour
       vertex(x+cos*u-sin*v, y+height*((ring ? .47 : -.30)+(random()-.5)*.27), z+sin*u+cos*v,
-        tint, (ring ? .96 : .73)+random()*.31, -.12, .5)
+        tint, (ring ? .96 : .73)+random()*.31,
+        -axis - Math.cos(phase)*.219, .492 + Math.sin(phase)*.219)
     }
-    const sole = vertex(x+length*.12,y-height*.78,z,tint,.75,-.12,.5)
-    const top = vertex(x-length*.15,y+height*.85,z,tint,1.08,-.12,.5)
+    const sole = vertex(x+length*.12,y-height*.78,z,tint,.75,-axis,.492)
+    const top = vertex(x-length*.15,y+height*.85,z,tint,1.08,-axis,.492)
     for (let n = 0; n < sides; n++) {
       const a = first+n, b = first+(n+1)%sides
       indices.push(a,a+sides,b, b,a+sides,b+sides, sole,a,b, top,b+sides,a+sides)
