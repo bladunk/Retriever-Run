@@ -208,12 +208,13 @@ export function buildTile(index, seed = 0) {
         tint.lerp(alpineTint,bankMix*edgeFade*T.MathUtils.smoothstep(edge,5,14))
       // Exposed stone, drifts and timberline on the real relief. The
       // sediment beds continue across tile seams, independent of view.
-      const crag = T.MathUtils.smoothstep(surface,11.6,14) * T.MathUtils.smoothstep(edge,5,28)
+      const bluff = Math.max(0,1-Math.abs(surface-4))*T.MathUtils.smoothstep(y,.21,2.4)
+      const crag = Math.max(bluff, T.MathUtils.smoothstep(surface,11.6,14) * T.MathUtils.smoothstep(edge,5,28))
       if (crag) {
         const wave = Math.sin(distance*.067+x*.21)*.55 + .44*Math.sin(x*.54-distance*.113)
         const ledge = Math.sin(y*3.6+distance*.112+wave*2.6)
         const bare = T.MathUtils.smoothstep(wave+.27*ledge,.04,.78)
-        tint.lerp(otherTint.setHex(0x52595b),crag*bare*.83)
+        tint.lerp(otherTint.setHex(bluff ? 0xb6a482 : 0x52595b),crag*bare*.83)
         tint.multiplyScalar(1-crag*(.10+.13*Math.sin(y*.72+distance*.041+wave)))
       }
       const farmland = T.MathUtils.lerp(Number(zone.from.kind === 'field'), Number(zone.to.kind === 'field'), zone.blend)
@@ -494,17 +495,25 @@ export function buildTile(index, seed = 0) {
     for (let at = 0; at < scenicTrees.length; at += 7) {
       const dx = x - scenicTrees[at], dz = z - scenicTrees[at + 2]
       const length = scenicTrees[at + 3] * 1.22
-      const along = dx * .58 + dz * .82
-      const across = dx * .82 - dz * .58
+      const along = dx * .57 + dz * .82
+      const across = dx * .82 - dz * .57
       const root = Math.max(0, 1 - Math.hypot(dx, dz) / (floodplain ? 2.6 : 1.45))
-      const canopyShadow = Math.max(0, 1 - Math.abs(along - length * .43) / length) *
-        Math.max(0, 1 - Math.abs(across) / (floodplain ? 1.86 : 1.08))
-      shade = Math.max(shade, root * .24 + canopyShadow * (floodplain ? .41 : .15))
+      // A widening trunk shadow and a separate crown. Sample in metres,
+      // baking into the existing colour buffer rather than a shadow map.
+      const span = length * (northern ? .23 : .32)
+      const band = Math.max(0,1 - Math.abs(across) / (.29 + .021 * length))
+      const stem = band * Math.max(0,1 - Math.abs(along - length*.25) / (length*.36))
+      const centre = (along - length*.61) / (length*.48)
+      const crown = Math.max(0,1 - centre*centre - (across/span)**2)
+      shade = Math.max(shade, root*.56, stem*.48, crown*(floodplain ? .62 : .51))
     }
     if (landmark && Math.abs(z - landmarkZ) < 5.4) {
       const contact = Math.max(0, 1 - Math.hypot((x - landmarkX) / 4.5, (z - landmarkZ) / 4.1))
       shade = Math.max(shade, contact * .46)
     }
+    // Tree lists end at tile boundaries. Fade only that local term to
+    // keep both copies of a seam vertex identical.
+    shade *= T.MathUtils.smoothstep(Math.min(-z, segmentLength + z),0,2.2)
     landColors.setXYZ(i, landColors.getX(i) * (1 - shade), landColors.getY(i) * (1 - shade * .87),
       landColors.getZ(i) * (1 - shade * .70))
   }

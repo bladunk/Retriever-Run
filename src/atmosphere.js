@@ -260,7 +260,7 @@ export function createAtmosphere(scene) {
       result.zenith.copy(uniforms.zenith.value)
       result.light.copy(uniforms.sunColor.value)
       result.waterTint.setHex(region.from.waterTint).lerp(tone.setHex(region.to.waterTint), region.blend)
-      fog.density = Math.min(.010, T.MathUtils.lerp(lerp('fog'), blendProperty(region, 'fog'), .72) * (1-.46*night-.32*sunbreak)*(1.-.14*vista))
+      fog.density = Math.min(.010, (.90 + .09*lerp('rain')) * T.MathUtils.lerp(lerp('fog'), blendProperty(region, 'fog'), .72) * (1-.46*night-.32*sunbreak)*(1.-.14*vista))
       sun.color.copy(uniforms.sunColor.value)
       sun.intensity = (lerp('light') + .26 * vista) * 1.39 * (1 + lightness * .21)
       const lightFrom = flywayLight[region.from.index] ?? neutralLight
@@ -272,10 +272,13 @@ export function createAtmosphere(scene) {
       const shade = (region.from.treesPerSide + (region.to.treesPerSide - region.from.treesPerSide) * region.blend) / 12
       const swamp = T.MathUtils.lerp(Number(region.from.key === 'cypress'), Number(region.to.key === 'cypress'), region.blend)
       const rainFill = lerp('rain') * (1 - result.frost)
-      fill.intensity = (1.67 - lerp('cloud') * .14 - shade * .24 - swamp * .11 + rainFill * .11) *
+      // Let cool skylight carry the shadow side. Keep rain fill and
+      // twilight visibility independent of the directional key.
+      fill.color.copy(uniforms.zenith.value).lerp(accent.setHex(0xd6e6ff), .81 + .12*night)
+      fill.intensity = (1.72 - lerp('cloud') * .14 - shade * .24 - swamp * .11 + rainFill * .11) *
         T.MathUtils.lerp(lightFrom[2], lightTo[2], region.blend)
       fill.groundColor.setHex(region.from.bank).lerp(tone.setHex(region.to.bank), region.blend).multiplyScalar(.72)
-      sun.intensity *= 1.08 - shade * .10 + swamp * .33 - rainFill * .08 + T.MathUtils.lerp(lightFrom[3], lightTo[3], region.blend)
+      sun.intensity *= 1.17 - shade * .10 + swamp * .33 - rainFill * .08 + T.MathUtils.lerp(lightFrom[3], lightTo[3], region.blend)
       // Twilight affects distant visibility and sky color. Neutral fill and
       // a mild moon contribution preserve the trail and hazard silhouettes.
       fill.intensity *= 1 + .11*night
