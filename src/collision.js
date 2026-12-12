@@ -1,4 +1,4 @@
-import { laneWidth, placeOnTrail, trailHeight } from './trail.js'
+import { laneWidth, placeOnTrail, sampleTrailBasis, trailHeight } from './trail.js'
 import { diveFrame, diveScale } from './dive.js'
 import { lowTimber } from './low-timber.js'
 import { snowmobileVolumes } from './snowmobile.js'
@@ -82,19 +82,19 @@ export function slideDepth(slide) {
   return edge * edge * (3 - 2 * edge)
 }
 
-export function playerFrame(frame, run, origin = 0) {
-  const angle = placeOnTrail(frame, run.distance, run.x, origin) - (run.lane * laneWidth - run.x) * .080
+export function playerFrame(frame, run, origin = 0, local, reference) {
+  const angle = placeOnTrail(frame, run.distance, run.x, origin, local, reference) - (run.lane * laneWidth - run.x) * .080
   frame.angle = angle
-  frame.y = trailHeight(run.distance, run.x) + jumpHeight(run.jump)
+  frame.y = trailHeight(run.distance, run.x, local) + jumpHeight(run.jump)
   frame.depth = slideDepth(run.slide)
   return frame
 }
 
-export function hazardFrame(frame, entity, distance, origin = 0) {
+export function hazardFrame(frame, entity, distance, origin = 0, local, reference) {
   if (entity.type === 'goose') return diveFrame(frame, entity, distance, origin)
   const offset = obstacleOffset(entity)
-  frame.angle = placeOnTrail(frame, entity.distance, offset, origin)
-  frame.y = trailHeight(entity.distance, offset)
+  frame.angle = placeOnTrail(frame, entity.distance, offset, origin, local, reference)
+  frame.y = trailHeight(entity.distance, offset, local)
   return frame
 }
 
@@ -115,36 +115,52 @@ const from = {}
 const to = {}
 const interval = { enter: 0, exit: 1 }
 const edge = .010
+const trailStart = {}
+const trailEnd = {}
+const hazardTrail = {}
 
-function relative(target, dog, hazard, part) {
+const basisStart = {}
+const basisEnd = {}
+
+function relativeBasis(target, dog, hazard) {
   const cos = Math.cos(hazard.angle)
   const sin = Math.sin(hazard.angle)
   const yaw = dog.angle - hazard.angle
-  target.yaw = yaw
   const x = dog.x - hazard.x
   const z = dog.z - hazard.z
-  target.x = x * cos - z * sin + Math.sin(yaw) * part.z
-  target.z = x * sin + z * cos + Math.cos(yaw) * part.z
-  target.y = dog.y - hazard.y + volumeY(part, dog.depth)
-  target.rx = Math.abs(Math.cos(yaw)) * part.hx + Math.abs(Math.sin(yaw)) * part.hz
-  target.rz = Math.abs(Math.sin(yaw)) * part.hx + Math.abs(Math.cos(yaw)) * part.hz
-  target.ry = part.hy * (1 - dog.depth * .42)
+  target.yaw = yaw
+  target.sin = Math.sin(yaw)
+  target.cos = Math.cos(yaw)
+  target.x = x * cos - z * sin
+  target.z = x * sin + z * cos
+  target.y = dog.y - hazard.y
+  target.depth = dog.depth
+}
+
+function relative(target, basis, part) {
+  const { x, y, z, sin, cos, depth, yaw } = basis
+  target.yaw = yaw
+  target.x = x + sin * part.z
+  target.z = z + cos * part.z
+  target.y = y + volumeY(part, depth)
+  target.rx = Math.abs(cos) * part.hx + Math.abs(sin) * part.hz
+  target.rz = Math.abs(sin) * part.hx + Math.abs(cos) * part.hz
+  target.ry = part.hy * (1 - depth * .42)
+}
+
+function constrainPlane(start, end) {
+  // A segment wholly inside the plane cannot clip an interval in [0, 1].
+  // Leave the boundary band to the original epsilon and clipping arithmetic.
+  if (start < -1e-9 && end < -1e-9) return true
+  const change = end - start
+  if (Math.abs(change) < 1e-9) return start < 0
+  if (change < 0) interval.enter = Math.max(interval.enter, -start / change)
+  else interval.exit = Math.min(interval.exit, -start / change)
+  return interval.enter <= interval.exit
 }
 
 function constrain(a, b, halfA, halfB) {
-  for (let sign = -1; sign <= 1; sign += 2) {
-    const start = sign * a - halfA
-    const change = sign * b - halfB - start
-    if (Math.abs(change) < 1e-9) {
-      if (start >= 0) return false
-    } else if (change < 0) {
-      interval.enter = Math.max(interval.enter, -start / change)
-    } else {
-      interval.exit = Math.min(interval.exit, -start / change)
-    }
-    if (interval.enter > interval.exit) return false
-  }
-  return true
+  return constrainPlane(-a - halfA, -b - halfB) && constrainPlane(a - halfA, b - halfB)
 }
 
 function sweptBox(a, b, solid, dog, maxTime) {
@@ -157,8 +173,8 @@ function sweptBox(a, b, solid, dog, maxTime) {
   const hx = solid.hx - edge
   const hy = solid.hy - edge
   const hz = solid.hz - edge
-  if (!constrain(x, toX, hx + a.rx, hx + b.rx)
-    || !constrain(z, toZ, hz + a.rz, hz + b.rz)
+  if (!constrain(z, toZ, hz + a.rz, hz + b.rz)
+    || !constrain(x, toX, hx + a.rx, hx + b.rx)
     || !constrain(a.y - solid.y, b.y - solid.y, hy + a.ry, hy + b.ry)) return Infinity
 
   // Check the dog's axes too, so a rotated body cannot hit on an empty broadphase corner.
@@ -198,18 +214,25 @@ export function traceContact(previous, current, entity, witness) {
   if (!entity.hazard || entity.distance < previous.distance - 3 || entity.distance > current.distance + 3) return false
   const bounds = obstacleVolumes(entity)
   if (!bounds) return false
-  playerFrame(dogStart, previous, previous.distance)
-  playerFrame(dogEnd, current, previous.distance)
-  hazardFrame(hazardStart, entity, previous.distance, previous.distance)
-  hazardFrame(hazardEnd, entity, current.distance, previous.distance)
+  const origin = sampleTrailBasis(trailStart, previous.distance)
+  const destination = sampleTrailBasis(trailEnd, current.distance)
+  const hazard = entity.type === 'goose' ? undefined : sampleTrailBasis(hazardTrail, entity.distance)
+  playerFrame(dogStart, previous, previous.distance, origin, origin)
+  playerFrame(dogEnd, current, previous.distance, destination, origin)
+  hazardFrame(hazardStart, entity, previous.distance, previous.distance, hazard, origin)
+  // Only a goose moves between the endpoints. The local trail origin is
+  // identical at both endpoints for every static hazard.
+  const end = entity.type === 'goose' ? hazardFrame(hazardEnd, entity, current.distance, previous.distance) : hazardStart
+  relativeBasis(basisStart, dogStart, hazardStart)
+  relativeBasis(basisEnd, dogEnd, end)
 
   let time = Infinity
   let hitPart
   let hitSolid
   let contactX, contactY, contactZ
   for (const part of playerVolumes(Boolean(water[entity.type]))) {
-    relative(from, dogStart, hazardStart, part)
-    relative(to, dogEnd, hazardEnd, part)
+    relative(from, basisStart, part)
+    relative(to, basisEnd, part)
     for (const solid of bounds) {
       const until = Math.min(1, time)
       let sample = sweptBox(from, to, solid, part, until)
@@ -244,11 +267,11 @@ export function traceContact(previous, current, entity, witness) {
     witness.elapsed = previous.elapsed + (current.elapsed - previous.elapsed) * time
     witness.pattern = entity.pattern
     witness.origin = previous.distance
-    const yaw = hazardStart.angle + (hazardEnd.angle - hazardStart.angle) * time
+    const yaw = hazardStart.angle + (end.angle - hazardStart.angle) * time
     const cos = Math.cos(yaw), sin = Math.sin(yaw)
-    witness.contactX = hazardStart.x + (hazardEnd.x - hazardStart.x) * time + contactX * cos + contactZ * sin
-    witness.contactY = hazardStart.y + (hazardEnd.y - hazardStart.y) * time + contactY
-    witness.contactZ = hazardStart.z + (hazardEnd.z - hazardStart.z) * time - contactX * sin + contactZ * cos
+    witness.contactX = hazardStart.x + (end.x - hazardStart.x) * time + contactX * cos + contactZ * sin
+    witness.contactY = hazardStart.y + (end.y - hazardStart.y) * time + contactY
+    witness.contactZ = hazardStart.z + (end.z - hazardStart.z) * time - contactX * sin + contactZ * cos
     witness.height = jumpHeight(previous.jump + (current.jump - previous.jump) * time)
   }
   return true

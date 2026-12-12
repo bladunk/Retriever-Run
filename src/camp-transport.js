@@ -141,14 +141,20 @@ export function createCampTransport(settings = campPublicConfig, {
     async rankedVerify(profile, owner, body) {
       const membership = await asMember(profile, owner)
       if (!membership) return { status: 'reconnect' }
-      const response = await verifyFetch(settings.url + '/functions/v1/verify-hunt', {
-        method: 'POST', headers: { Authorization: 'Bearer ' + membership.active.access_token,
-          apikey: settings.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-      })
-      if (!response.ok) return { status: { 401: 'auth_required', 403: 'auth_required', 404: 'verifier_missing',
-        429: 'rate_limited' }[response.status] ?? 'unavailable' }
-      const result = await response.json()
-      return typeof result?.status === 'string' ? result : { status: 'unavailable' }
+      // Preserve the same authenticated replay between server-owned slices.
+      // An unavailable worker or lease returns to the existing durable queue.
+      for (let requests = 0; requests < 6; requests++) {
+        const response = await verifyFetch(settings.url + '/functions/v1/verify-hunt', {
+          method: 'POST', headers: { Authorization: 'Bearer ' + membership.active.access_token,
+            apikey: settings.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+        })
+        if (!response.ok) return { status: { 401: 'auth_required', 403: 'auth_required', 404: 'verifier_missing',
+          429: 'rate_limited' }[response.status] ?? 'unavailable' }
+        const result = await response.json()
+        if (typeof result?.status !== 'string') return { status: 'unavailable' }
+        if (result.status !== 'pending' || result.resume !== true) return result
+      }
+      return { status: 'pending' }
     },
     async rankedProfile(nickname, season) {
       const api = await client()

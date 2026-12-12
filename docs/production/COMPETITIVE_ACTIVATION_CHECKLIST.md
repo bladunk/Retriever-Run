@@ -4,7 +4,7 @@ The candidate targets season `the-gauntlet-1`, course `migration-30-gauntlet-1` 
 
 ## Current launch gate
 
-The owner has accepted the Wilderness Awaits film. The production manifest identifies build **862d36b**. Public reads show only the closed Opening Day board with zero ranked players. The Connected and feedback RPCs are absent from the public API, and the verifier URL returns 404. Private schema reconciliation and isolated hosted acceptance are open. [First Flight status](FIRST_FLIGHT_REPORT.md)
+The owner has accepted the Wilderness Awaits film. The production manifest identifies build **862d36b**. Public reads show only the closed Opening Day board with zero ranked players. The Connected and feedback RPCs are absent from the public API, and the verifier URL returns 404. The isolated Free project is **wmmrkshzbkvljldopvaj** and the approved replacement production target is **knifhjdbzvabgrgxskwb**. [First Flight status](FIRST_FLIGHT_REPORT.md)
 
 ## Prepared architecture and pending verification
 
@@ -23,11 +23,39 @@ The owner has accepted the Wilderness Awaits film. The production manifest ident
 5. In **GitHub → Settings → Environments**, configure **first-flight-staging** with the approved staging ref and URL as **FIRST_FLIGHT_STAGE_REF** and **FIRST_FLIGHT_STAGE_URL**. Set **FIRST_FLIGHT_STAGE_KEY** to that project's publishable key. Protect the environment for main-branch manual dispatch. The workflow rejects the published production project, a mismatched host and privileged keys. For authorized feedback testing set the separate staging developer email and password secrets **FIRST_FLIGHT_DEVELOPER_EMAIL** and **FIRST_FLIGHT_DEVELOPER_PASSWORD**. Use the server allowlist in the [feedback runbook](COMMAND_CENTER_OPERATIONS.md).
 6. From **Actions → First Flight hosted acceptance → Run workflow**, select **ranked**, coast **8**, and type **verify isolated staging**. Run **feedback** separately after approved isolated intake. Ranked uses two real anonymous staging identities, assigned seeds and deterministic guided terminal replays. It verifies duplicate receipts, independent metrics, real rankings, accepted friendships and private membership. Feedback checks consented attachments, receipts and developer inbox authorization. Each run adds synthetic staging records. Never configure a public season for this workflow.
 7. Repeat ranked with coast **3480** to check a real near-cap submission. Review **Supabase → Edge Functions → verify-hunt → Logs** for worker CPU, rate limits and timeouts. Verify with the actual staged client, including refresh, offline retry, device reopening, history, unauthorized Camp and inbox access. Verify shutdown and reopening while isolated. Expired-ticket, invalid replay, tie and role tests run locally. Hosted coverage for these cases remains a gate. If the provider CPU or payload ceiling rejects supported legitimate play, keep Worldwide closed until a measured policy and player-facing limit are reviewed.
-8. Only after staging passes and the production migration/verifier checkpoint is approved, configure the protected **ranked-verifier** GitHub environment with **SUPABASE_PROJECT_REF** set to **ftmewkquoghnqgteuvjq** and a private **SUPABASE_ACCESS_TOKEN** secret. Run **Actions → Deploy ranked verifier by request** from main with **deploy verify-hunt**. Expect a successful deploy and HTTP 204 for verifier OPTIONS. Confirm the Gauntlet row still closed and the public course exact before requesting activation. Keep personal credentials and service-role keys out of Actions logs and chat.
+8. Only after staging passes and the production migration/verifier checkpoint is approved, configure the protected **ranked-verifier** GitHub environment with **SUPABASE_PROJECT_REF** set to **knifhjdbzvabgrgxskwb** and a private **SUPABASE_ACCESS_TOKEN** secret. Run **Actions → Deploy ranked verifier by request** from main with **deploy verify-hunt**. Expect a successful deploy and HTTP 204 for verifier OPTIONS. Confirm the Gauntlet row still closed and the public course exact before requesting activation. Keep personal credentials and service-role keys out of Actions logs and chat.
 
         node scripts/prepare-camp-deployment.mjs /tmp/rr-first-flight-edge
         cd /tmp/rr-first-flight-edge
         supabase functions deploy verify-hunt --project-ref "$RR_APPROVED_STAGE_REF" --use-api
+
+## Hosted capacity evidence
+
+The matching Free staging run passed 10, 30, 45, 58 and 60-minute loads. The 60-minute fixtures reached **432,000 ticks** with seeds **4, 14 and 20**, and all three also passed with the production-equivalent build. The table shows synchronous replay compute inside the function and elapsed end-to-end verification across requests. The long fixtures used a staging-only ticket clock. [Hosted measurements](evidence/first-flight/hosted-verifier-capacity.json) · [Matched baseline run](https://github.com/bladunk/Retriever-Run/actions/runs/48232872638) · [Accepted hosted run](https://github.com/bladunk/Retriever-Run/actions/runs/48233928127)
+
+| Fixture length | Original single pass | Checkpointed result | Slowest successful slice |
+| --- | --- | --- | ---: |
+| 10 minutes | Accepted, 800 ms compute | 1 passed, 0.91 s total | 450 ms |
+| 30 minutes | HTTP 546 worker limit | 1 passed, 2.19 s total | 450 ms |
+| 45 minutes | HTTP 546 worker limit | 1 passed, 3.08 s total | 457 ms |
+| 58 minutes | HTTP 546 worker limit | 1 passed, 4.60 s total | 463 ms |
+| 60 minutes | HTTP 546 worker limit | 3 passed, 3.74 s–4.84 s total | 475 ms |
+
+Supabase budgets **2 seconds of CPU per worker**, **256 MiB of memory** and a **150-second Free worker lifetime**. The CPU budget is the binding constraint indicated by the synchronous profile and the failures after roughly two to four seconds. The hosted log query returned no separate limit subtype, and hosted RSS was unavailable. Successful slices sampled at most **22.35 MiB of used V8 heap** after work and took at most **475.2 ms** of synchronous compute. The Node profile identified collision sweeps as the main cost and showed about **25–36%** lower median CPU for matched near-cap replays after removing repeated geometry work. The single-pass optimization reached 45 minutes on a fresh worker and still exceeded the limit at 58 minutes. Durable checkpoints keep any later worker from having to replay already-verified ticks. [Supabase runtime limits](https://supabase.com/docs/guides/functions/limits)
+
+All exact-cap production-equivalent replays completed in **3.40–3.81 seconds** with no provider retries in this sample. The tests also cover malformed replay rejection, a temporary request disconnect, identical duplicate receipts, and independent aggregate bests. The local database regression additionally verifies retry after the server has committed a checkpoint but before its response arrives. A full-cap submission uses six requests and sends approximately **300 KB** of replay bodies before any retries. It retains at most one bounded checkpoint for that ticket. A failed worker can leave its existing 30-second lease before the durable queue resumes, and the existing ticket pruning policy bounds the retention of abandoned state.
+
+## Replacement project cutover
+
+Follow the approval order in the [launch runbook](LAUNCH_RUNBOOK.md#canonical-execution-order). Separate the reviewed code merge, the backend deployment, the production client cutover, any fresh start, and Worldwide activation. Use the existing known-good Pages archive and private backup procedure before applying the migration.
+
+1. Verify the replacement project already contains the original closed seasons and current Gauntlet SQL. Review the catalog inventory before applying changes. With migration approval, run [202612090001_gauntlet_checkpoints.sql](../../supabase/migrations/202612090001_gauntlet_checkpoints.sql) once in the replacement project's SQL Editor. It adds two private ticket fields and three service-role procedures. It touches no existing records and opens no controls. [Replacement SQL Editor](https://supabase.com/dashboard/project/knifhjdbzvabgrgxskwb/sql/new)
+2. Use **GitHub → Settings → Environments → ranked-verifier**. Set **SUPABASE_PROJECT_REF** to **knifhjdbzvabgrgxskwb** and add a deployment-scoped **SUPABASE_ACCESS_TOKEN** in that environment. Run the existing **Deploy ranked verifier by request** workflow on **main** with **deploy verify-hunt** after the code merge and separate deployment approval. Confirm **verify-hunt** responds to OPTIONS with HTTP 204. [Workflow](https://github.com/bladunk/Retriever-Run/actions/workflows/deploy-verifier.yml)
+3. Set **RR_ENABLE_GAUNTLET_CHECKPOINTS=true** in the replacement project's **Edge Functions → Secrets** before opening the final season. With ranked rollout approval, configure anonymous sign-ins for the replacement Auth provider. Keep **RR_ENABLE_GAUNTLET** off until the separate activation checkpoint. Verify all season flags and feedback intake are closed. [Replacement Edge Functions](https://supabase.com/dashboard/project/knifhjdbzvabgrgxskwb/functions)
+4. After client cutover approval, replace the Pages repository variables **SUPABASE_URL** and **SUPABASE_PUBLISHABLE_KEY** with **https://knifhjdbzvabgrgxskwb.supabase.co** and the replacement project's publishable key. Use the Pages dispatch from reviewed **main**. Recheck the production build, anonymous Auth availability, the closed Gauntlet board and closed feedback RPC, and the physical owner smoke. Old hosted identities and social records need the original Auth/database backup to carry forward. [GitHub Actions variables](https://github.com/bladunk/Retriever-Run/settings/variables/actions)
+5. Confirm the owner save export and restore rehearsal, then review the exact fresh-start scope separately. Approve or decline that scope before activation. Production feedback intake has its own approval and authorization setup. [Fresh-start checkpoint](LAUNCH_RUNBOOK.md#fresh-start-option-v1) · [Feedback operations](COMMAND_CENTER_OPERATIONS.md)
+
+The Edge verifier uses at most **72,000 ticks** per Gauntlet invocation. Long submissions retain the same 432,000-tick cap and canonical replay format. The service binds progress to the owner, signed ticket, seed, and digest of the original replay. The browser resends that replay. It receives a continuation status and cannot read or choose the checkpoint. The existing ranked queue retries unavailable workers. Keep the checkpoint migration additive for rollback and disable both Gauntlet flags before deploying an earlier backend.
 
 ## Activate and smoke-test after approval
 
@@ -40,6 +68,9 @@ set active = true
 where season = 'the-gauntlet-1' and course = 'migration-30-gauntlet-1' and not active
   and not exists (select 1 from retriever_camp.ranked_control where active)
   and to_regprocedure('public.rr_mastery_ticket(text)') is not null
+  and to_regprocedure('public.rr_gauntlet_claim(uuid,uuid,integer,text)') is not null
+  and to_regprocedure('public.rr_gauntlet_continue(uuid,uuid,uuid,text,jsonb)') is not null
+  and to_regprocedure('public.rr_gauntlet_finish(uuid,uuid,uuid,text,jsonb)') is not null
   and to_regprocedure('public.rr_connected_standings(text,uuid,integer,text)') is not null
 returning season, course, active;
 

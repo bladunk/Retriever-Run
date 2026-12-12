@@ -37,23 +37,23 @@ export function gauntletPressure(seconds) {
     fullSweep:.38+.28*pressure, restrictedJump:.39+.47*pressure, splitExit:.16*(1-pressure) }
 }
 
-export function createGauntletCourse(seed) {
-  const earlier = createCourse(seed,localDirector)
-  const random = seededRandom((seed ^ 0xb9e731c5) >>> 0)
-  const pick = options => options[Math.floor(random()*options.length)]
-  const recent = []
+export function createGauntletCourse(seed, checkpoint) {
+  const earlier = checkpoint ? undefined : createCourse(seed, localDirector)
+  const random = seededRandom(checkpoint?.random ?? ((seed ^ 0xb9e731c5) >>> 0), true)
+  const pick = options => options[Math.floor(random() * options.length)]
+  const recent = checkpoint?.recent ?? []
   const history = []
   const generated = { rows:0, occupiedLanes:0, gateRows:0, lateralSwipes:0, recoveryRows:0, splitRows:0,
     rejectedCandidates:0, fallbackRows:0, earliestModeledReserve:null }
-  let previous
-  let index = 0
-  let family
-  let offset = 0
-  let direction = 1
-  let sequence = 0
-  let nextRetrieve = 204
-  let lastBird = -Infinity
-  let inEndless = false
+  let previous = checkpoint?.previous
+  let index = checkpoint?.index ?? 0
+  let family = checkpoint ? strings.find(entry => entry[0] === checkpoint.family) : undefined
+  let offset = checkpoint?.offset ?? 0
+  let direction = checkpoint?.direction ?? 1
+  let sequence = checkpoint?.sequence ?? 0
+  let nextRetrieve = checkpoint?.nextRetrieve ?? 204
+  let lastBird = checkpoint?.lastBird ?? -Infinity
+  let inEndless = checkpoint?.inEndless ?? false
 
   function generate() {
     const handoff = !inEndless && previous.time >= masteryStart - 1.65
@@ -174,6 +174,11 @@ export function createGauntletCourse(seed) {
     previous = row
     index = row.id+1
     return row
+  }
+  next.checkpoint = () => {
+    if (!family || !inEndless) throw new Error('Gauntlet checkpoints require an established Endless course')
+    return { random: random.checkpoint(), recent, previous, index, family: family[0], offset, direction,
+      sequence, nextRetrieve, lastBird: Number.isFinite(lastBird) ? lastBird : null, inEndless }
   }
   next.statistics = () => ({ ...generated, generatedThrough:previous?.time ?? 0, recent:history.slice() })
   return next

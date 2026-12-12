@@ -1,5 +1,7 @@
 # RC.13.1 · First Flight
 
+The initial status below records the First Flight handoff. Later Free staging measurements, including the successful 432,000-tick verifier checks, are in the [current hosted capacity evidence](COMPETITIVE_ACTIVATION_CHECKLIST.md#hosted-capacity-evidence).
+
 The published client is **1.0.0-rc.12.3a**, build **862d36b**, manifest **cb137eeeba55e69909b9**. The owner accepted the Wilderness Awaits film. The live public backend has a closed historical board with zero ranked players. Connected Gauntlet standings, hosted feedback status and the verifier are unavailable at the published endpoints. First Flight prepares the needed catalog reconciliation, backup, staging and approval steps. Hosted acceptance and distribution remain gated. [Game](https://bladunk.github.io/Retriever-Run/) · [Canonical launch order](LAUNCH_RUNBOOK.md)
 
 ## Starting position and changes
