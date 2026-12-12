@@ -21,11 +21,11 @@ test('the chapter names and numbering follow the authoritative migration', () =>
   assert.equal(chapterContent(expeditionRegions[14], { endless: true }).title, 'Into the Endless')
 })
 
-test('a chapter holds for 2.8 simulated seconds and repeated updates do not restart it', t => {
+test('a chapter holds for 4.65 simulated seconds and repeated updates do not restart it', t => {
   const stored = new Map()
   const segments = []
   const element = () => ({
-    hidden: true,
+    hidden: true, style:{},
     appendChild(child) { segments.push(child); return child },
     animate() {},
     setAttribute(key, value) { stored.set(key, value) },
@@ -43,12 +43,12 @@ test('a chapter holds for 2.8 simulated seconds and repeated updates do not rest
   const region = expeditionRegions[1]
   chapter.show(region, 30, {})
   chapter.show(region, 31, {})
-  chapter.update(region, 32.7, false)
+  chapter.update(region, 34.64, false)
   assert.equal(ui['migration-chapter'].hidden, false)
   assert.equal(ui['chapter-title'].textContent, 'Southern Cypress Swamp')
   assert.equal(segments.length, 15)
   assert.equal(stored.get('aria-valuenow'), '2')
-  chapter.update(region, 32.8, false)
+  chapter.update(region, 34.65, false)
   assert.equal(ui['migration-chapter'].hidden, true)
   chapter.reset()
   chapter.show(region, 30, {})

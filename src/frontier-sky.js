@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { alpineView } from './alpine-landscape.js'
+import { centerAt } from './trail.js'
 
 // One atlas shared by the celestial sphere and the water. Keep the analytic
 // sky and ridge mesh available while decoding or if the plate is unavailable.
@@ -23,14 +23,12 @@ export function prepareHorizon() {
 // Offset and projection are continuous, including through each Endless band.
 const plates = [0, .31, .16, .42, .62, .8, 1, 1, .91, .76, .89, 1, 1.18, 2, 3]
 export function updateHorizon(region, distance) {
-  const { from, to, blend } = alpineView(distance)
   const plate = T.MathUtils.lerp(plates[region.from.index], plates[region.to.index], region.blend)
   const passage = T.MathUtils.smoothstep(plate, 1, 2)
-  const turn = T.MathUtils.lerp(from.angle, to.angle, blend)
-  const relief = T.MathUtils.lerp(from.ridge, to.ridge, blend)
+  // The plate is a distant cylinder. A metre of lateral movement at
+  // 3.6 km is a very small angle. A yaw, however, changes the *whole* ray.
   const view = skyline.horizonView.value
-  view.set(plate, .043 * Math.sin(distance * .00081) + turn,
-    1.04 + relief * .41, skyline.horizonMap.value ? Math.min(1, (performance.now() - readyAt) / 480) : 0)
+  view.set(plate, centerAt(distance)/3600, 1.06, skyline.horizonMap.value ? Math.min(1, (performance.now() - readyAt) / 480) : 0)
   return view.w * passage
 }
 
@@ -45,17 +43,16 @@ export const horizonShader = `
 
   vec3 distantLight(vec3 dir, vec3 sky, float overcast) {
     float highland = smoothstep(1.,2.,horizonView.x);
-    // Use a gently compressed azimuth at the margins. The trail can turn
-    // far enough for a world-axis projection to expose a cut edge.
-    vec2 forward = normalize(-vec2(viewMatrix[0][2],viewMatrix[2][2]));
-    float side = dot(dir.xz, vec2(-forward.y, forward.x));
-    float angle = atan(side, dot(dir.xz,forward));
-    float centre = horizonView.y + .15*forward.x;
-    float bearing = .44*tanh((angle*.95+centre)/.44);
+    // Same absolute bearing for the sky and the reflected world ray.
+    // Preserve a linear central field. Roll off only beyond the wide
+    // portrait sweep to avoid showing a seam in peripheral landscape views.
+    float angle = atan(dir.x,-dir.z) + horizonView.y;
+    float b = (angle-.19*(1.-highland)) * .597;
+    float bearing = sign(b)*(min(abs(b),.394)+.10*tanh(max(abs(b)-.394,0.)*10.));
     vec2 uv = vec2(.5 + bearing,
-      .02 + max(0.,dir.y) * 1.91 / horizonView.z);
+      .02 + max(0.,dir.y) * 1.68 / horizonView.z);
     float mask = smoothstep(.0,.065,uv.y)*(1.-smoothstep(.85,1.,uv.y)) *
-      (1.-smoothstep(.60,1.45,abs(angle))) * horizonView.w;
+      (1.-smoothstep(.94,1.50,abs(angle))) * horizonView.w;
     float first = floor(horizonView.x);
     uv = clamp(uv,vec2(.003),vec2(.997));
     vec3 art = plateSample(first,uv);

@@ -87,7 +87,7 @@ export function createSouthernHorizon(scene) {
     const amount = T.MathUtils.lerp(Number(from !== none), Number(to !== none), zone.blend)
     for (let layer = 0; layer < ridges.length; layer++) {
       ridges[layer].visible = amount > .015
-      if (amount > .015) ridges[layer].position.x = -centerAt(distance)*(.19 + layer*.14)
+      if (amount > .015) ridges[layer].position.x = -centerAt(distance)*(.62 + layer*.31)
     }
     if (amount <= .015) return
     opacity.value = amount

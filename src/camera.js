@@ -27,8 +27,13 @@ export function updateFollow(camera, layout, distance, laneOffset, dt, comfort) 
 
   const x = Math.sin(camera.heading)
   const z = Math.cos(camera.heading)
-  camera.x = x * layout.back + z * camera.offset
-  camera.z = z * layout.back - x * camera.offset
+  // Follow the chord behind the runner, independent of the viewing lead.
+  // Constrain the cross-track correction so outer lanes stay in portrait.
+  const back = layout.back*z
+  const chord = centerAt(distance-back)-centerAt(distance)
+  const correction = Math.tanh((chord-x*layout.back)*1.8)*(comfort ? .095 : .19)
+  camera.x = x * layout.back + z * (camera.offset+correction)
+  camera.z = back - x * (camera.offset+correction)
   camera.y = layout.height
   camera.tx = camera.x - x * 24
   camera.tz = camera.z - z * 24

@@ -73,3 +73,7 @@ The boot shell keeps a 180 KB cap. The installer artwork and small favicon are i
 ## Phase 05.2 Gulf Coast slice
 
 The verified pack is 14.22 MB. An intact Phase 05.1 pack needs 2.81 MB of changed required files before HTTP compression. Gulf Coast color and property maps are two 1536 × 512 textures. Budget 8 MiB total additional RGBA8 with mipmaps while the Gulf is visible. Texture ownership ends beyond the Gulf transition, independently of the installed cache. Each tile transfers at most 28 clustered cordgrass transforms and shares the two plant models. Keep the seven-slot terrain budget and the two wildlife rig slots. Balanced ranged from 53–61 draws and 117,071–143,279 triangles across six matching portrait views. A 903 KB UASTC property-map experiment remains an offline study. [Software comparison and native acceptance](PHASE_05_2_REPORT.md)
+
+## Untamed · RC.13.3
+
+Keep the software limit at 130 geometries and the existing tile, rock and wildlife limits. The botanical atlas adds one texture with an estimated 21.33 MiB RGBA8 mip chain. It adds no permanent geometry pool. Near-tree radii are cached by geometry in a WeakMap and evaluated at integration. Check cold upload cost and High overdraw on hardware. See [measurements and remaining checks](UNTAMED_REPORT.md).

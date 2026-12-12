@@ -109,7 +109,12 @@ export function tintLabradorCoat(material, modelToRest, breed = 'lab') {
           float pigment = smoothstep(.21,.65,dot(diffuse,vec3(.2126,.7152,.0722)));
           vec3 detail = mix(naturalCoat,shortDoubleCoat,max(brisket*.39,cheeks*.24) * pigment);
           detail *= (.92 + .10*shoulder + .068*smallFur*grainFade) * diffuse;
-          diffuseColor.rgb = mix(diffuseColor.rgb,detail,warmFur * .42);
+          // Guard hairs sweep away from the dorsal ridge. Fade their fine
+          // grain with projected footprint, leaving broader warm planes.
+          float guard = sin(82.*p.x + 6.*sin(p.z*3.1) + p.y*31.);
+          float ripple = sin(p.z*7.1 + abs(p.x)*5. + p.y*4.);
+          detail *= vec3(1.10,1.055,.98) * (1. + .041*ripple + .056*guard*grainFade);
+          diffuseColor.rgb = mix(diffuseColor.rgb,detail,warmFur * .57);
         ` : ''}
         float dark = 1. - smoothstep(.046,.22,naturalCoat.r);
         float nose = smoothstep(2.29,2.48,p.z) * smoothstep(2.05,2.34,p.y);

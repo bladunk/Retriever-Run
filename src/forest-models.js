@@ -83,6 +83,9 @@ export function forestModel(kind, compact = false, form = 0) {
     // Each template grows towards a different gap in the canopy. Bend the
     // whole branch network, keeping fork attachments and the root stationary.
     const bend = y * y * (form ? -.069 : .038) * (conifer ? .47 : 1)
+    // A large hanging spray may otherwise reach through its own roots.
+    // Preserve the height of structural wood and drooping upper sprays.
+    if (u > .055) y = Math.max(conifer ? .112 : .255,y)
     positions.push(x + bend, y, z + bend*.57)
     uv.push(u, v)
     // Bake crown occlusion and brighter, sun-facing outer leaves into the
@@ -127,11 +130,12 @@ export function forestModel(kind, compact = false, form = 0) {
     }
   }
 
-  // A closed, irregular crown cluster at the tip of a woody branch. Leaf
-  // volume samples its baked pigment, while the shared atlas still supplies
-  // the bark and the fine sprays on conifers.
+  // Project the same leafy spray onto both faces of the branch core.
+  // A negative U marks the inner crown for denser leaf transmission.
+  // Break up the rim in both rings, with no extra faces or draw calls.
   function crownCluster(x, y, z, length, width, height, angle, tint) {
     const sides = mobile ? 5 : 7
+    const axis = conifer ? .75 : .247
     const first = positions.length / 3
     const sin = Math.sin(angle), cos = Math.cos(angle)
     for (let ring = 0; ring < 2; ring++) for (let n = 0; n < sides; n++) {
@@ -140,10 +144,11 @@ export function forestModel(kind, compact = false, form = 0) {
       const u = Math.cos(phase)*length*contour*(ring ? .82 : 1)
       const v = Math.sin(phase)*width*contour
       vertex(x+cos*u-sin*v, y+height*((ring ? .47 : -.30)+(random()-.5)*.27), z+sin*u+cos*v,
-        tint, (ring ? .96 : .73)+random()*.31, -.12, .5)
+        tint, (ring ? .96 : .73)+random()*.31,
+        -axis - Math.cos(phase)*.219, .492 + Math.sin(phase)*.219)
     }
-    const sole = vertex(x+length*.12,y-height*.78,z,tint,.75,-.12,.5)
-    const top = vertex(x-length*.15,y+height*.85,z,tint,1.08,-.12,.5)
+    const sole = vertex(x+length*.12,y-height*.78,z,tint,.75,-axis,.492)
+    const top = vertex(x-length*.15,y+height*.85,z,tint,1.08,-axis,.492)
     for (let n = 0; n < sides; n++) {
       const a = first+n, b = first+(n+1)%sides
       indices.push(a,a+sides,b, b,a+sides,b+sides, sole,a,b, top,b+sides,a+sides)
@@ -181,7 +186,7 @@ export function forestModel(kind, compact = false, form = 0) {
     const t=(y-a[1])/(b[1]-a[1])
     return [a[0]+(b[0]-a[0])*t,y,a[2]+(b[2]-a[2])*t]
   }
-  const branches = conifer ? (mobile ? 15 : 21) : kind === 'snag' ? 8 : mobile ? 10 : 12
+  const branches = conifer ? (mobile ? 15 : 21) : kind === 'snag' ? 8 : mobile ? 10 : 11
   for (let n = 0; n < branches; n++) {
     const t = n / branches
     const angle = n * 2.39996 + random() * (conifer ? .63 : .45)
@@ -211,6 +216,7 @@ export function forestModel(kind, compact = false, form = 0) {
     if (roundCrown) {
       // Interleaved sprigs trace real forks. Their ragged cutout edges and
       // differing planes supply the canopy shape at running-camera height.
+      if (n%2===0) crownCluster(twig[0]*.78,y+h,twig[2]*.78,width*1.07,width*.93,width*.79,angle,tint)
       const clusters = mobile ? 3 : 4
       for (let j = 0; j < clusters; j++) {
         const along = .52 + j * .18
@@ -220,8 +226,8 @@ export function forestModel(kind, compact = false, form = 0) {
         const w=width*(.78+random()*.35)
         const leaf=foliage[(n+j)%foliage.length]
         const yaw=angle+(j%2 ? .70 : -.57)
-        spray(...end,w*1.41,w*.91,yaw,willow ? -.91 : .38,leaf,8,j%2 ? .65 : -.48)
-        spray(end[0],end[1]-.012,end[2],w*1.14,w*.84,yaw+1.2,j%2 ? .86 : -.74,
+        spray(...end,w*1.12,w*.93,yaw,willow ? -.64 : .34,leaf,8,j%2 ? .65 : -.48)
+        spray(end[0],end[1]-.012,end[2],w*.91,w*.83,yaw+1.2,j%2 ? .58 : -.51,
           foliage[(n+j+1)%foliage.length],7,j%2 ? -.40 : .58)
       }
       continue

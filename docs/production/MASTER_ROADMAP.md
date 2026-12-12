@@ -212,6 +212,16 @@ Release still needs owner review of cold and warm iPhone frame intervals, gestur
 clearance, hazard visibility, heat and battery use. Keep the 130-geometry software gate. Worldwide
 operations remain deferred and follow the existing launch runbook separately.
 
+## RC.13.3 · Untamed
+
+[Draft PR #64](https://github.com/bladunk/Retriever-Run/pull/64) · [Report and acceptance gates](UNTAMED_REPORT.md) · [Moving and matched evidence](evidence/untamed/README.md)
+
+PR #62 is the published baseline. Operation Forge #63 is integrated in the draft. Retain all open physical, operational and independent player checks above.
+The new solo course is an opt-in for this session, isolated from signed competition. The tree clearance,
+world-bearing sky, river margins and 4.65-second arrivals need a moving phone review. Confirm the sustained
+High and Auto costs, especially the extra atlas, and collect feedback on the two-exit routes in Endless.
+RC.14 stays reserved for Gold Master. No change to Worldwide authorization.
+
 ## RC.14 · Gold Master
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |

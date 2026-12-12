@@ -183,8 +183,12 @@ export function encounterPose(event, animal, ahead, elapsed, unit, out) {
     : (family === 'goose' || family === 'crane' ? .91 : .42)*smooth(Math.sin(t*.78 + seed*.37),.5,.93)
   const cadence = (individualBeats[animal.id] ?? beats)*(1+.07*Math.cos(seed))
   const phase = tau*cadence*age + seed
-  out.wing = (Math.sin(phase)*amplitude + .10)*(1-glide) + glide*.055
-  out.tip = Math.sin(phase-.93)*.38*(1-glide) - .09
+  // Quicker power stroke and delayed primaries. The leader's track and
+  // discovery sample are independent of these wing and body rotations.
+  const stroke = phase+.18*Math.sin(phase)
+  out.wing = (Math.sin(stroke)*amplitude + .10)*(1-glide) + glide*.055
+  out.tip = Math.sin(stroke-1.07)*.42*(1-glide) - .09
+  out.roll += (.035+.047*glide)*Math.sin(age*1.6+seed)
   out.rig = glide > .68 ? 'Glide' : 'Fly'
   if (out.rig === 'Glide') out.state = 'glide'
   out.cadence = cadence

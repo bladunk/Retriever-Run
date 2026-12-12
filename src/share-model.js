@@ -1,5 +1,5 @@
 import { expeditionRegions } from './expedition.js'
-import { gauntletCourseRuleset, challengeCourseRuleset, masteryCourseRuleset } from './ruleset.js'
+import { untamedCourseRuleset, gauntletCourseRuleset, challengeCourseRuleset, masteryCourseRuleset } from './ruleset.js'
 import { duration, meters, number } from './lodge-elements.js'
 
 export function huntShareModel(report, name, best = false) {
@@ -12,6 +12,6 @@ export function huntShareModel(report, name, best = false) {
     metrics:[['Score',number(report.score)],['Distance',meters(report.distance)],
       ['Survival',duration(report.duration)],['Retrieves',number(report.retrieves)],
       ['Territory',territory?.name ?? 'Not recorded']],
-    footer:report.course === gauntletCourseRuleset ? 'LOCAL RECORD · THE GAUNTLET' : report.course === challengeCourseRuleset ? 'LOCAL RECORD · MASTER’S CHALLENGE' : report.course === masteryCourseRuleset ? 'LOCAL RECORD · MASTERY' : 'LOCAL RECORD · EARLIER COURSE',
+    footer:report.course === untamedCourseRuleset ? 'LOCAL RECORD · UNTAMED SOLO' : report.course === gauntletCourseRuleset ? 'LOCAL RECORD · THE GAUNTLET' : report.course === challengeCourseRuleset ? 'LOCAL RECORD · MASTER’S CHALLENGE' : report.course === masteryCourseRuleset ? 'LOCAL RECORD · MASTERY' : 'LOCAL RECORD · EARLIER COURSE',
   }
 }

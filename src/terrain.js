@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { fitGrove } from './canopy.js'
 import { createChimneySmoke, updateChimneySmoke } from './chimney-smoke.js'
 import { gulfGeometry } from './gulf-models.js'
 import { cypressModel } from './cypress-models.js'
@@ -80,7 +81,11 @@ function settleTreeHaze(material, wind = false) {
         varying vec3 barkPoint;
         varying float solidWood, leafVolume;
       ` + shader.fragmentShader.replace('#include <map_fragment>', `
-        if (leafVolume + solidWood < .5) {
+        if (leafVolume > .5) {
+          vec4 canopyTexel = texture2D(map,vec2(-vMapUv.x, vMapUv.y));
+          diffuseColor.a *= min(1.,canopyTexel.a*1.33);
+          diffuseColor.rgb *= .29 + canopyTexel.rgb*.93;
+        } else if (solidWood < .5) {
           #include <map_fragment>
         }
       `).replace('#include <color_fragment>', `
@@ -314,12 +319,15 @@ export function createTerrain(scene, showSign, probe) {
       dummy.position.fromArray(packet.trees, at)
       dummy.rotation.set(.035 * Math.sin(at), packet.trees[at + 4], .044 * Math.cos(n * 1.91))
       const height = packet.trees[at + 3]
-      const width = height * (.82 + n % 5 * .109)
+      const width = height * (.81 + n % 5 * .093)
       // Outer-bank trees use a single lighter silhouette at every distance.
       // They never share a pivot or fade against a near-bank tree.
       const outer = !swamp && (!delta || cards) && !heartland && !northern && Math.abs(packet.trees[at]) > (delta ? 33 : 26)
       const batch = outer ? tile.trees : tile.forest[variants[0] === variants[1] ? 0 : packet.trees[at + 6]]
-      dummy.scale.set(width, height, width)
+      // One scale for the life of this tree. Never hide or swap a crown
+      // because it crossed the screen centre during a turn.
+      const spread = outer ? width : fitGrove(packet.index, dummy.position, height, width, batch.geometry)
+      dummy.scale.set(spread,height,spread)
       if (outer && cards) {
         const unit = variant ? 4.8 : 6.2
         dummy.scale.set(width / unit, height / unit, width / unit)

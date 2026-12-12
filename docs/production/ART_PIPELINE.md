@@ -22,3 +22,9 @@ Retriever Run depicts North American waterfowl country from the eye level of a r
 ## Expansion beyond Gulf Coast
 
 Apply the texture and instancing contracts to Cypress and flooded timber with dense roots and high-water lines. Delta, Midwest and Platte need distinct sediment, field residue and banks. Use grass scatter and locally authored outbuildings for Nebraska, then wetland-depth and frost treatments in the Dakotas and Canadian marshes. Boreal and mountains need shorter tree LODs, separate stone and snow material sets and matched native memory traces. Before expanding, approve the Gulf camera evidence and run the physical iPhone checks in the [Phase 05.2 report](PHASE_05_2_REPORT.md). [Reproduction commands](../../art/README.md) · [Runtime budgets](PERFORMANCE_BUDGET.md)
+
+## Untamed · RC.13.3
+
+Rebuild the original botanical cutouts with `RETRIEVER_CHROMIUM=/path/to/chromium node scripts/untamed-nursery.mjs` after installing Playwright. Source cells are ordered left to right from the top. `river-margin.js` converts to bottom-origin UVs, places the quads in fixed world space and appends them to existing detail and landmark batches. Field layers 8 and 9 are upright plants and ground scatter. Keep the transparent gutters and test mip levels in motion. Layer 7 and lower retain prior surface logic.
+
+For new woody forms, include every branch in the position envelope. Retain the [visibility gate](evidence/untamed/visibility.md), profile Low and High, and review both game-camera motion and outer-lane swipes on hardware. Tree support and water use the terrain cross-section. The sun, reflected sky and mountain plate share world directions, with the far ridge parallax handled separately.

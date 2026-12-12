@@ -45,6 +45,7 @@ function normalizePlayer(raw, id, schema, practice) {
     profile: normalizeProfile(raw?.profile),
     masteryBest: count(raw?.masteryBest),
     challengeBest: count(raw?.challengeBest),
+    untamedBest: count(raw?.untamedBest),
     gauntletBest: count(raw?.gauntletBest),
     stats: {
       ...Object.fromEntries(counters.map(key => [key, count(base[key])])),

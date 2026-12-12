@@ -2,6 +2,7 @@ import * as T from 'three'
 import { fieldAtlasShader } from './field-atlas-shader.js'
 import { landscapeMap, landscapeReady } from './landscape-atlas.js'
 import { gulfMap, gulfProperties, gulfReady, gulfScans } from './gulf-surfaces.js'
+import botanyUrl from './assets/environment/untamed-botany.webp?url'
 import dirtColorUrl from './assets/mud-color.webp?url'
 import dirtSurfaceUrl from './assets/mud-surface.webp?url'
 import woodColorUrl from './assets/wood-color.webp?url'
@@ -14,7 +15,16 @@ export function createFieldMaterial() {
   fallbackColor.colorSpace = T.SRGBColorSpace
   fallbackColor.needsUpdate = fallbackPbr.needsUpdate = true
   const fieldMaterial = new T.MeshStandardMaterial({ vertexColors: true, roughness: .92 })
+  const empty = new T.DataTexture(new Uint8Array(4),1,1)
+  empty.needsUpdate = true
+  const botany = { value:empty }
+  loader.load(botanyUrl, loaded => {
+    loaded.colorSpace = T.SRGBColorSpace
+    botany.value = loaded
+    empty.dispose()
+  }, undefined, () => {}) // Failure leaves only the base vegetation.
   const uniforms = {
+    botany,
     fieldEarth: { value: fallbackColor }, fieldWood: { value: fallbackColor },
     fieldEarthPbr: { value: fallbackPbr }, fieldWoodPbr: { value: fallbackPbr },
     landscapeMap, landscapeReady, gulfMap, gulfProperties, gulfReady, fieldDetail: { value: 1 }, fieldWet: { value: 0 }, fieldFrost: { value: 0 },
@@ -39,7 +49,7 @@ export function createFieldMaterial() {
     shader.vertexShader = 'attribute float fieldLayer, landStyle; attribute vec2 regionalSurface; varying vec2 vRegionalSurface; varying float vFieldLayer, vSnowFace, vLandStyle; varying vec2 vFieldUv;\n'
       + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFieldLayer = fieldLayer; vRegionalSurface = regionalSurface; vLandStyle = landStyle; vFieldUv = uv; vSnowFace = normalize(mat3(modelMatrix)*normal).y;')
     shader.fragmentShader = `
-      uniform sampler2D fieldEarth, fieldWood, fieldEarthPbr, fieldWoodPbr;
+      uniform sampler2D botany, fieldEarth, fieldWood, fieldEarthPbr, fieldWoodPbr;
       uniform float fieldDetail, fieldWet, fieldFrost;
       varying float vFieldLayer, vSnowFace, vLandStyle;
       varying vec2 vFieldUv, vRegionalSurface;
@@ -47,7 +57,12 @@ export function createFieldMaterial() {
       ${useGulf ? gulfScans : ''}
     ` + shader.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
-        bool onGround = vFieldLayer > .5;
+        bool onGround = vFieldLayer > .5 && vFieldLayer < 7.5;
+        if (vFieldLayer > 7.5) {
+          vec4 leaves = texture2D(botany,vFieldUv);
+          if (leaves.a < .32) discard;
+          diffuseColor.rgb *= leaves.rgb * (vFieldLayer>8.5 ? .91 : 1.33);
+        }
         bool onWood = vFieldLayer > 1.5;
         bool onCrossCut = vFieldLayer > 2.5 && vFieldLayer < 3.5;
         bool onMetal = vFieldLayer > 4.5 && vFieldLayer < 5.5;
@@ -107,6 +122,17 @@ export function createFieldMaterial() {
             float margin = smoothstep(.83,1.93,abs(vFieldUv.x)+pockets*.29+grain.r*.26);
             float duff = smoothstep(.33,.77,grain.g+.23*bankDrift+.18*pockets);
             diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.69,.74,.52),vec3(1.22,1.06,.74),duff),margin*forestFloor);
+            // Broken compacted centre, dark wet shoulder and islands of
+            // returning sod. Physical lane edges remain fixed.
+            float edgeWander = .109*bankDrift + .192*pockets + .19*silt;
+            float verge = smoothstep(.86,1.48,abs(vFieldUv.x)+edgeWander+.36*(grain.g-.47));
+            float wash = smoothstep(.35,.94,grain.g+.28*bankDrift+.17*pockets);
+            float north = smoothstep(10.8,14.,vRegionalSurface.x);
+            vec3 sod = mix(vec3(.51,.64,.34),vec3(.46,.61,.57),north);
+            float shade = smoothstep(-.82,.65, .62*sin(vFieldUv.y*.43+bankDrift*.79)+.46*pockets);
+            diffuseColor.rgb *= mix(vec3(1.),sod,verge*(.75-.54*wash));
+            diffuseColor.rgb *= .77+.32*shade+.18*wash;
+            fieldPbr.b -= .23*(1.-wash)*verge;
             float frost = smoothstep(13.,14.,vRegionalSurface.x);
             diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.68,.78,.87),vec3(1.08,1.11,1.1),duff),
               frost * (.35+.65*margin));

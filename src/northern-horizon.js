@@ -142,15 +142,14 @@ export function createNorthernHorizon(scene) {
     amount.value = northern
     const {from,to,blend} = alpineView(distance)
     const exposure = T.MathUtils.lerp(from.ridge,to.ridge,blend)
-    const turn = T.MathUtils.lerp(from.angle,to.angle,blend)
     for (const [index, { mountain: ridge, geometries }] of mountains.entries()) {
       if (!wasVisible && northern > 0) ridge.geometry = geometries[Number(detail > .80)]
       ridge.material.uniforms.horizonDetail.value = Number(detail > .80)
       ridge.material.uniforms.finish.value = finish
       ridge.visible = northern > 0
-      ridge.scale.y = 1 - vista * (index ? .75 : .83)
+      ridge.scale.y = 1 - vista * (index ? .55 : .72)
       ridge.material.uniforms.exposure.value = exposure
-      ridge.rotation.y = turn * (index ? -1 : .65)
+      // The valley stays on its world bearing through the alpine bands.
       const origin = horizonPosition(distance, index)
       ridge.position.x = origin.x
       ridge.position.z = origin.z
