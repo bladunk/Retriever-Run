@@ -20,7 +20,11 @@ parser = argparse.ArgumentParser(description=__doc__)
 for side in ('before', 'after'):
     parser.add_argument('--' + side, type=Path, nargs='+', required=True)
 parser.add_argument('--output', type=Path, default=Path('docs/production/evidence/untamed'))
+parser.add_argument('--photoreal', action='store_true', help='Compare Untamed with Operation Photoreal')
 args = parser.parse_args()
+if args.photoreal and args.output.name!='photoreal':
+    raise ValueError('Pass --output pointing to a separate photoreal directory')
+old, new = ('Untamed','Photoreal') if args.photoreal else ('Wild Frontier','Untamed')
 out = args.output
 raw = {}
 keys = ('label','seed','seconds','distance','weather','lane','lateral','speed','jump','slide','hazards')
@@ -85,7 +89,7 @@ with tempfile.TemporaryDirectory() as scratch:
                         diagnostics.append(dict(side=side,key=key,**metrics))
                 shutil.copyfile(source,dest/source.name)
     subprocess.run([sys.executable,'scripts/art/compare-views.py',str(work/'before'),str(work/'after'),
-                    str(out/'pairs'),'--before-label','Wild Frontier','--after-label','Untamed'],check=True)
+                    str(out/'pairs'),'--before-label',old,'--after-label',new],check=True)
 (out/'matches.json').write_text(json.dumps(samples,indent=2)+'\n')
 (out/'terrain-probes.json').write_text(json.dumps(dict(box=box,results=diagnostics),indent=2)+'\n')
 
@@ -106,5 +110,12 @@ for key,name,at in regions:
         if at:
             links.append('[Chapter](chapters/arrival-'+str(at)+'.jpg)')
     lines.extend([entry,'',' · '.join(links),'','[!['+name+' comparison]('+pair+')]('+pair+')',''])
+if args.photoreal:
+    lines=[line.replace('Untamed','Photoreal').replace('Wild Frontier','Untamed')
+           .replace('UNTAMED_REPORT','PHOTOREAL_REPORT')
+           .replace('Untamed cycles its first six passes at the last three positions. ','')
+           .replace('from the new course','from the existing solo Untamed course')
+           .replace('[Sightlines](visibility.md) · [Course distribution](course.md)', '[Sightlines](bench/sightlines.json) · [Parity](bench/parity.jsonl)')
+           for line in lines]
 (out/'README.md').write_text('\n'.join(lines))
 print('Matched',len(samples),'places and checked',len(diagnostics),'ground strips')
