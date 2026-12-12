@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { createChallengeCourse } from '../src/challenge-course.js'
+import { createUntamedCourse } from '../src/untamed-course.js'
+import { untamedCourseRuleset } from '../src/ruleset.js'
 import { createGauntletCourse } from '../src/gauntlet-course.js'
 import { createMasteryCourse } from '../src/mastery-course.js'
 import { challengeDirector, localDirector, masteryDirector, speedAtTime } from '../src/difficulty.js'
@@ -16,10 +18,10 @@ import { masteryReplayVersion, rankedMoves, verifyMasteryReplay } from '../src/r
 
 export const checkpoints = [600, 900, 1200, 1800, 3600]
 
-export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false, gauntlet = false } = {}) {
-  const rules = challenge || gauntlet ? challengeDirector : masteryDirector
+export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false, gauntlet = false, untamed = false, delay = .42, alternative = false } = {}) {
+  const rules = untamed || challenge || gauntlet ? challengeDirector : masteryDirector
   const run = newRun(rules)
-  const next = (gauntlet ? createGauntletCourse : challenge ? createChallengeCourse : createMasteryCourse)(seed)
+  const next = (untamed ? createUntamedCourse : gauntlet ? createGauntletCourse : challenge ? createChallengeCourse : createMasteryCourse)(seed)
   const controls = createRunControls()
   const skills = createSkillTracker()
   const before = {}
@@ -41,6 +43,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
 
   while (run.elapsed < duration && !collision) {
     while (row.at < run.distance + 102) {
+      if (untamed && alternative && row.pattern.startsWith('untamed-')) row.lane = row.exits.at(-1)
       rows.push(row)
       entities.push(...row.entities)
       row = next()
@@ -49,7 +52,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
     }
     const target = rows[0]
     if (target && run.elapsed < coastAt) {
-      const earlier = .42
+      const earlier = untamed && run.elapsed > 455 ? delay : .42
       if (run.elapsed >= released + earlier && target.lane !== run.lane && run.elapsed - lastTurn >= .16 - 1e-9) {
         controls.enqueue(run.lane < target.lane ? 'right' : 'left')
         lastTurn = run.elapsed
@@ -97,7 +100,7 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
     retrieves:run.retrieves, combo:run.bestStreak, nearMisses:run.nearMisses, cleanStreak:run.bestCleanStreak }
   return { seed, ticks, peak, spawns, style, results, metrics, elapsed: run.elapsed,
     pose: { x:run.x, lane:run.lane, jump:run.jump, slide:run.slide },
-    contact: collision ? { ...contact, row: collision.rowId, pattern: collision.pattern } : null, trace: { course:gauntlet ? gauntletCourseRuleset : challenge ? challengeCourseRuleset : masteryCourseRuleset, season:gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion : masteryReplayVersion, ticks, actions } }
+    contact: collision ? { ...contact, row: collision.rowId, pattern: collision.pattern } : null, trace: { course:untamed ? untamedCourseRuleset : gauntlet ? gauntletCourseRuleset : challenge ? challengeCourseRuleset : masteryCourseRuleset, season:untamed ? null : gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion : masteryReplayVersion, ticks, actions } }
 }
 
 export function measures(seed, at, mastery) {

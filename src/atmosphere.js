@@ -260,9 +260,9 @@ export function createAtmosphere(scene) {
       result.zenith.copy(uniforms.zenith.value)
       result.light.copy(uniforms.sunColor.value)
       result.waterTint.setHex(region.from.waterTint).lerp(tone.setHex(region.to.waterTint), region.blend)
-      fog.density = T.MathUtils.lerp(lerp('fog'), blendProperty(region, 'fog'), .72) * (1-.46*night-.32*sunbreak)*(1.-.14*vista)
+      fog.density = Math.min(.010, T.MathUtils.lerp(lerp('fog'), blendProperty(region, 'fog'), .72) * (1-.46*night-.32*sunbreak)*(1.-.14*vista))
       sun.color.copy(uniforms.sunColor.value)
-      sun.intensity = (lerp('light') + .26 * vista) * 1.24 * (1 + lightness * .21)
+      sun.intensity = (lerp('light') + .26 * vista) * 1.39 * (1 + lightness * .21)
       const lightFrom = flywayLight[region.from.index] ?? neutralLight
       const lightTo = flywayLight[region.to.index] ?? neutralLight
       const azimuth = T.MathUtils.lerp(lightFrom[0], lightTo[0], region.blend)

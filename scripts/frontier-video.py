@@ -10,6 +10,8 @@ parser = ArgumentParser(description=__doc__)
 parser.add_argument("frames", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("--full", action="store_true")
+parser.add_argument("--endless", action="store_true", help="Keep the continuous Untamed high-cadence section")
+parser.add_argument("--bends", action="store_true", help="Use matching pre-Endless intervals for camera review")
 parser.add_argument("--verify-only", action="store_true", help="Check an existing encode against the original frames")
 args = parser.parse_args()
 frames = sorted((int(file.stem), file.resolve()) for file in args.frames.glob("*.jpg"))
@@ -19,6 +21,10 @@ if not frames or frames[0][0] != 0 or frames[-1][0] < 635 * 120:
 # Endless. Every source interval within each cut keeps its original length.
 spans = [(0, 635)] if args.full else (
     [(30*i, 30*i+3) for i in range(15)] + [(449,466),(480,483),(510,513),(540,543),(570,573),(600,603),(630,633)])
+if args.endless:
+    spans = [(454,494)]
+if args.bends:
+    spans = [(0,12),(59,72),(359,373),(421,445)]
 expected_ticks = []
 elapsed = 0
 with TemporaryDirectory() as scratch:
@@ -54,6 +60,7 @@ if float(metadata["streams"][0]["duration"]) * 120 < expected_ticks[-1]:
     raise SystemExit("Container ends before the last source frame")
 run(["ffmpeg", "-v", "error", "-xerror", "-threads", "2", "-i", str(args.output),
      "-f", "null", "-"], check=True)
+metadata["spans"] = spans
 metadata["format"]["sha256"] = sha256(args.output.read_bytes()).hexdigest()
 metadata["source_timestamps_verified"] = len(expected_ticks)
 args.output.with_suffix(".json").write_text(json.dumps(metadata, indent=2) + "\n")
