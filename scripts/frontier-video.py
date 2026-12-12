@@ -21,10 +21,10 @@ with TemporaryDirectory() as scratch:
     cue = Path(scratch) / "cuts.ffconcat"
     with cue.open("w") as fp:
         print("ffconcat version 1.0",file=fp)
-        for (tick, path), (following, _) in zip(frames, frames[1:]):
+        for (tick, path), (following, _) in zip(frames, frames[1:] + [(frames[-1][0]+27,None)]):
             if following - tick not in (10,27):
                 raise ValueError(f"Unexpected frame gap at tick {tick}")
-            if not any(lo*120 <= tick < hi*120 for lo,hi in spans):
+            if not args.full and not any(lo*120 <= tick < hi*120 for lo,hi in spans):
                 continue
             if "'" in str(path):
                 raise ValueError("Use an input path without apostrophes")
@@ -32,5 +32,5 @@ with TemporaryDirectory() as scratch:
             count += 1
     run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",str(cue),"-an",
          "-vf","pad=ceil(iw/2)*2:ceil(ih/2)*2","-fps_mode","vfr","-c:v","libx264",
-         "-threads","2","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",str(args.output)],check=True)
+         "-threads","2","-bf","0","-crf","24" if args.full else "16","-pix_fmt","yuv420p","-movflags","+faststart",str(args.output)],check=True)
     print(f"Encoded {count} source frames at their actual simulation timestamps")
