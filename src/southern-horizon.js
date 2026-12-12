@@ -68,9 +68,9 @@ export function createSouthernHorizon(scene) {
         varying float height;
         void main() {
           float scarp = smoothstep(.0,.73,height);
-          float fold = sin(vSilhouette.z*169. + height*4.7 + vSilhouette.y*6.);
+          float fold = sin(vSilhouette.z*169. + height*6.7 + vSilhouette.y*3.);
           float stand = .5 + .5*cos(vSilhouette.z*901.+fold*1.9-height*3.);
-          float strata = .68 + .32*vSilhouette.y + .15*fold + .12*stand;
+          float strata = .68 + .32*vSilhouette.y + .072*fold + .066*stand;
           float air = (.38 + layer*.29)*opacity*(.70+scarp*.30);
           vec3 hills = tint*strata*(.83 + scarp*.17) + vec3(.053,.044,.026)*contour.z;
           gl_FragColor = vec4(mix(haze, hills, air),1.);

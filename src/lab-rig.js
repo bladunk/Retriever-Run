@@ -228,19 +228,21 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       const earRoll = activeEars * (.113 * Math.sin(stride * 2 - .79) + .047 * Math.sin(stride - .33)
         + .064 * air + compression * .093)
       earFollow += (earRoll - earFollow) * -Math.expm1(-23 * dt)
-      const turnFold = banking * .31 + activeEars * .018 * Math.sin(stride * 2 - 1.18)
+      // The outside ear trails the head. Opposed settling on touchdown
+      // separates left/right motion without translating the actor.
+      const turnFold = banking * .42 + activeEars * (.023 * Math.sin(stride * 2 - 1.18) + .042*compression)
       secondaryMotion[0].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
         earFollow + turnFold + activeEars*.038*Math.sin(stride-.43) + idle * .021 * Math.sin(time * 2.1)))
       secondaryMotion[1].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
         earFollow - turnFold + activeEars*.036*Math.sin(stride-.79) - idle * .022 * Math.sin(time * 1.6)))
       const tailSway = idle * .045 * Math.sin(time * 2.6) + grounded * (1 - low) *
-        ((.093 + .038 * effort) * Math.sin(stride - 1.08) - .68 * banking + .038*Math.sin(time*3.8))
+        ((.110 + .051 * effort) * Math.sin(stride - 1.18) - .73 * banking + .044*Math.sin(time*3.8))
       secondaryMotion[2].bone.quaternion.multiply(lean.setFromAxisAngle(up, tailSway))
       secondaryMotion[3].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
         driving * (.086 + .038 * effort) * Math.sin(stride + .18) - .073 * air * takeoff - sit * .14))
       secondaryMotion[4].bone.quaternion.multiply(lean.setFromAxisAngle(up,
-        banking * -.32 + driving * .031 * Math.sin(stride + .4)))
-      secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, sit * -.13))
+        banking * -.39 + driving * .055 * Math.sin(stride - 1.81)))
+      secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, sit * -.13 + driving * .042*Math.sin(stride - 1.06)))
       bandana.pose(time, stride, driving, banking)
       root.position.y = restingFloor
       root.updateMatrixWorld(true)
