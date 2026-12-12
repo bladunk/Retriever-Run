@@ -1,0 +1,2541 @@
+{
+  "engine": "webkit",
+  "seed": 7,
+  "duration": 15,
+  "from": 0,
+  "wallSeconds": 69.59606349,
+  "offline": true,
+  "introPlays": 0,
+  "sameDocument": false,
+  "quality": "high",
+  "executed": 6,
+  "samples": [
+    {
+      "elapsed": 0,
+      "distance": 0,
+      "draws": 49,
+      "triangles": 151227,
+      "geometries": 40,
+      "textures": 21,
+      "tiles": 3,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 0.5000000000000007,
+      "distance": 5.527533333333332,
+      "draws": 55,
+      "triangles": 170285,
+      "geometries": 46,
+      "textures": 22,
+      "tiles": 4,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 1,
+      "distance": 11.11013333333333,
+      "draws": 61,
+      "triangles": 171262,
+      "geometries": 52,
+      "textures": 22,
+      "tiles": 6,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 1.5833333333333313,
+      "distance": 17.692764814814815,
+      "draws": 63,
+      "triangles": 185450,
+      "geometries": 54,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 2,
+      "distance": 22.440533333333335,
+      "draws": 65,
+      "triangles": 187883,
+      "geometries": 56,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 2.5833333333333313,
+      "distance": 29.151653703703705,
+      "draws": 64,
+      "triangles": 192892,
+      "geometries": 58,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 3,
+      "distance": 33.991200000000006,
+      "draws": 65,
+      "triangles": 197717,
+      "geometries": 56,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 3.6749999999999976,
+      "distance": 41.912419500000006,
+      "draws": 66,
+      "triangles": 186806,
+      "geometries": 57,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 4.125000000000006,
+      "distance": 47.248987500000005,
+      "draws": 65,
+      "triangles": 188856,
+      "geometries": 58,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 4.575000000000029,
+      "distance": 52.630159500000005,
+      "draws": 64,
+      "triangles": 188132,
+      "geometries": 58,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 23
+    },
+    {
+      "elapsed": 5.025000000000001,
+      "distance": 58.055935500000004,
+      "draws": 62,
+      "triangles": 188246,
+      "geometries": 61,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 5.700000000000035,
+      "distance": 66.27823199999999,
+      "draws": 64,
+      "triangles": 189685,
+      "geometries": 58,
+      "textures": 22,
+      "tiles": 6,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 6.1500000000000075,
+      "distance": 71.81551799999998,
+      "draws": 65,
+      "triangles": 187179,
+      "geometries": 59,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 6.60000000000003,
+      "distance": 77.397408,
+      "draws": 65,
+      "triangles": 187505,
+      "geometries": 60,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 7.0500000000000025,
+      "distance": 83.023902,
+      "draws": 68,
+      "triangles": 189094,
+      "geometries": 60,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 7.500000000000025,
+      "distance": 88.695,
+      "draws": 66,
+      "triangles": 194582,
+      "geometries": 61,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 8.17499999999999,
+      "distance": 97.2852795,
+      "draws": 64,
+      "triangles": 193234,
+      "geometries": 57,
+      "textures": 22,
+      "tiles": 6,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 8.624999999999964,
+      "distance": 103.06788749999998,
+      "draws": 67,
+      "triangles": 183360,
+      "geometries": 60,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 9.074999999999996,
+      "distance": 108.89509949999999,
+      "draws": 75,
+      "triangles": 189343,
+      "geometries": 62,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 9.52499999999997,
+      "distance": 114.76691550000001,
+      "draws": 75,
+      "triangles": 196933,
+      "geometries": 63,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 10.199999999999989,
+      "distance": 123.658272,
+      "draws": 66,
+      "triangles": 185152,
+      "geometries": 59,
+      "textures": 22,
+      "tiles": 6,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 10.649999999999963,
+      "distance": 129.641598,
+      "draws": 73,
+      "triangles": 194057,
+      "geometries": 63,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 11.099999999999994,
+      "distance": 135.669528,
+      "draws": 73,
+      "triangles": 186056,
+      "geometries": 63,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 11.549999999999969,
+      "distance": 141.74206200000003,
+      "draws": 70,
+      "triangles": 184184,
+      "geometries": 63,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 12,
+      "distance": 147.85920000000002,
+      "draws": 65,
+      "triangles": 187899,
+      "geometries": 64,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 12.674999999999962,
+      "distance": 157.11853950000003,
+      "draws": 66,
+      "triangles": 182460,
+      "geometries": 60,
+      "textures": 22,
+      "tiles": 6,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 13.124999999999993,
+      "distance": 163.34718750000002,
+      "draws": 72,
+      "triangles": 184454,
+      "geometries": 67,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 13.574999999999967,
+      "distance": 169.6204395,
+      "draws": 70,
+      "triangles": 183893,
+      "geometries": 67,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 14.024999999999999,
+      "distance": 175.93829550000004,
+      "draws": 73,
+      "triangles": 193195,
+      "geometries": 68,
+      "textures": 22,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 6
+    },
+    {
+      "elapsed": 14.69999999999996,
+      "distance": 185.498712,
+      "draws": 66,
+      "triangles": 185300,
+      "geometries": 64,
+      "textures": 22,
+      "tiles": 6,
+      "packs": 3,
+      "tileSliceMs": 1
+    }
+  ],
+  "elapsed": 15.141666666666659,
+  "videoStart": null,
+  "videoEnd": null,
+  "renderedEnd": {
+    "ready": 10816,
+    "restart": 500,
+    "frames": 90,
+    "discarded": 0,
+    "draws": 67,
+    "triangles": 191987,
+    "textures": 22,
+    "geometries": 66,
+    "programs": 26,
+    "territory": "gulf",
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 15226
+      }
+    ],
+    "adaptiveChanges": 0,
+    "preset": "high",
+    "detail": 2,
+    "residentTiles": 7,
+    "residentPacks": 3,
+    "surfaces": {
+      "active": "full",
+      "pending": false,
+      "lastLoadMs": 1721,
+      "width": 2560,
+      "height": 2048,
+      "estimatedRgbaMipBytes": 27962027,
+      "gulfAtlas": true,
+      "gulfAtlasPending": false
+    },
+    "openingTerrain": {
+      "packets": 4,
+      "reused": 0
+    },
+    "fernResidency": {
+      "requested": true,
+      "ready": false,
+      "lastDemand": 191.80908395370366
+    },
+    "dogBreed": "lab",
+    "migrationFlight": null,
+    "adaptiveQuality": {
+      "level": "balanced",
+      "resetReason": "hunt start",
+      "stabilizing": true,
+      "stabilizationRemainingMs": 1200,
+      "cooldownRemainingMs": 0,
+      "recoveryWindows": 0,
+      "recoveryTarget": 4,
+      "window": {
+        "samples": 0,
+        "late": 0,
+        "seconds": 0
+      }
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "high"
+    },
+    "signs": {
+      "width": 1024,
+      "height": 448,
+      "filtering": "trilinear mipmaps",
+      "requestedAnisotropy": 8,
+      "visible": [
+        0
+      ]
+    },
+    "foliage": [
+      {
+        "index": 7,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      },
+      {
+        "index": 8,
+        "outer": null,
+        "groves": [
+          "cypress / detailed",
+          "tupelo / detailed"
+        ],
+        "ferns": 0
+      },
+      {
+        "index": 9,
+        "outer": null,
+        "groves": [
+          "cypress / detailed"
+        ],
+        "ferns": 0
+      },
+      {
+        "index": 10,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      },
+      {
+        "index": 11,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      },
+      {
+        "index": 5,
+        "outer": null,
+        "groves": [
+          "tupelo / detailed"
+        ],
+        "ferns": 0
+      },
+      {
+        "index": 6,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      }
+    ],
+    "tileTimings": [
+      {
+        "index": 7,
+        "buildMs": 162,
+        "unpackMs": 1,
+        "integrationPeakMs": 1
+      },
+      {
+        "index": 8,
+        "buildMs": 154,
+        "unpackMs": 0,
+        "integrationPeakMs": 0
+      },
+      {
+        "index": 9,
+        "buildMs": 384,
+        "unpackMs": 1,
+        "integrationPeakMs": 1
+      },
+      {
+        "index": 10,
+        "buildMs": 190,
+        "unpackMs": 2,
+        "integrationPeakMs": 1
+      },
+      {
+        "index": 11,
+        "buildMs": 360,
+        "unpackMs": 1,
+        "integrationPeakMs": 1
+      },
+      {
+        "index": 5,
+        "buildMs": 934,
+        "unpackMs": 2,
+        "integrationPeakMs": 1
+      },
+      {
+        "index": 6,
+        "buildMs": 332,
+        "unpackMs": 2,
+        "integrationPeakMs": 1
+      }
+    ],
+    "wildlife": 1,
+    "wildlifeModels": {
+      "resident": 2,
+      "preparing": null,
+      "loadMs": 1788,
+      "releasedBoneTextures": 0,
+      "hits": 0,
+      "misses": 2,
+      "evictions": 0,
+      "limit": 2,
+      "models": [
+        {
+          "id": "mallard",
+          "materialTextures": 7,
+          "boneTextures": 0,
+          "prepared": {
+            "textures": 4,
+            "skeletons": 0,
+            "shaders": 0,
+            "geometries": 0,
+            "geometryTotal": 8
+          }
+        },
+        {
+          "id": "deer",
+          "materialTextures": 2,
+          "boneTextures": 0,
+          "prepared": {
+            "textures": 0,
+            "skeletons": 0,
+            "shaders": 0,
+            "geometries": 0,
+            "geometryTotal": 3
+          }
+        }
+      ],
+      "rigEncounters": 0,
+      "fallbackEncounters": 1,
+      "proceduralEncounters": 2,
+      "fallbackReasons": {
+        "preparing": 1
+      },
+      "rigBySpecies": {
+        "mallard": {
+          "rig": 0,
+          "fallback": 1
+        }
+      }
+    },
+    "rockResidency": {
+      "active": 1,
+      "idle": 1,
+      "evictions": 0,
+      "limit": 6
+    },
+    "trailPool": {
+      "keys": 10,
+      "idle": 14
+    },
+    "framesMs": {
+      "samples": 90,
+      "median": 225,
+      "p95": 225,
+      "p99": 225,
+      "max": 225,
+      "over16_7": 90,
+      "over20": 90,
+      "over33_3": 90,
+      "over50": 90,
+      "over100": 54,
+      "slow": 90,
+      "average": 168.33
+    },
+    "cpuMs": {
+      "samples": 92,
+      "median": 363,
+      "p95": 699,
+      "p99": 950,
+      "max": 950,
+      "over16_7": 92,
+      "over20": 92,
+      "over33_3": 92,
+      "over50": 91,
+      "over100": 89,
+      "slow": 92,
+      "average": 408
+    },
+    "presentationMs": {
+      "samples": 91,
+      "median": 536,
+      "p95": 947,
+      "p99": 1305,
+      "max": 1305,
+      "over16_7": 91,
+      "over20": 91,
+      "over33_3": 91,
+      "over50": 91,
+      "over100": 91,
+      "slow": 91,
+      "average": 590.25
+    },
+    "averageFPS": 1.7,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 22,
+      "peakGeometries": 68,
+      "presentation": {
+        "samples": 91,
+        "maxMs": 1305,
+        "over20": 91,
+        "over33_3": 91,
+        "over50": 91,
+        "over100": 91,
+        "averageMs": 590.25
+      },
+      "cpu": {
+        "samples": 92,
+        "maxMs": 950,
+        "over20": 92,
+        "over33_3": 92,
+        "over50": 91,
+        "over100": 89,
+        "averageMs": 408
+      },
+      "averageFPS": 1.7
+    },
+    "session": {
+      "id": null,
+      "discarded": 0,
+      "peakTextures": 22,
+      "peakGeometries": 68,
+      "presentation": {
+        "samples": 91,
+        "maxMs": 1305,
+        "over20": 91,
+        "over33_3": 91,
+        "over50": 91,
+        "over100": 91,
+        "averageMs": 590.25
+      },
+      "cpu": {
+        "samples": 92,
+        "maxMs": 950,
+        "over20": 92,
+        "over33_3": 92,
+        "over50": 91,
+        "over100": 89,
+        "averageMs": 408
+      },
+      "averageFPS": 1.7
+    },
+    "previousHunts": [],
+    "slowFrames": [
+      {
+        "at": 38706,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 478,
+        "cpuMs": 353,
+        "renderMs": 347,
+        "draws": 64,
+        "triangles": 188132,
+        "textures": 22,
+        "geometries": 58,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 39127,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 421,
+        "cpuMs": 300,
+        "renderMs": 297,
+        "draws": 64,
+        "triangles": 195205,
+        "textures": 22,
+        "geometries": 59,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 38831,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / detail / 5"
+          }
+        ]
+      },
+      {
+        "at": 39723,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 596,
+        "cpuMs": 478,
+        "renderMs": 476,
+        "draws": 62,
+        "triangles": 188246,
+        "textures": 22,
+        "geometries": 61,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 2,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 39248,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 5"
+          }
+        ]
+      },
+      {
+        "at": 40228,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 505,
+        "cpuMs": 374,
+        "renderMs": 333,
+        "draws": 63,
+        "triangles": 189001,
+        "textures": 22,
+        "geometries": 58,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 39895,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / ground / 0"
+          },
+          {
+            "at": 39895,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / water / 0"
+          },
+          {
+            "at": 39895,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / detail / 0"
+          },
+          {
+            "at": 39895,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / solid / 0"
+          }
+        ]
+      },
+      {
+        "at": 40705,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 477,
+        "cpuMs": 312,
+        "renderMs": 308,
+        "draws": 64,
+        "triangles": 189685,
+        "textures": 22,
+        "geometries": 58,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 41121,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 416,
+        "cpuMs": 287,
+        "renderMs": 284,
+        "draws": 64,
+        "triangles": 189685,
+        "textures": 22,
+        "geometries": 58,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 41552,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 431,
+        "cpuMs": 305,
+        "renderMs": 301,
+        "draws": 68,
+        "triangles": 186193,
+        "textures": 22,
+        "geometries": 62,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 4,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 41248,
+            "hunt": 1,
+            "name": "terrain-ready",
+            "detail": 7,
+            "durationMs": 1
+          },
+          {
+            "at": 41251,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / ground / 7"
+          },
+          {
+            "at": 41251,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / water / 7"
+          },
+          {
+            "at": 41251,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 7"
+          }
+        ]
+      },
+      {
+        "at": 42048,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 496,
+        "cpuMs": 303,
+        "renderMs": 287,
+        "draws": 65,
+        "triangles": 187179,
+        "textures": 22,
+        "geometries": 59,
+        "programs": 23,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 41759,
+            "hunt": 1,
+            "name": "wildlife-art",
+            "detail": "heron",
+            "durationMs": 10
+          },
+          {
+            "at": 41759,
+            "hunt": 1,
+            "name": "wildlife-visible",
+            "detail": "heron"
+          }
+        ]
+      },
+      {
+        "at": 42488,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 440,
+        "cpuMs": 294,
+        "renderMs": 292,
+        "draws": 66,
+        "triangles": 188069,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 2,
+        "operations": []
+      },
+      {
+        "at": 42931,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 443,
+        "cpuMs": 286,
+        "renderMs": 277,
+        "draws": 65,
+        "triangles": 187505,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 43417,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 486,
+        "cpuMs": 295,
+        "renderMs": 293,
+        "draws": 66,
+        "triangles": 188069,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 43840,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 423,
+        "cpuMs": 298,
+        "renderMs": 293,
+        "draws": 68,
+        "triangles": 189094,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 44327,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 487,
+        "cpuMs": 311,
+        "renderMs": 310,
+        "draws": 69,
+        "triangles": 196648,
+        "textures": 22,
+        "geometries": 61,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 44018,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / detail / 6"
+          }
+        ]
+      },
+      {
+        "at": 44851,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 524,
+        "cpuMs": 363,
+        "renderMs": 360,
+        "draws": 66,
+        "triangles": 194582,
+        "textures": 22,
+        "geometries": 61,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 45411,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 560,
+        "cpuMs": 382,
+        "renderMs": 378,
+        "draws": 66,
+        "triangles": 194582,
+        "textures": 22,
+        "geometries": 57,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 45032,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / ground / 1"
+          },
+          {
+            "at": 45032,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / water / 1"
+          },
+          {
+            "at": 45032,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / detail / 1"
+          },
+          {
+            "at": 45032,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / solid / 1"
+          }
+        ]
+      },
+      {
+        "at": 45994,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 583,
+        "cpuMs": 452,
+        "renderMs": 448,
+        "draws": 65,
+        "triangles": 193858,
+        "textures": 22,
+        "geometries": 57,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 46490,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 496,
+        "cpuMs": 361,
+        "renderMs": 358,
+        "draws": 64,
+        "triangles": 193234,
+        "textures": 22,
+        "geometries": 57,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 47027,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 537,
+        "cpuMs": 389,
+        "renderMs": 385,
+        "draws": 67,
+        "triangles": 190897,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 3,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 46641,
+            "hunt": 1,
+            "name": "terrain-ready",
+            "detail": 8,
+            "durationMs": 0
+          },
+          {
+            "at": 46642,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / ground / 8"
+          },
+          {
+            "at": 46642,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / water / 8"
+          },
+          {
+            "at": 46642,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 8"
+          }
+        ]
+      },
+      {
+        "at": 47536,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 509,
+        "cpuMs": 331,
+        "renderMs": 325,
+        "draws": 67,
+        "triangles": 183360,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 48039,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 503,
+        "cpuMs": 401,
+        "renderMs": 392,
+        "draws": 71,
+        "triangles": 186607,
+        "textures": 22,
+        "geometries": 62,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 2,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 48599,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 560,
+        "cpuMs": 401,
+        "renderMs": 389,
+        "draws": 75,
+        "triangles": 189343,
+        "textures": 22,
+        "geometries": 62,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 49031,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 432,
+        "cpuMs": 325,
+        "renderMs": 316,
+        "draws": 75,
+        "triangles": 189343,
+        "textures": 22,
+        "geometries": 62,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 49496,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 465,
+        "cpuMs": 339,
+        "renderMs": 307,
+        "draws": 75,
+        "triangles": 196933,
+        "textures": 22,
+        "geometries": 63,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 49189,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / detail / 7"
+          }
+        ]
+      },
+      {
+        "at": 50107,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 611,
+        "cpuMs": 466,
+        "renderMs": 461,
+        "draws": 69,
+        "triangles": 192099,
+        "textures": 22,
+        "geometries": 63,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 50627,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 520,
+        "cpuMs": 321,
+        "renderMs": 310,
+        "draws": 68,
+        "triangles": 190998,
+        "textures": 22,
+        "geometries": 59,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 50307,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / ground / 2"
+          },
+          {
+            "at": 50307,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / water / 2"
+          },
+          {
+            "at": 50307,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / detail / 2"
+          },
+          {
+            "at": 50307,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / solid / 2"
+          },
+          {
+            "at": 50316,
+            "hunt": 1,
+            "name": "sign-paint",
+            "detail": 0,
+            "durationMs": 9
+          }
+        ]
+      },
+      {
+        "at": 51139,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 512,
+        "cpuMs": 320,
+        "renderMs": 318,
+        "draws": 66,
+        "triangles": 185152,
+        "textures": 22,
+        "geometries": 59,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 51907,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 768,
+        "cpuMs": 581,
+        "renderMs": 579,
+        "draws": 67,
+        "triangles": 185776,
+        "textures": 22,
+        "geometries": 59,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 52849,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 942,
+        "cpuMs": 607,
+        "renderMs": 596,
+        "draws": 73,
+        "triangles": 194057,
+        "textures": 22,
+        "geometries": 63,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 4,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 52252,
+            "hunt": 1,
+            "name": "terrain-ready",
+            "detail": 9,
+            "durationMs": 0
+          },
+          {
+            "at": 52292,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / ground / 9"
+          },
+          {
+            "at": 52293,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / water / 9"
+          },
+          {
+            "at": 52293,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 9"
+          }
+        ]
+      },
+      {
+        "at": 53839,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 990,
+        "cpuMs": 739,
+        "renderMs": 733,
+        "draws": 74,
+        "triangles": 184884,
+        "textures": 22,
+        "geometries": 63,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 55144,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 1305,
+        "cpuMs": 912,
+        "renderMs": 740,
+        "draws": 73,
+        "triangles": 186056,
+        "textures": 22,
+        "geometries": 63,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 56029,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 885,
+        "cpuMs": 684,
+        "renderMs": 635,
+        "draws": 71,
+        "triangles": 184748,
+        "textures": 22,
+        "geometries": 63,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 56748,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 719,
+        "cpuMs": 555,
+        "renderMs": 552,
+        "draws": 70,
+        "triangles": 184184,
+        "textures": 22,
+        "geometries": 63,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 57695,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 947,
+        "cpuMs": 676,
+        "renderMs": 671,
+        "draws": 70,
+        "triangles": 191034,
+        "textures": 22,
+        "geometries": 64,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 57024,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / detail / 8"
+          }
+        ]
+      },
+      {
+        "at": 58889,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 1194,
+        "cpuMs": 868,
+        "renderMs": 861,
+        "draws": 65,
+        "triangles": 187899,
+        "textures": 22,
+        "geometries": 64,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 59715,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 826,
+        "cpuMs": 587,
+        "renderMs": 580,
+        "draws": 67,
+        "triangles": 188603,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 59132,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / ground / 3"
+          },
+          {
+            "at": 59132,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / water / 3"
+          },
+          {
+            "at": 59132,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / detail / 3"
+          },
+          {
+            "at": 59132,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / solid / 3"
+          }
+        ]
+      },
+      {
+        "at": 61003,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 1288,
+        "cpuMs": 950,
+        "renderMs": 903,
+        "draws": 65,
+        "triangles": 181776,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 61620,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 617,
+        "cpuMs": 380,
+        "renderMs": 378,
+        "draws": 66,
+        "triangles": 182460,
+        "textures": 22,
+        "geometries": 60,
+        "programs": 25,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 62300,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 680,
+        "cpuMs": 512,
+        "renderMs": 478,
+        "draws": 72,
+        "triangles": 177631,
+        "textures": 22,
+        "geometries": 66,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 6,
+        "programDelta": 1,
+        "operations": [
+          {
+            "at": 61791,
+            "hunt": 1,
+            "name": "terrain-ready",
+            "detail": 10,
+            "durationMs": 1
+          },
+          {
+            "at": 61823,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / ground / 10"
+          },
+          {
+            "at": 61823,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / water / 10"
+          },
+          {
+            "at": 61823,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 10"
+          },
+          {
+            "at": 62295,
+            "hunt": 1,
+            "name": "texture-upload",
+            "detail": "Trail notice lettering"
+          }
+        ]
+      },
+      {
+        "at": 62818,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 518,
+        "cpuMs": 480,
+        "renderMs": 479,
+        "draws": 72,
+        "triangles": 184454,
+        "textures": 22,
+        "geometries": 67,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 63594,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 776,
+        "cpuMs": 481,
+        "renderMs": 479,
+        "draws": 72,
+        "triangles": 184334,
+        "textures": 22,
+        "geometries": 67,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 64152,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 558,
+        "cpuMs": 341,
+        "renderMs": 338,
+        "draws": 70,
+        "triangles": 183893,
+        "textures": 22,
+        "geometries": 67,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 64903,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 751,
+        "cpuMs": 573,
+        "renderMs": 567,
+        "draws": 70,
+        "triangles": 183101,
+        "textures": 22,
+        "geometries": 67,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 65818,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 915,
+        "cpuMs": 629,
+        "renderMs": 527,
+        "draws": 73,
+        "triangles": 193195,
+        "textures": 22,
+        "geometries": 68,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 65292,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / detail / 9"
+          }
+        ]
+      },
+      {
+        "at": 66646,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 828,
+        "cpuMs": 699,
+        "renderMs": 692,
+        "draws": 70,
+        "triangles": 190602,
+        "textures": 22,
+        "geometries": 68,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 67346,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 700,
+        "cpuMs": 489,
+        "renderMs": 486,
+        "draws": 68,
+        "triangles": 189134,
+        "textures": 22,
+        "geometries": 64,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 66859,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / ground / 4"
+          },
+          {
+            "at": 66859,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / water / 4"
+          },
+          {
+            "at": 66860,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / detail / 4"
+          },
+          {
+            "at": 66860,
+            "hunt": 1,
+            "name": "geometry-dispose",
+            "detail": "gulf / solid / 4"
+          }
+        ]
+      },
+      {
+        "at": 68022,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 676,
+        "cpuMs": 485,
+        "renderMs": 475,
+        "draws": 66,
+        "triangles": 185300,
+        "textures": 22,
+        "geometries": 64,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 68490,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 468,
+        "cpuMs": 355,
+        "renderMs": 343,
+        "draws": 64,
+        "triangles": 183932,
+        "textures": 22,
+        "geometries": 64,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 68147,
+            "hunt": 1,
+            "name": "wildlife-art",
+            "detail": "heron",
+            "durationMs": 6
+          },
+          {
+            "at": 68147,
+            "hunt": 1,
+            "name": "wildlife-visible",
+            "detail": "heron"
+          },
+          {
+            "at": 68608,
+            "hunt": 1,
+            "name": "terrain-ready",
+            "detail": 11,
+            "durationMs": 0
+          }
+        ]
+      },
+      {
+        "at": 68939,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "high",
+        "detail": 2,
+        "presentationMs": 449,
+        "cpuMs": 332,
+        "renderMs": 322,
+        "draws": 67,
+        "triangles": 191987,
+        "textures": 22,
+        "geometries": 66,
+        "programs": 26,
+        "textureDelta": 0,
+        "geometryDelta": 2,
+        "programDelta": 0,
+        "operations": [
+          {
+            "at": 68608,
+            "hunt": 1,
+            "name": "terrain-ready",
+            "detail": 11,
+            "durationMs": 0
+          },
+          {
+            "at": 68617,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / ground / 11"
+          },
+          {
+            "at": 68617,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / water / 11"
+          }
+        ]
+      }
+    ],
+    "operations": [
+      {
+        "at": 39895,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 0"
+      },
+      {
+        "at": 39895,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 0"
+      },
+      {
+        "at": 39895,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 0"
+      },
+      {
+        "at": 41248,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 7,
+        "durationMs": 1
+      },
+      {
+        "at": 41251,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 7"
+      },
+      {
+        "at": 41251,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 7"
+      },
+      {
+        "at": 41251,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 7"
+      },
+      {
+        "at": 41759,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "heron",
+        "durationMs": 10
+      },
+      {
+        "at": 41759,
+        "hunt": 1,
+        "name": "wildlife-visible",
+        "detail": "heron"
+      },
+      {
+        "at": 44018,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / detail / 6"
+      },
+      {
+        "at": 45032,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 1"
+      },
+      {
+        "at": 45032,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 1"
+      },
+      {
+        "at": 45032,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 1"
+      },
+      {
+        "at": 45032,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 1"
+      },
+      {
+        "at": 46641,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 8,
+        "durationMs": 0
+      },
+      {
+        "at": 46642,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 8"
+      },
+      {
+        "at": 46642,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 8"
+      },
+      {
+        "at": 46642,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 8"
+      },
+      {
+        "at": 49189,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / detail / 7"
+      },
+      {
+        "at": 50307,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 2"
+      },
+      {
+        "at": 50307,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 2"
+      },
+      {
+        "at": 50307,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 2"
+      },
+      {
+        "at": 50307,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 2"
+      },
+      {
+        "at": 50316,
+        "hunt": 1,
+        "name": "sign-paint",
+        "detail": 0,
+        "durationMs": 9
+      },
+      {
+        "at": 52252,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 9,
+        "durationMs": 0
+      },
+      {
+        "at": 52292,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 9"
+      },
+      {
+        "at": 52293,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 9"
+      },
+      {
+        "at": 52293,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 9"
+      },
+      {
+        "at": 57024,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / detail / 8"
+      },
+      {
+        "at": 59132,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 3"
+      },
+      {
+        "at": 59132,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 3"
+      },
+      {
+        "at": 59132,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 3"
+      },
+      {
+        "at": 59132,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 3"
+      },
+      {
+        "at": 61791,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 10,
+        "durationMs": 1
+      },
+      {
+        "at": 61823,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 10"
+      },
+      {
+        "at": 61823,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 10"
+      },
+      {
+        "at": 61823,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 10"
+      },
+      {
+        "at": 62295,
+        "hunt": 1,
+        "name": "texture-upload",
+        "detail": "Trail notice lettering"
+      },
+      {
+        "at": 65292,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / detail / 9"
+      },
+      {
+        "at": 66859,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 4"
+      },
+      {
+        "at": 66859,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 4"
+      },
+      {
+        "at": 66860,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 4"
+      },
+      {
+        "at": 66860,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 4"
+      },
+      {
+        "at": 68147,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "heron",
+        "durationMs": 6
+      },
+      {
+        "at": 68147,
+        "hunt": 1,
+        "name": "wildlife-visible",
+        "detail": "heron"
+      },
+      {
+        "at": 68608,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 11,
+        "durationMs": 0
+      },
+      {
+        "at": 68617,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 11"
+      },
+      {
+        "at": 68617,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 11"
+      }
+    ],
+    "startupPhases": {
+      "shellMs": 516,
+      "workerRequestMs": null,
+      "workerReadyMs": null,
+      "manifestReadyMs": null,
+      "verificationStartMs": null,
+      "verificationReadyMs": null,
+      "verificationMissingMs": null,
+      "controlled": false,
+      "navigationType": "navigate",
+      "responseStartMs": 21,
+      "introOpenMs": null,
+      "introCloseMs": null,
+      "moduleRequestMs": 523,
+      "moduleMs": 1637,
+      "rendererReadyMs": 1916,
+      "firstSceneSubmitMs": 2751,
+      "readyMs": 10816,
+      "opener": []
+    },
+    "restartTrace": {
+      "inputAt": 14725,
+      "handlerAt": 14726,
+      "before": {
+        "geometries": 27,
+        "textures": 21,
+        "programs": 16
+      },
+      "firstFrameSubmittedMs": 501,
+      "firstFrameCpuMs": 377,
+      "firstRenderMs": 326,
+      "after": {
+        "geometries": 40,
+        "textures": 21,
+        "programs": 20
+      },
+      "firstOperations": [
+        {
+          "at": 14735,
+          "hunt": 1,
+          "name": "hunt-trail-reset",
+          "detail": "state and replay setup",
+          "durationMs": 9
+        },
+        {
+          "at": 14802,
+          "hunt": 1,
+          "name": "audio-initialize",
+          "detail": "Web Audio",
+          "durationMs": 65
+        },
+        {
+          "at": 14807,
+          "hunt": 1,
+          "name": "hunt-scene-entry",
+          "detail": "HUD and gesture audio",
+          "durationMs": 72
+        },
+        {
+          "at": 14811,
+          "hunt": 1,
+          "name": "hunt-opening-entities",
+          "detail": "trail entity population",
+          "durationMs": 4
+        },
+        {
+          "at": 14812,
+          "hunt": 1,
+          "name": "audio-decode-start",
+          "detail": "instruments"
+        },
+        {
+          "at": 14854,
+          "hunt": 1,
+          "name": "wildlife-art",
+          "detail": "mallard",
+          "durationMs": 3
+        },
+        {
+          "at": 14854,
+          "hunt": 1,
+          "name": "wildlife-fallback",
+          "detail": {
+            "species": "mallard",
+            "reason": "preparing"
+          }
+        },
+        {
+          "at": 14854,
+          "hunt": 1,
+          "name": "wildlife-visible",
+          "detail": "mallard"
+        },
+        {
+          "at": 14901,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / 0"
+        },
+        {
+          "at": 14901,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / 1"
+        },
+        {
+          "at": 14910,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "gulf / solid / -1"
+        }
+      ],
+      "nextAnimationCallbackMs": 1077,
+      "firstPresentationIntervalMs": 614
+    },
+    "capabilities": {
+      "longTasks": false,
+      "namedResourceHooks": true,
+      "gpuExecutionTime": null
+    },
+    "longTasksSupported": false,
+    "longTasks": [],
+    "audio": {
+      "voices": 0,
+      "buffers": 1,
+      "beds": 7,
+      "decodedBytes": 6049104
+    },
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "e9b6fe9"
+    },
+    "activeHunt": {
+      "ruleset": "migration-30-untamed-solo-1",
+      "course": "migration-30-untamed-solo-1",
+      "difficultyVersion": "migration-30-untamed-solo-1",
+      "replayVersion": null,
+      "rankedEligible": false,
+      "seed": 7,
+      "elapsed": 15.149999999999991,
+      "speed": 14.344119999999997,
+      "stage": 2,
+      "endlessElapsed": null,
+      "endlessPhase": null,
+      "pressure": {
+        "phase": "Great Migration",
+        "pressure": 0,
+        "familyCount": 6,
+        "stringLength": 4,
+        "relief": 0.24,
+        "decisionGap": 1.24,
+        "gateGap": 1.61,
+        "fullSweep": 0.38,
+        "restrictedJump": 0.39,
+        "splitExit": 0.16
+      },
+      "generatedPatterns": {
+        "rows": 0,
+        "occupiedLanes": 0,
+        "gateRows": 0,
+        "lateralSwipes": 0,
+        "recoveryRows": 0,
+        "splitRows": 0,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "earliestModeledReserve": null,
+        "generatedThrough": 22.498488804040655,
+        "recent": [],
+        "untamedRows": 0,
+        "choices": 0,
+        "sweeps": 0,
+        "minReserve": null
+      },
+      "pickupRules": "treats and retrieves"
+    },
+    "lastCompletedHunt": null,
+    "idlePreviewRuleset": null,
+    "fairness": {
+      "ruleset": "migration-30-untamed-solo-1",
+      "course": "migration-30-untamed-solo-1",
+      "difficultyVersion": "migration-30-untamed-solo-1",
+      "replayVersion": null,
+      "rankedEligible": false,
+      "seed": 7,
+      "elapsed": 15.149999999999991,
+      "speed": 14.344119999999997,
+      "stage": 2,
+      "endlessElapsed": null,
+      "endlessPhase": null,
+      "pressure": {
+        "phase": "Great Migration",
+        "pressure": 0,
+        "familyCount": 6,
+        "stringLength": 4,
+        "relief": 0.24,
+        "decisionGap": 1.24,
+        "gateGap": 1.61,
+        "fullSweep": 0.38,
+        "restrictedJump": 0.39,
+        "splitExit": 0.16
+      },
+      "generatedPatterns": {
+        "rows": 0,
+        "occupiedLanes": 0,
+        "gateRows": 0,
+        "lateralSwipes": 0,
+        "recoveryRows": 0,
+        "splitRows": 0,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "earliestModeledReserve": null,
+        "generatedThrough": 22.498488804040655,
+        "recent": [],
+        "untamedRows": 0,
+        "choices": 0,
+        "sweeps": 0,
+        "minReserve": null
+      },
+      "pickupRules": "treats and retrieves",
+      "lane": 1,
+      "movement": {
+        "x": 2.299999999999998,
+        "jump": 0,
+        "slide": 0
+      },
+      "recentInputs": [
+        {
+          "move": "jump",
+          "tick": 338,
+          "elapsed": 2.8166666666666638,
+          "eventAt": 32954,
+          "queuedAt": 32955,
+          "acceptedAt": 32955,
+          "submittedAt": 33333
+        },
+        {
+          "move": "left",
+          "tick": 460,
+          "elapsed": 3.8333333333333304,
+          "eventAt": 36335,
+          "queuedAt": 36335,
+          "acceptedAt": 36335,
+          "submittedAt": 36736
+        },
+        {
+          "move": "right",
+          "tick": 661,
+          "elapsed": 5.508333333333359,
+          "eventAt": 40393,
+          "queuedAt": 40394,
+          "acceptedAt": 40394,
+          "submittedAt": 40705
+        },
+        {
+          "move": "right",
+          "tick": 1062,
+          "elapsed": 8.849999999999952,
+          "eventAt": 47638,
+          "queuedAt": 47638,
+          "acceptedAt": 47638,
+          "submittedAt": 48039
+        },
+        {
+          "move": "left",
+          "tick": 1456,
+          "elapsed": 12.133333333333326,
+          "eventAt": 58022,
+          "queuedAt": 58022,
+          "acceptedAt": 58022,
+          "submittedAt": 58889
+        },
+        {
+          "move": "right",
+          "tick": 1647,
+          "elapsed": 13.724999999999959,
+          "eventAt": 63811,
+          "queuedAt": 63811,
+          "acceptedAt": 63811,
+          "submittedAt": 64152
+        }
+      ],
+      "fatal": null,
+      "nearbyHazards": [
+        {
+          "type": "leaning-tree",
+          "lane": 0,
+          "ahead": -5.154237786186627,
+          "pattern": "forked-timber",
+          "rowId": 8
+        },
+        {
+          "type": "puddle",
+          "lane": 0,
+          "ahead": 18.71961369496273,
+          "pattern": "single",
+          "rowId": 9
+        },
+        {
+          "type": "stream",
+          "lane": 0,
+          "ahead": 41.10373498833533,
+          "pattern": "creek-crossing",
+          "rowId": 10
+        },
+        {
+          "type": "root",
+          "lane": -1,
+          "ahead": 64.04114862998006,
+          "pattern": "single",
+          "rowId": 11
+        },
+        {
+          "type": "rock",
+          "lane": -1,
+          "ahead": 88.34694183840773,
+          "pattern": "single",
+          "rowId": 12
+        }
+      ]
+    }
+  }
+}

@@ -220,9 +220,13 @@ PR #62 is the published baseline. Operation Forge #63 is integrated in the draft
 The new solo course is an opt-in for this session, isolated from signed competition. The tree clearance,
 world-bearing sky, river margins and 4.65-second arrivals need a moving phone review. Confirm the sustained
 High and Auto costs, especially the extra atlas, and collect feedback on the two-exit routes in Endless.
-RC.14 stays reserved for Gold Master. No change to Worldwide authorization.
+No change to Worldwide authorization.
 
-## RC.14 · Gold Master
+## RC.14.0 · Operation Photoreal
+
+The owner assigned the previously reserved RC.14.0 label to this art initiative after Untamed #64. The [visual candidate](PHOTOREAL_REPORT.md) builds on Forge #63 and keeps the same course and save contracts. Review the [evidence](evidence/photoreal/README.md), [ranked art issues](PHOTOREAL_AUDIT.md) and physical Safari acceptance before deciding on a merge. The next milestone below retains all outstanding commitments. Its release number is open.
+
+## Gold Master · separate acceptance gate
 
 | ID | Description | Status | Dependencies | Acceptance and outstanding work |
 | --- | --- | --- | --- | --- |
