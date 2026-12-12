@@ -157,7 +157,7 @@ function guidedInputs(seed, duration, start = 0) {
 }
 
 try {
-  const viewport = args.includes('portrait-film') ? { width: 540, height: 960 }
+  const viewport = args.includes('large-phone') ? { width:430,height:932 } : args.includes('portrait-film') ? { width: 540, height: 960 }
     : args.includes('wide') ? { width: 844, height: 470 }
     : args.includes('small') ? { width: 320, height: 568 } : { width: 390, height: 844 }
   const context = await browser.newContext({ ...devices['iPhone 13'], viewport, deviceScaleFactor: args.includes('film-capture') ? 1 : args.includes('retina') ? 2 : args.includes('fast') ? .32 : .70,
@@ -221,8 +221,11 @@ try {
       } else if (state?.mode !== 'running') stamp += 40
       else if (qa.soak && state.elapsed < qa.soak.duration) {
         const replay = qa.soak
-        if (initial.mastery)
-          stamp += Math.max(0,Math.min(replay.ticksPerCallback ?? 15,(replay.stopTick ?? Infinity)-state.ticks)) * (1000/120)
+        if (initial.mastery) {
+          const shot = initial.frontierFilm && (state.elapsed % 30 < 3 || state.elapsed >= 449 && state.elapsed < 466)
+          const cadence = shot ? 10 : replay.ticksPerCallback ?? 15
+          stamp += Math.max(0,Math.min(cadence,(replay.stopTick ?? Infinity)-state.ticks)) * (1000/120)
+        }
         else if (replay.precise) {
           // Deliver the scripted input on its original simulation tick.
           // The number of ticks between frames can vary while tiles stream.
@@ -280,11 +283,11 @@ try {
         qa.rendered++
       }
     })
-  }, { quality, mastery, vest: args.includes('vest') })
+  }, { quality, mastery, vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    return origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
+    return origin + prefix + '?perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
   }
 
   async function openAt(distance, seed, sceneQuality = quality) {
@@ -326,7 +329,7 @@ try {
       if (!s || s.mode !== 'running') return false
       if (!isPhaseThree) return s.tiles === 7 && s.drawCalls >= 36
       const count = quality === 'low' || small ? 4 : 5
-      const center = Math.floor(distance / 30)
+      const center = Math.floor((s.distance ?? distance) / 30)
       const ready = Array.from({ length: count }, (_, i) => center + i).every(i => s.world?.some(t => t.index === i))
       // The fixture freezes the simulation clock at a view. A Low-presets
       // capture still needs a redraw to let staged terrain finish attaching.
@@ -377,12 +380,16 @@ try {
     const wanted = args.filter(arg => arg.startsWith('only=')).map(arg => arg.slice(5))
     const territories = [...expeditionRegions].reverse()
     const views = territories.map(region => [region.key, region.seconds + 13])
-    for (let i = 0; i < 6; i++) views.push(['alpine-' + i, 461 + 19 * i])
+    // The deployed localhost diagnostic portal stops at 482 s.
+    const count = args.includes('studio-passes') ? 6 : 2
+    for (let i = 0; i < count; i++) views.push(['alpine-' + i, 461 + 19 * i])
     for (const [label, seconds] of views) {
       if (wanted.length && !wanted.includes(label)) continue
-      const distance = distanceAtTime(seconds)
+      const distance = distanceAtTime(seconds, gauntlet && seconds > 482 ? challengeDirector : undefined)
       await runAt(distance, 7)
       await page.waitForFunction(() => window.retrieverDebug.tiles === 7, null, { timeout: 60000 })
+      const measured = await page.evaluate(() => window.retrieverDebug.distance)
+      assert.ok(Math.abs(measured-distance)<.1, 'review portal was clamped')
       await capture(label, { seed:7, seconds, distance })
       await page.addStyleTag({ content:'#game > :not(#trail) { visibility:hidden !important; }' })
       await page.screenshot({ path:resolve(output, label + '-clean.jpg'), quality:94, scale:'css' })
@@ -817,7 +824,11 @@ try {
       })
       const result = await page.evaluate(() => {
         const p = window.retrieverPerformance()
-        return { hunt: p.hunt, restart: p.restart, restartTrace: p.restartTrace,
+        const samples = window.phaseThreeQA.elapsed.splice(0)
+        window.phaseThreeQA.rendered = 0
+        return { hunt:p.hunt, samples, restart:p.restart, restartTrace:p.restartTrace, startup:p.startupPhases,
+          cpu:p.cpuMs, presentation:p.presentationMs, programs:p.programs, gpu:p.capabilities,
+          warm:p.operations?.slice(-20),
           final: { geometries:p.geometries, textures:p.textures, programs:p.programs, tiles:p.residentTiles,
             wildlife:p.wildlifeModels.resident, pool:p.trailPool },
           contact:window.retrieverDebug.impact ?? window.retrieverDebug.contact }
