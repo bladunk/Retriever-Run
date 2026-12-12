@@ -12,7 +12,8 @@ import { fitGrove } from '../src/canopy.js'
 const material=new T.MeshBasicMaterial({side:T.DoubleSide})
 const dt=1/60
 const measures=[]
-const sides=process.argv.includes('--sides')
+const projection=process.argv.includes('--probe')
+const sides=projection||process.argv.includes('--sides')
 async function audit(root,seed,high,after,lane=0,comfort=true) {
   const load = name=>import(pathToFileURL(resolve(root,'src',name+'.js')))
   const {buildTile}=await load('terrain-geometry')
@@ -89,7 +90,13 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       target.y=item.type==='branch'?1.48:item.type==='stream'?.07:.58
       r.seen++
       const projected=target.clone().project(camera)
-      if(Math.abs(projected.x)>1 || sides && Math.abs(projected.y)>1) {r.clipped++;continue}
+      const clipped=Math.abs(projected.x)>1 || sides && Math.abs(projected.y)>1
+      if(projection) {
+        if(clipped) r.flagged=true
+        ;(r.samples ??= []).push({time:t,x:projected.x,y:projected.y,clipped})
+        continue
+      }
+      if(clipped) {r.clipped++;continue}
       ray.set(camera.position,target.clone().sub(camera.position).normalize())
       ray.far=camera.position.distanceTo(target)
       let blocked=false
@@ -100,6 +107,13 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       else r.clearAt ??=remaining
     }
   }
+  if(projection){
+    for(const {flagged,row,item,lead,samples} of rows) if(flagged) {
+      measures.push({seed,lane,comfort,row:row.id,type:item.type,at:row.time,deadline:row.time-lead,
+        exit:row.lane,obstacleLane:item.lane,samples})
+    }
+    return
+  }
   for(const key of new Set(rows.map(r=>regionAt(r.row.time).key))) {
     const subset=rows.filter(r=>regionAt(r.row.time).key===key)
     const sum=f=>subset.reduce((n,r)=>n+f(r),0)
@@ -108,7 +122,8 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       minMargin:Math.min(...subset.map(r=>(r.clearAt??0)-r.lead))})
   }
 }
-for(const seed of [7,2530698129]) for(const high of [false,true]) {
+if(projection) await audit('.',2530698129,false,true,1,true)
+else for(const seed of [7,2530698129]) for(const high of [false,true]) {
   if(sides){
     // Extreme camera offsets, including looking across to the opposite lane.
     for(const lane of [-1,1]) for(const comfort of [true,false])

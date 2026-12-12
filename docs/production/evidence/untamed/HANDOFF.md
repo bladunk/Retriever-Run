@@ -21,3 +21,6 @@ The combined build passed through 7:30 offline. All 15 expected chapter titles c
 
 ## Checkpoint 6
 All 36 collision runs completed on matched course hashes. Twelve updated alternate action traces. Files include the measured horizontal motion of the sky, 24 matched pairs and the final Chromium upgrade and unranked identity check. The public manifest remains unchanged. Continue with the independent side camera probe, wildlife views and finished movie hashes. Check video links from GitHub before returning the draft to the owner.
+
+## Checkpoint 7
+The second 635.07 s offline run passed. 108 geometries against 130, zero discarded samples. The following hunt started successfully. The extended clearance pass covered 148,072 rays. Zero near-tree hits. Two initially clipped left exit samples on one Foothills bend, 0.802 s lead after those samples. See foothills-projection.json. The highlight, Endless and matched turn videos passed capture cadence validation. Full-length encode and the final flight samples are still being checked.

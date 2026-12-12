@@ -26,7 +26,7 @@ Delta and Boreal had wide low sprays which could extend across the view from beh
 
 [The moving ray survey](evidence/untamed/visibility.md) sampled two seeds, 7 and 2530698129, both detail models, a 390 × 844 moving portrait camera at 60 Hz, and 15 Hz targets starting 1.32 seconds ahead. With the centered Comfort camera, near trees blocked **1,390 of 37,018** samples before, **0** after. Of 2,612 targets across these runs, 28 never got a clear sample before the estimated deadline on the baseline. All had a clear sample on the candidate. Delta fell from 325 blocked rays out of 2,260 to zero. Boreal fell from 731 of 2,762 to zero. The minimum clear lead beyond the modeled deadline in both was 0.807 seconds. The deadline uses lane setup and gate grace. These are geometry tests. They cannot establish perception time.
 
-*Final capture data pending.*
+An [additional 148,072 rays](evidence/untamed/outer.json) covered both fixed outer lane offsets, Comfort on and off, 10,448 sampled targets and both tree details on the final code. Zero near-tree hits, zero targets never visible, two individual samples outside frame. Both correspond to the same Foothills stream on seed 2530698129, row 291, right-side Comfort view, one per tier. The [projection trace](evidence/untamed/foothills-projection.json) shows the sampled left exit was about 1.18 CSS pixels out of frame at 406.800 s. It was inside on the next sample and the remaining twelve samples, 0.802 s ahead of the estimated last input at 407.669 s. This is the left exit point of a wide stream, not the entire crossing. Check this bend on hardware. No tree removal or rule change was made for that sample.
 
 **Release criterion.** A player must be able to distinguish a jump, a slide and the available lanes before committing. Recheck moving sequences against every tier and weather. The test treats cutout triangles as solid, samples stationary hazard targets, and omits dynamic geese, other simultaneous occluders, display delay, wind and contrast. A visible center point alone cannot prove readable compound silhouettes. Keep blocking any new asset that makes a command depend on guessing.
 
@@ -98,7 +98,13 @@ The full site is **72,507,493 bytes** across 322 listed assets plus manifest and
 
 The worst interval increased in this small sample. This is no evidence of a native speedup. A fast submission does not ensure prompt presentation. The candidate holds the new sampler, with other scene content loaded progressively. The 17 production High positions showed 51–64 geometries and 53–76 draws, compared with 50–61 and 54–74 on Wild Frontier. These are frozen positions, not peaks for a continuous High hunt.
 
-*Final capture data pending.*
+**Continuous offline renderer.** [Soak](evidence/untamed/bench/soak.json) · [Return and second hunt](evidence/untamed/bench/return.json). Build cc79ad5 completed 635.07 seconds, including 185.07 in solo Endless. The offline run executed 706 guided controls. The 1,271 scene samples reached seven tiles, two habitat packs, 81 draws and 204,762 triangles. Counters for the hunt peaked at **108 geometries of 130** and **19 textures**. The end had 31 programs. The rock pool ended with one active and five idle, with 39 evictions and a limit of six. Geometry counts at finish, title and the next running snapshot were 98, 98 and 95. The following two-second hunt peaked at 107. There was no discarded simulation time in the recorded hunt.
+
+Recording took 1,476 seconds of wall time. The 3,614 presentation samples averaged 407.08 ms and peaked at 2,184 ms. All were above 50 ms. The 3,615 CPU samples averaged 269.33 ms and peaked at 1,228 ms. Maximum sampled tile slice was 174 ms. These include the software host and competition for CPU while capturing JPEGs. The renderer has no GPU time measurement here. These intervals miss the device goals by a wide margin and cannot be used to predict iPhone results.
+
+Low explicitly reported battery saver for all 16 fallback sightings (7 mallard, 4 deer, 5 eagle), zero rigged and 126 procedural encounters. This test does not establish High rig residency or cost. *Final capture data pending.*
+
+**Remaining performance work.** The code fits trees once, builds static geometry in the existing worker, shares templates and samplers, and keeps the same residency limits. Shader compilation, atlas decode and upload, sign preparation, the two-rig eviction policy, cross-territory terrain integration, disposal, restart presentation and context recovery still need native attribution. No hardware freeze reduction, thermal result, guaranteed GPU budget or Apple device approval follows from these measurements.
 
 ## Verification and approvals
 
