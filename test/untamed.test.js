@@ -51,7 +51,10 @@ test('Untamed is local, respects a signed ticket and preserves every row through
 })
 test('both Untamed lines survive a collision-checked guided pass and cannot be a signed Gauntlet submission',()=>{
   const run=simulateMastery(7,516,{untamed:true})
-  const alternate=simulateMastery(7,516,{untamed:true,alternative:true,delay:.48})
+  const generator=createUntamedCourse(7)
+  const alternate=simulateMastery(7,516,{untamed:true,alternative:true,delay:.48,
+    observeRow:row=>assert.deepEqual(row,generator())})
+  assert.equal(run.spawns,alternate.spawns)
   assert.equal(run.contact,null)
   assert.equal(alternate.contact,null)
   assert.notDeepEqual(run.trace.actions,alternate.trace.actions)

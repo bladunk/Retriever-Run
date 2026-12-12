@@ -18,7 +18,7 @@ import { masteryReplayVersion, rankedMoves, verifyMasteryReplay } from '../src/r
 
 export const checkpoints = [600, 900, 1200, 1800, 3600]
 
-export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false, gauntlet = false, untamed = false, delay = .42, alternative = false } = {}) {
+export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false, gauntlet = false, untamed = false, delay = .42, alternative = false, observeRow } = {}) {
   const rules = untamed || challenge || gauntlet ? challengeDirector : masteryDirector
   const run = newRun(rules)
   const next = (untamed ? createUntamedCourse : gauntlet ? createGauntletCourse : challenge ? createChallengeCourse : createMasteryCourse)(seed)
@@ -43,8 +43,11 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
 
   while (run.elapsed < duration && !collision) {
     while (row.at < run.distance + 102) {
-      if (untamed && alternative && row.pattern.startsWith('untamed-')) row.lane = row.exits.at(-1)
-      rows.push(row)
+      // The generator retains the preceding row. Taking a different legal
+      // route must never change the course it generates on the next call.
+      observeRow?.(row)
+      rows.push(untamed && alternative && row.pattern.startsWith('untamed-')
+        ? { ...row, lane:row.exits.at(-1) } : row)
       entities.push(...row.entities)
       row = next()
       spawns++

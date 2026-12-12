@@ -37,10 +37,15 @@ for (const duration of [900,1800,3600,7200]) {
   }
   for(const seed of [7,13,2530698129]) {
     for (const [delay,timing,alternative] of [[.42,0,false],[.48,.02,true],[.65,.07,false]]) {
-      const run=simulateMastery(seed,duration,{untamed:true,delay,timing,alternative})
+      const course=createHash('sha256')
+    const run=simulateMastery(seed,duration,{untamed:true,delay,timing,alternative,
+      observeRow:row=>course.update(JSON.stringify(row))})
+    const courseDigest=course.digest('hex')
+    const other=output.guides.find(g=>g.duration===duration && g.seed===seed)
+    if(other && !run.contact) assert.equal(courseDigest,other.courseDigest)
       const {contact,trace,metrics}=run
       const digest=createHash('sha256').update(JSON.stringify(trace)).digest('hex')
-      output.guides.push({duration,seed,delay,timing,alternative,metrics,contact,digest})
+      output.guides.push({duration,seed,delay,timing,alternative,metrics,contact,digest,courseDigest})
       if (delay<=.48) assert.equal(contact,null,JSON.stringify({duration,seed,delay,contact}))
     }
   }

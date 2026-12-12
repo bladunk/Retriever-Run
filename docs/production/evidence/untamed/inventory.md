@@ -5,8 +5,8 @@ Matching content hashes allow verified offline assets to be reused. These are fi
 | Group | Files | Total bytes | Required | Changed files in bytes | Credits |
 |---|---:|---:|---:|---:|---|
 | Opening film | 2 | 49293809 | 114950 | 0 | cinematic-credits |
-| Application shell | 7 | 146664 | 146664 | 54324 | original, code, OFL-1.1, boyd-artwork |
-| Game engine and trail | 12 | 2747253 | 2747253 | 1943105 | OFL-1.1, code |
+| Application shell | 7 | 146664 | 146664 | 54324 | code, original, OFL-1.1, boyd-artwork |
+| Game engine and trail | 12 | 2748088 | 2748088 | 1943940 | OFL-1.1, code |
 | Terrain and vegetation | 7 | 1588292 | 1588292 | 844900 | original, terrain-materials |
 | Territory vegetation | 3 | 117772 | 117772 | 0 | landscape-vegetation |
 | Surface scans and building finishes | 2 | 3096626 | 3096626 | 0 | field-surfaces |
@@ -24,7 +24,7 @@ Matching content hashes allow verified offline assets to be reused. These are fi
 | Music and wildlife audio | 3 | 376980 | 376980 | 0 | game-audio |
 | Developer diagnostics | 2 | 17436 | 0 | 17436 | code |
 
-All groups contain 72310407 bytes. Metadata adds 196251 bytes. Full site size is 72506658 bytes. Required assets total 23114112 bytes. Changed assets total 2892267 bytes across 13 files, including 2874831 required bytes.
+All groups contain 72311242 bytes. Metadata adds 196251 bytes. Full site size is 72507493 bytes. Required assets total 23114947 bytes. Changed assets total 2893102 bytes across 13 files, including 2875666 required bytes.
 
 The only new source image is untamed-botany.webp. It is 2048 × 2048, with 16 cells in one sRGB sampler. Estimated decoded RGBA8 storage is 16 MiB before mipmaps and about 21.33 MiB with all levels. Peak decoded memory, driver compression and browser eviction need device measurements. The runtime can draw the existing base plants if the image fails to decode. The installer still requires its verified bytes.
 

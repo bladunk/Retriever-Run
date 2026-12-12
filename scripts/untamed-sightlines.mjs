@@ -12,7 +12,8 @@ import { fitGrove } from '../src/canopy.js'
 const material=new T.MeshBasicMaterial({side:T.DoubleSide})
 const dt=1/60
 const measures=[]
-async function audit(root,seed,high,after) {
+const sides=process.argv.includes('--sides')
+async function audit(root,seed,high,after,lane=0,comfort=true) {
   const load = name=>import(pathToFileURL(resolve(root,'src',name+'.js')))
   const {buildTile}=await load('terrain-geometry')
   const {cypressModel}=await load('cypress-models')
@@ -50,6 +51,7 @@ async function audit(root,seed,high,after) {
     return set
   }
   const rig=newCameraState(),layout=cameraLayout(390/844)
+  let peakYaw=0, peakStep=0, peakAt=0
   const camera=new T.PerspectiveCamera(layout.fov,390/844,.1,190)
   const ray=new T.Raycaster(),target=new T.Vector3()
   const next=createGauntletCourse(seed)
@@ -64,7 +66,13 @@ async function audit(root,seed,high,after) {
   let first=0
   for (let i=0;i<450*60;i++) {
     const t=i*dt, d=distanceAtTime(t,challengeDirector)
-    updateFollow(rig,layout,d,0,dt,true)
+    const heading=rig.heading
+    updateFollow(rig,layout,d,lane*laneWidth,dt,comfort)
+    if(heading!==null){
+      const speed = Math.abs(rig.heading-heading)/dt
+      if(speed>peakYaw) { peakYaw=speed;peakAt=t }
+      peakStep=Math.max(peakStep,Math.abs(rig.heading-heading))
+    }
     camera.position.set(rig.x+centerAt(d),rig.y,rig.z-d)
     camera.lookAt(rig.tx+centerAt(d),rig.ty,rig.tz-d)
     camera.updateMatrixWorld()
@@ -80,7 +88,8 @@ async function audit(root,seed,high,after) {
       target.z-=d
       target.y=item.type==='branch'?1.48:item.type==='stream'?.07:.58
       r.seen++
-      if(Math.abs(target.clone().project(camera).x)>1) {r.clipped++;continue}
+      const projected=target.clone().project(camera)
+      if(Math.abs(projected.x)>1 || sides && Math.abs(projected.y)>1) {r.clipped++;continue}
       ray.set(camera.position,target.clone().sub(camera.position).normalize())
       ray.far=camera.position.distanceTo(target)
       let blocked=false
@@ -94,13 +103,19 @@ async function audit(root,seed,high,after) {
   for(const key of new Set(rows.map(r=>regionAt(r.row.time).key))) {
     const subset=rows.filter(r=>regionAt(r.row.time).key===key)
     const sum=f=>subset.reduce((n,r)=>n+f(r),0)
-    measures.push({after,high,seed,key,items:subset.length,rays:sum(r=>r.seen),tree:sum(r=>r.blocked),
+    measures.push({after,high,seed,key,...(sides?{lane,comfort,peakYaw,peakStep,peakAt}:{}),items:subset.length,rays:sum(r=>r.seen),tree:sum(r=>r.blocked),
       clipped:sum(r=>r.clipped),neverClear:sum(r=>Number(!r.clearAt)),
       minMargin:Math.min(...subset.map(r=>(r.clearAt??0)-r.lead))})
   }
 }
 for(const seed of [7,2530698129]) for(const high of [false,true]) {
-  await audit(process.argv[2],seed,high,false)
-  await audit('.',seed,high,true)
+  if(sides){
+    // Extreme camera offsets, including looking across to the opposite lane.
+    for(const lane of [-1,1]) for(const comfort of [true,false])
+      await audit('.',seed,high,true,lane,comfort)
+  } else {
+    await audit(process.argv[2],seed,high,false)
+    await audit('.',seed,high,true)
+  }
 }
 console.log(JSON.stringify(measures))
