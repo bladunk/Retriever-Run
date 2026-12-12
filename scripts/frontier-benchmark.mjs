@@ -1,4 +1,5 @@
 // Rebuild per-run tables from the paired restart-cycle logs.
+import assert from 'node:assert/strict'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
@@ -26,5 +27,28 @@ for (const quality of ['low','balanced','high','auto','medium']) {
         s.hunt.peakGeometries, s.hunt.peakTextures,s.hunt.discarded].join(' | ')+' |')
     }
   }
+}
+// Compare equivalent checkpoints, excluding the two frame-capture runs.
+const [before,after] = ['baseline-webkit','control-webkit'].map(name =>
+  JSON.parse(readFileSync(resolve(root,'..',name+'.json'))))
+for (const run of [before,after]) {
+  assert.ok(run.offline && run.elapsed >= 635 && run.renderedEnd.transitions.length === 15)
+  assert.equal(run.renderedEnd.hunt.discarded,0)
+  assert.ok(run.renderedEnd.hunt.peakGeometries <= 130)
+}
+for (const key of ['executed','seed','quality','duration','engine']) assert.equal(before[key],after[key])
+for (const key of ['drawingBuffer','frames']) assert.deepEqual(before.renderedEnd[key],after.renderedEnd[key])
+assert.deepEqual(before.renderedEnd.activeHunt.generatedPatterns,after.renderedEnd.activeHunt.generatedPatterns)
+assert.deepEqual(before.samples.map(s=>[s.elapsed,s.distance]),after.samples.map(s=>[s.elapsed,s.distance]))
+table.push('', '## Continuous offline resource comparison', '',
+  'Seed 7 on Low with 27 ticks per callback. Both runs took the same checkpoint screenshots without recording each frame. Each cell gives the published and candidate peaks in that order. Samples are taken about twice per simulated second. The integration column gives the largest recorded tile integration slice among resident tiles at the sample, which may include work from an adjacent region. Use the full hunt counters for the geometry gate.', '',
+  '| Region | Samples | Geometries | Textures | Draws | Triangles | Tile integration ms |',
+  '|---|---:|---:|---:|---:|---:|---:|')
+for (let i=0; i<=15; i++) {
+  const region = before.renderedEnd.transitions[i]?.territory ?? 'Endless'
+  const samples = [before,after].map(run => run.samples.filter(s => Math.min(15,Math.floor(s.elapsed/30)) === i))
+  const peakPairs = ['geometries','textures','draws','triangles','tileSliceMs'].map(metric =>
+    samples.map(rows => Math.max(...rows.map(s=>s[metric]))).join(' / '))
+  table.push('| '+[region,samples[0].length,...peakPairs].join(' | ')+' |')
 }
 writeFileSync(resolve(root,'README.md'),table.join('\n')+'\n')

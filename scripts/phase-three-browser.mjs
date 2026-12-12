@@ -1120,6 +1120,34 @@ try {
         textures > (living ? 34 : 18) || geometries > (living ? 130 : 90)
     })
     assert.equal(outsideBudget, undefined, 'scene resources outside the tested budget')
+    if (args.includes('return-check')) {
+      // Use the same offline document and renderer for the title and next hunt.
+      const snapshot = () => page.evaluate(() => {
+        const p = window.retrieverPerformance()
+        return { mode:window.retrieverDebug.mode, elapsed:window.retrieverDebug.elapsed,
+          geometries:p.geometries, textures:p.textures, programs:p.programs,
+          tiles:p.residentTiles, wildlife:p.wildlifeModels.resident, rocks:p.rockResidency,
+          hunt:p.hunt, restart:p.restartTrace }
+      })
+      const finish = await snapshot()
+      await page.locator('#pause').tap()
+      await page.locator('#pause-menu').tap()
+      await page.waitForFunction(() => window.retrieverDebug.mode === 'title' && !document.querySelector('#primary').disabled)
+      await page.waitForTimeout(1200)
+      const title = await snapshot()
+      await page.evaluate(() => {
+        window.phaseThreeQA.soak = { ...window.phaseThreeQA.soak, inputs:[], duration:2,
+          next:0, nextSample:0, samples:[] }
+      })
+      await page.locator('#primary').tap()
+      await page.waitForFunction(() => window.retrieverDebug.elapsed >= 2 && window.retrieverDebug.mode === 'running')
+      const next = await snapshot()
+      await writeFile(resolve(output, 'return.json'), JSON.stringify({finish,title,next},null,2))
+      assert.equal(next.hunt.id,finish.hunt.id+1)
+      for (const state of [finish,title,next]) {
+        assert.ok(state.geometries <= 130 && state.tiles <= 7 && state.wildlife <= 2)
+      }
+    }
   } else if (args.includes('landmark-pass')) {
     const keys = args.filter(a => a.startsWith('only=')).map(a => a.slice(5))
     const selected = expeditionRegions.filter(r => keys.length ? keys.includes(r.key) : ['gulf','cypress','farm'].includes(r.key))

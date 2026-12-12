@@ -15,7 +15,7 @@ Main at checkout was `54bf02edaf94a7ac8ca751ba69897cba17a20ce0` after PR 61. The
 The tested branch is `codex/wild-frontier`. Runtime implementation through `7acc38d` built locally as 1.0.0-rc.13.2 / `1ab1d86`, manifest `e8d16a33cc54984cb761`. Build IDs include build-time configuration. The checked-in [package summary](evidence/wild-frontier/verified-package.json) describes that local build. Capture builds are identified separately below.
 
 * The first long renderer pass and 15 High comparisons used `523f4fc`. Later revisions added input timestamps, diagnostics, Art Studio controls and corrected asset attribution. The artwork, renderer and gameplay motion in the comparisons are the same.
-* The larger continuous recording, menu and update checks and short restart rows used `4467c2f`. The last source change extended only the Art Studio inspection range. The final build supplied the second medium run and pointer checks. Rerun verification on any subsequently published configuration.
+* The larger continuous recording, menu and update checks and short restart rows used `4467c2f`. The last source change extended only the Art Studio inspection range. The final build supplied the second medium run, pointer checks and full offline control run. Rerun verification on any subsequently published configuration.
 
 The release includes 323 files and 71,648,058 bytes, including 318 required assets totaling 22,256,121 bytes. The shell is 146,519 bytes. The identical 49,178,859-byte film stays independently downloadable. A warm install can reuse 308 asset hashes. The 13 changed/new entries total 2,440,239 bytes, of which 2,422,808 are required. These are byte counts before HTTP compression, manifest/worker requests and cache overhead. An installation including the film holds about 71.4 MB of verified content plus browser bookkeeping and transient files during an update. Available quota and eviction remain browser dependent.
 
@@ -57,7 +57,7 @@ The full Node suite passed [281 tests](evidence/wild-frontier/test-summary.txt),
 
 ### Continuous migration
 
-Both Low fixtures used seed 7 on the offline production renderer in Linux WebKit. Inputs came from the simulation's guided route. Each callback can advance 27 ticks. Reported FPS describes software rendering throughput. The accelerated clock and concurrent cloud work make these unsuitable for estimating iPhone FPS. The baseline omitted canvas extraction. The candidate recorded each submitted frame, adding work. Full-run statistics are separate from the final rolling 720 samples.
+The first two Low fixtures used seed 7 on the offline production renderer in Linux WebKit. Inputs came from the simulation's guided route. Each callback can advance 27 ticks. Reported FPS describes software rendering throughput. The accelerated clock and concurrent cloud work make these unsuitable for estimating iPhone FPS. The baseline omitted canvas extraction. The candidate recorded each submitted frame, adding work. Full-run statistics are separate from the final rolling 720 samples.
 
 | Measurement | [Published](evidence/wild-frontier/baseline-webkit.json) | [Candidate render pass](evidence/wild-frontier/renderer-webkit.json) |
 | --- | ---: | ---: |
@@ -72,6 +72,26 @@ Both Low fixtures used seed 7 on the offline production renderer in Linux WebKit
 | Rolling p50 / p95 / p99 ms | 55 / 100 / 140 | 198 / 322 / 398 |
 
 The candidate took 448.57 wall seconds including setup. Original wall duration was not logged separately. Both ended with one active and five idle rocks, 62 evictions. The **130-geometry gate passed**. Higher texture residency and slower mean and rolling results are reasons to test on hardware. No native speedup is claimed. Wildlife habitat selection still uses the same species tables, seed logic and visibility requirements. The shifted shorelines affect viable locations. Low recorded four deer appearances versus five on the old run. The seven mallard and five eagle encounters were unchanged. This has no effect on the signed course.
+
+The final [control run](evidence/wild-frontier/control-webkit.json) used the same 102 × 181 drawing buffer, Low preset, checkpoint screenshots and 27-tick cadence as the published baseline without per-frame video capture. The [per-region comparison](evidence/wild-frontier/bench/README.md#continuous-offline-resource-comparison) checks the seed, action count, entire sampled distance trace and final generated-pattern diagnostics. Host load and cache warmth varied between runs. Total mean CPU time was lower in this run, but the final 720 intervals had a higher p99. The software timings cannot establish a device speedup.
+
+| Metric | Published | Final control |
+| --- | ---: | ---: |
+| Presentation samples / discards | 2,823 / 0 | 2,823 / 0 |
+| Mean CPU / maximum ms | 93.49 / 993 | 26.95 / 275 |
+| FPS / mean interval / worst ms | 6.7 / 149.96 / 1,065 | 12.6 / 79.55 / 298 |
+| Over 20 / 33.3 / 50 / 100 ms | 2,823 / 2,817 / 2,544 / unavailable | 2,819 / 2,804 / 2,320 / 603 |
+| Final 720 p50 / p95 / p99 ms | 55 / 100 / 140 | 88 / 139 / 167 |
+| Peak geometries / textures | 109 / 13 | 108 / 17 |
+| Final programs / peak sampled draws / triangles | 30 / 77 / 201,260 | 31 / 77 / 202,695 |
+
+After 635.17 simulated seconds and 231.88 wall seconds, the harness used Pause, End hunt and Hunt again in the [same offline document](evidence/wild-frontier/return-webkit.json). The second hunt submitted its first frame in 60 ms and logged 109 ms for its first presentation interval. It ran for 2.02 simulated seconds with zero discards. The counters below describe renderer resources. Total browser and GPU memory were unavailable.
+
+| State | Geometries | Textures | Programs | Tiles |
+| --- | ---: | ---: | ---: | ---: |
+| Late Endless | 99 | 15 | 31 | 6 |
+| Returned to title | 99 | 15 | 31 | 7 |
+| Opening of next hunt | 93 | 15 | 31 | 6 |
 
 The [larger recording pass](evidence/wild-frontier/recording-webkit.json) reached 635.04 simulated seconds in 985.03 wall seconds with the same 869 guided actions. It submitted 3,426 frames, including the initial frame. The probe counted 3,425 presentation intervals and zero discards. Peaks were 108 geometries, 17 textures, 77 sampled calls and 201,991 sampled triangles, with 31 programs at the end. At this higher readback resolution the software run averaged 3.5 FPS, 91.1 ms CPU and 283.44 ms per presentation. The longest interval was 2,696 ms. These figures include automated frame extraction. The [highlights](evidence/wild-frontier/highlights.json) and [full run](evidence/wild-frontier/migration.json) are review files excluded from the installed package. The 36.51 MB highlights and 80.42 MB complete H.264 recording were decoded end to end. All 957 highlight timestamps and 3,426 full-run timestamps matched their source ticks after applying the documented cuts. Both files downloaded from the review commit matched the local encodes byte for byte.
 
@@ -101,7 +121,7 @@ python3 scripts/frontier-video.py /tmp/recording/frames /tmp/highlights.mp4
 python3 scripts/frontier-video.py /tmp/recording/frames /tmp/migration.mp4 --full
 ```
 
-For a comparable pair without readback, omit `film-capture frontier-film frames` on **both** builds. For the restart rows, set `FIELD_BUILD` to each package in turn and use separate `FIELD_QA_OUTPUT` directories with `node scripts/phase-three-browser.mjs gauntlet webkit low small offline fast restart-cycle cycles=3`. Substitute balanced, high and auto, then use `medium cycles=2` in place of `cycles=3` on Low. The [summary script](../../scripts/frontier-benchmark.mjs) consumes the archived restart-cycle logs in the bench directory. Only the normal production build belongs on Pages.
+For a comparable pair without readback, omit `film-capture frontier-film frames` on **both** builds. Add `return-check` on the candidate to inspect renderer residency after ending the hunt. The video script accepts `--verify-only` with the original frame folder and existing MP4. For the restart rows, set `FIELD_BUILD` to each package in turn and use separate `FIELD_QA_OUTPUT` directories with `node scripts/phase-three-browser.mjs gauntlet webkit low small offline fast restart-cycle cycles=3`. Substitute balanced, high and auto, then use `medium cycles=2` in place of `cycles=3` on Low. The [summary script](../../scripts/frontier-benchmark.mjs) consumes the archived restart logs and both continuous control traces. Only the normal production build belongs on Pages.
 
 ## Native owner check
 

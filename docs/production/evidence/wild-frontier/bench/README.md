@@ -34,3 +34,26 @@ Ready is elapsed time since navigation. Submit and next are measured from the re
 |  | 2 |  | 23 | 61 | 5.4 | 179 | 186 | 291 | 351 | 377 | 179 | 179 | 176 | 164 | 108.75 | 88 | 13 | 0 |
 | [low medium hunt final](medium-wf-final.json) | 1 | 4903 | 1540 | 608 | 5.3 | 179 | 202 | 337 | 483 | 1409 | 179 | 179 | 179 | 175 | 117.35 | 90 | 18 | 0 |
 |  | 2 |  | 76 | 37 | 5.6 | 179 | 174 | 251 | 307 | 316 | 179 | 175 | 173 | 162 | 106.21 | 92 | 17 | 0 |
+
+## Continuous offline resource comparison
+
+Seed 7 on Low with 27 ticks per callback. Both runs took the same checkpoint screenshots without recording each frame. Each cell gives the published and candidate peaks in that order. Samples are taken about twice per simulated second. The integration column gives the largest recorded tile integration slice among resident tiles at the sample, which may include work from an adjacent region. Use the full hunt counters for the geometry gate.
+
+| Region | Samples | Geometries | Textures | Draws | Triangles | Tile integration ms |
+|---|---:|---:|---:|---:|---:|---:|
+| gulf | 60 | 76 / 78 | 13 / 17 | 64 / 65 | 136212 / 137574 | 52 / 14 |
+| cypress | 60 | 83 / 85 | 13 / 17 | 68 / 68 | 145997 / 145953 | 51 / 8 |
+| flyway | 60 | 87 / 91 | 13 / 17 | 67 / 68 | 148128 / 144489 | 38 / 8 |
+| timber | 60 | 91 / 93 | 13 / 17 | 67 / 67 | 164190 / 165642 | 34 / 3 |
+| ozark | 60 | 91 / 90 | 13 / 17 | 66 / 66 | 163186 / 163291 | 9 / 3 |
+| farm | 60 | 97 / 96 | 13 / 15 | 77 / 77 | 201260 / 202695 | 9 / 4 |
+| platte | 60 | 102 / 101 | 13 / 15 | 72 / 72 | 146259 / 153703 | 3 / 4 |
+| sandhills | 60 | 101 / 100 | 13 / 15 | 60 / 61 | 120397 / 122436 | 5 / 2 |
+| prairie | 60 | 101 / 100 | 13 / 15 | 62 / 64 | 118282 / 126648 | 7 / 2 |
+| dakota | 60 | 101 / 101 | 13 / 15 | 63 / 64 | 116239 / 127341 | 6 / 1 |
+| manitoba | 60 | 97 / 98 | 13 / 15 | 59 / 62 | 139588 / 144312 | 7 / 4 |
+| parklands | 60 | 104 / 103 | 13 / 15 | 62 / 62 | 165315 / 167415 | 57 / 6 |
+| boreal | 60 | 105 / 104 | 13 / 15 | 68 / 69 | 196067 / 195506 | 57 / 6 |
+| foothills | 60 | 108 / 107 | 13 / 15 | 68 / 68 | 164691 / 167405 | 19 / 4 |
+| mountain | 60 | 108 / 107 | 13 / 15 | 67 / 67 | 146256 / 146772 | 4 / 4 |
+| Endless | 371 | 109 / 108 | 13 / 15 | 65 / 64 | 148710 / 150767 | 3 / 6 |
