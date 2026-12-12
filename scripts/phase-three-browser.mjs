@@ -364,7 +364,21 @@ try {
     console.log(engine.name() + ' captured ' + label)
   }
 
-  if (args.includes('heritage-chapters')) {
+  if (args.includes('frontier-pairs')) {
+    const wanted = args.filter(arg => arg.startsWith('only=')).map(arg => arg.slice(5))
+    const territories = [...expeditionRegions].reverse()
+    const views = territories.map(region => [region.key, region.seconds + 13])
+    for (let i = 0; i < 6; i++) views.push(['alpine-' + i, 461 + 19 * i])
+    for (const [label, seconds] of views) {
+      if (wanted.length && !wanted.includes(label)) continue
+      const distance = distanceAtTime(seconds)
+      await runAt(distance, 7)
+      await page.waitForFunction(() => window.retrieverDebug.tiles === 7, null, { timeout: 60000 })
+      await capture(label, { seed:7, seconds, distance })
+      await page.addStyleTag({ content:'#game > :not(#trail) { visibility:hidden !important; }' })
+      await page.screenshot({ path:resolve(output, label + '-clean.jpg'), quality:94, scale:'css' })
+    }
+  } else if (args.includes('heritage-chapters')) {
     const wanted = args.filter(value => value.startsWith('only=')).map(value => value.slice(5))
     const regions = expeditionRegions.filter(region => wanted.length ? wanted.includes(region.key) : ['gulf','cypress','parklands','foothills'].includes(region.key))
     for (const region of regions) {
