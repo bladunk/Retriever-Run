@@ -15,3 +15,6 @@ The alternate guide previously mutated generator-owned rows. It now copies its c
 
 ## Checkpoint 4
 All 24 matched pairs now use the integrated candidate. Gallery and ground probes generated. Independent nearest-exit study recorded in nearest.json. The PR build at 1df792e passed with deployment skipped. New candidate recording has reached the mountains. The report has reserved sections for verified second-run measurements. Remaining outputs are the movie verification, final numerical supplements and upgrade receipt.
+
+## Checkpoint 5
+The combined build passed through 7:30 offline. All 15 expected chapter titles captured at full opacity. Verified actual camera crop pairs and added reproduction instructions. The camera strips, sky measurements and video output must use the clean post-Forge run. Continue with the final survey hashes, outer-lane summary, receipt for the update test and the 635 s recording including return to Hunt. No game source has changed since 5d2562f.

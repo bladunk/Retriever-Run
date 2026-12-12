@@ -32,7 +32,7 @@ Delta and Boreal had wide low sprays which could extend across the view from beh
 
 The previous announcement expired on wall time, and short screens could lose the subtitle. Chapter visibility now lasts **4.65 seconds of hunt time**, with 0.32 s in and 0.47 s out. The chapter key prevents restarts, pauses freeze the presentation and reduced motion removes the fades. The location, index, subtitle and first-visit line stay above the action. Progress segments follow the same chapter key. Existing regional blends span 3.5 s either side of the boundary. The alpine bank and thaw blend spans 135 m. Individual grove placements are still tile-based.
 
-*Final capture data pending.*
+Measured in the continuous low-tier run, every one of the 14 location changes plus Into the Endless had the expected title, visible and at full opacity 0.99–1.33 seconds after the boundary. The bottom of the panel was at most 125.83 CSS px on the 568 px screen. The timed unit test separately checks the 4.65 s expiry and re-entry protection. The UI samples capture returning-player states. The small progress ribbon is close to the top rule when the combo text is visible. Check first-visit milestones and real safe areas on a phone.
 
 ## Habitat and animal work
 
@@ -60,6 +60,12 @@ The six previous alpine bands are joined by Braided meltwater, Granite gorge and
 
 The Labrador keeps the approved model, skinning and equipment. Directional guard-hair shading, asymmetric ear follow, turn and takeoff response in the tail, and ground shadow falloff change the running silhouette. Wildlife uses a faster power stroke, delayed wingtips and a bank perturbation without changing encounter trajectories. Storm timber gets bark grooves and lichen on a private mesh copy. Machinery gets additional trim. The base rig and most hazard families remain recognizable. No alternate breed, new interactive lodge, replacement film, or gameplay economy changes were introduced.
 
+[Stride](evidence/untamed/details/stride.png) · [Wet trail, timber and crossings](evidence/untamed/details/crossings.png) · [Birds over the Platte and Sandhills](evidence/untamed/details/flyway.png) · [Soil and litter](evidence/untamed/details/soil.png) · [Stone and alpine cover](evidence/untamed/details/stone.png)
+
+These are unscaled crops. Wild Frontier is on top. The stride is the first ten samples after tick zero. The two running strips use matched simulation ticks. The High ground samples show Gulf, Cypress, Delta, Farm and Sandhills, then Boreal, Foothills, Mountain, Larch basin and Subalpine meadow. The Labrador's existing gallop is largely unchanged. The subtler coat and secondary movement do not read as an entirely different animal.
+
+Forge compared a near-ground strip at x 62–327, y 670–745 on every clean view. The largest candidate scanline change relative to its median was 1.82× in Cypress, near the crop edge. The strongest horizontal correlation was 0.85 at the shortest lag of 8 pixels in Delta. The nearby warm earthen surfaces still have broad smooth patches. These probes prioritize inspection. They don't measure a physical height gap or prove a seam is absent.
+
 ## Why Endless repeated
 
 The previous director explicitly preferred a full sweep for the first 15 seconds, then used a probability starting near 90% and rising with pressure. It offered zero split exits in Endless. Even jump and slide rows tended to require reaching the opposite outside lane. This is why a varied-looking hazard list still produced a monotonous control sequence.
@@ -78,9 +84,29 @@ A review found that selecting the last exit in the survey had also edited the ro
 
 The full site is **72,507,493 bytes** across 322 listed assets plus manifest and worker. Required assets are **23,114,947 bytes**. Against the published hashes 13 files account for 2,893,102 changed bytes, 2,875,666 required. Sizes exclude transport compression, cache indexes and temporary space for update verification. The existing film accounts for almost all optional bytes and its hashes match. The newly authored atlas costs 844,900 encoded bytes and an estimated 16 MiB decoded, about 21.33 MiB with RGBA8 mipmaps. A shared sampler and packed batches avoid another permanent geometry pool. Existing tile, rig and rock bounds remain. No Ultra tier or separate optional download was justified without device headroom evidence. Browser eligibility, quota and simultaneous old/new cache residency still depend on the device.
 
+**Short restart diagnostic.** [Published](evidence/untamed/bench/restart-before.json) and [first candidate](evidence/untamed/bench/restart-after.json) used the same offline WebKit Auto fixture, 320 × 568, seed 7, three short hunts with 25 presentation samples each. This diagnostic preceded the crown cutout and snowmelt refinement. All 75 intervals on each side exceeded 100 ms on the software host. Session averages include the cold start.
+
+| Metric in ms unless shown | Wild Frontier | Untamed 598edc6 |
+|---|---:|---:|
+| Presentation median / P95 / P99 | 179 / 259 / 372 | 179 / 245 / 408 |
+| Presentation mean | 186.35 | 181.95 |
+| CPU mean / median / P95 / max | 86.14 / 60 / 177 / 687 | 77.23 / 62 / 128 / 606 |
+| First submitted frame, three starts | 916, 163, 103 | 937, 115, 167 |
+| First presentation intervals | 265, 192, 372 | 300, 408, 173 |
+| Peak geometry / textures | 59 / 25 | 59 / 30 |
+| Discarded simulation samples | 0 | 0 |
+
+The worst interval increased in this small sample. This is no evidence of a native speedup. A fast submission does not ensure prompt presentation. The candidate holds the new sampler, with other scene content loaded progressively. The 17 production High positions showed 51–64 geometries and 53–76 draws, compared with 50–61 and 54–74 on Wild Frontier. These are frozen positions, not peaks for a continuous High hunt.
+
 *Final capture data pending.*
 
 ## Verification and approvals
+
+[Reproduction commands](evidence/untamed/REPRODUCE.md) · [Progress ledger](evidence/untamed/HANDOFF.md) · [Node results](evidence/untamed/bench/tests.txt) · [Deterministic comparison](evidence/untamed/parity.jsonl) · [Swipe and resume trace](evidence/untamed/bench/gestures.json) · [Site integrity](evidence/untamed/bench/site.json)
+
+The integrated independent checkout passed 288 tests with no skips. It includes signed historical replay tests, input recovery, save and resource invariants. A later harness-only correction passed the alternate guide test and the PR build with the full suite. The Forge director screen found 32 distinct default routes in 32 × 200 rows, with no indicated timing or zero-choice flags. This is a separate screen of the legacy default generator. The targeted tests use the actual Gauntlet and Untamed generators.
+
+Independent baseline and candidate modules agreed on generated row hashes, accepted control trace hashes, contacts and metrics for seeds 2530698129 and 11 coasting into collisions and seeds 7, 13 and 7 over 30, 60 and 120 minutes. The historical simulation and verifier stayed byte-identical after the parity pass. No revised signed course has been approved. A Balanced WebKit gesture test exercised the running UI and verified pause/resume on the earlier candidate. Its results apply to unchanged controls.
 
 *Final capture data pending.*
 
