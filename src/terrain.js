@@ -311,9 +311,10 @@ export function createTerrain(scene, showSign, probe) {
     const northern = packet.northern
     tile.swamp = swamp
     for (const [index, mesh] of tile.forest.entries()) {
-      const compact = (heartland || northern) && index === 1 || field.fieldDetail.value < 2
+      const slope = packet.territory === 'ozark' && index === 1
+      const compact = slope || (heartland || northern) && index === 1 || field.fieldDetail.value < 2
       const trees = swamp ? cypressModel(index > 0 ? 2 : variant)
-        : forestModel(variants[index], compact, Math.abs(packet.index + index) % 2)
+        : forestModel(variants[index], compact, Math.abs(packet.index + index) % 2, slope)
       assignForestGeometry(mesh, trees)
       mesh.count = 0
     }

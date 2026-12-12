@@ -5,7 +5,7 @@ import { seededRandom } from './trail.js'
 export const forestProfiles = Object.fromEntries(landscapeProfiles.map(region => [region.key, region.species]))
 
 const northernStands = {
-  ozark: [['oak','maple'], ['oak','bottomlandOak'], ['maple','oak'], ['oak','snag']],
+  ozark: [['oak','maple'], ['oak','bottomlandOak'], ['maple','oak'], ['bottomlandOak','oak']],
   timber: [['bottomlandOak','willowOak'],['willowOak','bottomlandOak'],['bottomlandOak','tupelo']],
   parklands: [['aspen','birch'],['aspen','aspen'],['birch','aspen'],['aspen','snag']],
   boreal: [['blackSpruce','jackPine'],['fir','blackSpruce'],['blackSpruce','snag'],['spruce','blackSpruce'],['jackPine','tamarack']],
@@ -65,13 +65,15 @@ export function forestSurface() {
     transparent: false, depthWrite: true })
 }
 
-export function forestModel(kind, compact = false, form = 0) {
+// Stable outer-slope tier. Retain all trunk rings, root flares and
+// structural forks, with one leaf volume and one spray per bough.
+export function forestModel(kind, compact = false, form = 0, slope = false) {
   const [baseSpread, trunkRatio, top, bark, foliage] = shapes[kind]
   const conifer = conifers.has(kind)
   const drooping = kind === 'willow' || kind === 'tamarack'
   const spread = baseSpread * (form ? 1.21 : .94) * (kind === 'cottonwood' ? 1.13 : 1)
   const mobile = compact
-  const cacheKey = kind + ':' + Number(mobile) + ':' + form
+  const cacheKey = kind + ':' + Number(mobile) + ':' + form + (slope ? ':slope' : '')
   if (cache.has(cacheKey)) return cache.get(cacheKey)
   const random = seededRandom([...kind].reduce((key, char) => key * 31 + char.charCodeAt(0), 917 + form * 671))
   const positions = [], colors = [], indices = [], uv = []
@@ -188,7 +190,7 @@ export function forestModel(kind, compact = false, form = 0) {
     const t=(y-a[1])/(b[1]-a[1])
     return [a[0]+(b[0]-a[0])*t,y,a[2]+(b[2]-a[2])*t]
   }
-  const branches = conifer ? (mobile ? 15 : 21) : kind === 'snag' ? 8 : mobile ? 10 : 11
+  const branches = slope ? 8 : conifer ? (mobile ? 15 : 21) : kind === 'snag' ? 8 : mobile ? 10 : 11
   for (let n = 0; n < branches; n++) {
     const t = n / branches
     const angle = n * 2.39996 + random() * (conifer ? .63 : .45)
@@ -215,6 +217,11 @@ export function forestModel(kind, compact = false, form = 0) {
     }
     const tint = foliage[n % foliage.length]
     const width = conifer ? radius * .56 + .026 : spread * .46 * (1 - t * .28)
+    if (slope) {
+      crownCluster(twig[0]*.76,y+h,twig[2]*.76,width*1.36,width*1.12,width*1.1,angle,tint)
+      spray(...twig,width*1.1,width*.92,angle+.38,.38,tint,7,n%2?.57:-.45)
+      continue
+    }
     if (roundCrown) {
       // Interleaved sprigs trace real forks. Their ragged cutout edges and
       // differing planes supply the canopy shape at running-camera height.
@@ -268,7 +275,7 @@ export function forestModel(kind, compact = false, form = 0) {
   }
 
   const geometry = new T.BufferGeometry()
-  geometry.name = kind + (compact ? ' / compact' : ' / detailed')
+  geometry.name = kind + (slope ? ' / wooded slope' : compact ? ' / compact' : ' / detailed')
   geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
   geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
   geometry.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))

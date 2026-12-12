@@ -326,7 +326,9 @@ export function buildTile(index, seed = 0) {
       if (key === 'boreal' && i > 3 && Math.sin(at*.025+side) > .78 && Math.abs(x)<14) continue
       const height = colors.treeScale * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
-      const kind = (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
+      // Fixed two-batch partition, independent of camera and graphics level.
+      const kind = key === 'ozark' ? Number(Math.abs(x) > 15)
+        : (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
       // Roots follow the same limited lateral warp as the ground grid.
       // Far trees used to rotate their full offset around a trail bend.
       const inner = Math.max(-5.5,Math.min(5.5,x))
