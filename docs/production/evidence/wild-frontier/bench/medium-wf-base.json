@@ -1,0 +1,2078 @@
+{
+  "seed": 7,
+  "quality": "low",
+  "cycles": 2,
+  "medium": true,
+  "samples": [
+    {
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 13,
+        "peakGeometries": 86,
+        "presentation": {
+          "samples": 279,
+          "maxMs": 575,
+          "over20": 279,
+          "over33_3": 279,
+          "over50": 279,
+          "averageMs": 208.34
+        },
+        "cpu": {
+          "samples": 280,
+          "maxMs": 498,
+          "over20": 280,
+          "over33_3": 278,
+          "over50": 267,
+          "averageMs": 128.21
+        },
+        "averageFPS": 4.8
+      },
+      "samples": [
+        {
+          "timestamp": 7157,
+          "cpu": 508
+        },
+        {
+          "timestamp": 7894,
+          "cpu": 192
+        },
+        {
+          "timestamp": 8192,
+          "cpu": 185
+        },
+        {
+          "timestamp": 8413,
+          "cpu": 109
+        },
+        {
+          "timestamp": 8577,
+          "cpu": 191
+        },
+        {
+          "timestamp": 8817,
+          "cpu": 154
+        },
+        {
+          "timestamp": 9066,
+          "cpu": 137
+        },
+        {
+          "timestamp": 9273,
+          "cpu": 189
+        },
+        {
+          "timestamp": 9512,
+          "cpu": 163
+        },
+        {
+          "timestamp": 9788,
+          "cpu": 175
+        },
+        {
+          "timestamp": 9995,
+          "cpu": 114
+        },
+        {
+          "timestamp": 10179,
+          "cpu": 180
+        },
+        {
+          "timestamp": 10405,
+          "cpu": 153
+        },
+        {
+          "timestamp": 10696,
+          "cpu": 171
+        },
+        {
+          "timestamp": 10986,
+          "cpu": 171
+        },
+        {
+          "timestamp": 11206,
+          "cpu": 59
+        },
+        {
+          "timestamp": 11398,
+          "cpu": 91
+        },
+        {
+          "timestamp": 11661,
+          "cpu": 203
+        },
+        {
+          "timestamp": 12084,
+          "cpu": 93
+        },
+        {
+          "timestamp": 12370,
+          "cpu": 122
+        },
+        {
+          "timestamp": 12665,
+          "cpu": 98
+        },
+        {
+          "timestamp": 12893,
+          "cpu": 71
+        },
+        {
+          "timestamp": 13177,
+          "cpu": 85
+        },
+        {
+          "timestamp": 13457,
+          "cpu": 149
+        },
+        {
+          "timestamp": 13805,
+          "cpu": 69
+        },
+        {
+          "timestamp": 13970,
+          "cpu": 36
+        },
+        {
+          "timestamp": 14178,
+          "cpu": 41
+        },
+        {
+          "timestamp": 14318,
+          "cpu": 192
+        },
+        {
+          "timestamp": 14614,
+          "cpu": 103
+        },
+        {
+          "timestamp": 14796,
+          "cpu": 125
+        },
+        {
+          "timestamp": 14991,
+          "cpu": 184
+        },
+        {
+          "timestamp": 15208,
+          "cpu": 162
+        },
+        {
+          "timestamp": 15415,
+          "cpu": 185
+        },
+        {
+          "timestamp": 15693,
+          "cpu": 132
+        },
+        {
+          "timestamp": 15905,
+          "cpu": 102
+        },
+        {
+          "timestamp": 16071,
+          "cpu": 117
+        },
+        {
+          "timestamp": 16259,
+          "cpu": 116
+        },
+        {
+          "timestamp": 16404,
+          "cpu": 180
+        },
+        {
+          "timestamp": 16661,
+          "cpu": 210
+        },
+        {
+          "timestamp": 16972,
+          "cpu": 197
+        },
+        {
+          "timestamp": 17218,
+          "cpu": 196
+        },
+        {
+          "timestamp": 17494,
+          "cpu": 92
+        },
+        {
+          "timestamp": 17711,
+          "cpu": 173
+        },
+        {
+          "timestamp": 18318,
+          "cpu": 142
+        },
+        {
+          "timestamp": 18585,
+          "cpu": 84
+        },
+        {
+          "timestamp": 18866,
+          "cpu": 27
+        },
+        {
+          "timestamp": 18982,
+          "cpu": 79
+        },
+        {
+          "timestamp": 19177,
+          "cpu": 39
+        },
+        {
+          "timestamp": 19367,
+          "cpu": 45
+        },
+        {
+          "timestamp": 19591,
+          "cpu": 69
+        },
+        {
+          "timestamp": 19768,
+          "cpu": 112
+        },
+        {
+          "timestamp": 19979,
+          "cpu": 180
+        },
+        {
+          "timestamp": 20211,
+          "cpu": 184
+        },
+        {
+          "timestamp": 20472,
+          "cpu": 115
+        },
+        {
+          "timestamp": 20695,
+          "cpu": 168
+        },
+        {
+          "timestamp": 20893,
+          "cpu": 213
+        },
+        {
+          "timestamp": 21123,
+          "cpu": 161
+        },
+        {
+          "timestamp": 21315,
+          "cpu": 156
+        },
+        {
+          "timestamp": 21508,
+          "cpu": 105
+        },
+        {
+          "timestamp": 21689,
+          "cpu": 114
+        },
+        {
+          "timestamp": 21871,
+          "cpu": 143
+        },
+        {
+          "timestamp": 22097,
+          "cpu": 183
+        },
+        {
+          "timestamp": 22319,
+          "cpu": 90
+        },
+        {
+          "timestamp": 22475,
+          "cpu": 130
+        },
+        {
+          "timestamp": 22698,
+          "cpu": 212
+        },
+        {
+          "timestamp": 22973,
+          "cpu": 136
+        },
+        {
+          "timestamp": 23186,
+          "cpu": 130
+        },
+        {
+          "timestamp": 23375,
+          "cpu": 121
+        },
+        {
+          "timestamp": 23577,
+          "cpu": 139
+        },
+        {
+          "timestamp": 23793,
+          "cpu": 124
+        },
+        {
+          "timestamp": 24001,
+          "cpu": 122
+        },
+        {
+          "timestamp": 24189,
+          "cpu": 173
+        },
+        {
+          "timestamp": 24408,
+          "cpu": 175
+        },
+        {
+          "timestamp": 24615,
+          "cpu": 149
+        },
+        {
+          "timestamp": 24799,
+          "cpu": 223
+        },
+        {
+          "timestamp": 25077,
+          "cpu": 149
+        },
+        {
+          "timestamp": 25289,
+          "cpu": 99
+        },
+        {
+          "timestamp": 25406,
+          "cpu": 116
+        },
+        {
+          "timestamp": 25618,
+          "cpu": 193
+        },
+        {
+          "timestamp": 25879,
+          "cpu": 127
+        },
+        {
+          "timestamp": 26073,
+          "cpu": 117
+        },
+        {
+          "timestamp": 26212,
+          "cpu": 183
+        },
+        {
+          "timestamp": 26456,
+          "cpu": 130
+        },
+        {
+          "timestamp": 26620,
+          "cpu": 158
+        },
+        {
+          "timestamp": 26811,
+          "cpu": 260
+        },
+        {
+          "timestamp": 27097,
+          "cpu": 127
+        },
+        {
+          "timestamp": 27292,
+          "cpu": 113
+        },
+        {
+          "timestamp": 27465,
+          "cpu": 141
+        },
+        {
+          "timestamp": 27689,
+          "cpu": 131
+        },
+        {
+          "timestamp": 27894,
+          "cpu": 112
+        },
+        {
+          "timestamp": 28090,
+          "cpu": 112
+        },
+        {
+          "timestamp": 28280,
+          "cpu": 208
+        },
+        {
+          "timestamp": 28526,
+          "cpu": 175
+        },
+        {
+          "timestamp": 28790,
+          "cpu": 174
+        },
+        {
+          "timestamp": 29122,
+          "cpu": 363
+        },
+        {
+          "timestamp": 29571,
+          "cpu": 193
+        },
+        {
+          "timestamp": 29801,
+          "cpu": 199
+        },
+        {
+          "timestamp": 30069,
+          "cpu": 119
+        },
+        {
+          "timestamp": 30275,
+          "cpu": 129
+        },
+        {
+          "timestamp": 30456,
+          "cpu": 132
+        },
+        {
+          "timestamp": 30671,
+          "cpu": 129
+        },
+        {
+          "timestamp": 30876,
+          "cpu": 147
+        },
+        {
+          "timestamp": 31094,
+          "cpu": 209
+        },
+        {
+          "timestamp": 31375,
+          "cpu": 95
+        },
+        {
+          "timestamp": 31510,
+          "cpu": 103
+        },
+        {
+          "timestamp": 31673,
+          "cpu": 95
+        },
+        {
+          "timestamp": 31804,
+          "cpu": 119
+        },
+        {
+          "timestamp": 31976,
+          "cpu": 134
+        },
+        {
+          "timestamp": 32186,
+          "cpu": 200
+        },
+        {
+          "timestamp": 32476,
+          "cpu": 206
+        },
+        {
+          "timestamp": 32766,
+          "cpu": 108
+        },
+        {
+          "timestamp": 32977,
+          "cpu": 201
+        },
+        {
+          "timestamp": 33218,
+          "cpu": 304
+        },
+        {
+          "timestamp": 33665,
+          "cpu": 145
+        },
+        {
+          "timestamp": 33877,
+          "cpu": 120
+        },
+        {
+          "timestamp": 34056,
+          "cpu": 140
+        },
+        {
+          "timestamp": 34273,
+          "cpu": 135
+        },
+        {
+          "timestamp": 34502,
+          "cpu": 206
+        },
+        {
+          "timestamp": 34802,
+          "cpu": 108
+        },
+        {
+          "timestamp": 34981,
+          "cpu": 130
+        },
+        {
+          "timestamp": 35180,
+          "cpu": 107
+        },
+        {
+          "timestamp": 35370,
+          "cpu": 214
+        },
+        {
+          "timestamp": 35673,
+          "cpu": 140
+        },
+        {
+          "timestamp": 35920,
+          "cpu": 161
+        },
+        {
+          "timestamp": 36212,
+          "cpu": 188
+        },
+        {
+          "timestamp": 36507,
+          "cpu": 106
+        },
+        {
+          "timestamp": 36689,
+          "cpu": 113
+        },
+        {
+          "timestamp": 36877,
+          "cpu": 185
+        },
+        {
+          "timestamp": 37109,
+          "cpu": 111
+        },
+        {
+          "timestamp": 37293,
+          "cpu": 166
+        },
+        {
+          "timestamp": 37521,
+          "cpu": 251
+        },
+        {
+          "timestamp": 37863,
+          "cpu": 97
+        },
+        {
+          "timestamp": 37998,
+          "cpu": 109
+        },
+        {
+          "timestamp": 38190,
+          "cpu": 116
+        },
+        {
+          "timestamp": 38398,
+          "cpu": 109
+        },
+        {
+          "timestamp": 38588,
+          "cpu": 94
+        },
+        {
+          "timestamp": 38716,
+          "cpu": 100
+        },
+        {
+          "timestamp": 38900,
+          "cpu": 167
+        },
+        {
+          "timestamp": 39161,
+          "cpu": 114
+        },
+        {
+          "timestamp": 39370,
+          "cpu": 109
+        },
+        {
+          "timestamp": 39563,
+          "cpu": 242
+        },
+        {
+          "timestamp": 39911,
+          "cpu": 183
+        },
+        {
+          "timestamp": 40175,
+          "cpu": 114
+        },
+        {
+          "timestamp": 40390,
+          "cpu": 117
+        },
+        {
+          "timestamp": 40590,
+          "cpu": 123
+        },
+        {
+          "timestamp": 40881,
+          "cpu": 108
+        },
+        {
+          "timestamp": 41119,
+          "cpu": 142
+        },
+        {
+          "timestamp": 41311,
+          "cpu": 89
+        },
+        {
+          "timestamp": 41486,
+          "cpu": 98
+        },
+        {
+          "timestamp": 41672,
+          "cpu": 205
+        },
+        {
+          "timestamp": 41919,
+          "cpu": 79
+        },
+        {
+          "timestamp": 42082,
+          "cpu": 90
+        },
+        {
+          "timestamp": 42273,
+          "cpu": 121
+        },
+        {
+          "timestamp": 42478,
+          "cpu": 110
+        },
+        {
+          "timestamp": 42621,
+          "cpu": 258
+        },
+        {
+          "timestamp": 42894,
+          "cpu": 109
+        },
+        {
+          "timestamp": 43109,
+          "cpu": 169
+        },
+        {
+          "timestamp": 43306,
+          "cpu": 100
+        },
+        {
+          "timestamp": 43476,
+          "cpu": 110
+        },
+        {
+          "timestamp": 43696,
+          "cpu": 83
+        },
+        {
+          "timestamp": 43821,
+          "cpu": 163
+        },
+        {
+          "timestamp": 44067,
+          "cpu": 92
+        },
+        {
+          "timestamp": 44193,
+          "cpu": 101
+        },
+        {
+          "timestamp": 44357,
+          "cpu": 46
+        },
+        {
+          "timestamp": 44479,
+          "cpu": 115
+        },
+        {
+          "timestamp": 44676,
+          "cpu": 99
+        },
+        {
+          "timestamp": 44813,
+          "cpu": 90
+        },
+        {
+          "timestamp": 44991,
+          "cpu": 92
+        },
+        {
+          "timestamp": 45170,
+          "cpu": 50
+        },
+        {
+          "timestamp": 45306,
+          "cpu": 158
+        },
+        {
+          "timestamp": 45509,
+          "cpu": 148
+        },
+        {
+          "timestamp": 45707,
+          "cpu": 86
+        },
+        {
+          "timestamp": 45871,
+          "cpu": 93
+        },
+        {
+          "timestamp": 46095,
+          "cpu": 83
+        },
+        {
+          "timestamp": 46215,
+          "cpu": 109
+        },
+        {
+          "timestamp": 46413,
+          "cpu": 148
+        },
+        {
+          "timestamp": 46618,
+          "cpu": 100
+        },
+        {
+          "timestamp": 46811,
+          "cpu": 100
+        },
+        {
+          "timestamp": 46994,
+          "cpu": 70
+        },
+        {
+          "timestamp": 47110,
+          "cpu": 101
+        }
+      ],
+      "restart": 746,
+      "restartTrace": {
+        "inputAt": 6806,
+        "handlerAt": 6912,
+        "before": {
+          "geometries": 30,
+          "textures": 11,
+          "programs": 13
+        },
+        "firstFrameSubmittedMs": 852,
+        "firstFrameCpuMs": 498,
+        "firstRenderMs": 471,
+        "after": {
+          "geometries": 44,
+          "textures": 12,
+          "programs": 18
+        },
+        "firstOperations": [
+          {
+            "at": 6915,
+            "hunt": 1,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 3
+          },
+          {
+            "at": 6971,
+            "hunt": 1,
+            "name": "audio-initialize",
+            "detail": "Web Audio",
+            "durationMs": 50
+          },
+          {
+            "at": 6973,
+            "hunt": 1,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 58
+          },
+          {
+            "at": 7007,
+            "hunt": 1,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 34
+          },
+          {
+            "at": 7007,
+            "hunt": 1,
+            "name": "audio-decode-start",
+            "detail": "instruments"
+          },
+          {
+            "at": 7168,
+            "hunt": 1,
+            "name": "wildlife-art",
+            "detail": "mallard",
+            "durationMs": 0
+          },
+          {
+            "at": 7168,
+            "hunt": 1,
+            "name": "wildlife-fallback",
+            "detail": {
+              "species": "mallard",
+              "reason": "battery saver"
+            }
+          },
+          {
+            "at": 7168,
+            "hunt": 1,
+            "name": "wildlife-visible",
+            "detail": "mallard"
+          },
+          {
+            "at": 7188,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 0"
+          },
+          {
+            "at": 7188,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 1"
+          },
+          {
+            "at": 7188,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / 2"
+          },
+          {
+            "at": 7188,
+            "hunt": 1,
+            "name": "geometry-upload",
+            "detail": "gulf / solid / -1"
+          }
+        ],
+        "nextAnimationCallbackMs": 1089,
+        "firstPresentationIntervalMs": 429
+      },
+      "startup": {
+        "shellMs": 598,
+        "workerRequestMs": null,
+        "workerReadyMs": null,
+        "manifestReadyMs": null,
+        "verificationStartMs": null,
+        "verificationReadyMs": null,
+        "verificationMissingMs": null,
+        "controlled": false,
+        "navigationType": "navigate",
+        "responseStartMs": 23,
+        "moduleRequestMs": 599,
+        "moduleMs": 1420,
+        "rendererReadyMs": 1497,
+        "firstSceneSubmitMs": 1917,
+        "readyMs": 4757,
+        "opener": []
+      },
+      "cpu": {
+        "samples": 280,
+        "median": 116,
+        "p95": 209,
+        "p99": 303,
+        "max": 498,
+        "over16_7": 280,
+        "over20": 280,
+        "over33_3": 278,
+        "over50": 267,
+        "slow": 278,
+        "average": 128.21
+      },
+      "presentation": {
+        "samples": 279,
+        "median": 198,
+        "p95": 314,
+        "p99": 429,
+        "max": 575,
+        "over16_7": 279,
+        "over20": 279,
+        "over33_3": 279,
+        "over50": 279,
+        "slow": 279,
+        "average": 208.34
+      },
+      "programs": 24,
+      "gpu": {
+        "longTasks": false,
+        "namedResourceHooks": true,
+        "gpuExecutionTime": null
+      },
+      "warm": [
+        {
+          "at": 63912,
+          "hunt": 1,
+          "name": "geometry-dispose",
+          "detail": "flyway / water / 35"
+        },
+        {
+          "at": 63912,
+          "hunt": 1,
+          "name": "geometry-dispose",
+          "detail": "flyway / detail / 35"
+        },
+        {
+          "at": 63912,
+          "hunt": 1,
+          "name": "geometry-dispose",
+          "detail": "flyway / solid / 35"
+        },
+        {
+          "at": 64373,
+          "hunt": 1,
+          "name": "terrain-ready",
+          "detail": 42,
+          "durationMs": 0
+        },
+        {
+          "at": 64508,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / solid / 42"
+        },
+        {
+          "at": 64508,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / detail / 40"
+        },
+        {
+          "at": 64677,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / ground / 41"
+        },
+        {
+          "at": 64677,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / water / 41"
+        },
+        {
+          "at": 65013,
+          "hunt": 1,
+          "name": "geometry-dispose",
+          "detail": "flyway / ground / 36"
+        },
+        {
+          "at": 65014,
+          "hunt": 1,
+          "name": "geometry-dispose",
+          "detail": "flyway / water / 36"
+        },
+        {
+          "at": 65014,
+          "hunt": 1,
+          "name": "geometry-dispose",
+          "detail": "flyway / detail / 36"
+        },
+        {
+          "at": 65014,
+          "hunt": 1,
+          "name": "geometry-dispose",
+          "detail": "flyway / solid / 36"
+        },
+        {
+          "at": 65392,
+          "hunt": 1,
+          "name": "wildlife-art",
+          "detail": "gadwall",
+          "durationMs": 2
+        },
+        {
+          "at": 65392,
+          "hunt": 1,
+          "name": "wildlife-visible",
+          "detail": "gadwall"
+        },
+        {
+          "at": 65570,
+          "hunt": 1,
+          "name": "terrain-ready",
+          "detail": 43,
+          "durationMs": 0
+        },
+        {
+          "at": 65571,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / solid / 43"
+        },
+        {
+          "at": 65571,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / detail / 41"
+        },
+        {
+          "at": 66021,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / ground / 42"
+        },
+        {
+          "at": 66021,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / water / 42"
+        },
+        {
+          "at": 66021,
+          "hunt": 1,
+          "name": "geometry-upload",
+          "detail": "flyway / solid / 41"
+        }
+      ],
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-gauntlet-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    },
+    {
+      "hunt": {
+        "id": 2,
+        "discarded": 0,
+        "peakTextures": 13,
+        "peakGeometries": 88,
+        "presentation": {
+          "samples": 283,
+          "maxMs": 352,
+          "over20": 283,
+          "over33_3": 283,
+          "over50": 281,
+          "averageMs": 185.39
+        },
+        "cpu": {
+          "samples": 284,
+          "maxMs": 278,
+          "over20": 270,
+          "over33_3": 266,
+          "over50": 261,
+          "averageMs": 108.75
+        },
+        "averageFPS": 5.4
+      },
+      "samples": [
+        {
+          "timestamp": 66515,
+          "cpu": 9
+        },
+        {
+          "timestamp": 66576,
+          "cpu": 9
+        },
+        {
+          "timestamp": 66618,
+          "cpu": 9
+        },
+        {
+          "timestamp": 66685,
+          "cpu": 9
+        },
+        {
+          "timestamp": 66757,
+          "cpu": 34
+        },
+        {
+          "timestamp": 66911,
+          "cpu": 59
+        },
+        {
+          "timestamp": 67009,
+          "cpu": 12
+        },
+        {
+          "timestamp": 67080,
+          "cpu": 11
+        },
+        {
+          "timestamp": 67120,
+          "cpu": 53
+        },
+        {
+          "timestamp": 67209,
+          "cpu": 16
+        },
+        {
+          "timestamp": 67286,
+          "cpu": 13
+        },
+        {
+          "timestamp": 67362,
+          "cpu": 11
+        },
+        {
+          "timestamp": 67404,
+          "cpu": 80
+        },
+        {
+          "timestamp": 67577,
+          "cpu": 21
+        },
+        {
+          "timestamp": 67691,
+          "cpu": 27
+        },
+        {
+          "timestamp": 67816,
+          "cpu": 45
+        },
+        {
+          "timestamp": 67911,
+          "cpu": 85
+        },
+        {
+          "timestamp": 68058,
+          "cpu": 54
+        },
+        {
+          "timestamp": 68179,
+          "cpu": 101
+        },
+        {
+          "timestamp": 68298,
+          "cpu": 15
+        },
+        {
+          "timestamp": 68393,
+          "cpu": 21
+        },
+        {
+          "timestamp": 68491,
+          "cpu": 19
+        },
+        {
+          "timestamp": 68607,
+          "cpu": 51
+        },
+        {
+          "timestamp": 68723,
+          "cpu": 53
+        },
+        {
+          "timestamp": 68873,
+          "cpu": 18
+        },
+        {
+          "timestamp": 68976,
+          "cpu": 15
+        },
+        {
+          "timestamp": 69081,
+          "cpu": 39
+        },
+        {
+          "timestamp": 69273,
+          "cpu": 38
+        },
+        {
+          "timestamp": 69420,
+          "cpu": 67
+        },
+        {
+          "timestamp": 69588,
+          "cpu": 23
+        },
+        {
+          "timestamp": 69711,
+          "cpu": 86
+        },
+        {
+          "timestamp": 69906,
+          "cpu": 166
+        },
+        {
+          "timestamp": 70106,
+          "cpu": 86
+        },
+        {
+          "timestamp": 70224,
+          "cpu": 137
+        },
+        {
+          "timestamp": 70395,
+          "cpu": 75
+        },
+        {
+          "timestamp": 70492,
+          "cpu": 95
+        },
+        {
+          "timestamp": 70673,
+          "cpu": 124
+        },
+        {
+          "timestamp": 70867,
+          "cpu": 102
+        },
+        {
+          "timestamp": 71007,
+          "cpu": 99
+        },
+        {
+          "timestamp": 71181,
+          "cpu": 119
+        },
+        {
+          "timestamp": 71401,
+          "cpu": 171
+        },
+        {
+          "timestamp": 71609,
+          "cpu": 150
+        },
+        {
+          "timestamp": 71800,
+          "cpu": 126
+        },
+        {
+          "timestamp": 71997,
+          "cpu": 216
+        },
+        {
+          "timestamp": 72272,
+          "cpu": 107
+        },
+        {
+          "timestamp": 72420,
+          "cpu": 150
+        },
+        {
+          "timestamp": 72706,
+          "cpu": 70
+        },
+        {
+          "timestamp": 72911,
+          "cpu": 89
+        },
+        {
+          "timestamp": 73173,
+          "cpu": 34
+        },
+        {
+          "timestamp": 73299,
+          "cpu": 62
+        },
+        {
+          "timestamp": 73489,
+          "cpu": 94
+        },
+        {
+          "timestamp": 73714,
+          "cpu": 74
+        },
+        {
+          "timestamp": 73894,
+          "cpu": 81
+        },
+        {
+          "timestamp": 74094,
+          "cpu": 74
+        },
+        {
+          "timestamp": 74271,
+          "cpu": 52
+        },
+        {
+          "timestamp": 74410,
+          "cpu": 154
+        },
+        {
+          "timestamp": 74614,
+          "cpu": 97
+        },
+        {
+          "timestamp": 74773,
+          "cpu": 113
+        },
+        {
+          "timestamp": 74971,
+          "cpu": 147
+        },
+        {
+          "timestamp": 75193,
+          "cpu": 223
+        },
+        {
+          "timestamp": 75481,
+          "cpu": 101
+        },
+        {
+          "timestamp": 75665,
+          "cpu": 137
+        },
+        {
+          "timestamp": 75873,
+          "cpu": 100
+        },
+        {
+          "timestamp": 76065,
+          "cpu": 123
+        },
+        {
+          "timestamp": 76263,
+          "cpu": 133
+        },
+        {
+          "timestamp": 76492,
+          "cpu": 185
+        },
+        {
+          "timestamp": 76718,
+          "cpu": 148
+        },
+        {
+          "timestamp": 76904,
+          "cpu": 107
+        },
+        {
+          "timestamp": 77065,
+          "cpu": 135
+        },
+        {
+          "timestamp": 77273,
+          "cpu": 146
+        },
+        {
+          "timestamp": 77492,
+          "cpu": 115
+        },
+        {
+          "timestamp": 77674,
+          "cpu": 110
+        },
+        {
+          "timestamp": 77809,
+          "cpu": 93
+        },
+        {
+          "timestamp": 77978,
+          "cpu": 187
+        },
+        {
+          "timestamp": 78198,
+          "cpu": 164
+        },
+        {
+          "timestamp": 78408,
+          "cpu": 106
+        },
+        {
+          "timestamp": 78577,
+          "cpu": 101
+        },
+        {
+          "timestamp": 78710,
+          "cpu": 104
+        },
+        {
+          "timestamp": 78875,
+          "cpu": 100
+        },
+        {
+          "timestamp": 79000,
+          "cpu": 103
+        },
+        {
+          "timestamp": 79163,
+          "cpu": 96
+        },
+        {
+          "timestamp": 79294,
+          "cpu": 187
+        },
+        {
+          "timestamp": 79515,
+          "cpu": 102
+        },
+        {
+          "timestamp": 79697,
+          "cpu": 90
+        },
+        {
+          "timestamp": 79816,
+          "cpu": 97
+        },
+        {
+          "timestamp": 79974,
+          "cpu": 100
+        },
+        {
+          "timestamp": 80097,
+          "cpu": 119
+        },
+        {
+          "timestamp": 80292,
+          "cpu": 121
+        },
+        {
+          "timestamp": 80475,
+          "cpu": 137
+        },
+        {
+          "timestamp": 80682,
+          "cpu": 133
+        },
+        {
+          "timestamp": 80888,
+          "cpu": 129
+        },
+        {
+          "timestamp": 81098,
+          "cpu": 89
+        },
+        {
+          "timestamp": 81214,
+          "cpu": 90
+        },
+        {
+          "timestamp": 81384,
+          "cpu": 273
+        },
+        {
+          "timestamp": 81715,
+          "cpu": 160
+        },
+        {
+          "timestamp": 81921,
+          "cpu": 161
+        },
+        {
+          "timestamp": 82158,
+          "cpu": 71
+        },
+        {
+          "timestamp": 82289,
+          "cpu": 172
+        },
+        {
+          "timestamp": 82499,
+          "cpu": 120
+        },
+        {
+          "timestamp": 82689,
+          "cpu": 119
+        },
+        {
+          "timestamp": 82875,
+          "cpu": 107
+        },
+        {
+          "timestamp": 83060,
+          "cpu": 97
+        },
+        {
+          "timestamp": 83189,
+          "cpu": 100
+        },
+        {
+          "timestamp": 83361,
+          "cpu": 125
+        },
+        {
+          "timestamp": 83511,
+          "cpu": 194
+        },
+        {
+          "timestamp": 83775,
+          "cpu": 120
+        },
+        {
+          "timestamp": 83960,
+          "cpu": 113
+        },
+        {
+          "timestamp": 84121,
+          "cpu": 84
+        },
+        {
+          "timestamp": 84285,
+          "cpu": 128
+        },
+        {
+          "timestamp": 84474,
+          "cpu": 141
+        },
+        {
+          "timestamp": 84688,
+          "cpu": 134
+        },
+        {
+          "timestamp": 84885,
+          "cpu": 127
+        },
+        {
+          "timestamp": 85074,
+          "cpu": 116
+        },
+        {
+          "timestamp": 85264,
+          "cpu": 118
+        },
+        {
+          "timestamp": 85418,
+          "cpu": 152
+        },
+        {
+          "timestamp": 85665,
+          "cpu": 145
+        },
+        {
+          "timestamp": 85875,
+          "cpu": 88
+        },
+        {
+          "timestamp": 86077,
+          "cpu": 115
+        },
+        {
+          "timestamp": 86220,
+          "cpu": 90
+        },
+        {
+          "timestamp": 86410,
+          "cpu": 160
+        },
+        {
+          "timestamp": 86608,
+          "cpu": 101
+        },
+        {
+          "timestamp": 86796,
+          "cpu": 118
+        },
+        {
+          "timestamp": 87007,
+          "cpu": 120
+        },
+        {
+          "timestamp": 87193,
+          "cpu": 107
+        },
+        {
+          "timestamp": 87396,
+          "cpu": 125
+        },
+        {
+          "timestamp": 87608,
+          "cpu": 154
+        },
+        {
+          "timestamp": 87892,
+          "cpu": 197
+        },
+        {
+          "timestamp": 88173,
+          "cpu": 121
+        },
+        {
+          "timestamp": 88387,
+          "cpu": 112
+        },
+        {
+          "timestamp": 88593,
+          "cpu": 113
+        },
+        {
+          "timestamp": 88802,
+          "cpu": 193
+        },
+        {
+          "timestamp": 89098,
+          "cpu": 173
+        },
+        {
+          "timestamp": 89414,
+          "cpu": 142
+        },
+        {
+          "timestamp": 89621,
+          "cpu": 160
+        },
+        {
+          "timestamp": 89899,
+          "cpu": 211
+        },
+        {
+          "timestamp": 90216,
+          "cpu": 145
+        },
+        {
+          "timestamp": 90406,
+          "cpu": 121
+        },
+        {
+          "timestamp": 90609,
+          "cpu": 153
+        },
+        {
+          "timestamp": 90817,
+          "cpu": 188
+        },
+        {
+          "timestamp": 91108,
+          "cpu": 94
+        },
+        {
+          "timestamp": 91279,
+          "cpu": 187
+        },
+        {
+          "timestamp": 91507,
+          "cpu": 112
+        },
+        {
+          "timestamp": 91692,
+          "cpu": 103
+        },
+        {
+          "timestamp": 91863,
+          "cpu": 246
+        },
+        {
+          "timestamp": 92214,
+          "cpu": 103
+        },
+        {
+          "timestamp": 92395,
+          "cpu": 123
+        },
+        {
+          "timestamp": 92604,
+          "cpu": 98
+        },
+        {
+          "timestamp": 92784,
+          "cpu": 95
+        },
+        {
+          "timestamp": 92958,
+          "cpu": 102
+        },
+        {
+          "timestamp": 93109,
+          "cpu": 105
+        },
+        {
+          "timestamp": 93310,
+          "cpu": 96
+        },
+        {
+          "timestamp": 93491,
+          "cpu": 91
+        },
+        {
+          "timestamp": 93656,
+          "cpu": 109
+        },
+        {
+          "timestamp": 93824,
+          "cpu": 143
+        },
+        {
+          "timestamp": 94006,
+          "cpu": 251
+        },
+        {
+          "timestamp": 94287,
+          "cpu": 78
+        },
+        {
+          "timestamp": 94408,
+          "cpu": 84
+        },
+        {
+          "timestamp": 94572,
+          "cpu": 84
+        },
+        {
+          "timestamp": 94693,
+          "cpu": 96
+        },
+        {
+          "timestamp": 94874,
+          "cpu": 128
+        },
+        {
+          "timestamp": 95071,
+          "cpu": 146
+        },
+        {
+          "timestamp": 95288,
+          "cpu": 132
+        },
+        {
+          "timestamp": 95512,
+          "cpu": 191
+        },
+        {
+          "timestamp": 95816,
+          "cpu": 105
+        },
+        {
+          "timestamp": 96013,
+          "cpu": 269
+        },
+        {
+          "timestamp": 96390,
+          "cpu": 105
+        },
+        {
+          "timestamp": 96585,
+          "cpu": 207
+        },
+        {
+          "timestamp": 96879,
+          "cpu": 121
+        },
+        {
+          "timestamp": 97078,
+          "cpu": 125
+        },
+        {
+          "timestamp": 97286,
+          "cpu": 102
+        },
+        {
+          "timestamp": 97472,
+          "cpu": 104
+        },
+        {
+          "timestamp": 97620,
+          "cpu": 145
+        },
+        {
+          "timestamp": 97863,
+          "cpu": 96
+        },
+        {
+          "timestamp": 98059,
+          "cpu": 106
+        },
+        {
+          "timestamp": 98214,
+          "cpu": 178
+        },
+        {
+          "timestamp": 98497,
+          "cpu": 106
+        },
+        {
+          "timestamp": 98701,
+          "cpu": 104
+        },
+        {
+          "timestamp": 98901,
+          "cpu": 102
+        },
+        {
+          "timestamp": 99099,
+          "cpu": 102
+        },
+        {
+          "timestamp": 99297,
+          "cpu": 176
+        }
+      ],
+      "restart": 20,
+      "restartTrace": {
+        "inputAt": 66500,
+        "handlerAt": 66503,
+        "before": {
+          "geometries": 81,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstFrameSubmittedMs": 23,
+        "firstFrameCpuMs": 8,
+        "firstRenderMs": 6,
+        "after": {
+          "geometries": 80,
+          "textures": 13,
+          "programs": 24
+        },
+        "firstOperations": [
+          {
+            "at": 66504,
+            "hunt": 2,
+            "name": "hunt-trail-reset",
+            "detail": "state and replay setup",
+            "durationMs": 1
+          },
+          {
+            "at": 66509,
+            "hunt": 2,
+            "name": "hunt-scene-entry",
+            "detail": "HUD and gesture audio",
+            "durationMs": 5
+          },
+          {
+            "at": 66511,
+            "hunt": 2,
+            "name": "hunt-opening-entities",
+            "detail": "trail entity population",
+            "durationMs": 2
+          },
+          {
+            "at": 66516,
+            "hunt": 2,
+            "name": "habitat-release",
+            "detail": "trees and grass",
+            "durationMs": 0
+          }
+        ],
+        "nextAnimationCallbackMs": 76,
+        "firstPresentationIntervalMs": 61
+      },
+      "startup": {
+        "shellMs": 598,
+        "workerRequestMs": null,
+        "workerReadyMs": null,
+        "manifestReadyMs": null,
+        "verificationStartMs": null,
+        "verificationReadyMs": null,
+        "verificationMissingMs": null,
+        "controlled": false,
+        "navigationType": "navigate",
+        "responseStartMs": 23,
+        "moduleRequestMs": 599,
+        "moduleMs": 1420,
+        "rendererReadyMs": 1497,
+        "firstSceneSubmitMs": 1917,
+        "readyMs": 4757,
+        "opener": []
+      },
+      "cpu": {
+        "samples": 564,
+        "median": 110,
+        "p95": 205,
+        "p99": 260,
+        "max": 498,
+        "over16_7": 553,
+        "over20": 550,
+        "over33_3": 544,
+        "over50": 528,
+        "slow": 544,
+        "average": 118.41
+      },
+      "presentation": {
+        "samples": 562,
+        "median": 192,
+        "p95": 304,
+        "p99": 354,
+        "max": 575,
+        "over16_7": 562,
+        "over20": 562,
+        "over33_3": 562,
+        "over50": 560,
+        "slow": 562,
+        "average": 196.79
+      },
+      "programs": 24,
+      "gpu": {
+        "longTasks": false,
+        "namedResourceHooks": true,
+        "gpuExecutionTime": null
+      },
+      "warm": [
+        {
+          "at": 117113,
+          "hunt": 2,
+          "name": "geometry-dispose",
+          "detail": "flyway / water / 35"
+        },
+        {
+          "at": 117113,
+          "hunt": 2,
+          "name": "geometry-dispose",
+          "detail": "flyway / detail / 35"
+        },
+        {
+          "at": 117113,
+          "hunt": 2,
+          "name": "geometry-dispose",
+          "detail": "flyway / solid / 35"
+        },
+        {
+          "at": 117596,
+          "hunt": 2,
+          "name": "terrain-ready",
+          "detail": 42,
+          "durationMs": 0
+        },
+        {
+          "at": 117791,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / solid / 42"
+        },
+        {
+          "at": 117791,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / detail / 40"
+        },
+        {
+          "at": 117973,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / ground / 41"
+        },
+        {
+          "at": 117973,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / water / 41"
+        },
+        {
+          "at": 118199,
+          "hunt": 2,
+          "name": "geometry-dispose",
+          "detail": "flyway / ground / 36"
+        },
+        {
+          "at": 118199,
+          "hunt": 2,
+          "name": "geometry-dispose",
+          "detail": "flyway / water / 36"
+        },
+        {
+          "at": 118199,
+          "hunt": 2,
+          "name": "geometry-dispose",
+          "detail": "flyway / detail / 36"
+        },
+        {
+          "at": 118199,
+          "hunt": 2,
+          "name": "geometry-dispose",
+          "detail": "flyway / solid / 36"
+        },
+        {
+          "at": 118784,
+          "hunt": 2,
+          "name": "terrain-ready",
+          "detail": 43,
+          "durationMs": 0
+        },
+        {
+          "at": 118787,
+          "hunt": 2,
+          "name": "wildlife-art",
+          "detail": "gadwall",
+          "durationMs": 3
+        },
+        {
+          "at": 118787,
+          "hunt": 2,
+          "name": "wildlife-visible",
+          "detail": "gadwall"
+        },
+        {
+          "at": 118787,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / solid / 43"
+        },
+        {
+          "at": 118891,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / detail / 41"
+        },
+        {
+          "at": 119083,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / ground / 42"
+        },
+        {
+          "at": 119083,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / water / 42"
+        },
+        {
+          "at": 119083,
+          "hunt": 2,
+          "name": "geometry-upload",
+          "detail": "flyway / solid / 41"
+        }
+      ],
+      "final": {
+        "geometries": 78,
+        "textures": 13,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 21,
+          "idle": 30
+        }
+      },
+      "contact": {
+        "fraction": 0.6076294180749652,
+        "type": "drift",
+        "part": "forelegs",
+        "solid": "solid wood",
+        "obstacleDistance": 1173.743638783942,
+        "obstacleLane": -1,
+        "distance": 1172.841347701972,
+        "lateral": -2.299999999999999,
+        "targetLane": -1,
+        "lane": -1,
+        "jumpRemaining": 0,
+        "slideRemaining": 0,
+        "action": "run",
+        "elapsed": 67.1800635784841,
+        "pattern": "two-lane-block",
+        "origin": 1172.733705575,
+        "contactX": -2.365393190127834,
+        "contactY": 0.23978581435353236,
+        "contactZ": 0.1038430236150869,
+        "height": 0,
+        "seed": 7,
+        "ruleset": "migration-30-gauntlet-1",
+        "territory": "flyway",
+        "stage": 5
+      }
+    }
+  ]
+}

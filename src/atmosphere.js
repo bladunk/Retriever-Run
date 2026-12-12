@@ -66,7 +66,9 @@ const skyVertex = `
     gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.);
   }`
 
-const skyFragment = `
+import { prepareHorizon, skyline, horizonShader, updateHorizon } from './frontier-sky.js'
+
+const skyFragment = `${horizonShader}
   uniform vec3 zenith;
   uniform vec3 horizon;
   uniform vec3 sunColor;
@@ -107,7 +109,7 @@ const skyFragment = `
     vec3 lowSky = mix(horizon, mix(horizon, sunColor, .39), tint);
     vec3 color = mix(lowSky, zenith, smoothstep(.015, mix(.59,.44,southernSky), height));
     float sunDisc = mix(smoothstep(.99935,.99964,toward), smoothstep(.99970,.99979,toward), southernSky);
-    color += sunColor * (pow(toward, 27.) * .34 + sunDisc * 1.85) * (1. - cloud);
+    color += sunColor * (pow(toward, 27.) * .34 + sunDisc * 1.85 * (1. - horizonView.w)) * (1. - cloud);
     vec2 p = direction.xz * vec2(4.8, 8.3) / max(.16, height + .13) + vec2(clock * .013, clock * .006);
     float billow = noise(p) * .67 + noise(p * 2.05) * .33;
     if (skyDetail > .5) billow += (noise(p * 4.06) - .5) * .14;
@@ -128,6 +130,7 @@ const skyFragment = `
       color += sunColor * smoothstep(.015,.14,height) * (1.-smoothstep(.28,.63,height)) *
         slit * rays * (1.-cover*.53) * sunbreak * .29;
     }
+    color = distantLight(direction,color,cloud);
     if (night > .001) {
       float azimuth = atan(direction.x,-direction.z);
       vec3 twilight = mix(horizon,zenith,smoothstep(.01,.44,height));
@@ -188,8 +191,9 @@ function precipitation(scene, snow) {
 }
 
 export function createAtmosphere(scene) {
+  prepareHorizon()
   const sky = new T.Mesh(new T.SphereGeometry(146, 32, 16), new T.ShaderMaterial({
-    uniforms: { zenith: { value: new T.Color() }, horizon: { value: new T.Color() },
+    uniforms: { ...skyline, zenith: { value: new T.Color() }, horizon: { value: new T.Color() },
       sunColor: { value: new T.Color() }, dawn: { value: dawnDirection }, cloud: { value: 0 }, clock: { value: 0 },
       skyDetail: { value: 1 }, southernSky:{ value:0 }, night:{ value:0 }, sunbreak:{ value:0 } },
     vertexShader: skyVertex, fragmentShader: skyFragment, side: T.BackSide, depthWrite: false,
@@ -244,7 +248,8 @@ export function createAtmosphere(scene) {
       result.frost = snowLevel(region)
       southernHorizon(distance, region, uniforms.horizon.value)
       const summit = T.MathUtils.lerp(Number(region.from.kind === 'alpine'), Number(region.to.kind === 'alpine'), region.blend)
-      horizon(distance, northLevel(region), result.frost, uniforms.horizon.value, budget,summit)
+      const vista = updateHorizon(region, distance)
+      horizon(distance, northLevel(region), result.frost, uniforms.horizon.value, budget, summit, vista)
       const lightness = T.MathUtils.lerp(daylight[region.from.index], daylight[region.to.index], region.blend)
       uniforms.cloud.value = T.MathUtils.clamp(lerp('cloud') - lightness * .24 - sunbreak*.49, .05, .99)
       result.waterProfile.fromArray(waterProfiles[region.from.key]).lerp(atmosphereWater.fromArray(waterProfiles[region.to.key]), region.blend)
@@ -255,9 +260,9 @@ export function createAtmosphere(scene) {
       result.zenith.copy(uniforms.zenith.value)
       result.light.copy(uniforms.sunColor.value)
       result.waterTint.setHex(region.from.waterTint).lerp(tone.setHex(region.to.waterTint), region.blend)
-      fog.density = T.MathUtils.lerp(lerp('fog'), blendProperty(region, 'fog'), .72) * (1-.46*night-.32*sunbreak)
+      fog.density = T.MathUtils.lerp(lerp('fog'), blendProperty(region, 'fog'), .72) * (1-.46*night-.32*sunbreak)*(1.-.14*vista)
       sun.color.copy(uniforms.sunColor.value)
-      sun.intensity = lerp('light') * 1.12 * (1 + lightness * .21)
+      sun.intensity = (lerp('light') + .26 * vista) * 1.24 * (1 + lightness * .21)
       const lightFrom = flywayLight[region.from.index] ?? neutralLight
       const lightTo = flywayLight[region.to.index] ?? neutralLight
       const azimuth = T.MathUtils.lerp(lightFrom[0], lightTo[0], region.blend)

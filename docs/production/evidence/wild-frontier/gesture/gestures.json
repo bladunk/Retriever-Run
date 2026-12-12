@@ -1,0 +1,139 @@
+{
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "paused": 192,
+  "report": {
+    "ruleset": "migration-30-gauntlet-1",
+    "course": "migration-30-gauntlet-1",
+    "difficultyVersion": "migration-30-gauntlet-1",
+    "replayVersion": "the-gauntlet-1",
+    "rankedEligible": false,
+    "seed": 7,
+    "elapsed": 1.549999999999998,
+    "speed": 11.341413333333332,
+    "stage": 1,
+    "endlessElapsed": null,
+    "endlessPhase": null,
+    "pressure": {
+      "phase": "Great Migration",
+      "pressure": 0,
+      "familyCount": 6,
+      "stringLength": 4,
+      "relief": 0.24,
+      "decisionGap": 1.24,
+      "gateGap": 1.61,
+      "fullSweep": 0.38,
+      "restrictedJump": 0.39,
+      "splitExit": 0.16
+    },
+    "generatedPatterns": {
+      "rows": 0,
+      "occupiedLanes": 0,
+      "gateRows": 0,
+      "lateralSwipes": 0,
+      "recoveryRows": 0,
+      "splitRows": 0,
+      "rejectedCandidates": 0,
+      "fallbackRows": 0,
+      "earliestModeledReserve": null,
+      "generatedThrough": 9.950023048259318,
+      "recent": []
+    },
+    "pickupRules": "treats and retrieves",
+    "lane": 0,
+    "movement": {
+      "x": 0.020870929239937892,
+      "jump": 0,
+      "slide": 0.6200000000000009
+    },
+    "recentInputs": [
+      {
+        "move": "left",
+        "tick": 0,
+        "elapsed": 0,
+        "eventAt": 13811,
+        "queuedAt": 13812,
+        "acceptedAt": 14006,
+        "submittedAt": 14091
+      },
+      {
+        "move": "right",
+        "tick": 24,
+        "elapsed": 0.19999999999999998,
+        "eventAt": 14768,
+        "queuedAt": 14877,
+        "acceptedAt": 15017,
+        "submittedAt": 15102
+      },
+      {
+        "move": "right",
+        "tick": 42,
+        "elapsed": 0.35000000000000026,
+        "eventAt": 15469,
+        "queuedAt": 15589,
+        "acceptedAt": 15951,
+        "submittedAt": 16015
+      },
+      {
+        "move": "jump",
+        "tick": 42,
+        "elapsed": 0.35000000000000026,
+        "eventAt": 15912,
+        "queuedAt": 15912,
+        "acceptedAt": 15951,
+        "submittedAt": 16015
+      },
+      {
+        "move": "slide",
+        "tick": 156,
+        "elapsed": 1.299999999999999,
+        "eventAt": 17860,
+        "queuedAt": 17990,
+        "acceptedAt": 18302,
+        "submittedAt": 18409
+      },
+      {
+        "move": "left",
+        "tick": 156,
+        "elapsed": 1.299999999999999,
+        "eventAt": 18160,
+        "queuedAt": 18160,
+        "acceptedAt": 18302,
+        "submittedAt": 18409
+      }
+    ],
+    "fatal": null,
+    "nearbyHazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "ahead": 19.833049386666662,
+        "pattern": "creek-crossing",
+        "rowId": 1
+      },
+      {
+        "type": "log",
+        "lane": 0,
+        "ahead": 39.83125541863154,
+        "pattern": "single",
+        "rowId": 2
+      },
+      {
+        "type": "fence",
+        "lane": 1,
+        "ahead": 60.53091826346254,
+        "pattern": "single",
+        "rowId": 3
+      },
+      {
+        "type": "root",
+        "lane": 1,
+        "ahead": 81.51019674373433,
+        "pattern": "single",
+        "rowId": 4
+      }
+    ]
+  }
+}

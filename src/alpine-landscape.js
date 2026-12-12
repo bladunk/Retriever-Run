@@ -9,6 +9,9 @@ const scenes = [
   { name:'Glacial shore', bank:0xb3ced0, bankMix:.44, ice:1, rock:.64, ridge:.12, angle:-.065 },
   { name:'High spruce valley', bank:0x708477, bankMix:.38, ice:0, rock:.82, ridge:-.19, angle:.075 },
   { name:'Scree pass', bank:0x999180, bankMix:.42, ice:0, rock:1.53, ridge:.28, angle:.025 },
+  { name:'Icefield overlook', bank:0xd6e4ee, bankMix:.64, ice:.78, rock:.85, ridge:.46, angle:-.09 },
+  { name:'Larch basin', bank:0x91955d, bankMix:.51, ice:0, rock:.59, ridge:-.29, angle:.04 },
+  { name:'Western cirque', bank:0x738998, bankMix:.43, ice:.32, rock:1.35, ridge:.31, angle:.10 },
 ]
 
 // Distance bands affect the scenery only. Terrain elevations, hazard placement,

@@ -9,7 +9,10 @@ export function collisionDebug(scene) {
   if (flags.get('debug') !== 'collision') return null
   const seed = Number(flags.get('seed'))
   const requested = Number(flags.get('at'))
-  const at = flags.has('at') && Number.isFinite(requested) ? Math.min(distanceAtTime(primaryDuration + 32), Math.max(0, requested)) : 0
+  // The isolated studio can inspect all six alpine bands. Preserve the
+  // short portal on ordinary localhost diagnostics and the hosted gate.
+  const lead = import.meta.env.MODE === 'art-studio' ? 180 : 32
+  const at = flags.has('at') && Number.isFinite(requested) ? Math.min(distanceAtTime(primaryDuration + lead), Math.max(0, requested)) : 0
   const showVolumes = flags.get('volumes') !== 'off'
   const inspectScenery = flags.get('scenery') === 'on'
   const panel = document.createElement('pre')

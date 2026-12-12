@@ -3,7 +3,7 @@ const eventLimit = 48
 const contextMs = 120
 
 function timing() {
-  return { samples: 0, totalMs: 0, maxMs: 0, over20: 0, over33_3: 0, over50: 0 }
+  return { samples: 0, totalMs: 0, maxMs: 0, over20: 0, over33_3: 0, over50: 0, over100: 0 }
 }
 
 function totals(id) {
@@ -17,6 +17,7 @@ function tally(stats, ms) {
   stats.over20 += Number(ms > 20)
   stats.over33_3 += Number(ms > 33.3)
   stats.over50 += Number(ms > 50)
+  stats.over100 += Number(ms > 100)
 }
 
 function summary({ presentation, cpu, ...rest }) {
@@ -42,6 +43,7 @@ function distribution(values, count) {
     over20: samples.filter(ms => ms > 20).length,
     over33_3: samples.filter(ms => ms > 33.3).length,
     over50: samples.filter(ms => ms > 50).length,
+    over100: samples.filter(ms => ms > 100).length,
     slow: samples.filter(ms => ms > 33.4).length,
     average: round(samples.reduce((sum, ms) => sum + ms, 0) / n) }
 }
@@ -59,6 +61,7 @@ export function createPerformanceProbe(now = () => performance.now(), traceResou
     verificationReadyMs:stamp('verification-ready'), verificationMissingMs:stamp('verification-missing'),
     controlled:stamp('controlled-launch') !== null, navigationType:navigation?.type ?? null,
     responseStartMs:navigation ? round(navigation.responseStart) : null,
+    introOpenMs:stamp('intro-open'), introCloseMs:stamp('intro-close'),
     moduleRequestMs:stamp('module-request'), moduleMs:round(now()) }
   const opener = []
   let restartTrace

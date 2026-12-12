@@ -157,7 +157,7 @@ function guidedInputs(seed, duration, start = 0) {
 }
 
 try {
-  const viewport = args.includes('portrait-film') ? { width: 540, height: 960 }
+  const viewport = args.includes('large-phone') ? { width:430,height:932 } : args.includes('portrait-film') ? { width: 540, height: 960 }
     : args.includes('wide') ? { width: 844, height: 470 }
     : args.includes('small') ? { width: 320, height: 568 } : { width: 390, height: 844 }
   const context = await browser.newContext({ ...devices['iPhone 13'], viewport, deviceScaleFactor: args.includes('film-capture') ? 1 : args.includes('retina') ? 2 : args.includes('fast') ? .32 : .70,
@@ -170,6 +170,11 @@ try {
   })
   const page = await context.newPage()
   const recordingStarted = performance.now()
+  if (args.includes('frames')) {
+    await mkdir(resolve(output, 'frames'), { recursive:true })
+    await page.exposeFunction('storeHuntFrame', (tick, url) =>
+      writeFile(resolve(output, 'frames', String(tick).padStart(7,'0')+'.jpg'), Buffer.from(url.split(',')[1], 'base64')))
+  }
   const errors = []
   page.on('pageerror', error => { errors.push(error.message); console.error(error.stack) })
   page.on('console', msg => { if (msg.type() === 'error' && /shader error|THREE.WebGLProgram/i.test(msg.text())) errors.push(msg.text()) })
@@ -216,8 +221,11 @@ try {
       } else if (state?.mode !== 'running') stamp += 40
       else if (qa.soak && state.elapsed < qa.soak.duration) {
         const replay = qa.soak
-        if (initial.mastery)
-          stamp += Math.max(0,Math.min(replay.ticksPerCallback ?? 15,(replay.stopTick ?? Infinity)-state.ticks)) * (1000/120)
+        if (initial.mastery) {
+          const shot = initial.frontierFilm && (state.elapsed % 30 < 3 || state.elapsed >= 449 && state.elapsed < 466)
+          const cadence = shot ? 10 : replay.ticksPerCallback ?? 15
+          stamp += Math.max(0,Math.min(cadence,(replay.stopTick ?? Infinity)-state.ticks)) * (1000/120)
+        }
         else if (replay.precise) {
           // Deliver the scripted input on its original simulation tick.
           // The number of ticks between frames can vary while tiles stream.
@@ -245,6 +253,10 @@ try {
       const start = performance.now()
       callback(stamp)
       const frame = window.retrieverDebug
+      if (qa.soak && window.storeHuntFrame && frame?.mode === 'running' && qa.lastTick !== frame.ticks) {
+        qa.lastTick = frame.ticks
+        window.storeHuntFrame(frame.ticks,document.querySelector('#trail').toDataURL('image/jpeg',.92))
+      }
       if (qa.natural && frame?.mode === 'running' && frame.elapsed !== state?.elapsed) {
         qa.natural.samples.push({ t: frame.elapsed, ms, distance: frame.distance, jump: frame.jump,
           slide: frame.slide, lane: frame.lane, wildlife: frame.wildlife, cpu: performance.now() - start })
@@ -271,11 +283,11 @@ try {
         qa.rendered++
       }
     })
-  }, { quality, mastery, vest: args.includes('vest') })
+  }, { quality, mastery, vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    return origin + prefix + '?perf=1&debug=collision&volumes=off&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
+    return origin + prefix + '?perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
   }
 
   async function openAt(distance, seed, sceneQuality = quality) {
@@ -317,13 +329,13 @@ try {
       if (!s || s.mode !== 'running') return false
       if (!isPhaseThree) return s.tiles === 7 && s.drawCalls >= 36
       const count = quality === 'low' || small ? 4 : 5
-      const center = Math.floor(distance / 30)
+      const center = Math.floor((s.distance ?? distance) / 30)
       const ready = Array.from({ length: count }, (_, i) => center + i).every(i => s.world?.some(t => t.index === i))
       // The fixture freezes the simulation clock at a view. A Low-presets
       // capture still needs a redraw to let staged terrain finish attaching.
       if (!ready && (quality === 'low' || pausedCapture)) window.dispatchEvent(new Event('resize'))
       return ready
-    }, { distance, isPhaseThree, quality: sceneQuality, small: args.includes('small'), pausedCapture: args.includes('heritage-chapters') }, { polling: 300, timeout: 60_000 }).catch(async error => {
+    }, { distance, isPhaseThree, quality: sceneQuality, small: args.includes('small') || args.includes('frontier-pairs'), pausedCapture: args.includes('heritage-chapters') || args.includes('frontier-pairs') }, { polling: 300, timeout: 60_000 }).catch(async error => {
       console.error(await page.evaluate(() => ({ state: window.retrieverDebug, perf: window.retrieverPerformance?.() })))
       throw error
     })
@@ -364,7 +376,74 @@ try {
     console.log(engine.name() + ' captured ' + label)
   }
 
-  if (args.includes('heritage-chapters')) {
+  if (args.includes('gesture-check')) {
+    await runAt(0, 7)
+    const swipe = async (dx,dy) => {
+      const x = viewport.width / 2
+      const y = viewport.height * .59
+      await page.mouse.move(x,y)
+      await page.mouse.down()
+      await page.mouse.move(x+dx,y+dy)
+      await page.mouse.up()
+    }
+    const through = async seconds => {
+      await page.evaluate(s => {
+        window.phaseThreeQA.advanceBy = 50
+        window.phaseThreeQA.limit = s
+      }, distanceAtTime(seconds, challengeDirector))
+      await page.waitForFunction(s => window.retrieverDebug.elapsed >= s-.02,seconds,{ timeout: 60000 })
+      await page.evaluate(() => { window.phaseThreeQA.limit = -1 })
+    }
+    // Queue both same-direction gestures between simulation ticks.
+    await swipe(-50,0)
+    await through(.15)
+    await swipe(50,0)
+    const secondAt = await page.evaluate(() => performance.now())
+    await swipe(50,0)
+    await through(.30)
+    // Gauntlet deliberately rejects two lane changes within 90 ms. The
+    // accepted event should still be attributed to the first pointer.
+    const burst = await page.evaluate(() => window.retrieverPerformance().fairness.recentInputs)
+    assert.deepEqual(burst.map(i=>i.move), ['left','right'])
+    assert.ok(burst[1].queuedAt <= secondAt)
+    await swipe(50,0)
+    await swipe(0,-55)
+    await through(1.25)
+    await swipe(0,55)
+    await swipe(-55,0)
+    await through(1.55)
+    const report = await page.evaluate(() => window.retrieverPerformance().fairness)
+    assert.deepEqual(report.recentInputs.map(entry=>entry.move), ['left','right','right','jump','slide','left'])
+    assert.ok(report.recentInputs.every(i => i.queuedAt <= i.acceptedAt && i.acceptedAt <= i.submittedAt))
+    assert.ok(report.recentInputs[1].queuedAt < report.recentInputs[2].queuedAt)
+    await page.evaluate(() => window.phaseThreeQA.setBackground(true))
+    await page.waitForFunction(() => document.querySelector('#game').dataset.mode === 'paused')
+    const paused = await page.evaluate(() => window.retrieverSimulationState().ticks)
+    await page.evaluate(() => window.phaseThreeQA.setBackground(false))
+    await page.locator('#primary').tap()
+    await page.waitForFunction(() => document.querySelector('#game').dataset.mode === 'running')
+    assert.equal(await page.evaluate(() => window.retrieverSimulationState().ticks),paused)
+    await writeFile(resolve(output,'gestures.json'),JSON.stringify({viewport,paused,report},null,2))
+    await capture('after-resume')
+  } else if (args.includes('frontier-pairs')) {
+    const wanted = args.filter(arg => arg.startsWith('only=')).map(arg => arg.slice(5))
+    const territories = [...expeditionRegions].reverse()
+    const views = territories.map(region => [region.key, region.seconds + 13])
+    // The deployed localhost diagnostic portal stops at 482 s.
+    const count = args.includes('studio-passes') ? 6 : 2
+    for (let i = 0; i < count; i++) views.push(['alpine-' + i, 461 + 19 * i])
+    for (const [label, seconds] of views) {
+      if (wanted.length && !wanted.includes(label)) continue
+      const distance = distanceAtTime(seconds, gauntlet && seconds > 482 ? challengeDirector : undefined)
+      await runAt(distance, 7)
+      await page.waitForFunction(() => window.retrieverDebug.tiles === 7, null, { timeout: 60000 })
+      const measured = await page.evaluate(() => window.retrieverDebug.distance)
+      assert.ok(Math.abs(measured-distance)<.1, 'review portal was clamped')
+      await capture(label, { seed:7, seconds, distance })
+      await page.addStyleTag({ content:'#game > :not(#trail) { visibility:hidden !important; }' })
+      await page.screenshot({ path:resolve(output, label + '-clean.jpg'), quality:94, scale:'css' })
+    }
+  } else if (args.includes('heritage-chapters')) {
     const wanted = args.filter(value => value.startsWith('only=')).map(value => value.slice(5))
     const regions = expeditionRegions.filter(region => wanted.length ? wanted.includes(region.key) : ['gulf','cypress','parklands','foothills'].includes(region.key))
     for (const region of regions) {
@@ -794,7 +873,11 @@ try {
       })
       const result = await page.evaluate(() => {
         const p = window.retrieverPerformance()
-        return { hunt: p.hunt, restart: p.restart, restartTrace: p.restartTrace,
+        const samples = window.phaseThreeQA.elapsed.splice(0)
+        window.phaseThreeQA.rendered = 0
+        return { hunt:p.hunt, samples, restart:p.restart, restartTrace:p.restartTrace, startup:p.startupPhases,
+          cpu:p.cpuMs, presentation:p.presentationMs, programs:p.programs, gpu:p.capabilities,
+          warm:p.operations?.slice(-20),
           final: { geometries:p.geometries, textures:p.textures, programs:p.programs, tiles:p.residentTiles,
             wildlife:p.wildlifeModels.resident, pool:p.trailPool },
           contact:window.retrieverDebug.impact ?? window.retrieverDebug.contact }
@@ -1009,7 +1092,8 @@ try {
     }
     const soak = await page.evaluate(() => ({ ...window.phaseThreeQA.soak, state: window.retrieverDebug }))
     const endPerformance = await page.evaluate(() => window.retrieverPerformance())
-    await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from,
+    const wallSeconds = (performance.now()-recordingStarted)/1000
+    await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from, wallSeconds,
       offline: args.includes('offline'), introPlays, sameDocument, quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
       videoStart, videoEnd:videoStart === null ? null : (performance.now() - recordingStarted) / 1000,
       renderedEnd: endPerformance }, null, 2) + '\n')
@@ -1036,6 +1120,34 @@ try {
         textures > (living ? 34 : 18) || geometries > (living ? 130 : 90)
     })
     assert.equal(outsideBudget, undefined, 'scene resources outside the tested budget')
+    if (args.includes('return-check')) {
+      // Use the same offline document and renderer for the title and next hunt.
+      const snapshot = () => page.evaluate(() => {
+        const p = window.retrieverPerformance()
+        return { mode:window.retrieverDebug.mode, elapsed:window.retrieverDebug.elapsed,
+          geometries:p.geometries, textures:p.textures, programs:p.programs,
+          tiles:p.residentTiles, wildlife:p.wildlifeModels.resident, rocks:p.rockResidency,
+          hunt:p.hunt, restart:p.restartTrace }
+      })
+      const finish = await snapshot()
+      await page.locator('#pause').tap()
+      await page.locator('#pause-menu').tap()
+      await page.waitForFunction(() => window.retrieverDebug.mode === 'title' && !document.querySelector('#primary').disabled)
+      await page.waitForTimeout(1200)
+      const title = await snapshot()
+      await page.evaluate(() => {
+        window.phaseThreeQA.soak = { ...window.phaseThreeQA.soak, inputs:[], duration:2,
+          next:0, nextSample:0, samples:[] }
+      })
+      await page.locator('#primary').tap()
+      await page.waitForFunction(() => window.retrieverDebug.elapsed >= 2 && window.retrieverDebug.mode === 'running')
+      const next = await snapshot()
+      await writeFile(resolve(output, 'return.json'), JSON.stringify({finish,title,next},null,2))
+      assert.equal(next.hunt.id,finish.hunt.id+1)
+      for (const state of [finish,title,next]) {
+        assert.ok(state.geometries <= 130 && state.tiles <= 7 && state.wildlife <= 2)
+      }
+    }
   } else if (args.includes('landmark-pass')) {
     const keys = args.filter(a => a.startsWith('only=')).map(a => a.slice(5))
     const selected = expeditionRegions.filter(r => keys.length ? keys.includes(r.key) : ['gulf','cypress','farm'].includes(r.key))

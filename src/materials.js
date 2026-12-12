@@ -72,9 +72,9 @@ export function createFieldMaterial() {
             float patternScale = 1. - smoothstep(.10, .32, length(fwidth(surfaceUV)));
             // Break up scan repeats at the scale of an actual trail patch.
             // Gravel and alpine scree use the sampled grain instead of diagonal bands.
-            float bankDrift = sin(surfaceUV.x * 8.7 + surfaceUV.y * 3.2);
-            float pockets = sin(surfaceUV.y * 11.8 + bankDrift * 1.65);
-            float ripples = sin(surfaceUV.y * 42. + bankDrift * 2.5) * (.62 + .38 * pockets);
+            float bankDrift = sin(surfaceUV.x * 4.3 + sin(surfaceUV.y * 2.7) + grain.g * 2.4);
+            float pockets = cos(surfaceUV.y * 5.8 + bankDrift * 2.3 + grain.r);
+            float ripples = (grain.g - grain.r) * 2.3 * (.62 + .38 * pockets);
             float pebbles = smoothstep(.22, .67, grain.g + .08 * pockets);
             float shale = pebbles * (.57 + .25 * bankDrift) - .34;
             float leaves = smoothstep(.44,.82, sin(surfaceUV.x * 76. + grain.r * 18.) * cos(surfaceUV.y * 104.));
@@ -86,7 +86,7 @@ export function createFieldMaterial() {
               sin(vFieldUv.x * 4.71 + vFieldUv.y * .38);
             float tracks = abs(abs(vFieldUv.x + .037 * sin(vFieldUv.y * .78)) - .42);
             float rut = (1. - smoothstep(.09,.21,tracks)) * (.28 + .30*smoothstep(-.5,.58,silt));
-            float bank = smoothstep(1.23,1.83,abs(vFieldUv.x) + silt*.11);
+            float bank = smoothstep(1.23,1.83,abs(vFieldUv.x) + silt*.20 + (grain.g-.5)*.31 + pockets*.13);
             float delta = max(0., 1.-abs(vRegionalSurface.x-2.));
             float fieldRows = .5 + .5 * sin(vFieldUv.x*6.6 + sin(vFieldUv.y*.21)*1.6 + vFieldUv.y*.30);
             float seedBed = smoothstep(2.35,3.76,abs(vFieldUv.x))* (1.-smoothstep(.28,.70,length(fwidth(surfaceUV))));
@@ -102,6 +102,14 @@ export function createFieldMaterial() {
               .49*sin(vFieldUv.y*.75-vFieldUv.x*.31));
             diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.78,.85,.64),vec3(1.34,1.22,.89),pasture),
               sandhills*smoothstep(1.07,4.7,abs(vFieldUv.x)));
+            // Interrupted margins and windrows, independent of safe lane centres.
+            float forestFloor = max(litter, 1.-smoothstep(.0,1.15,abs(vRegionalSurface.x-12.)));
+            float margin = smoothstep(.83,1.93,abs(vFieldUv.x)+pockets*.29+grain.r*.26);
+            float duff = smoothstep(.33,.77,grain.g+.23*bankDrift+.18*pockets);
+            diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.69,.74,.52),vec3(1.22,1.06,.74),duff),margin*forestFloor);
+            float frost = smoothstep(13.,14.,vRegionalSurface.x);
+            diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.68,.78,.87),vec3(1.08,1.11,1.1),duff),
+              frost * (.35+.65*margin));
             float damp = max(rut * (.46 + tracksCountry * .59), bank * (.30 + .22 * silt));
             damp = min(.82, damp + fieldWet * .15 * smoothstep(.10,.74,silt) * smoothstep(.62,1.54,abs(vFieldUv.x)));
             diffuseColor.rgb *= mix(vec3(1.15,1.13,1.10), vec3(.56,.66,.67), damp);
@@ -125,7 +133,7 @@ export function createFieldMaterial() {
             } else {
               // Relief and residue break up the longitudinal repetition on a trail.
               float drift = sin(surfaceUV.y * .47 + 1.5 * sin(surfaceUV.x * .86));
-              scanUV = vec2(surfaceUV.x * 1.07 + .13 * drift, surfaceUV.y * .91 - surfaceUV.x * .10 + .09 * drift);
+              scanUV = vec2(surfaceUV.x * 1.07 + .13 * drift, surfaceUV.y * .91 + .09 * drift + .062 * sin(surfaceUV.x * 2.7));
             }
             vec2 dx = dFdx(scanUV), dy = dFdy(scanUV);
             float footprint = max(length(dx), length(dy));

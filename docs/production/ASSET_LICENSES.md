@@ -222,3 +222,11 @@ The cue in `scripts/first-impressions/score.py` is an original arrangement. It r
 | Room scenes, collectible art, fitted gear and gameplay | Existing Sporting Legacy Lodge interiors and trophies, actual fitted vest, collar and bandana art and new fixed-step footage using the existing Gauntlet renderer. | Existing asset permissions and attribution apply. Sampled artwork, release footage and final production encode are listed in the shot inventory. [Evidence](evidence/wilderness-awaits/REVIEW.md) |
 
 The optional file `public/cinematic/wilderness-awaits.mp4` and its verified poster are the only new in-game cinematic media. Full-resolution development plates, route source, soundtrack workflow and screenshots live outside the installed game.
+
+## Wild Frontier · RC.13.2
+
+| Manifest reference | Source | Use |
+| --- | --- | --- |
+| original | [frontier-horizons.webp](../../src/assets/environment/frontier-horizons.webp) | Runtime derivative of four project-owned OpenAI image-generation plates from The Wilderness Awaits. [Packaging script](../../scripts/frontier-horizons.sh) crops the sky and terrain in marsh, cranes, boreal and summit. No third-party stock or new font. The same texture supplies distant light for water. |
+| code | Forest mesh variation, storm timber detail, shader code, atmospheric blending and animation offsets | Project-authored changes to the existing renderer. Existing asset credits and licenses for the Labrador, models, scanned materials, vegetation and fitted gear continue to apply. |
+| review only | [Wild Frontier captures](evidence/wild-frontier/README.md) | Application and offline renderer output. No soundtrack or third-party review footage added. Excluded from the game manifest. |

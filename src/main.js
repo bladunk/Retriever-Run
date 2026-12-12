@@ -133,7 +133,6 @@ const localPerformance = flags.get('perf') === '1'
 const performanceProbe = localPerformance ? createPerformanceProbe(undefined, flags.get('resources') !== '0') : null
 const sound = createSound(background, performanceProbe)
 const acceptedInputs = []
-const pendingInputTimes = new Map()
 let lastCompletedHunt
 function activeChallengePressure(seconds) {
   return runCourse === gauntletCourseRuleset ? gauntletPressure(seconds) : challengePressure(seconds)
@@ -365,7 +364,7 @@ function initialize() {
   const leaves = createDriftingLeaves(scene)
   const sightProbe = collisionRequested && flags.get('sight') === '1' ? createWildlifeSightProbe(terrain, () => viewWidth / camera.aspect) : undefined
   if (sightProbe) window.retrieverSightings = () => sightProbe.stamp()
-  const mayPrepareWildlife = () => contextReady && mode !== 'running' && !document.hidden &&
+  const mayPrepareWildlife = () => contextReady && !document.hidden && !ui['migration-intro'].open &&
     !ui.lodge.open && !ui.preferences.open && !ui.onboarding.open && !ui.tutorial.open && !ui['content-screen'].open
   const wildlife = createLivingWilderness(scene, sound.bird, sound.prepareWildlife, performanceProbe, sightProbe, mayPrepareWildlife)
   performanceProbe?.watch(() => ({
@@ -589,6 +588,7 @@ function initialize() {
   }
 
   function render(ms) {
+    const frameOrigin = performance.now()
     const renderStart = performanceProbe?.stamp() ?? 0
     performanceProbe?.animationCallback(renderStart)
     const wall = previousTime === undefined ? 0 : (ms - previousTime) / 1000
@@ -809,8 +809,6 @@ function initialize() {
       diving(visibleEntities, distance, visualTime, preset.detail === 0)
       frozen = false
     }
-    if (mode === 'running' && !document.hidden && !navigator.scheduling?.isInputPending?.())
-      terrain.prepareFerns(renderer, camera, false, preset.detail, run.distance)
     if (mode === 'title' || mode === 'running' || inspecting || replaying || needsRedraw) {
       debug?.draw(mode === 'title' ? run : display, entities, mode, {
         ticks, drawCalls: renderer.info.render.calls, geometries: renderer.info.memory.geometries, tiles: terrain.count(), world: terrain.stamps, wildlife: wildlife.stamp,
@@ -845,6 +843,10 @@ function initialize() {
           for (const input of acceptedInputs) input.submittedAt ??= submitted
         }
         if (mode === 'running' && !studioRequested && wall > 0) incidentCapture.frame(wall * 1000)
+        // Measure preparation inside CPU samples. Reserve the first second of
+        // a restart for play and avoid competing with slow or input-heavy frames.
+        if (mode === 'running' && run.elapsed > 1 && wall < .034 && performance.now() - frameOrigin < 7)
+          warmSafe(ms)
         if ((mode === 'running' || inspecting) && performanceProbe) {
           const end = performanceProbe.stamp()
           performanceProbe.graphics(profile.quality, preset.detail)
@@ -855,13 +857,15 @@ function initialize() {
       needsRedraw = false
     }
     if (!navigator.scheduling?.isInputPending?.()) rockResidency.trim()
-    if (mode !== 'title' || diagnosticsRequested) warmSafe(ms)
+    if (mode !== 'running' && (mode !== 'title' || diagnosticsRequested)) warmSafe(ms)
   }
 
   function warmSafe(ms) {
     if (mayPrepareWildlife() && ms - lastWildlifeWarm >= 60 && !navigator.scheduling?.isInputPending?.()) {
       lastWildlifeWarm = ms
-      if (!trailReady || !terrain.prepareFerns(renderer, camera, true, preset.detail, run.distance))
+      const opening = mode === 'title'
+      if (signs.prepare(renderer, camera, opening)) return
+      if (!trailReady || !terrain.prepareHabitat(renderer, camera, opening, preset.detail, run.distance))
         wildlife.warmBreak(renderer, camera, mode, preset.detail, run.distance, studioEvent ? studioEvents : terrain.encounters(),
           profile.quality !== 'low' && !studio?.fallback)
     }
@@ -879,6 +883,7 @@ function initialize() {
   })
   ui.trail.addEventListener('webglcontextrestored', () => {
     wildlife.invalidateGPU(renderer)
+    signs.invalidateGPU()
     terrain.invalidateGPU()
     contextReady = true
     ui.primary.disabled = !trailReady
@@ -963,13 +968,12 @@ function runningSurface() {
   return ['field', 'pothole', 'dunes', 'parkland'].includes(kind) ? 'grass' : ['braids', 'limestone', 'foothills', 'alpine'].includes(kind) ? 'dirt' : 'mud'
 }
 
-function onAction(move) {
+function onAction(move, origin) {
   if (!studioRequested) incidentCapture.input(ticks, move)
   if (performanceProbe) {
     if (acceptedInputs.length === 24) acceptedInputs.shift()
     acceptedInputs.push({ move, tick:ticks, elapsed:run.elapsed,
-      queuedAt:pendingInputTimes.get(move), acceptedAt:performanceProbe.stamp() })
-    pendingInputTimes.delete(move)
+      ...origin, acceptedAt:performanceProbe.stamp() })
   }
   runTrace?.add(ticks, move)
   runStatistics.action(move)
@@ -1408,7 +1412,6 @@ function resetTrail(seed) {
   recap.reset()
   incidentCapture.reset()
   acceptedInputs.length = 0
-  pendingInputTimes.clear()
   discoveriesPlan = planDiscoveries(seed)
   wildlifeDiscovery = planWildlifeDiscovery(seed)
   lastDiscovery = undefined
@@ -1487,9 +1490,11 @@ function mainMenu() {
   ui.primary.focus({ preventScroll: true })
 }
 
-function move(direction) {
-  if (mode === 'running' && controls.enqueue(direction) && performanceProbe)
-    pendingInputTimes.set(direction, performanceProbe.stamp())
+function move(direction, event) {
+  if (mode !== 'running') return
+  controls.enqueue(direction, performanceProbe ? {
+    eventAt: event.timeStamp, queuedAt: performanceProbe.stamp(),
+  } : undefined)
 }
 
 function pause() {
@@ -1711,7 +1716,7 @@ function bindInput() {
   }
   for (const button of ui.controls.querySelectorAll('button')) {
     button.addEventListener('click', (event) => {
-      move(button.dataset.move)
+      move(button.dataset.move, event)
       if (event.detail) button.blur()
     })
   }
@@ -1724,7 +1729,7 @@ function bindInput() {
     if (mode === 'over' && (event.target === ui['report-scroll'] || event.target.closest?.('summary,a,input,select'))) return
     if (key in keys && mode === 'running' && !(key === ' ' && event.target instanceof HTMLButtonElement)) {
       event.preventDefault()
-      if (!event.repeat) move(keys[key])
+      if (!event.repeat) move(keys[key], event)
     } else if (!event.repeat && ['p', 'escape'].includes(key)) {
       event.preventDefault()
       if (playback) closeRecap()
@@ -1746,7 +1751,7 @@ function bindInput() {
     const direction = recognize(event.clientX - gesture.x, event.clientY - gesture.y, viewWidth, finished, profile.swipe)
     if (direction) {
       gesture.moved = true
-      move(direction)
+      move(direction, event)
     }
   }
   ui.game.addEventListener('pointermove', (event) => sendSwipe(event, false))

@@ -83,7 +83,19 @@ export function openArtStudio(game, flags, api) {
   }
 
   select('Territory', expeditionRegions.map(region => [region.index + 1, region.name]), String(api.region + 1),
-    value => load('territory', value))
+    value => {
+      for (const key of ['minute', 'at-seconds', 'offset']) saved.searchParams.delete(key)
+      load('territory', value)
+    })
+  const passes = Array.from({length:6}, (_, i) => 461 + i * 19)
+  select('Alpine landscape', [['', 'Choose a pass'], ...passes.map(second =>
+    [second, alpineView(distanceAtTime(second,masteryDirector)).to.name])], String(api.elapsed), value => {
+    if (!value) return
+    saved.searchParams.delete('minute')
+    saved.searchParams.delete('at-seconds')
+    saved.searchParams.set('territory','15')
+    load('offset', Number(value) - expeditionRegions.at(-1).seconds)
+  })
   const seed = document.createElement('input')
   Object.assign(seed, { type: 'number', inputMode: 'numeric', min: 0, max: 4294967295, value: api.seed, step: 1 })
   label('Course seed', seed)

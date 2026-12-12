@@ -2,8 +2,7 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { contactShadow } from './contact-shadow.js'
 import { fieldMaterials } from './materials.js'
-import { fallenTimberModel } from './fallen-timber.js'
-import { lowTimber } from './low-timber.js'
+import { stormWood } from './storm-wood.js'
 import { snowmobileParts } from './snowmobile.js'
 import { leaningTree } from './leaning-tree.js'
 import { trailTimber } from './trail-timber.js'
@@ -158,11 +157,11 @@ export function createHazard(parent, type, x = 0, z = 0, wide = false, variant =
     return object
   }
   if (type === 'branch') {
-    object.add(new T.Mesh(lowTimber().geometry, fieldMaterials.material), contactShadow('branch'))
+    object.add(new T.Mesh(stormWood('branch'), fieldMaterials.material), contactShadow('branch'))
     return object
   }
   if (type === 'fallen') {
-    object.add(new T.Mesh(fallenTimberModel(variant), fieldMaterials.material), contactShadow('log'))
+    object.add(new T.Mesh(stormWood('fallen', variant), fieldMaterials.material), contactShadow('log'))
     return object
   }
   const timber = trailTimber(type)
