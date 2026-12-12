@@ -1,0 +1,6 @@
+# Untamed handoff
+Codex owns the Untamed changes on codex/untamed, draft PR 64. Wild Frontier base 7db4372, first implementation d50afa0. No production, competitive, film, or save resets authorized. Scope covers the client renderer, UI chapters, solo course, tests, evidence and docs. RC.14 stays reserved for Gold Master.
+
+* Checkpoint 1, before Operation Forge. Recovered working tree, nursery asset, build inventories, offline frames, matched camera captures and QA logs. Preserved inventory tools at c220d9e. The published Wild Frontier baseline and recovery recipe are in rollback. The historical course remains the default. The revised course is a session-only solo choice.
+* Passed before integration. 287 Node tests, matched simulation, duration survey, tree rays, 635 s guided offline WebKit recording, return to Hunt, touch gestures, restarts and Chromium upgrade with two fixture profiles. First automation attempt timed out on a collapsed Settings disclosure. The retry opened it via the UI.
+* Next checkpoint. Integrate main a3d7658, validate the combined build, preserve all four video encodes from the completed raw frames, supplement the final three alpine pairs, review images and films, finish UNTAMED_REPORT.md and update draft. Physical device and human fairness review remain open.
