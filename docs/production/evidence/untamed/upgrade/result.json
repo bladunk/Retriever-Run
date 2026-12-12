@@ -12,22 +12,22 @@
   ],
   "replays": [
     {
-      "startAndSkipMs": 3904,
-      "heap": 78180762,
+      "startAndSkipMs": 5372,
+      "heap": 78121943,
       "created": 2,
       "removed": 2,
       "ended": 0
     },
     {
-      "startAndSkipMs": 3717,
-      "heap": 83434926,
+      "startAndSkipMs": 4490,
+      "heap": 83496264,
       "created": 3,
       "removed": 3,
       "ended": 0
     },
     {
-      "startAndSkipMs": 2533,
-      "heap": 31536544,
+      "startAndSkipMs": 4897,
+      "heap": 129927460,
       "created": 4,
       "removed": 4,
       "ended": 0
@@ -53,23 +53,23 @@
     }
   },
   "firstFrame": {
-    "time": 0.314917,
+    "time": 0.42,
     "paused": false,
     "muted": true,
-    "src": "blob:http://127.0.0.1:42829/baff0ea6-6a31-47b4-94a1-e9e1845a26c9",
+    "src": "blob:http://127.0.0.1:43749/c0f823b0-0edf-44a6-89e2-a4b30fec035c",
     "ready": 4,
-    "decoded": 10,
-    "dropped": 2,
-    "heap": 78423228
+    "decoded": 16,
+    "dropped": 6,
+    "heap": 109890233
   },
   "firstPlaybackTiming": {
-    "opened": 5724.4000000059605,
-    "openToSourceMs": 6608.19999999553,
-    "openToFirstVideoFrameMs": 6959.5999999940395,
-    "sourceToFirstVideoFrameMs": 351.3999999985099
+    "opened": 4581.79999999702,
+    "openToSourceMs": 6714.20000000298,
+    "openToFirstVideoFrameMs": 7180.70000000298,
+    "sourceToFirstVideoFrameMs": 466.5
   },
-  "skipMs": 11599,
-  "skipToDialogCloseMs": 49.100000001490116,
+  "skipMs": 5804,
+  "skipToDialogCloseMs": 1.3999999985098839,
   "audioGesture": true,
   "landscape": true,
   "profileSwitch": true,

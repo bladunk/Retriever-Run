@@ -18,7 +18,7 @@ The old projection derived the sky angle from camera forward, then supplied only
 
 The sky and water now sample a shared world azimuth from the viewing ray with a small lateral term at 3.6 km. The central angular mapping is linear, with compression at the margins to avoid exposing an edge. Regional blending remains. Removed the independent alpine spin, increased the near ridge response to lateral displacement, matched tree roots to the ground warp and corrected the chase eye toward the rear trail chord. Its lateral correction is bounded to 9.5 cm in Comfort and 19 cm otherwise. The hazard path, road curves and input timing are unchanged. This is a cylindrical distant image with actual mesh layers in front. It cannot generate a new viewpoint behind a mountain.
 
-*Final capture data pending.*
+The [sky-band motion probe](evidence/untamed/bench/sky-motion.json) tracks a central patch by normalized correlation between successive raw game frames. In the Gulf opening, 73 of 75 frame pairs yielded matches on both builds. The median absolute horizontal shift rose from 0 to 36 pixels per simulated second at 320 px width. On the Rockies bends, 121 of 121 pairs matched, with medians of 8.89 and 66.67 px/s. The skyline now responds visibly to the turns that the old plate nearly ignored. These measurements show screen motion, not a physical calibration. Clouds, trees or occlusion can influence the estimator, and only an owner review of the actual bends can settle comfort.
 
 ## Fair woodland and legible arrivals
 
@@ -76,7 +76,7 @@ The previous director explicitly preferred a full sweep for the first 15 seconds
 
 [Nearest-exit analysis](evidence/untamed/nearest.json) tests the easiest immediate lateral move, including optional exits, across six seeds. Ties favor the designated exit. In hour two the old route required 14,002 double changes in 14,368 decisions. The new route uses 912 in 14,525 decisions. The old route repeated its most common signed triple, double-right jump → double-left slide → double-right jump, 1,205 times. The new route's most common triple, hold and slide → hold and jump → hold and slide, occurred 62 times. There were 168 versus 1,315 distinct signed triples. The policy is greedy. It neither knows the globally best score nor establishes human challenge.
 
-A review found that selecting the last exit in the survey had also edited the row retained by the generator. The guide now copies that choice, and a regression compares each advertised row against an independent generator. The survey records a SHA-256 of every spawned row sequence alongside its action trace. The [focused regression](evidence/untamed/bench/alternate-line.txt) passed. *Final capture data pending.*
+A review found that selecting the last exit in the survey had also edited the row retained by the generator. The guide now copies that choice, and a regression compares each advertised row against an independent generator. The survey records a SHA-256 of every spawned row sequence alongside its action trace. The [focused regression](evidence/untamed/bench/alternate-line.txt) passed. The rerun produced 12 distinct course hashes for 3 seeds × 4 durations, each shared by all three control strategies. All 36 collision simulations completed. All 12 alternate traces changed. The two designated strategies and the 24-seed row totals were unchanged.
 
 ## Package and measurement
 
@@ -108,7 +108,11 @@ The integrated independent checkout passed 288 tests with no skips. It includes 
 
 Independent baseline and candidate modules agreed on generated row hashes, accepted control trace hashes, contacts and metrics for seeds 2530698129 and 11 coasting into collisions and seeds 7, 13 and 7 over 30, 60 and 120 minutes. The historical simulation and verifier stayed byte-identical after the parity pass. No revised signed course has been approved. A Balanced WebKit gesture test exercised the running UI and verified pause/resume on the earlier candidate. Its results apply to unchanged controls.
 
-*Final capture data pending.*
+[Integrated Chromium upgrade](evidence/untamed/upgrade/result.json) used the verified published site as the starting point, local fake player data and no backend. At 390 × 844, a deliberately interrupted content download prompted Retry. Both profiles were byte-identical at the comparison point after retry. The harness observed automatic inline film playback, immediate Skip, audio gesture, a completed film, three manual replays, title after a hunt, profile switching, offline reload, menu returns, local sharing and no additional film requests while offline. It recorded one media waiting event. This is a functional test on a shared software host. It cannot establish stall-free Safari playback. The first pre-Forge attempt timed out on a closed settings disclosure. Opening it through the UI fixed the test. Default Hunt and Play Again reported Gauntlet. The new checkbox produced the separate solo identifier, ranked eligibility false and no signed replay version. The owner save was never loaded.
+
+[Skip](evidence/untamed/upgrade/auto-immediate-skip.jpg) · [Offline launch](evidence/untamed/upgrade/offline-automatic.jpg) · [Replay after Hunt](evidence/untamed/upgrade/title-after-hunt.jpg) · [Setting](evidence/untamed/upgrade/untamed-setting.jpg) · [Solo HUD](evidence/untamed/upgrade/untamed-solo.jpg)
+
+The initial film audit exposed a harness issue. Returning to Hunt reused tick filenames for the next hunt's first seconds. That export was withheld. The recorder now stops before the second hunt and rejects any existing frame path. The replacement recording uses a fresh empty directory and includes a separate return-to-title and next-Hunt diagnostic. [Rerun instructions](evidence/untamed/REPRODUCE.md)
 
 ## Recovery and continuation
 

@@ -18,3 +18,6 @@ All 24 matched pairs now use the integrated candidate. Gallery and ground probes
 
 ## Checkpoint 5
 The combined build passed through 7:30 offline. All 15 expected chapter titles captured at full opacity. Verified actual camera crop pairs and added reproduction instructions. The camera strips, sky measurements and video output must use the clean post-Forge run. Continue with the final survey hashes, outer-lane summary, receipt for the update test and the 635 s recording including return to Hunt. No game source has changed since 5d2562f.
+
+## Checkpoint 6
+All 36 collision runs completed on matched course hashes. Twelve updated alternate action traces. Files include the measured horizontal motion of the sky, 24 matched pairs and the final Chromium upgrade and unranked identity check. The public manifest remains unchanged. Continue with the independent side camera probe, wildlife views and finished movie hashes. Check video links from GitHub before returning the draft to the owner.
