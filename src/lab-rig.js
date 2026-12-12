@@ -228,16 +228,16 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       const earRoll = activeEars * (.113 * Math.sin(stride * 2 - .79) + .047 * Math.sin(stride - .33)
         + .064 * air + compression * .093)
       earFollow += (earRoll - earFollow) * -Math.expm1(-23 * dt)
-      const turnFold = banking * .22 + activeEars * .018 * Math.sin(stride * 2 - 1.18)
+      const turnFold = banking * .31 + activeEars * .018 * Math.sin(stride * 2 - 1.18)
       secondaryMotion[0].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
-        earFollow + turnFold + idle * .021 * Math.sin(time * 2.1)))
+        earFollow + turnFold + activeEars*.038*Math.sin(stride-.43) + idle * .021 * Math.sin(time * 2.1)))
       secondaryMotion[1].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
-        earFollow - turnFold - idle * .022 * Math.sin(time * 1.6)))
+        earFollow - turnFold + activeEars*.036*Math.sin(stride-.79) - idle * .022 * Math.sin(time * 1.6)))
       const tailSway = idle * .045 * Math.sin(time * 2.6) + grounded * (1 - low) *
-        ((.075 + .032 * effort) * Math.sin(stride - 1.08) - .58 * banking)
+        ((.093 + .038 * effort) * Math.sin(stride - 1.08) - .68 * banking + .038*Math.sin(time*3.8))
       secondaryMotion[2].bone.quaternion.multiply(lean.setFromAxisAngle(up, tailSway))
       secondaryMotion[3].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
-        driving * (.064 + .032 * effort) * Math.sin(stride + .18) - .073 * air * takeoff - sit * .14))
+        driving * (.086 + .038 * effort) * Math.sin(stride + .18) - .073 * air * takeoff - sit * .14))
       secondaryMotion[4].bone.quaternion.multiply(lean.setFromAxisAngle(up,
         banking * -.32 + driving * .031 * Math.sin(stride + .4)))
       secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, sit * -.13))

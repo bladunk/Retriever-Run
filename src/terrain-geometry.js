@@ -14,6 +14,7 @@ import { dressFieldEdge } from './field-edge-art.js'
 import { dressWildBanks } from './wilderness-banks.js'
 import { dressSouthernBank } from './southern-banks.js'
 import { dressNorthernScenery } from './northern-bank-art.js'
+import { riverMargin } from './river-margin.js'
 import { alpineView } from './alpine-landscape.js'
 
 const box = new T.BoxGeometry()
@@ -138,7 +139,7 @@ export function buildTile(index, seed = 0) {
   }
 
   function trailEdge(distance, x, zone) {
-    const ordinary = 3.23 + .23 * Math.sin(distance * .12 + (x < 0 ? .4 : 2.9)) + .09 * Math.sin(distance * .36 + x * .81)
+    const ordinary = 3.19 + .31 * Math.sin(distance * .12 + (x < 0 ? .4 : 2.9)) + .09 * Math.sin(distance * .36 + x * .81)
     const amount = T.MathUtils.lerp(Number(zone.from.index < 5), Number(zone.to.index < 5), zone.blend)
     if (!amount) return ordinary
     const ragged = 2.97 + .28*Math.sin(distance*.091 + (x < 0 ? 1.3 : 4.7)) + .14*Math.sin(distance*.51 + x*.83)
@@ -199,6 +200,16 @@ export function buildTile(index, seed = 0) {
       tint.lerp(snowTint, snowWeight * snow * (.10 + .65 * edgeFade + (.18 + edgeFade * .10) * drifts))
       if (bankMix && edge>4.8)
         tint.lerp(alpineTint,bankMix*edgeFade*T.MathUtils.smoothstep(edge,5,14))
+      // Exposed stone, drifts and timberline on the real relief. The
+      // sediment beds continue across tile seams, independent of view.
+      const crag = T.MathUtils.smoothstep(surface,11.6,14) * T.MathUtils.smoothstep(edge,5,28)
+      if (crag) {
+        const wave = Math.sin(distance*.067+x*.21)*.55 + .44*Math.sin(x*.54-distance*.113)
+        const ledge = Math.sin(y*3.6+distance*.112+wave*2.6)
+        const bare = T.MathUtils.smoothstep(wave+.27*ledge,.04,.78)
+        tint.lerp(otherTint.setHex(0x52595b),crag*bare*.83)
+        tint.multiplyScalar(1-crag*(.10+.13*Math.sin(y*.72+distance*.041+wave)))
+      }
       const farmland = T.MathUtils.lerp(Number(zone.from.kind === 'field'), Number(zone.to.kind === 'field'), zone.blend)
       const tire = Math.max(0, 1 - Math.abs(Math.abs(x) - 1.56 - .13 * Math.sin(distance * .12)) / .57)
       const tread = Math.abs(Math.cos((distance + x * .48) * 3.81)) ** 5
@@ -293,7 +304,8 @@ export function buildTile(index, seed = 0) {
       const x = side * (key === 'sandhills' ? between(36, 64)
         : key === 'farm' ? between(17, 48) : key === 'platte' ? nearBank ? between(14, 23) : between(29, 43)
         : key === 'manitoba' ? between(8.8, 43)
-        : key === 'flyway' ? nearBank ? between(6.3, 11.6) : between(17, 38)
+        : key === 'flyway' ? nearBank ? between(7.8, 13.6) : between(17, 38)
+        : key === 'boreal' ? nearBank ? between(7.6, 15.5) : between(16, 51)
         : key === 'mountain' ? nearBank ? between(7.8,19) : between(27,58)
         : nearBank ? between(5.7, 14.0) : between(16, 51))
       const at = start - z
@@ -307,7 +319,10 @@ export function buildTile(index, seed = 0) {
       const height = colors.treeScale * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
       const kind = (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
-      trees.push(centerAt(at) - base + Math.cos(heading) * x, ground, z - Math.sin(heading) * x, height,
+      // Roots follow the same limited lateral warp as the ground grid.
+      // Far trees used to rotate their full offset around a trail bend.
+      const inner = Math.max(-5.5,Math.min(5.5,x))
+      trees.push(centerAt(at) - base + x + (Math.cos(heading)-1)*inner, ground, z - Math.sin(heading)*inner, height,
         between(0, Math.PI * 2), i % 3, kind)
       if (colors.kind === 'swamp' && i % 2 === 0 && Math.abs(x) < 12) {
         for (let knee = 0; knee < 3; knee++) {
@@ -496,6 +511,10 @@ export function buildTile(index, seed = 0) {
   batch = details
   dressFieldEdge({ key, index, seed, earth, waterline, landmark, sign, add })
   dressSouthernBank({ key, index, seed, earth, landmark, sign, add })
+  for (const distant of [true,false]) {
+    const bank = riverMargin(index,seed,key,earth,landmark,sign,distant)
+    if (bank) (distant ? solids : details).push(bank)
+  }
   const detail = mergedPacket(details)
   const solid = mergedPacket(solids)
   const reeds = []

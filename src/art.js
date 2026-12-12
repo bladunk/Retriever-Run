@@ -209,7 +209,11 @@ export function createHazard(parent, type, x = 0, z = 0, wide = false, variant =
     mesh(object, box, 0xd8cdb0, 0,.86,-1.052,.49,.18,.075)
     mesh(object, cylinder, 0x5c5e58, 0, 1.10, -.24, .075, .42, .075).rotation.x = -.30
     mesh(object, box, 0x766b58, 0, 1.30, -.13, .98, .064, .082)
-    mesh(object, box, 0x9e4531, 0, .64, 1.112, .42, .14, .065)
+    // Pressed vents and split tail lamps on the rear-facing panel.
+    for (const side of [-1,1]) {
+      mesh(object, box, 0xbb4a28, side*.124,.64,1.112,.174,.117,.066)
+      for (let k=0;k<3;k++) mesh(object, box, 0x353638, side*.506,.655,.14+.083*k,.023,.135,.034).rotation.x = -.25
+    }
     mesh(object, box, 0x4c4b43, 0, .45, 1.145, .53, .10, .046)
     for (const side of [-1, 1]) {
       mesh(object, box, 0x333532, side * .45, 1.30, -.10, .19, .083, .090).rotation.y = -side * .17
@@ -229,6 +233,14 @@ export function createHazard(parent, type, x = 0, z = 0, wide = false, variant =
     }
     for (const side of [-1, 1]) {
       mesh(object, wheel, 0x33312b, side * .72, .51, .37, .46, 1.04, 1.12)
+      // A stamped rear mudguard sits above each drive tyre.
+      for (let k=-2;k<=2;k++) {
+        const pitch = k*.36
+        const guard = mesh(object, box, 0x8d4731, side*.713,.51+.56*Math.cos(pitch),
+          .37+.56*Math.sin(pitch),.421,.037,.219)
+        guard.rotation.x = pitch
+        guard.userData.finish = 5
+      }
       mesh(object, wheel, 0x927455, side * .958, .51, .37, .031, .48, .52)
       mesh(object, wheel, 0x33312b, side * .62, .31, -.67, .31, .62, .62)
       mesh(object, wheel, 0x8b7c61, side * .78, .31, -.67, .035, .34, .34)

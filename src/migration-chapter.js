@@ -1,3 +1,4 @@
+export const chapterDuration = 4.65
 const subtitles = [
   'Where the tide meets the reeds', 'Into the flooded forests', 'On the rich alluvial plain',
   'Beneath the bottomland oaks', 'Through limestone river country', 'Along the shelterbelts',
@@ -20,6 +21,7 @@ export function migrationChapter(ui) {
   const ribbon = ui['migration-ribbon']
   const segments = Array.from({length:15}, () => ribbon.appendChild(document.createElement('i')))
   let expires = -Infinity
+  let reduced = false
   let shown = ''
   let progressKey = ''
   return {
@@ -31,11 +33,10 @@ export function migrationChapter(ui) {
       for (const name of ['series','title','subtitle','milestone']) {
         ui['chapter-' + name].textContent = content[name]
       }
-      expires = time + 2.8
+      expires = time + chapterDuration
+      reduced = document.documentElement.hasAttribute('data-reduce-motion')
       panel.hidden = false
-      panel.animate([{opacity:0},{opacity:1}],{
-        duration:document.documentElement.hasAttribute('data-reduce-motion') ? 0 : 220,
-      })
+      panel.style.opacity = reduced ? '1' : '0'
     },
     update(region,time,endless) {
       const index = region.index
@@ -50,7 +51,14 @@ export function migrationChapter(ui) {
         ribbon.setAttribute('aria-valuetext', endless ? 'Great Migration complete. Endless survival.' :
           region.name + ', territory ' + (index+1) + ' of 15')
       }
-      if (time >= expires) panel.hidden = true
+      if (panel.hidden) return
+      const left = expires-time
+      if (left <= 0) panel.hidden = true
+      else if (!reduced) {
+        // Follow the hunt clock through a pause or interruption.
+        const opacity = Math.min(1,left/.47,(chapterDuration-left)/.32)
+        if (opacity < 1 || panel.style.opacity !== '1') panel.style.opacity = String(Math.max(0,opacity))
+      }
     },
     reset() {
       panel.hidden = true

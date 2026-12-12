@@ -7,7 +7,8 @@ import { chromium, devices, webkit } from 'playwright'
 
 const args = process.argv.slice(2)
 const challenge = args.includes('challenge')
-const gauntlet = args.includes('gauntlet')
+const untamed = args.includes('untamed')
+const gauntlet = untamed || args.includes('gauntlet')
 const mastery = gauntlet || challenge || args.includes('mastery')
 
 function checkTextureReplays(samples, reuse) {
@@ -222,7 +223,7 @@ try {
       else if (qa.soak && state.elapsed < qa.soak.duration) {
         const replay = qa.soak
         if (initial.mastery) {
-          const shot = initial.frontierFilm && (state.elapsed % 30 < 3 || state.elapsed >= 449 && state.elapsed < 466)
+          const shot = initial.frontierFilm && (state.elapsed % 30 < 3 || state.elapsed >= 449 && state.elapsed < (initial.untamed ? 494 : 466))
           const cadence = shot ? 10 : replay.ticksPerCallback ?? 15
           stamp += Math.max(0,Math.min(cadence,(replay.stopTick ?? Infinity)-state.ticks)) * (1000/120)
         }
@@ -283,11 +284,11 @@ try {
         qa.rendered++
       }
     })
-  }, { quality, mastery, vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
+  }, { quality, mastery, untamed, vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    return origin + prefix + '?perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
+    return origin + prefix + '?perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (untamed ? 'untamed' : gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
   }
 
   async function openAt(distance, seed, sceneQuality = quality) {
@@ -430,7 +431,7 @@ try {
     const territories = [...expeditionRegions].reverse()
     const views = territories.map(region => [region.key, region.seconds + 13])
     // The deployed localhost diagnostic portal stops at 482 s.
-    const count = args.includes('studio-passes') ? 6 : 2
+    const count = args.includes('studio-passes') ? 9 : 2
     for (let i = 0; i < count; i++) views.push(['alpine-' + i, 461 + 19 * i])
     for (const [label, seconds] of views) {
       if (wanted.length && !wanted.includes(label)) continue
@@ -1007,7 +1008,7 @@ try {
     if (mastery) {
       assert.equal(from, 0, 'the Mastery reference replay starts at the Gulf')
       const { simulateMastery } = await import('./mastery-survey.mjs')
-      const reference = simulateMastery(seed, duration + 1,{challenge,gauntlet})
+      const reference = simulateMastery(seed, duration + 1,{challenge,gauntlet,untamed})
       assert.equal(reference.contact, null, JSON.stringify(reference.contact))
       inputs = reference.trace.actions.map(action => ({
         at: Math.floor(action / 4) * tickSeconds, key: ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action % 4],
@@ -1088,6 +1089,15 @@ try {
       }
       if (args.includes('gauntlet-evidence') && state.mode === 'running' && [450,465,480,510,600].includes(checkpoint))
         await capture('endless-' + (checkpoint-450), { sampledAfter:checkpoint })
+      if (args.includes('chapters') && checkpoint <= 450 && checkpoint%30===0 && state.mode==='running') {
+        await page.waitForFunction(t=>window.retrieverDebug.elapsed >= t,checkpoint+.85)
+        const heading = await page.locator('#migration-chapter').evaluate(panel=>({
+          title:document.querySelector('#chapter-title').textContent, at:window.retrieverDebug.elapsed,
+          opacity:getComputedStyle(panel).opacity, visible:!panel.hidden, bottom:panel.getBoundingClientRect().bottom,
+          height:innerHeight }))
+        console.log('Chapter '+JSON.stringify(heading))
+        await page.screenshot({path:resolve(output,'arrival-'+checkpoint+'.jpg'),quality:92})
+      }
       if (checkpoint === duration || state.mode !== 'running') break
     }
     const soak = await page.evaluate(() => ({ ...window.phaseThreeQA.soak, state: window.retrieverDebug }))

@@ -203,6 +203,14 @@ export const marshWater = new T.ShaderMaterial({
       float wetBank = stain * (.64 + .36 * sediment);
       float reflectivity = fresnel * mix(.31, .72, deep) * (1. - .23 * wetBank) * mix(1., .64, crossing) * (.58 + waterProfile.z * .67);
       vec3 color = mix(lake, reflectedLight, reflectivity);
+      if (crossing < .5) {
+        float lace = clamp(.46+.29*sediment+.18*crossWave+.12*broad,0.,1.);
+        vec3 glacier = mix(vec3(.062,.235,.206),vec3(.019,.091,.126),deep);
+        color = mix(color,glacier,alpine*.51*(1.-twilight)*(.58+.4*lace));
+        color += (1.-waterWeather)*(.14+.86*fresnel)*pow(max(0.,lace),9.) *
+          mix(vec3(.32,.24,.13),vec3(.31,.42,.49),alpine)*(.72-.50*swamp);
+        color *= 1.-.22*wetBank;
+      }
       color += alpine * twilight * graze * deep * (1.-crossing) * vec3(.012,.039,.025) * (.39+.36*broad);
       color += braid*(1.-crossing)*graze*(.013+.022*smoothstep(.41,.90,crossWave))*
         mix(waterSky,vec3(.29,.31,.22),.27*wetBank);

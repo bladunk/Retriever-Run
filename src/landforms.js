@@ -1,4 +1,5 @@
 import { expeditionBlend } from './expedition.js'
+import { alpineView } from './alpine-landscape.js'
 import { trailHeight } from './trail.js'
 
 const saturate = value => Math.min(1, Math.max(0, value))
@@ -114,12 +115,19 @@ export function shoreHeight(region, distance, x) {
       return [.32 + shoulder - river + bar + talus, width*1.4]
     }
     default: {
-      const inlet = 19.6+6.6*Math.sin(distance*.019+side)
+      const {from,to,blend} = alpineView(distance)
+      const ridge = from.ridge+(to.ridge-from.ridge)*blend
+      const inlet = 18.4+7.1*Math.sin(distance*.019+side)+ridge*6
       const lake = 1.66*dome((edge-inlet)/11.3)
       const bank = .73*dome((edge-6.7+bend*1.2)/2.92)
       const slopes = saturate((edge-19.5-4.1*bend)/39)**1.34*(11.7+7.4*Math.cos(distance*.021+side)+1.5*Math.sin(edge*.21+distance*.081))
       const escarpment = .53*Math.sin(edge*.25-distance*.123) * Math.cos(x*.062 + side)
-      return [-.02 + slopes + bank - lake + escarpment, width*1.29]
+      const cut = saturate((edge-13)/16)
+      const crest = 2.4*Math.sin(distance*.112+x*.32+Math.sin(distance*.033))
+        + 1.43*Math.sin(distance*.204-x*.57)+.59*Math.sin(distance*.61+edge*.45)
+      const spur = slopes*(1+ridge*.81)+cut*(1.16+ridge)*crest
+      const outwash = ridge<0 ? -ridge*3.7*dome((edge-11.3+3*bend)/4) : 0
+      return [-.02 + spur + bank - lake + escarpment + outwash, width*1.29]
     }
   }
 }
@@ -144,5 +152,8 @@ export function terrainElevation(distance, x, zone = expeditionBlend(distance)) 
     width += (toWidth - width) * zone.blend
   }
   const t = saturate((edge - 3.08) / ((3.08 + width) - 3.08))
-  return floor + (basin - floor) * t*t*(3 - 2*t)
+  const strand = 1-saturate(Math.abs(basin+.55)/.73)
+  const inlet = .17*Math.sin(x*1.09+distance*.49+Math.sin(distance*.28)) +
+    .082*Math.sin(distance*.94-x*.76) + .055*Math.cos(x*2.49+distance*1.67)
+  return floor + (basin + inlet*(.4+.83*strand) - floor) * t*t*(3 - 2*t)
 }

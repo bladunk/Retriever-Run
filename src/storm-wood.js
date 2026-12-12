@@ -36,7 +36,19 @@ export function stormWood(type, variant = 0) {
       if (i%2) strand([[x*.67,y,.64,.024],[x*.70-.10,y+.09,.62,.015],[x*.77-.09,y+.20,.54,.006]], bark)
     }
   }
+  // Bark grooves and lichen pick out the grain of the broken root fan.
+  // Work on a private copy so the base hull/template stays unmodified.
+  pieces[0] = source.clone()
+  const {position,color} = pieces[0].attributes
+  for (let i=0;i<position.count;i++) {
+    const x=position.getX(i), y=position.getY(i), z=position.getZ(i)
+    const flute = Math.sin(34*z + 13*y + 2*Math.sin(x*6+y*3))
+    const lichen = Math.max(0,Math.cos(x*18+y*5)*Math.sin(z*19+y*8))**3
+    const value = .94+.14*flute
+    color.setXYZ(i,color.getX(i)*value+.043*lichen,color.getY(i)*value+.059*lichen,color.getZ(i)*value+.017*lichen)
+  }
   const geometry = mergeGeometries(pieces)
+  pieces[0].dispose()
   for (const piece of pieces.slice(1)) piece.dispose()
   geometry.name = source.name
   geometry.computeBoundingBox()

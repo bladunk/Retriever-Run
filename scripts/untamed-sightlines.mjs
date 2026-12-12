@@ -1,0 +1,106 @@
+// Compare the moving portrait chase camera against the actual near tree
+// triangles. Conservative: even the transparent parts of leaf cards count.
+import * as T from 'three'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+import { createGauntletCourse } from '../src/gauntlet-course.js'
+import { regionAt } from '../src/expedition.js'
+import { distanceAtTime, challengeDirector } from '../src/difficulty.js'
+import { centerAt, placeOnTrail, laneWidth } from '../src/trail.js'
+import { fitGrove } from '../src/canopy.js'
+
+const material=new T.MeshBasicMaterial({side:T.DoubleSide})
+const dt=1/60
+const measures=[]
+async function audit(root,seed,high,after) {
+  const load = name=>import(pathToFileURL(resolve(root,'src',name+'.js')))
+  const {buildTile}=await load('terrain-geometry')
+  const {cypressModel}=await load('cypress-models')
+  const {forestModel,forestProfileAt}=await load('forest-models')
+  const {cameraLayout,newCameraState,updateFollow}=await load('camera')
+  const cache=new Map()
+  function grove(index) {
+    if(cache.has(index)) return cache.get(index)
+    const packet=buildTile(index,index<3?0:seed)
+    const {trees,territory}=packet
+    const variants=forestProfileAt(territory,index)
+    const set=[]
+    for(let i=0;i<trees.length;i+=7) {
+      const n=i/7
+      const pos=new T.Vector3().fromArray(trees,i)
+      const height=trees[i+3]
+      if(Math.abs(pos.x+centerAt(index*30)-centerAt(index*30-pos.z))>20) continue
+      const choice=variants[0]===variants[1]?0:trees[i+6]
+      const compact=!high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
+      const shape=territory==='cypress'?cypressModel(choice?2:Math.abs(index)%2)
+        :forestModel(variants[choice],compact,Math.abs(index+choice)%2)
+      const object=new T.Mesh(shape,material)
+      const width=height*(after?.81+n%5*.093:.82+n%5*.109)
+      const spread=after ? fitGrove(index,pos,height,width,shape) : width
+      object.scale.set(spread,height,spread)
+      object.rotation.set(.035*Math.sin(i),trees[i+4],.044*Math.cos(n*1.91))
+      object.position.copy(pos)
+      object.position.x+=centerAt(index*30)
+      object.position.z-=index*30
+      object.updateMatrixWorld()
+      set.push(object)
+    }
+    cache.set(index,set)
+    for (const key of cache.keys()) if(key<index-7)cache.delete(key)
+    return set
+  }
+  const rig=newCameraState(),layout=cameraLayout(390/844)
+  const camera=new T.PerspectiveCamera(layout.fov,390/844,.1,190)
+  const ray=new T.Raycaster(),target=new T.Vector3()
+  const next=createGauntletCourse(seed)
+  const rows=[]
+  let last=0
+  for(let row=next();row.time<450;row=next()){
+    const lead=Math.max(row.gate?row.gate.duration/2-.05:.13,[.13,.29,.45][Math.abs(last-row.lane)])
+    for(const item of row.entities) if(item.hazard && item.type!=='goose')
+      rows.push({row,item,lead,clearAt:null,seen:0,blocked:0,clipped:0})
+    last=row.lane
+  }
+  let first=0
+  for (let i=0;i<450*60;i++) {
+    const t=i*dt, d=distanceAtTime(t,challengeDirector)
+    updateFollow(rig,layout,d,0,dt,true)
+    camera.position.set(rig.x+centerAt(d),rig.y,rig.z-d)
+    camera.lookAt(rig.tx+centerAt(d),rig.ty,rig.tz-d)
+    camera.updateMatrixWorld()
+    if(i%4!==0) continue
+    while(first<rows.length && rows[first].row.time<=t) first++
+    for(let k=first;k<rows.length;k++) {
+      const r=rows[k], {row,item}=r
+      const remaining=row.time-t
+      if(remaining>1.32) break
+      if(remaining<r.lead) continue
+      placeOnTrail(target,item.distance,(item.wide?row.lane:item.lane)*laneWidth,d)
+      target.x+=centerAt(d)
+      target.z-=d
+      target.y=item.type==='branch'?1.48:item.type==='stream'?.07:.58
+      r.seen++
+      if(Math.abs(target.clone().project(camera).x)>1) {r.clipped++;continue}
+      ray.set(camera.position,target.clone().sub(camera.position).normalize())
+      ray.far=camera.position.distanceTo(target)
+      let blocked=false
+      for(let a=Math.floor(d/30)-1;a<=Math.floor(item.distance/30)+1;a++){
+        if(ray.intersectObjects(grove(a),false).length) {blocked=true;break}
+      }
+      if(blocked) r.blocked++
+      else r.clearAt ??=remaining
+    }
+  }
+  for(const key of new Set(rows.map(r=>regionAt(r.row.time).key))) {
+    const subset=rows.filter(r=>regionAt(r.row.time).key===key)
+    const sum=f=>subset.reduce((n,r)=>n+f(r),0)
+    measures.push({after,high,seed,key,items:subset.length,rays:sum(r=>r.seen),tree:sum(r=>r.blocked),
+      clipped:sum(r=>r.clipped),neverClear:sum(r=>Number(!r.clearAt)),
+      minMargin:Math.min(...subset.map(r=>(r.clearAt??0)-r.lead))})
+  }
+}
+for(const seed of [7,2530698129]) for(const high of [false,true]) {
+  await audit(process.argv[2],seed,high,false)
+  await audit('.',seed,high,true)
+}
+console.log(JSON.stringify(measures))
