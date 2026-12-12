@@ -33,9 +33,10 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       const height=trees[i+3]
       if(Math.abs(pos.x+centerAt(index*30)-centerAt(index*30-pos.z))>20) continue
       const choice=variants[0]===variants[1]?0:trees[i+6]
-      const compact=!high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
+      const slope=after && process.argv.includes('--ozark-slope') && territory==='ozark' && choice===1
+      const compact=slope || !high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
       const shape=territory==='cypress'?cypressModel(choice?2:Math.abs(index)%2)
-        :forestModel(variants[choice],compact,Math.abs(index+choice)%2)
+        :forestModel(variants[choice],compact,Math.abs(index+choice)%2,slope)
       const object=new T.Mesh(shape,material)
       // Wild Frontier lacked the envelope. Untamed and later baselines already fit it.
       const fitted=after || process.argv.includes('--fitted-baseline')

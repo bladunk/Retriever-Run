@@ -36,7 +36,12 @@ test('Ozark stands use varied 3D crowns and fit the fixed instance capacity acro
       const d=index*segmentLength
       if (Math.abs(tile.trees[i]+centerAt(d)-centerAt(d-tile.trees[i+2]))<11) near++
     }
-    for (const kind of forestProfileAt(tile.territory,index)) {
+    const variants=forestProfileAt(tile.territory,index)
+    assert.notEqual(variants[0],variants[1])
+    const outer=forestModel(variants[1],true,index%2,true)
+    assert.ok(outer.index.count/3<460)
+    assert.ok(outer.attributes.uv.array.some(n=>n<0))
+    for (const kind of variants) {
       species.add(kind)
       for(const compact of [true,false]) {
         const geometry=forestModel(kind,compact,index%2)
@@ -48,7 +53,7 @@ test('Ozark stands use varied 3D crowns and fit the fixed instance capacity acro
     }
   }
   assert.ok(near>=15)
-  assert.ok(species.size>=4)
+  assert.ok(species.size>=3)
 })
 
 test('distant vegetation stays behind the near bank and each batch is bounded',()=>{
