@@ -1,0 +1,655 @@
+[
+  {
+    "label": "gulf",
+    "seed": 7,
+    "seconds": 13,
+    "distance": 161.61253333333335,
+    "weather": "Autumn sunrise",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 13.863466859020697,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "log",
+        "lane": -1,
+        "distance": 164.20092610251234
+      },
+      {
+        "type": "leaning-tree",
+        "lane": 0,
+        "distance": 186.77437121381334
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 58,
+    "afterGeometries": 59
+  },
+  {
+    "label": "cypress",
+    "seed": 7,
+    "seconds": 43,
+    "distance": 679.71712,
+    "weather": "Overcast",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 19.42048030504109,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "log",
+        "lane": 0,
+        "distance": 687.0596923950989
+      },
+      {
+        "type": "root",
+        "lane": -1,
+        "distance": 715.094632213118
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 50,
+    "afterGeometries": 51
+  },
+  {
+    "label": "flyway",
+    "seed": 7,
+    "seconds": 73,
+    "distance": 1297.6017200000001,
+    "weather": "Overcast",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 21.615280269970206,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "drift",
+        "lane": 0,
+        "distance": 1320.858322925674
+      },
+      {
+        "type": "rock",
+        "lane": -1,
+        "distance": 1320.858322925674
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 56,
+    "afterGeometries": 58
+  },
+  {
+    "label": "timber",
+    "seed": 7,
+    "seconds": 103,
+    "distance": 1971.5559866666667,
+    "weather": "Morning fog",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 23.283013958832953,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 54,
+    "afterGeometries": 58
+  },
+  {
+    "label": "ozark",
+    "seed": 7,
+    "seconds": 133,
+    "distance": 2692.3531066666665,
+    "weather": "Light rain",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 24.717893401392985,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 2716.041639912899
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 54,
+    "afterGeometries": 59
+  },
+  {
+    "label": "farm",
+    "seed": 7,
+    "seconds": 163,
+    "distance": 3451.7307199999996,
+    "weather": "Heavy rain",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 25.886880599578888,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 3475.9498088672553
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 58,
+    "afterGeometries": 60
+  },
+  {
+    "label": "platte",
+    "seed": 7,
+    "seconds": 193,
+    "distance": 4243.212986666666,
+    "weather": "Windy",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 26.846613966912408,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 4253.963220225915
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 7,
+    "beforeGeometries": 55,
+    "afterGeometries": 57
+  },
+  {
+    "label": "sandhills",
+    "seed": 7,
+    "seconds": 223,
+    "distance": 5060.564,
+    "weather": "Snow",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 27.614400464430542,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 52,
+    "afterGeometries": 51
+  },
+  {
+    "label": "prairie",
+    "seed": 7,
+    "seconds": 253,
+    "distance": 5898.866306666667,
+    "weather": "Sleet",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 28.25789378738265,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "rock",
+        "lane": -1,
+        "distance": 5931.0335656750585
+      },
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 5931.0335656750585
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 57,
+    "afterGeometries": 59
+  },
+  {
+    "label": "dakota",
+    "seed": 7,
+    "seconds": 283,
+    "distance": 6755.19036,
+    "weather": "Autumn sunrise",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 28.827440329622714,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 6777.332982201989
+      },
+      {
+        "type": "fallen",
+        "lane": -1,
+        "distance": 6777.332982201989
+      },
+      {
+        "type": "fallen",
+        "lane": 1,
+        "distance": 6777.332982201989
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 56,
+    "afterGeometries": 58
+  },
+  {
+    "label": "manitoba",
+    "seed": 7,
+    "seconds": 313,
+    "distance": 7621.588702666666,
+    "weather": "Overcast",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 28.898397377513795,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "branch",
+        "lane": 1,
+        "distance": 7630.456175048558
+      },
+      {
+        "type": "fallen",
+        "lane": -1,
+        "distance": 7630.456175048558
+      },
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 7630.456175048558
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 50,
+    "afterGeometries": 54
+  },
+  {
+    "label": "parklands",
+    "seed": 7,
+    "seconds": 343,
+    "distance": 8488.974548,
+    "weather": "Overcast",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 28.927032043604445,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 8499.807171234392
+      },
+      {
+        "type": "rock",
+        "lane": 1,
+        "distance": 8499.807171234392
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 55,
+    "afterGeometries": 57
+  },
+  {
+    "label": "boreal",
+    "seed": 7,
+    "seconds": 373,
+    "distance": 9357.210308000002,
+    "weather": "Morning fog",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 28.955352024852463,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 9364.496637158198
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 60,
+    "afterGeometries": 58
+  },
+  {
+    "label": "foothills",
+    "seed": 7,
+    "seconds": 403,
+    "distance": 10226.330753333334,
+    "weather": "Light rain",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 28.983986680496397,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 10262.38084790243
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 7,
+    "beforeGeometries": 57,
+    "afterGeometries": 62
+  },
+  {
+    "label": "mountain",
+    "seed": 7,
+    "seconds": 433,
+    "distance": 11096.019329333332,
+    "weather": "High-country snow",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 28.99437067561804,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 11097.962083995286
+      },
+      {
+        "type": "fallen",
+        "lane": -1,
+        "distance": 11097.962083995286
+      },
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 11097.962083995286
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 60,
+    "afterGeometries": 64
+  },
+  {
+    "label": "alpine-0",
+    "seed": 7,
+    "seconds": 461,
+    "distance": 11907.878700000001,
+    "weather": "High-country snow",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.00407196708785,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "branch",
+        "lane": -1,
+        "distance": 11930.369390850234
+      },
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 11930.369390850234
+      },
+      {
+        "type": "fallen",
+        "lane": 1,
+        "distance": 11930.369390850234
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 7,
+    "beforeGeometries": 58,
+    "afterGeometries": 62
+  },
+  {
+    "label": "alpine-1",
+    "seed": 7,
+    "seconds": 480,
+    "distance": 12458.7837,
+    "weather": "Alpine sunbreak",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.01881415268061,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [],
+    "beforeTiles": 7,
+    "afterTiles": 6,
+    "beforeGeometries": 61,
+    "afterGeometries": 60
+  },
+  {
+    "label": "alpine-2",
+    "seed": 7,
+    "seconds": 499,
+    "distance": 13010.637567445283,
+    "weather": "Alpine sunbreak",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.032514201314616,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "branch",
+        "lane": 1,
+        "distance": 13024.164439950076
+      },
+      {
+        "type": "rock",
+        "lane": -1,
+        "distance": 13024.164439950076
+      },
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 13024.164439950076
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 62,
+    "afterGeometries": 63
+  },
+  {
+    "label": "alpine-3",
+    "seed": 7,
+    "seconds": 518,
+    "distance": 13562.377802815841,
+    "weather": "Drifting snow",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.045255482540234,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "stream",
+        "lane": 0,
+        "distance": 13591.502040427782
+      },
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 13591.502040427782
+      },
+      {
+        "type": "rock",
+        "lane": 1,
+        "distance": 13591.502040427782
+      }
+    ],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 62,
+    "afterGeometries": 62
+  },
+  {
+    "label": "alpine-4",
+    "seed": 7,
+    "seconds": 537,
+    "distance": 14114.351869953862,
+    "weather": "Cold river mist",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.05714288686155,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [],
+    "beforeTiles": 6,
+    "afterTiles": 6,
+    "beforeGeometries": 59,
+    "afterGeometries": 60
+  },
+  {
+    "label": "alpine-5",
+    "seed": 7,
+    "seconds": 556,
+    "distance": 14666.544351504765,
+    "weather": "Cold river mist",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.068259429861698,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "branch",
+        "lane": 0,
+        "distance": 14676.482288674615
+      },
+      {
+        "type": "fallen",
+        "lane": -1,
+        "distance": 14676.482288674615
+      },
+      {
+        "type": "rock",
+        "lane": 1,
+        "distance": 14676.482288674615
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 63,
+    "afterGeometries": 64
+  },
+  {
+    "label": "alpine-6",
+    "seed": 7,
+    "seconds": 575,
+    "distance": 15218.941306357341,
+    "weather": "High-country snow",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.07867772181715,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "branch",
+        "lane": -1,
+        "distance": 15236.394235191834
+      },
+      {
+        "type": "rock",
+        "lane": 0,
+        "distance": 15236.394235191834
+      },
+      {
+        "type": "fallen",
+        "lane": 1,
+        "distance": 15236.394235191834
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 58,
+    "afterGeometries": 60
+  },
+  {
+    "label": "alpine-7",
+    "seed": 7,
+    "seconds": 594,
+    "distance": 15771.53008698752,
+    "weather": "High-country snow",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.0884615626483,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "branch",
+        "lane": -1,
+        "distance": 15802.186782787847
+      },
+      {
+        "type": "fallen",
+        "lane": 0,
+        "distance": 15802.186782787847
+      },
+      {
+        "type": "fallen",
+        "lane": 1,
+        "distance": 15802.186782787847
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 61,
+    "afterGeometries": 63
+  },
+  {
+    "label": "alpine-8",
+    "seed": 7,
+    "seconds": 613,
+    "distance": 16324.299184206742,
+    "weather": "Alpine sunbreak",
+    "lane": 0,
+    "lateral": 0,
+    "speed": 29.09766720679411,
+    "jump": 0,
+    "slide": 0,
+    "hazards": [
+      {
+        "type": "branch",
+        "lane": -1,
+        "distance": 16325.132052031015
+      },
+      {
+        "type": "rock",
+        "lane": 0,
+        "distance": 16325.132052031015
+      },
+      {
+        "type": "fallen",
+        "lane": 1,
+        "distance": 16325.132052031015
+      }
+    ],
+    "beforeTiles": 7,
+    "afterTiles": 7,
+    "beforeGeometries": 62,
+    "afterGeometries": 63
+  }
+]

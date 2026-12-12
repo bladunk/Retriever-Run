@@ -1,0 +1,372 @@
+{
+  "seeds": [
+    0,
+    1,
+    7,
+    13,
+    17,
+    2530698129
+  ],
+  "metrics": [
+    {
+      "course": "Gauntlet",
+      "from": 450,
+      "to": 510,
+      "total": 240,
+      "swipes": [
+        0,
+        16,
+        224
+      ],
+      "chains": 228,
+      "longestSweeps": 39,
+      "distinct": 34,
+      "top": [
+        [
+          "2/jump -2/slide 2/jump",
+          28
+        ],
+        [
+          "-2/slide 2/jump -2/slide",
+          24
+        ],
+        [
+          "-2/jump 2/jump -2/slide",
+          17
+        ],
+        [
+          "2/jump -2/slide 2/slide",
+          17
+        ],
+        [
+          "-2/slide 2/jump -2/jump",
+          15
+        ]
+      ]
+    },
+    {
+      "course": "Gauntlet",
+      "from": 510,
+      "to": 900,
+      "total": 1559,
+      "swipes": [
+        0,
+        91,
+        1468
+      ],
+      "chains": 1547,
+      "longestSweeps": 119,
+      "distinct": 137,
+      "top": [
+        [
+          "2/jump -2/slide 2/jump",
+          126
+        ],
+        [
+          "-2/slide 2/jump -2/slide",
+          116
+        ],
+        [
+          "2/jump -2/jump 2/slide",
+          100
+        ],
+        [
+          "-2/slide 2/jump -2/jump",
+          94
+        ],
+        [
+          "-2/jump 2/slide -2/jump",
+          91
+        ]
+      ]
+    },
+    {
+      "course": "Gauntlet",
+      "from": 900,
+      "to": 1800,
+      "total": 3595,
+      "swipes": [
+        0,
+        122,
+        3473
+      ],
+      "chains": 3583,
+      "longestSweeps": 221,
+      "distinct": 152,
+      "top": [
+        [
+          "-2/jump 2/slide -2/jump",
+          283
+        ],
+        [
+          "2/jump -2/slide 2/jump",
+          276
+        ],
+        [
+          "2/slide -2/jump 2/jump",
+          258
+        ],
+        [
+          "2/jump -2/jump 2/slide",
+          249
+        ],
+        [
+          "-2/jump 2/jump -2/slide",
+          240
+        ]
+      ]
+    },
+    {
+      "course": "Gauntlet",
+      "from": 1800,
+      "to": 3600,
+      "total": 7183,
+      "swipes": [
+        0,
+        197,
+        6986
+      ],
+      "chains": 7171,
+      "longestSweeps": 435,
+      "distinct": 153,
+      "top": [
+        [
+          "2/jump -2/slide 2/jump",
+          587
+        ],
+        [
+          "-2/jump 2/slide -2/jump",
+          552
+        ],
+        [
+          "-2/slide 2/jump -2/jump",
+          534
+        ],
+        [
+          "2/jump -2/jump 2/slide",
+          508
+        ],
+        [
+          "-2/jump 2/jump -2/slide",
+          502
+        ]
+      ]
+    },
+    {
+      "course": "Gauntlet",
+      "from": 3600,
+      "to": 7200,
+      "total": 14368,
+      "swipes": [
+        0,
+        366,
+        14002
+      ],
+      "chains": 14356,
+      "longestSweeps": 329,
+      "distinct": 168,
+      "top": [
+        [
+          "2/jump -2/slide 2/jump",
+          1205
+        ],
+        [
+          "-2/jump 2/slide -2/jump",
+          1165
+        ],
+        [
+          "-2/slide 2/jump -2/jump",
+          1038
+        ],
+        [
+          "-2/jump 2/jump -2/slide",
+          1025
+        ],
+        [
+          "2/jump -2/jump 2/slide",
+          1005
+        ]
+      ]
+    },
+    {
+      "course": "Untamed",
+      "from": 450,
+      "to": 510,
+      "total": 234,
+      "swipes": [
+        83,
+        121,
+        30
+      ],
+      "chains": 222,
+      "longestSweeps": 4,
+      "distinct": 191,
+      "top": [
+        [
+          "1/pass 0/jump 0/jump",
+          3
+        ],
+        [
+          "-1/pass 1/jump -1/pass",
+          3
+        ],
+        [
+          "0/jump -1/pass 1/jump",
+          3
+        ],
+        [
+          "1/pass -1/slide 0/jump",
+          3
+        ],
+        [
+          "0/slide -1/jump 1/pass",
+          3
+        ]
+      ]
+    },
+    {
+      "course": "Untamed",
+      "from": 510,
+      "to": 900,
+      "total": 1549,
+      "swipes": [
+        615,
+        818,
+        116
+      ],
+      "chains": 1537,
+      "longestSweeps": 2,
+      "distinct": 721,
+      "top": [
+        [
+          "0/jump 0/pass 0/jump",
+          10
+        ],
+        [
+          "0/jump 0/jump 0/slide",
+          9
+        ],
+        [
+          "0/slide 1/pass -1/pass",
+          9
+        ],
+        [
+          "0/pass 0/jump 1/pass",
+          9
+        ],
+        [
+          "0/pass 0/pass 0/jump",
+          9
+        ]
+      ]
+    },
+    {
+      "course": "Untamed",
+      "from": 900,
+      "to": 1800,
+      "total": 3609,
+      "swipes": [
+        1363,
+        2019,
+        227
+      ],
+      "chains": 3597,
+      "longestSweeps": 2,
+      "distinct": 994,
+      "top": [
+        [
+          "0/pass 0/slide 0/slide",
+          20
+        ],
+        [
+          "0/jump 0/pass 0/jump",
+          17
+        ],
+        [
+          "0/jump -1/jump 0/slide",
+          16
+        ],
+        [
+          "0/pass 0/jump 1/pass",
+          15
+        ],
+        [
+          "0/pass 0/slide -1/pass",
+          14
+        ]
+      ]
+    },
+    {
+      "course": "Untamed",
+      "from": 1800,
+      "to": 3600,
+      "total": 7243,
+      "swipes": [
+        2756,
+        4027,
+        460
+      ],
+      "chains": 7231,
+      "longestSweeps": 2,
+      "distinct": 1177,
+      "top": [
+        [
+          "0/slide 0/pass 0/slide",
+          30
+        ],
+        [
+          "0/jump 1/jump -1/slide",
+          28
+        ],
+        [
+          "0/jump 0/slide 0/jump",
+          27
+        ],
+        [
+          "0/pass 0/pass -1/jump",
+          27
+        ],
+        [
+          "0/slide 0/jump 0/pass",
+          27
+        ]
+      ]
+    },
+    {
+      "course": "Untamed",
+      "from": 3600,
+      "to": 7200,
+      "total": 14525,
+      "swipes": [
+        5604,
+        8009,
+        912
+      ],
+      "chains": 14513,
+      "longestSweeps": 2,
+      "distinct": 1315,
+      "top": [
+        [
+          "0/slide 0/jump 0/slide",
+          62
+        ],
+        [
+          "0/jump 0/slide 0/pass",
+          59
+        ],
+        [
+          "0/pass 0/slide 0/jump",
+          57
+        ],
+        [
+          "0/pass 0/jump 0/slide",
+          57
+        ],
+        [
+          "0/slide 0/jump 0/pass",
+          53
+        ]
+      ]
+    }
+  ]
+}

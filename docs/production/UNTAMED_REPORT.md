@@ -1,0 +1,100 @@
+# Retriever Run · RC.13.3 Untamed
+
+**Draft for owner review.** [PR #64](https://github.com/bladunk/Retriever-Run/pull/64) includes Operation Forge from main at `a3d7658` (PR #63). The accepted game was Wild Frontier, merged in PR #62 at `7db4372`. The independently retrieved site identified itself as **815fb89**, manifest `9c1025e726cf6cfda057`. Untamed's production-mode build from the independent checkout at `5d2562f` is **cc79ad5**, manifest `f3a71f4f86cf3da09ff4`. Subsequent changes are review scripts, tests and evidence. RC.14 stays reserved for Gold Master.
+
+**What to try.** On a candidate build, open Settings → Controls and display → **Untamed Endless · solo hunts this session**. Start an unticketed Hunt. The migration still lasts 7:30. The new course keeps the gates already on the approach, then gives you decisions about which exit to take. Turn the option off to compare the original route. A signed ticket always takes priority. The normal default remains Gauntlet. No new competitive course, backend changes, release or reset are authorized by this draft.
+
+## Watch the running game
+
+[Highlights](evidence/untamed/highlights.mp4) · [Matched bends](evidence/untamed/turns.mp4) · [Solo Endless](evidence/untamed/endless.mp4) · [Full 10:35](evidence/untamed/migration.mp4) · [24 paired High views](evidence/untamed/README.md)
+
+The split screen puts Wild Frontier on the left. Watch the Gulf horizon while the trail bends, the gaps between trees at the Delta and Boreal entrances, then the large peak in the Rockies. The four cuts cover hunt times 0–12, 59–72, 359–373 and 421–445 seconds. The earlier video uses the archived Wild Frontier renderer run. The High stills independently compare the published build at 13 seconds into each region and the first two alpine positions. Later positions use the corresponding local Art Studio builds to get past the diagnostic distance limit. The comparisons freeze the same seed, terrain distance, action state, weather, hazard descriptors, viewport and graphics tier. The camera algorithm itself is under test. The script records tile and geometry counts separately because preparation can be in different phases.
+
+The videos show the actual WebGL canvas without HTML controls, sound or a recorded human player. The separate [chapter evidence](evidence/untamed/chapters/times.jsonl) and gallery show the UI. WebKit, Linux software rendering, 320 × 568 Low, DPR 1, seed 7, 120 Hz simulation with guided control. The scripted clock advances 10 ticks per capture near arrivals and around the first part of Endless, otherwise 27 ticks. That is 12 or about 4.44 captured frames per simulated second. The files preserve the source intervals, including irregular cut lengths. The slow wall-clock rendering is unsuitable for judging native smoothness or human difficulty. High stills are WebKit at 390 × 844 CSS pixels with emulated DPR 0.70 and JPEG output at CSS scale.
+
+## The moving world
+
+The old projection derived the sky angle from camera forward, then supplied only 0.15 of the forward x component plus an independent sine and alpine turn. Most heading change was canceled before sampling the distant artwork. The ridge layer had its own turn. In the foreground, a tree could be transformed around its entire lateral offset while the ground stopped applying the rotation after 5.5 m. The chase eye pivoted around the dog while aiming along a smoothed chord. Together these cues made the trail look like a rotating stage. Changing fog or deleting bends would have left the coordinate mismatch.
+
+The sky and water now sample a shared world azimuth from the viewing ray with a small lateral term at 3.6 km. The central angular mapping is linear, with compression at the margins to avoid exposing an edge. Regional blending remains. Removed the independent alpine spin, increased the near ridge response to lateral displacement, matched tree roots to the ground warp and corrected the chase eye toward the rear trail chord. Its lateral correction is bounded to 9.5 cm in Comfort and 19 cm otherwise. The hazard path, road curves and input timing are unchanged. This is a cylindrical distant image with actual mesh layers in front. It cannot generate a new viewpoint behind a mountain.
+
+*Final capture data pending.*
+
+## Fair woodland and legible arrivals
+
+Delta and Boreal had wide low sprays which could extend across the view from behind the dog. A first approach that lifted foliage distorted the branch tips. The retained approach fits the whole tree once at tile integration, with root offsets, a slope allowance and a cached, 21-bin envelope derived from the actual vertices. It reserves the low viewing corridor while retaining the upper crown, dark trunks and understory. No visibility toggles follow the player. A second review found that the clearer Delta exposed rounded, solid leaf cores. The final pass maps those cores into the shared leaf and needle cutouts and retains the branch structure. There is no extra tree draw pass.
+
+[The moving ray survey](evidence/untamed/visibility.md) sampled two seeds, 7 and 2530698129, both detail models, a 390 × 844 moving portrait camera at 60 Hz, and 15 Hz targets starting 1.32 seconds ahead. With the centered Comfort camera, near trees blocked **1,390 of 37,018** samples before, **0** after. Of 2,612 targets across these runs, 28 never got a clear sample before the estimated deadline on the baseline. All had a clear sample on the candidate. Delta fell from 325 blocked rays out of 2,260 to zero. Boreal fell from 731 of 2,762 to zero. The minimum clear lead beyond the modeled deadline in both was 0.807 seconds. The deadline uses lane setup and gate grace. These are geometry tests. They cannot establish perception time.
+
+*Final capture data pending.*
+
+**Release criterion.** A player must be able to distinguish a jump, a slide and the available lanes before committing. Recheck moving sequences against every tier and weather. The test treats cutout triangles as solid, samples stationary hazard targets, and omits dynamic geese, other simultaneous occluders, display delay, wind and contrast. A visible center point alone cannot prove readable compound silhouettes. Keep blocking any new asset that makes a command depend on guessing.
+
+The previous announcement expired on wall time, and short screens could lose the subtitle. Chapter visibility now lasts **4.65 seconds of hunt time**, with 0.32 s in and 0.47 s out. The chapter key prevents restarts, pauses freeze the presentation and reduced motion removes the fades. The location, index, subtitle and first-visit line stay above the action. Progress segments follow the same chapter key. Existing regional blends span 3.5 s either side of the boundary. The alpine bank and thaw blend spans 135 m. Individual grove placements are still tile-based.
+
+*Final capture data pending.*
+
+## Habitat and animal work
+
+The new [original plant atlas](../../scripts/untamed-nursery.mjs) supplies sixteen authored cells. A terrain worker samples soil and water elevation, grows plants in pockets, embeds roots and packs crossed sprays, scattered litter and distant tree groups into existing tile batches. Stationary geometry creates parallax. Sign and landmark clearances suppress overlapping patches. A separate seeded stream keeps course generation independent. Soil shading now varies across compacted strips, wet shoulders, sod and forest litter. Surface highlights, warm shallows, dark banks and glacial depth treatment affect decorative water. Jump crossings retain their silhouettes and collision limits.
+
+| Region | Treatment in the running scene |
+|---|---|
+| Gulf Coast | Preserve gold sky and tidal light. Use tall shoreline clumps, sediment and scattered distant marsh groups. |
+| Southern Cypress | Preserve the authored cypress roots and hanging canopy. Break the margin with shaded understory, dark wet banks and reed pockets. |
+| Mississippi Delta | Open low sightlines between cottonwoods and willows, with muddy fringes and floodplain groups set back from the trail. |
+| Arkansas | Flooded oak cores now carry leaf cutouts, with duff and water-edge shoots beneath. |
+| Ozark | Break up gravel, damp soil and limestone banks with low riparian growth. |
+| Midwest | Keep crop rows and farm tracks, with broken grass and residue along the wheel paths. |
+| Platte | Emphasize pale gravel and sandbars at the actual shallow waterline, with cottonwood groups. |
+| Sandhills | Add irregular grass pockets, quieter sand and sparse distant stands to the dunes. |
+| Prairie Potholes | Vary short wetland edges and sedges around shallow basins. |
+| Northern Dakota | Use lower grass, colder water and scattered stubble along the sloughs. |
+| Manitoba | Taller, denser clumps at the wet edge break up long sightlines down the water. |
+| Saskatchewan | Aspen sprays, understory patches, leaf litter and layered grove silhouettes. |
+| Boreal | Conifer silhouettes, mossy floor, near-trunk clearance and dark water. |
+| Foothills | Forested approaches, rocky edges, layered relief and a stable approach to the divide. |
+| Mountain Wilderness | Snow fingers and exposed rock, glacial water, foreground trees and a common sky bearing. |
+
+The six previous alpine bands are joined by Braided meltwater, Granite gorge and Subalpine meadow. A second pass added continuous asymmetric snowmelt, exposed turf and a lower snow line on the shaded side. These nine bands reuse the range artwork. They do not create more territories or change the terrain used for collisions.
+
+The Labrador keeps the approved model, skinning and equipment. Directional guard-hair shading, asymmetric ear follow, turn and takeoff response in the tail, and ground shadow falloff change the running silhouette. Wildlife uses a faster power stroke, delayed wingtips and a bank perturbation without changing encounter trajectories. Storm timber gets bark grooves and lichen on a private mesh copy. Machinery gets additional trim. The base rig and most hazard families remain recognizable. No alternate breed, new interactive lodge, replacement film, or gameplay economy changes were introduced.
+
+## Why Endless repeated
+
+The previous director explicitly preferred a full sweep for the first 15 seconds, then used a probability starting near 90% and rising with pressure. It offered zero split exits in Endless. Even jump and slide rows tended to require reaching the opposite outside lane. This is why a varied-looking hazard list still produced a monotonous control sequence.
+
+`migration-30-untamed-solo-1` keeps the original generator through the first visible handoff row at or beyond 454 seconds. After that, independent seeded sections of five to ten decisions vary travel, gate and fork weights. Recovery exits and occasional retrieve lines reward reading ahead. The generator limits repeated sweeps and repeated vertical commands. The spacing budget accounts for the longest move between advertised entrances and exits. Each predecessor/exit pair goes through the existing row validator with both speed bounds. Scoring, input acceptance, collision, pickup authority and the 450-second transition remain unchanged. The separate `untamedBest` and local share label protect older records. There is no signed Untamed replay or server implementation. Existing tickets always use their own course.
+
+[Distribution and guide checks](evidence/untamed/course.md) cover 24 seeds at 15, 30, 60 and 120 minutes. On the two-hour horizon the designated line changes two lanes on 104,598 / 107,791 old rows (97.0%) and 7,859 / 108,619 new rows (7.2%). The longest chain drops from 665 to five including the protected handoff. Of the new rows, 45,020 have a choice, 36,593 call for a jump and 36,832 a slide. Minimum modeled reserve is 0.476 s. A choice is a legal alternate line, not proof both lines are equally easy for a player.
+
+[Nearest-exit analysis](evidence/untamed/nearest.json) tests the easiest immediate lateral move, including optional exits, across six seeds. Ties favor the designated exit. In hour two the old route required 14,002 double changes in 14,368 decisions. The new route uses 912 in 14,525 decisions. The old route repeated its most common signed triple, double-right jump → double-left slide → double-right jump, 1,205 times. The new route's most common triple, hold and slide → hold and jump → hold and slide, occurred 62 times. There were 168 versus 1,315 distinct signed triples. The policy is greedy. It neither knows the globally best score nor establishes human challenge.
+
+A review found that selecting the last exit in the survey had also edited the row retained by the generator. The guide now copies that choice, and a regression compares each advertised row against an independent generator. The survey records a SHA-256 of every spawned row sequence alongside its action trace. The [focused regression](evidence/untamed/bench/alternate-line.txt) passed. *Final capture data pending.*
+
+## Package and measurement
+
+[Content inventory by group](evidence/untamed/inventory.md) · [Provenance](ASSET_LICENSES.md#untamed--rc133) · [Manifest with every hash](evidence/untamed/candidate-manifest.json)
+
+The full site is **72,507,493 bytes** across 322 listed assets plus manifest and worker. Required assets are **23,114,947 bytes**. Against the published hashes 13 files account for 2,893,102 changed bytes, 2,875,666 required. Sizes exclude transport compression, cache indexes and temporary space for update verification. The existing film accounts for almost all optional bytes and its hashes match. The newly authored atlas costs 844,900 encoded bytes and an estimated 16 MiB decoded, about 21.33 MiB with RGBA8 mipmaps. A shared sampler and packed batches avoid another permanent geometry pool. Existing tile, rig and rock bounds remain. No Ultra tier or separate optional download was justified without device headroom evidence. Browser eligibility, quota and simultaneous old/new cache residency still depend on the device.
+
+*Final capture data pending.*
+
+## Verification and approvals
+
+*Final capture data pending.*
+
+## Recovery and continuation
+
+The previous site is independently recoverable. From a clean checkout with the production evidence present, Node and tar, run in the repository root using a **new** directory.
+
+```sh
+node scripts/restore-untamed-baseline.mjs /tmp/retriever-815fb89
+node scripts/verify-production.mjs /tmp/retriever-815fb89
+```
+
+[Restore check](evidence/untamed/rollback/check.txt) and [baseline manifest](evidence/untamed/rollback/content-manifest.json). The reconstruction used the retained earlier artifact plus the published changes archive. A recursive byte comparison against the downloaded site was empty. Expected 323 files, 71,648,184 bytes and 22,256,247 required. No live rollback was performed. If the owner approves a rollback after publication, use the verified site through the existing release procedure, verify the public identifiers and test the waiting worker from an installed update. Retain the save export and never clear storage. A previous client may omit the new local-only best on a subsequent save. Preserve it separately before downgrading.
+
+**Physical phone review is outstanding.** Start from a backed-up profile and a verified candidate installation. Skip the film, check Watch Intro and run a cold Hunt without recording. Export the diagnostics from `?perf=1`. Repeat warm, after a menu visit and immediately after Play Again. Compare both camera modes in Gulf and the Rockies. Call out the next action before passing each Delta and Boreal overhang. Check chapters on a short screen and with reduced motion. Try the solo option through the handoff and several later sections, then repeat with the default course. Test airplane mode, lock and resume, save persistence, prolonged heat, context recovery and fitted gear. The native targets remain about 60 FPS, 98.5% within 20 ms, few above 33.3 ms, no avoidable warmed stalls above 50 ms, no recurring first-use stalls above 100 ms and zero discarded simulation time.
+
+**Artistic judgment.** Gulf light and the moving Rockies carry the strongest sense of place. The road still has a regular width, the Labrador still reads as a game model and a few foggy middle-distance tree groups look flat. The open northern wetlands remain closer to one another than the coastal and mountain endpoints. The next visual effort should concentrate on those silhouettes, seasonal shore profiles and a terrain-conforming middle-distance treeline after testing overdraw on a phone. Keep the current collision extents and review any new meshes against the sightline tests. Independent player judgment and owner acceptance remain open.

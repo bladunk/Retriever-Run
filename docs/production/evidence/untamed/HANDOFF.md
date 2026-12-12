@@ -12,3 +12,6 @@ Next action is to verify the combined revision from an independent checkout, the
 ## Checkpoint 3
 Isolated checkout 5d2562f builds 1.0.0-rc.13.3 / cc79ad5 with manifest f3a71f4f86cf3da09ff4. GitHub build passed, deployment skipped. The full suite passed 288 tests. Paired camera script tested across 24 views. Extended the ray script with --sides and added a horizontal motion probe for the film.
 The alternate guide previously mutated generator-owned rows. It now copies its choice and verifies every row against an independent generator. Focused test passed. Regenerate diversity.json with the course hash before citing alternative line results. Raw inputs for this session are held in /dev/shm. The independent recording goes to urun. Its high comparisons go to uforge-pairs, uforge-late and uthaw. The initial visual checkpoint and test data remain at 2394863. The app is unchanged since 5d2562f.
+
+## Checkpoint 4
+All 24 matched pairs now use the integrated candidate. Gallery and ground probes generated. Independent nearest-exit study recorded in nearest.json. The PR build at 1df792e passed with deployment skipped. New candidate recording has reached the mountains. The report has reserved sections for verified second-run measurements. Remaining outputs are the movie verification, final numerical supplements and upgrade receipt.
