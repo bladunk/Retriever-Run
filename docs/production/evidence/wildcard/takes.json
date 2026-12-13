@@ -1,0 +1,577 @@
+[
+  {
+    "region": "Flooded Timber",
+    "before": {
+      "course": "gauntlet",
+      "take": {
+        "fps": 15,
+        "seconds": 10,
+        "from": 106.25,
+        "inputs": 7,
+        "seed": 2
+      },
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 116.25000347549022,
+        "distance": 2284.5525017497916
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "bcb8b6c"
+      },
+      "inputs": [
+        {
+          "at": 107.25833333333334,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 108.63333333333334,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 110.76666666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 112.075,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 113.15833333333333,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 113.325,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 114.88333333333334,
+          "key": "ArrowDown"
+        }
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 83,
+        "presentation": {
+          "samples": 175,
+          "maxMs": 1807,
+          "over20": 175,
+          "over33_3": 175,
+          "over50": 175,
+          "over100": 174,
+          "averageMs": 756.47
+        },
+        "cpu": {
+          "samples": 176,
+          "maxMs": 1202,
+          "over20": 171,
+          "over33_3": 170,
+          "over50": 159,
+          "over100": 121,
+          "averageMs": 292.52
+        },
+        "averageFPS": 1.3
+      }
+    },
+    "after": {
+      "course": "wildcard",
+      "take": {
+        "fps": 15,
+        "seconds": 10,
+        "from": 106.25,
+        "inputs": 6,
+        "seed": 2
+      },
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 116.25000347549022,
+        "distance": 2284.5525017497916
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "bcb8b6c"
+      },
+      "inputs": [
+        {
+          "at": 109.6,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 109.75,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 111.21666666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 112.16666666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 113.475,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 115.59166666666667,
+          "key": "ArrowLeft"
+        }
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 22,
+        "peakGeometries": 79,
+        "presentation": {
+          "samples": 172,
+          "maxMs": 1358,
+          "over20": 172,
+          "over33_3": 172,
+          "over50": 172,
+          "over100": 172,
+          "averageMs": 670.95
+        },
+        "cpu": {
+          "samples": 173,
+          "maxMs": 971,
+          "over20": 172,
+          "over33_3": 172,
+          "over50": 171,
+          "over100": 170,
+          "averageMs": 356.83
+        },
+        "averageFPS": 1.5
+      }
+    }
+  },
+  {
+    "region": "Boreal Forest",
+    "before": {
+      "course": "gauntlet",
+      "take": {
+        "fps": 15,
+        "seconds": 10,
+        "from": 366.5,
+        "inputs": 17,
+        "seed": 5
+      },
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 376.5000537367082,
+        "distance": 9458.559999519994
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8113515"
+      },
+      "inputs": [
+        {
+          "at": 367.1166666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 367.7583333333333,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 368.7,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 368.8666666666667,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 369.28333333333336,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 370.225,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 370.39166666666665,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 370.8833333333333,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 371.7916666666667,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 371.9583333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 372.40833333333336,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 373.34166666666664,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 373.975,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 374.9166666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 375.51666666666665,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 376.43333333333334,
+          "key": "ArrowRight"
+        }
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 74,
+        "presentation": {
+          "samples": 176,
+          "maxMs": 881,
+          "over20": 176,
+          "over33_3": 176,
+          "over50": 176,
+          "over100": 176,
+          "averageMs": 427.66
+        },
+        "cpu": {
+          "samples": 177,
+          "maxMs": 793,
+          "over20": 177,
+          "over33_3": 174,
+          "over50": 173,
+          "over100": 172,
+          "averageMs": 282.84
+        },
+        "averageFPS": 2.3
+      }
+    },
+    "after": {
+      "course": "wildcard",
+      "take": {
+        "fps": 15,
+        "seconds": 10,
+        "from": 366.5,
+        "inputs": 12,
+        "seed": 5
+      },
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 376.5000537367082,
+        "distance": 9458.559999519994
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8113515"
+      },
+      "inputs": [
+        {
+          "at": 366.8666666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 368.39166666666665,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 369.3,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 369.85833333333335,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 370.8,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 371.39166666666665,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 372.8666666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 373.80833333333334,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 374.4166666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 375.35,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 375.51666666666665,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 375.93333333333334,
+          "key": "ArrowDown"
+        }
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 175,
+          "maxMs": 1786,
+          "over20": 175,
+          "over33_3": 175,
+          "over50": 175,
+          "over100": 175,
+          "averageMs": 678.1
+        },
+        "cpu": {
+          "samples": 176,
+          "maxMs": 1370,
+          "over20": 176,
+          "over33_3": 176,
+          "over50": 176,
+          "over100": 174,
+          "averageMs": 440.1
+        },
+        "averageFPS": 1.5
+      }
+    }
+  },
+  {
+    "region": "Rockies",
+    "before": {
+      "course": "gauntlet",
+      "take": {
+        "fps": 15,
+        "seconds": 10,
+        "from": 448.125,
+        "inputs": 18,
+        "seed": 1
+      },
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 458.12502250564296,
+        "distance": 11824.545615146817
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "29d6bf3"
+      },
+      "inputs": [
+        {
+          "at": 448.45,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 449.3666666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 449.93333333333334,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 450.84166666666664,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 451.0083333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 451.3833333333333,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 452.31666666666666,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 452.48333333333335,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 452.9166666666667,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 453.8333333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 454,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 454.425,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 455.34166666666664,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 455.5083333333333,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 455.9166666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 456.85833333333335,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 457.025,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 457.4166666666667,
+          "key": "ArrowUp"
+        }
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 23,
+        "peakGeometries": 75,
+        "presentation": {
+          "samples": 174,
+          "maxMs": 953,
+          "over20": 174,
+          "over33_3": 174,
+          "over50": 174,
+          "over100": 174,
+          "averageMs": 527.26
+        },
+        "cpu": {
+          "samples": 175,
+          "maxMs": 702,
+          "over20": 175,
+          "over33_3": 174,
+          "over50": 173,
+          "over100": 172,
+          "averageMs": 393.03
+        },
+        "averageFPS": 1.9
+      }
+    },
+    "after": {
+      "course": "wildcard",
+      "take": {
+        "fps": 15,
+        "seconds": 10,
+        "from": 448.125,
+        "inputs": 12,
+        "seed": 1
+      },
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 458.12502250564296,
+        "distance": 11824.545615146817
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "29d6bf3"
+      },
+      "inputs": [
+        {
+          "at": 448.675,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 449.59166666666664,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 450.21666666666664,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 451.1333333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 452.78333333333336,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 453.34166666666664,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 454.875,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 455.81666666666666,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 455.98333333333335,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 456.425,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 457.34166666666664,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 457.9166666666667,
+          "key": "ArrowDown"
+        }
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 174,
+          "maxMs": 1177,
+          "over20": 174,
+          "over33_3": 174,
+          "over50": 174,
+          "over100": 174,
+          "averageMs": 486.97
+        },
+        "cpu": {
+          "samples": 175,
+          "maxMs": 1097,
+          "over20": 175,
+          "over33_3": 173,
+          "over50": 172,
+          "over100": 169,
+          "averageMs": 358.81
+        },
+        "averageFPS": 2.1
+      }
+    }
+  }
+]

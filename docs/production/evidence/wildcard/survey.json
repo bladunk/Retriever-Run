@@ -1,0 +1,968 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    7,
+    2530698129,
+    2654435761,
+    1013904226,
+    3668339987,
+    2027808452,
+    387276917,
+    3041712678,
+    1401181143,
+    4055616904,
+    2415085369,
+    774553834,
+    3428989595,
+    1788458060,
+    147926525,
+    2802362286,
+    1161830751,
+    3816266512,
+    2175734977,
+    535203442,
+    3189639203,
+    1549107668,
+    4203543429,
+    2563011894,
+    922480359,
+    3576916120,
+    1936384585,
+    295853050,
+    2950288811
+  ],
+  "extendedSeeds": [
+    0,
+    1,
+    2,
+    7
+  ],
+  "gauntlet": [
+    {
+      "start": 0,
+      "end": 90,
+      "seconds": 2880,
+      "rows": 1976,
+      "jumps": 277,
+      "slides": 153,
+      "forks": 67,
+      "mixed": 0,
+      "turns": 1022,
+      "swipes": 1370,
+      "sweeps": 348,
+      "consecutiveSweeps": 91,
+      "mandatoryReversals": 0,
+      "longestSweepChain": 5,
+      "recovery": 0,
+      "rejections": 0,
+      "fallback": 16,
+      "minReserve": null,
+      "hazards": {
+        "stream": 277,
+        "fence": 173,
+        "rock": 243,
+        "root": 299,
+        "log": 328,
+        "branch": 262,
+        "puddle": 286,
+        "drift": 176,
+        "tree": 295,
+        "fallen": 262,
+        "goose": 55,
+        "leaning-tree": 59,
+        "tractor": 4
+      },
+      "repeatedLayouts": 41,
+      "sharedWithPreviousSeed": 160,
+      "uniqueLayouts": 226,
+      "common": [
+        [
+          "stream*",
+          277
+        ],
+        [
+          "log-1",
+          59
+        ],
+        [
+          "leaning-tree*",
+          59
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "0/pass 0/pass 0/pass",
+          47
+        ],
+        [
+          "0/pass 1/pass -1/pass",
+          27
+        ],
+        [
+          "1/pass -1/pass 0/pass",
+          26
+        ]
+      ],
+      "distinctMovementTriples": 269,
+      "rowsPerMinute": 41.1667,
+      "gatesPerMinute": 8.9583,
+      "primaryMovesPerMinute": 37.5
+    },
+    {
+      "start": 90,
+      "end": 210,
+      "seconds": 3840,
+      "rows": 3262,
+      "jumps": 699,
+      "slides": 542,
+      "forks": 200,
+      "mixed": 0,
+      "turns": 1697,
+      "swipes": 2214,
+      "sweeps": 517,
+      "consecutiveSweeps": 96,
+      "mandatoryReversals": 0,
+      "longestSweepChain": 6,
+      "recovery": 0,
+      "rejections": 0,
+      "fallback": 62,
+      "minReserve": null,
+      "hazards": {
+        "goose": 298,
+        "puddle": 407,
+        "log": 462,
+        "fallen": 904,
+        "tree": 769,
+        "branch": 721,
+        "root": 463,
+        "drift": 289,
+        "stream": 699,
+        "rock": 457,
+        "fence": 297,
+        "leaning-tree": 51,
+        "tractor": 180,
+        "washout": 572
+      },
+      "repeatedLayouts": 32,
+      "sharedWithPreviousSeed": 172,
+      "uniqueLayouts": 313,
+      "common": [
+        [
+          "stream*",
+          699
+        ],
+        [
+          "branch0/fallen1/tree-1",
+          67
+        ],
+        [
+          "empty",
+          62
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "1/pass 0/jump -1/pass",
+          43
+        ],
+        [
+          "-1/pass 0/jump 1/pass",
+          40
+        ],
+        [
+          "0/jump -1/pass 0/slide",
+          34
+        ]
+      ],
+      "distinctMovementTriples": 378,
+      "rowsPerMinute": 50.9688,
+      "gatesPerMinute": 19.3906,
+      "primaryMovesPerMinute": 53.9844
+    },
+    {
+      "start": 210,
+      "end": 330,
+      "seconds": 3840,
+      "rows": 2437,
+      "jumps": 844,
+      "slides": 830,
+      "forks": 536,
+      "mixed": 0,
+      "turns": 2437,
+      "swipes": 3551,
+      "sweeps": 1114,
+      "consecutiveSweeps": 719,
+      "mandatoryReversals": 334,
+      "longestSweepChain": 22,
+      "recovery": 446,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.47501329920721114,
+      "hazards": {
+        "fallen": 3456,
+        "branch": 830,
+        "rock": 442,
+        "stream": 844
+      },
+      "repeatedLayouts": 49,
+      "sharedWithPreviousSeed": 173,
+      "uniqueLayouts": 32,
+      "common": [
+        [
+          "stream*",
+          440
+        ],
+        [
+          "branch1/fallen-1/fallen0",
+          238
+        ],
+        [
+          "branch-1/fallen0/fallen1",
+          217
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "-2/jump 2/slide -2/pass",
+          24
+        ],
+        [
+          "-2/slide 2/pass -2/jump",
+          24
+        ],
+        [
+          "-2/pass 2/slide -2/jump",
+          22
+        ]
+      ],
+      "distinctMovementTriples": 544,
+      "rowsPerMinute": 38.0781,
+      "gatesPerMinute": 26.1563,
+      "primaryMovesPerMinute": 81.6406
+    },
+    {
+      "start": 330,
+      "end": 450,
+      "seconds": 3840,
+      "rows": 2513,
+      "jumps": 1088,
+      "slides": 1079,
+      "forks": 296,
+      "mixed": 0,
+      "turns": 2513,
+      "swipes": 3937,
+      "sweeps": 1424,
+      "consecutiveSweeps": 1037,
+      "mandatoryReversals": 709,
+      "longestSweepChain": 15,
+      "recovery": 257,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.47541363021827243,
+      "hazards": {
+        "stream": 1088,
+        "branch": 1079,
+        "fallen": 3338,
+        "rock": 1113
+      },
+      "repeatedLayouts": 20,
+      "sharedWithPreviousSeed": 113,
+      "uniqueLayouts": 32,
+      "common": [
+        [
+          "stream*",
+          279
+        ],
+        [
+          "branch-1/fallen0/fallen1",
+          219
+        ],
+        [
+          "branch1/fallen-1/fallen0",
+          201
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "-2/jump 2/slide -2/jump",
+          44
+        ],
+        [
+          "-2/slide 2/jump -2/slide",
+          42
+        ],
+        [
+          "2/jump -2/slide 2/jump",
+          42
+        ]
+      ],
+      "distinctMovementTriples": 454,
+      "rowsPerMinute": 39.2656,
+      "gatesPerMinute": 33.8594,
+      "primaryMovesPerMinute": 95.375
+    },
+    {
+      "start": 450,
+      "end": 600,
+      "seconds": 4800,
+      "rows": 3196,
+      "jumps": 1604,
+      "slides": 1499,
+      "forks": 0,
+      "mixed": 0,
+      "turns": 3196,
+      "swipes": 6130,
+      "sweeps": 2934,
+      "consecutiveSweeps": 2795,
+      "mandatoryReversals": 2794,
+      "longestSweepChain": 87,
+      "recovery": 192,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.47500962718630035,
+      "hazards": {
+        "stream": 1604,
+        "fallen": 4224,
+        "rock": 2168,
+        "branch": 1499
+      },
+      "repeatedLayouts": 0,
+      "sharedWithPreviousSeed": 194,
+      "uniqueLayouts": 25,
+      "common": [
+        [
+          "fallen-1/rock0/stream*",
+          280
+        ],
+        [
+          "fallen1/rock0/stream*",
+          274
+        ],
+        [
+          "fallen0/rock1/stream*",
+          274
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "-2/jump 2/slide -2/jump",
+          231
+        ],
+        [
+          "2/jump -2/slide 2/jump",
+          228
+        ],
+        [
+          "2/slide -2/jump 2/slide",
+          207
+        ]
+      ],
+      "distinctMovementTriples": 189,
+      "rowsPerMinute": 39.95,
+      "gatesPerMinute": 38.7875,
+      "primaryMovesPerMinute": 115.4125
+    },
+    {
+      "start": 600,
+      "end": 1800,
+      "seconds": 38400,
+      "rows": 25555,
+      "jumps": 13046,
+      "slides": 11844,
+      "forks": 0,
+      "mixed": 0,
+      "turns": 25555,
+      "swipes": 49974,
+      "sweeps": 24419,
+      "consecutiveSweeps": 23863,
+      "mandatoryReversals": 23863,
+      "longestSweepChain": 325,
+      "recovery": 1216,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.47500383303156923,
+      "hazards": {
+        "stream": 13046,
+        "rock": 17522,
+        "fallen": 33588,
+        "branch": 11844
+      },
+      "repeatedLayouts": 0,
+      "sharedWithPreviousSeed": 1971,
+      "uniqueLayouts": 27,
+      "common": [
+        [
+          "fallen1/rock0/stream*",
+          2245
+        ],
+        [
+          "fallen-1/rock0/stream*",
+          2213
+        ],
+        [
+          "fallen0/rock1/stream*",
+          2184
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "-2/jump 2/slide -2/jump",
+          1898
+        ],
+        [
+          "2/jump -2/slide 2/jump",
+          1876
+        ],
+        [
+          "2/jump -2/jump 2/slide",
+          1692
+        ]
+      ],
+      "distinctMovementTriples": 287,
+      "rowsPerMinute": 39.9297,
+      "gatesPerMinute": 38.8906,
+      "primaryMovesPerMinute": 116.975
+    },
+    {
+      "start": 1800,
+      "end": 7200,
+      "seconds": 21600,
+      "rows": 14369,
+      "jumps": 7559,
+      "slides": 6581,
+      "forks": 0,
+      "mixed": 0,
+      "turns": 14369,
+      "swipes": 28349,
+      "sweeps": 13980,
+      "consecutiveSweeps": 13788,
+      "mandatoryReversals": 13788,
+      "longestSweepChain": 435,
+      "recovery": 608,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.47500292030043056,
+      "hazards": {
+        "stream": 7559,
+        "rock": 9826,
+        "fallen": 18912,
+        "branch": 6581
+      },
+      "repeatedLayouts": 0,
+      "sharedWithPreviousSeed": 774,
+      "uniqueLayouts": 26,
+      "common": [
+        [
+          "fallen0/rock-1/stream*",
+          1292
+        ],
+        [
+          "fallen0/rock1/stream*",
+          1265
+        ],
+        [
+          "fallen1/rock0/stream*",
+          1250
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "2/jump -2/slide 2/jump",
+          1165
+        ],
+        [
+          "-2/jump 2/slide -2/jump",
+          1139
+        ],
+        [
+          "-2/jump 2/jump -2/slide",
+          1038
+        ]
+      ],
+      "distinctMovementTriples": 167,
+      "rowsPerMinute": 39.9139,
+      "gatesPerMinute": 39.2778,
+      "primaryMovesPerMinute": 118.025
+    }
+  ],
+  "wildcard": [
+    {
+      "start": 0,
+      "end": 90,
+      "seconds": 2880,
+      "rows": 1970,
+      "jumps": 384,
+      "slides": 207,
+      "forks": 69,
+      "mixed": 0,
+      "turns": 1052,
+      "swipes": 1291,
+      "sweeps": 239,
+      "consecutiveSweeps": 24,
+      "mandatoryReversals": 0,
+      "longestSweepChain": 4,
+      "recovery": 0,
+      "rejections": 24,
+      "fallback": 24,
+      "minReserve": null,
+      "hazards": {
+        "stream": 384,
+        "fence": 150,
+        "rock": 210,
+        "root": 273,
+        "log": 308,
+        "branch": 290,
+        "puddle": 266,
+        "drift": 148,
+        "tree": 319,
+        "leaning-tree": 60,
+        "fallen": 296,
+        "goose": 55,
+        "tractor": 11
+      },
+      "repeatedLayouts": 55,
+      "sharedWithPreviousSeed": 186,
+      "uniqueLayouts": 220,
+      "common": [
+        [
+          "stream*",
+          384
+        ],
+        [
+          "leaning-tree*",
+          60
+        ],
+        [
+          "empty",
+          56
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "1/pass 0/pass -1/pass",
+          34
+        ],
+        [
+          "1/pass 0/jump -1/pass",
+          30
+        ],
+        [
+          "-1/pass 1/pass 0/jump",
+          29
+        ]
+      ],
+      "distinctMovementTriples": 278,
+      "rowsPerMinute": 41.0417,
+      "gatesPerMinute": 12.3125,
+      "primaryMovesPerMinute": 39.2083
+    },
+    {
+      "start": 90,
+      "end": 210,
+      "seconds": 3840,
+      "rows": 3259,
+      "jumps": 710,
+      "slides": 594,
+      "forks": 194,
+      "mixed": 0,
+      "turns": 1741,
+      "swipes": 2186,
+      "sweeps": 445,
+      "consecutiveSweeps": 21,
+      "mandatoryReversals": 0,
+      "longestSweepChain": 2,
+      "recovery": 0,
+      "rejections": 65,
+      "fallback": 65,
+      "minReserve": null,
+      "hazards": {
+        "log": 459,
+        "rock": 433,
+        "goose": 300,
+        "stream": 710,
+        "root": 422,
+        "branch": 759,
+        "puddle": 402,
+        "drift": 280,
+        "tree": 845,
+        "fallen": 905,
+        "fence": 274,
+        "leaning-tree": 64,
+        "tractor": 162,
+        "washout": 585
+      },
+      "repeatedLayouts": 21,
+      "sharedWithPreviousSeed": 153,
+      "uniqueLayouts": 309,
+      "common": [
+        [
+          "stream*",
+          710
+        ],
+        [
+          "branch0/fallen-1/fallen1",
+          72
+        ],
+        [
+          "empty",
+          65
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "-1/pass 0/jump 1/pass",
+          58
+        ],
+        [
+          "1/pass 0/jump -1/pass",
+          51
+        ],
+        [
+          "0/jump 0/slide -1/pass",
+          44
+        ]
+      ],
+      "distinctMovementTriples": 368,
+      "rowsPerMinute": 50.9219,
+      "gatesPerMinute": 20.375,
+      "primaryMovesPerMinute": 54.5313
+    },
+    {
+      "start": 210,
+      "end": 330,
+      "seconds": 3840,
+      "rows": 2468,
+      "jumps": 918,
+      "slides": 858,
+      "forks": 672,
+      "mixed": 272,
+      "turns": 1852,
+      "swipes": 2235,
+      "sweeps": 383,
+      "consecutiveSweeps": 15,
+      "mandatoryReversals": 4,
+      "longestSweepChain": 2,
+      "recovery": 172,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.48516678129835045,
+      "hazards": {
+        "log": 231,
+        "tractor": 289,
+        "rock": 1621,
+        "branch": 1053,
+        "tree": 1014,
+        "fallen": 1340,
+        "stream": 360,
+        "fence": 201,
+        "root": 219,
+        "drift": 78
+      },
+      "repeatedLayouts": 3,
+      "sharedWithPreviousSeed": 25,
+      "uniqueLayouts": 355,
+      "common": [
+        [
+          "branch0/rock-1/tree1",
+          57
+        ],
+        [
+          "branch0/fallen1/rock-1",
+          50
+        ],
+        [
+          "rock-1",
+          49
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "1/pass 0/jump -1/slide",
+          11
+        ],
+        [
+          "0/slide 1/slide -1/jump",
+          11
+        ],
+        [
+          "-1/jump 0/jump 1/slide",
+          10
+        ]
+      ],
+      "distinctMovementTriples": 957,
+      "rowsPerMinute": 38.5625,
+      "gatesPerMinute": 27.75,
+      "primaryMovesPerMinute": 62.6719
+    },
+    {
+      "start": 330,
+      "end": 450,
+      "seconds": 3840,
+      "rows": 2551,
+      "jumps": 1059,
+      "slides": 1063,
+      "forks": 575,
+      "mixed": 261,
+      "turns": 1879,
+      "swipes": 2275,
+      "sweeps": 396,
+      "consecutiveSweeps": 24,
+      "mandatoryReversals": 15,
+      "longestSweepChain": 2,
+      "recovery": 134,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.4851334809069521,
+      "hazards": {
+        "stream": 396,
+        "fallen": 1607,
+        "rock": 1492,
+        "drift": 99,
+        "tree": 1070,
+        "branch": 1260,
+        "root": 299,
+        "log": 312,
+        "fence": 121,
+        "snowmobile": 358
+      },
+      "repeatedLayouts": 4,
+      "sharedWithPreviousSeed": 23,
+      "uniqueLayouts": 370,
+      "common": [
+        [
+          "branch0/fallen1/rock-1",
+          71
+        ],
+        [
+          "branch0/rock-1/tree1",
+          51
+        ],
+        [
+          "branch-1/fallen1/rock0",
+          49
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "1/jump 0/jump -1/slide",
+          21
+        ],
+        [
+          "1/slide 0/jump -1/jump",
+          17
+        ],
+        [
+          "0/slide 1/slide -1/jump",
+          16
+        ]
+      ],
+      "distinctMovementTriples": 922,
+      "rowsPerMinute": 39.8594,
+      "gatesPerMinute": 33.1563,
+      "primaryMovesPerMinute": 68.7031
+    },
+    {
+      "start": 450,
+      "end": 600,
+      "seconds": 4800,
+      "rows": 3180,
+      "jumps": 1471,
+      "slides": 1419,
+      "forks": 646,
+      "mixed": 312,
+      "turns": 2360,
+      "swipes": 2857,
+      "sweeps": 497,
+      "consecutiveSweeps": 23,
+      "mandatoryReversals": 15,
+      "longestSweepChain": 2,
+      "recovery": 138,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.4850208233795128,
+      "hazards": {
+        "snowmobile": 1041,
+        "tree": 1136,
+        "rock": 1773,
+        "fallen": 1764,
+        "root": 397,
+        "branch": 1664,
+        "log": 485,
+        "stream": 535,
+        "fence": 147,
+        "drift": 109
+      },
+      "repeatedLayouts": 6,
+      "sharedWithPreviousSeed": 16,
+      "uniqueLayouts": 406,
+      "common": [
+        [
+          "branch1/fallen0/rock-1",
+          65
+        ],
+        [
+          "branch0/fallen1/rock-1",
+          60
+        ],
+        [
+          "branch-1/fallen1/rock0",
+          55
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "0/slide -1/slide 1/jump",
+          21
+        ],
+        [
+          "1/slide 0/jump -1/slide",
+          20
+        ],
+        [
+          "0/slide 1/jump -1/slide",
+          19
+        ]
+      ],
+      "distinctMovementTriples": 850,
+      "rowsPerMinute": 39.75,
+      "gatesPerMinute": 36.125,
+      "primaryMovesPerMinute": 71.8375
+    },
+    {
+      "start": 600,
+      "end": 1800,
+      "seconds": 38400,
+      "rows": 25394,
+      "jumps": 12236,
+      "slides": 11793,
+      "forks": 4255,
+      "mixed": 2207,
+      "turns": 18971,
+      "swipes": 23055,
+      "sweeps": 4084,
+      "consecutiveSweeps": 200,
+      "mandatoryReversals": 155,
+      "longestSweepChain": 2,
+      "recovery": 767,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.485005236259196,
+      "hazards": {
+        "branch": 13510,
+        "tree": 9188,
+        "snowmobile": 8406,
+        "log": 3652,
+        "fallen": 14306,
+        "rock": 14633,
+        "stream": 4909,
+        "root": 3238,
+        "fence": 1127,
+        "drift": 735
+      },
+      "repeatedLayouts": 31,
+      "sharedWithPreviousSeed": 175,
+      "uniqueLayouts": 449,
+      "common": [
+        [
+          "branch0/fallen1/rock-1",
+          577
+        ],
+        [
+          "branch1/fallen0/rock-1",
+          468
+        ],
+        [
+          "branch0/rock-1/tree1",
+          449
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "1/jump 0/slide -1/slide",
+          164
+        ],
+        [
+          "0/jump -1/slide 1/jump",
+          164
+        ],
+        [
+          "-1/jump 0/jump 1/slide",
+          162
+        ]
+      ],
+      "distinctMovementTriples": 1210,
+      "rowsPerMinute": 39.6781,
+      "gatesPerMinute": 37.5453,
+      "primaryMovesPerMinute": 73.5688
+    },
+    {
+      "start": 1800,
+      "end": 7200,
+      "seconds": 21600,
+      "rows": 14254,
+      "jumps": 6957,
+      "slides": 6793,
+      "forks": 2267,
+      "mixed": 1224,
+      "turns": 10683,
+      "swipes": 13058,
+      "sweeps": 2375,
+      "consecutiveSweeps": 136,
+      "mandatoryReversals": 99,
+      "longestSweepChain": 2,
+      "recovery": 362,
+      "rejections": 0,
+      "fallback": 0,
+      "minReserve": 0.4850031181029043,
+      "hazards": {
+        "branch": 7747,
+        "snowmobile": 4746,
+        "tree": 5184,
+        "root": 1886,
+        "fallen": 8037,
+        "rock": 8274,
+        "stream": 2738,
+        "log": 2087,
+        "fence": 618,
+        "drift": 413
+      },
+      "repeatedLayouts": 15,
+      "sharedWithPreviousSeed": 73,
+      "uniqueLayouts": 444,
+      "common": [
+        [
+          "branch0/fallen1/rock-1",
+          333
+        ],
+        [
+          "branch0/rock-1/tree1",
+          269
+        ],
+        [
+          "branch1/fallen0/rock-1",
+          264
+        ]
+      ],
+      "topMovementTriples": [
+        [
+          "1/jump 0/slide -1/jump",
+          97
+        ],
+        [
+          "-1/jump 0/jump 1/slide",
+          96
+        ],
+        [
+          "0/slide -1/jump 1/jump",
+          95
+        ]
+      ],
+      "distinctMovementTriples": 1021,
+      "rowsPerMinute": 39.5944,
+      "gatesPerMinute": 38.1944,
+      "primaryMovesPerMinute": 74.4667
+    }
+  ]
+}

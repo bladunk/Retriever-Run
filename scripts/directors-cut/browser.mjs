@@ -178,11 +178,56 @@ const fixture = { version:7, active:1, players:[
     kennel:{equipment:{vest:'master-vest'},inherited:['master-vest']} },
 ] }
 const saveKey = 'retriever-run.record'
-try {
+async function checkWildcard() {
+  await skip()
+  await title()
+  await context.setOffline(true)
+  for (let count=1;count<=2;count++) {
+    await byId(count===1 ? 'primary' : 'run-again').click()
+    await waitForMode('running')
+    const h=await page.evaluate(()=>window.retrieverPerformance().activeHunt)
+    assert.equal(h.ruleset,'migration-30-wildcard-solo-1')
+    assert.equal(h.rankedEligible,false)
+    assert.equal(h.replayVersion,null)
+    await visible('field-report')
+    const history=await page.evaluate(()=>window.retrieverPerformance().courseHistory)
+    assert.equal(history.completed.length,count)
+    assert.ok(history.completed.at(-1).rows>0)
+    assert.equal(history.completed.at(-1).seed,h.seed)
+    assert.ok(history.completed.at(-1).death.territory)
+    evidence.courseHistory=history
+    console.log(count,h.seed,history.completed.at(-1).death)
+  }
+  await byId('main-menu').click()
+  await title()
+  evidence.courses=[]
+  for(const [key,expected] of [['gauntlet','migration-30-gauntlet-1'],['untamed','migration-30-untamed-solo-1']]) {
+    await byId('settings').click()
+    if (!await byId('solo-course').isVisible()) await page.getByText('Controls and display',{exact:true}).click()
+    await byId('solo-course').selectOption(key)
+    await byId('close-settings').click()
+    await byId('primary').click()
+    await waitForMode('running')
+    const current=await page.evaluate(()=>window.retrieverPerformance().activeHunt)
+    assert.equal(current.ruleset,expected)
+    await byId('pause').click()
+    await waitForMode('paused')
+    await byId('pause-menu').click()
+    await title()
+    evidence.courses.push(current.ruleset)
+  }
+  assert.deepEqual(await page.evaluate(()=>window.retrieverPerformance().courseHistory),evidence.courseHistory)
+  assert.deepEqual(errors,[])
+  evidence.offline=true
+  await writeFile(resolve(destination,'browser.json'),JSON.stringify(evidence,null,2)+'\n')
+}
+
+async function exerciseBuild() {
   await page.goto(base+'?perf=1')
   await visible('content-download')
   await byId('content-download').click()
   await visible('intro-skip')
+  if (process.env.WILDCARD_CHECK==='1') return checkWildcard()
   if (prior) {
     await skip()
     await visible('primary')
@@ -455,6 +500,10 @@ try {
   assert.deepEqual(errors,[])
   evidence.offlineWithoutFilmRequests = true
   await writeFile(resolve(destination,'result.json'),JSON.stringify(evidence,null,2)+'\n')
+}
+
+try {
+  await exerciseBuild()
 } finally {
   await browser.close()
   await new Promise(done => server.close(done))

@@ -288,8 +288,8 @@ function recordPanels(player, lodge, nickname) {
   const { profile, records, stats, migration: route } = player
   const room = node('section',null,'legacy-records')
   const score = node('div',null,'sporting-record-score')
-  score.append(node('p','The Gauntlet · Local best','legacy-eyebrow'),
-    node('strong',player.gauntletBest ? number(player.gauntletBest)+' pts' : '—'))
+  score.append(node('p','Wildcard · Local best','legacy-eyebrow'),
+    node('strong',player.wildcardBest ? number(player.wildcardBest)+' pts' : '—'))
   const section = node('dl',null,'field-list sporting-record-lines')
   section.append(...rows([
     ['Longest hunt',records.duration ? duration(records.duration) : '—'],
@@ -303,11 +303,13 @@ function recordPanels(player, lodge, nickname) {
   const scores = node('details',null,'career-ledger')
   const archived = node('dl',null,'field-list')
   archived.append(...rows([
+    ['The Gauntlet',player.gauntletBest ? number(player.gauntletBest) : '—'],
+    ['Untamed solo',player.untamedBest ? number(player.untamedBest) : '—'],
     ['Master’s Challenge',player.challengeBest ? number(player.challengeBest) : '—'],
     ['Original Mastery',player.masteryBest ? number(player.masteryBest) : '—'],
     ['Earlier course',profile.best ? number(profile.best) : '—'],
   ]))
-  scores.append(node('summary','Earlier score editions'),archived)
+  scores.append(node('summary','Other score editions'),archived)
   const totals = node('div',null,'record-grid')
   totals.append(...cards([
     ['Lifetime distance', meters(stats.distance)], ['Lifetime retrieves', number(profile.retrieves)], ['Completed hunts', number(stats.runs)],

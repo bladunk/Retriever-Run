@@ -11,7 +11,7 @@ import { equipmentFamilies } from '../src/kennel-ui.js'
 import { createMasteryCourse } from '../src/mastery-course.js'
 import { verifyChallengeReplay, verifyMasteryReplay } from '../src/ranked-replay.js'
 import { advance, collect, createCourse, newRun, reactionWindow } from '../src/runner.js'
-import { wildcardCourseRuleset, challengeCourseRuleset, gauntletCourseRuleset, courseRuleset, localCourseRuleset, masteryCourseRuleset,
+import { wildcardCourseRuleset, challengeCourseRuleset, courseRuleset, localCourseRuleset, masteryCourseRuleset,
   personalCourseScore, selectHuntCourse } from '../src/ruleset.js'
 
 test('solo hunts select Wildcard while tickets and explicit practice retain their edition', () => {

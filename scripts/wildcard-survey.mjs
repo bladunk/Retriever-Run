@@ -11,13 +11,13 @@ const round=n=>Math.round(n*10000)/10000
 function sample(factory) {
   const bins=phases.map(([start,end])=>({start,end,seconds:0,rows:0,jumps:0,slides:0,forks:0,mixed:0,
     turns:0,swipes:0,sweeps:0,consecutiveSweeps:0,mandatoryReversals:0,longestSweepChain:0,
-    recovery:0,rejections:0,fallback:0,minReserve:null,layouts:{},hazards:{},repeatedLayouts:0,sharedWithPreviousSeed:0}))
+    recovery:0,rejections:0,fallback:0,minReserve:null,triples:{},layouts:{},hazards:{},repeatedLayouts:0,sharedWithPreviousSeed:0}))
   let prior=[]
   for (const [i,seed] of seeds.entries()) {
     const stop=i<4 ? 7200 : 1800
     const next=factory(seed)
     let previous, previousLayout, previousSweep, previousForce, chain=0
-    const layouts=[]
+    const layouts=[], moves=[]
     for (const bin of bins) {
       if (bin.end<=stop) bin.seconds+=bin.end-bin.start
     }
@@ -31,6 +31,11 @@ function sample(factory) {
       b.layouts[layout]=(b.layouts[layout]??0)+1
       for(const {type} of hazards) b.hazards[type]=(b.hazards[type]??0)+1
       const width=Math.abs(row.lane-(previous?.lane??0))
+      moves.push((row.lane-(previous?.lane??0))+'/'+(row.gate?.action??'pass'))
+      if (moves.length>=3) {
+        const triple=moves.slice(-3).join(' ')
+        b.triples[triple]=(b.triples[triple]??0)+1
+      }
       const force=width===2 && previous.exits.length===1 && row.exits.length===1 &&
         row.sequence!==undefined && previous.sequence!==undefined
       chain=width===2 ? chain+1 : 0
@@ -62,6 +67,9 @@ function sample(factory) {
   for (const b of bins) {
     b.uniqueLayouts=Object.keys(b.layouts).length
     b.common=Object.entries(b.layouts).sort((a,b)=>b[1]-a[1]).slice(0,3)
+    b.topMovementTriples=Object.entries(b.triples).sort((a,b)=>b[1]-a[1]).slice(0,3)
+    b.distinctMovementTriples=Object.keys(b.triples).length
+    delete b.triples
     delete b.layouts
     b.rowsPerMinute=round(60*b.rows/b.seconds)
     b.gatesPerMinute=round(60*(b.jumps+b.slides)/b.seconds)
