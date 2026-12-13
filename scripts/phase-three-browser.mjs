@@ -950,7 +950,7 @@ try {
     const fps = option('film-fps', 24)
     const length = option('seconds', 3.5)
     const requested = option('from-seconds', 449)
-    assert.ok([24, 30, 60].includes(fps))
+    assert.ok([15, 24, 30, 60].includes(fps))
     assert.ok(Number.isFinite(length) && length > 0 && length <= 10)
     const ticksPerFrame = 120 / fps
     const from = Array.from({length:19}, (_,index) => requested + index/2).find(time => {
@@ -970,7 +970,20 @@ try {
     await page.locator('#primary').tap()
     await settle(distance,quality)
     await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
-    for (let index=0; index<Math.round(length*fps); index++) {
+    if (args.includes('frames')) {
+      const stop = Math.round(length * fps) * ticksPerFrame
+      await page.evaluate(tick => { window.phaseThreeQA.soak.stopTick = tick },stop)
+      await page.waitForFunction(t => window.retrieverSimulationState().ticks >= t ||
+        window.retrieverDebug.mode === 'over',stop,{timeout:180000})
+      const data = await page.evaluate(() => {
+        const { build, hunt, cameraMotion } = window.retrieverPerformance()
+        return { build, hunt, cameraMotion, executed:window.phaseThreeQA.soak.next,
+          state:window.retrieverSimulationState() }
+      })
+      assert.equal(data.state.ticks,stop)
+      assert.equal(data.state.mode,'running')
+      await writeFile(resolve(output,'motion.json'),JSON.stringify({...data,inputs},null,2)+'\n')
+    } else for (let index=0; index<Math.round(length*fps); index++) {
       const target = (index+1)*ticksPerFrame
       await page.evaluate(stop => { window.phaseThreeQA.soak.stopTick=stop },target)
       await page.waitForFunction(tick => window.retrieverSimulationState().ticks >= tick ||

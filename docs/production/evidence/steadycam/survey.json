@@ -1,0 +1,138 @@
+[
+  {
+    "comfort": true,
+    "fps": 30,
+    "aspect": 0.46208530805687204,
+    "before": {
+      "peakSpeed": 17.761691649055567,
+      "peakAcceleration": 26.486941086253353,
+      "peakAt": 407.96666666666664,
+      "travel": 3610.2380845574394
+    },
+    "after": {
+      "peakSpeed": 16.46529693377206,
+      "peakAcceleration": 9.606436329433219,
+      "peakAt": 292.4,
+      "travel": 2883.810020007185
+    }
+  },
+  {
+    "comfort": true,
+    "fps": 30,
+    "aspect": 2.164102564102564,
+    "before": {
+      "peakSpeed": 17.761691649055567,
+      "peakAcceleration": 26.486941086253353,
+      "peakAt": 407.96666666666664,
+      "travel": 3610.2380845574394
+    },
+    "after": {
+      "peakSpeed": 16.46529693377206,
+      "peakAcceleration": 9.606436329433219,
+      "peakAt": 292.4,
+      "travel": 2883.810020007185
+    }
+  },
+  {
+    "comfort": true,
+    "fps": 60,
+    "aspect": 0.46208530805687204,
+    "before": {
+      "peakSpeed": 17.761691649055567,
+      "peakAcceleration": 26.762798228575235,
+      "peakAt": 407.95,
+      "travel": 3610.129395242516
+    },
+    "after": {
+      "peakSpeed": 16.466397164541362,
+      "peakAcceleration": 9.606604671981467,
+      "peakAt": 292.3833333333333,
+      "travel": 2883.850007424002
+    }
+  },
+  {
+    "comfort": true,
+    "fps": 60,
+    "aspect": 2.164102564102564,
+    "before": {
+      "peakSpeed": 17.761691649055567,
+      "peakAcceleration": 26.762798228575235,
+      "peakAt": 407.95,
+      "travel": 3610.129395242516
+    },
+    "after": {
+      "peakSpeed": 16.466397164541362,
+      "peakAcceleration": 9.606604671981467,
+      "peakAt": 292.3833333333333,
+      "travel": 2883.850007424002
+    }
+  },
+  {
+    "comfort": false,
+    "fps": 30,
+    "aspect": 0.46208530805687204,
+    "before": {
+      "peakSpeed": 22.84360555396101,
+      "peakAcceleration": 13.991533115681118,
+      "peakAt": 335.03333333333336,
+      "travel": 3707.2192524001753
+    },
+    "after": {
+      "peakSpeed": 18.57708558419203,
+      "peakAcceleration": 10.965392068408963,
+      "peakAt": 334.7,
+      "travel": 3155.101688753715
+    }
+  },
+  {
+    "comfort": false,
+    "fps": 30,
+    "aspect": 2.164102564102564,
+    "before": {
+      "peakSpeed": 22.84360555396101,
+      "peakAcceleration": 13.991533115681118,
+      "peakAt": 335.03333333333336,
+      "travel": 3707.2192524001753
+    },
+    "after": {
+      "peakSpeed": 18.57708558419203,
+      "peakAcceleration": 10.965392068408963,
+      "peakAt": 334.7,
+      "travel": 3155.101688753715
+    }
+  },
+  {
+    "comfort": false,
+    "fps": 60,
+    "aspect": 0.46208530805687204,
+    "before": {
+      "peakSpeed": 22.843586189317335,
+      "peakAcceleration": 13.992420978341578,
+      "peakAt": 335.03333333333336,
+      "travel": 3707.1266027657243
+    },
+    "after": {
+      "peakSpeed": 18.577863489437735,
+      "peakAcceleration": 10.96571848726656,
+      "peakAt": 334.68333333333334,
+      "travel": 3155.1450747239637
+    }
+  },
+  {
+    "comfort": false,
+    "fps": 60,
+    "aspect": 2.164102564102564,
+    "before": {
+      "peakSpeed": 22.843586189317335,
+      "peakAcceleration": 13.992420978341578,
+      "peakAt": 335.03333333333336,
+      "travel": 3707.1266027657243
+    },
+    "after": {
+      "peakSpeed": 18.577863489437735,
+      "peakAcceleration": 10.96571848726656,
+      "peakAt": 334.68333333333334,
+      "travel": 3155.1450747239637
+    }
+  }
+]

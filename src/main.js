@@ -1,3 +1,4 @@
+import { createCameraMotion } from './camera-motion.js'
 import { migrationChapter } from './migration-chapter.js'
 import { shareFrom } from './share-entry.js'
 import { huntShareModel } from './share-model.js'
@@ -132,6 +133,7 @@ let calloutAnimation
 
 const flags = new URLSearchParams(location.search)
 const localPerformance = flags.get('perf') === '1'
+const cameraMotion = localPerformance ? createCameraMotion() : null
 const performanceProbe = localPerformance ? createPerformanceProbe(undefined, flags.get('resources') !== '0') : null
 const sound = createSound(background, performanceProbe)
 const acceptedInputs = []
@@ -159,6 +161,7 @@ function huntDiagnostics() {
 if (performanceProbe) {
   const readPerformance = () => ({
     ...performanceProbe.read(), audio: sound.resources(), build: runningBuild,
+    cameraMotion: cameraMotion.read(),
     activeHunt: mode === 'running' || mode === 'paused' ? huntDiagnostics() : null,
     lastCompletedHunt: lastCompletedHunt ?? null,
     idlePreviewRuleset: mode === 'title' ? runCourse : null,
@@ -782,6 +785,8 @@ function initialize() {
       const region = regionAt(display.elapsed)
       leaves(region.index, distance, visualTime, weather, preset.detail, reduceMotion())
       camera.updateMatrixWorld()
+      if (cameraMotion && mode === 'running' && !inspecting && !replaying)
+        cameraMotion.sample(ms, display.elapsed, distance, follow, camera, entities, comfort)
       if (mode === 'running' && !diagnosticsRequested) {
         let visible = strength >= .66 ? skyEvent?.id : undefined
         const landmark = !visible && region.key === 'manitoba' && terrain.discovery(distance)
@@ -1449,6 +1454,7 @@ function resetTrail(seed) {
   carriedBird = undefined
   introduced.clear()
   follow.heading = null
+  cameraMotion?.reset()
   follow.offset = 0
   visualTime = 0
   frozen = false
