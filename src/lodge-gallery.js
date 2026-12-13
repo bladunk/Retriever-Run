@@ -11,7 +11,7 @@ import { verifiedHonorRequirements } from './ranked-camp.js'
 import { causes, causeNames } from './field-stats.js'
 import { duration, rows, cards, node, number, meters, date } from './lodge-elements.js'
 import { completeMigrations, displayEquipment, earnedTrophies, migrationStop, trophyLimit } from './lodge-progress.js'
-import { untamedCourseRuleset, gauntletCourseRuleset, challengeCourseRuleset, courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
+import { wildcardCourseRuleset, untamedCourseRuleset, gauntletCourseRuleset, challengeCourseRuleset, courseRuleset, legacyMigrationRuleset, localCourseRuleset, masteryCourseRuleset } from './ruleset.js'
 import { ownedGear } from './kennel-catalog.js'
 
 const categoryOrder = { discovery: 1, legend: 0, competitive: 1, regional: 2, retrieves: 3, wildlife: 4, career: 5, honors: 6, hall: 7 }
@@ -288,8 +288,8 @@ function recordPanels(player, lodge, nickname) {
   const { profile, records, stats, migration: route } = player
   const room = node('section',null,'legacy-records')
   const score = node('div',null,'sporting-record-score')
-  score.append(node('p','The Gauntlet · Local best','legacy-eyebrow'),
-    node('strong',player.gauntletBest ? number(player.gauntletBest)+' pts' : '—'))
+  score.append(node('p','Wildcard · Local best','legacy-eyebrow'),
+    node('strong',player.wildcardBest ? number(player.wildcardBest)+' pts' : '—'))
   const section = node('dl',null,'field-list sporting-record-lines')
   section.append(...rows([
     ['Longest hunt',records.duration ? duration(records.duration) : '—'],
@@ -303,11 +303,13 @@ function recordPanels(player, lodge, nickname) {
   const scores = node('details',null,'career-ledger')
   const archived = node('dl',null,'field-list')
   archived.append(...rows([
+    ['The Gauntlet',player.gauntletBest ? number(player.gauntletBest) : '—'],
+    ['Untamed solo',player.untamedBest ? number(player.untamedBest) : '—'],
     ['Master’s Challenge',player.challengeBest ? number(player.challengeBest) : '—'],
     ['Original Mastery',player.masteryBest ? number(player.masteryBest) : '—'],
     ['Earlier course',profile.best ? number(profile.best) : '—'],
   ]))
-  scores.append(node('summary','Earlier score editions'),archived)
+  scores.append(node('summary','Other score editions'),archived)
   const totals = node('div',null,'record-grid')
   totals.append(...cards([
     ['Lifetime distance', meters(stats.distance)], ['Lifetime retrieves', number(profile.retrieves)], ['Completed hunts', number(stats.runs)],
@@ -320,7 +322,7 @@ function recordPanels(player, lodge, nickname) {
     ['Equipment owned',number(ownedGear(player,careerStanding(player.career)).length)],
   ]))
   const all = lodge.personalEntries(player.id)
-  const grouped = [[untamedCourseRuleset, "Untamed solo"], [gauntletCourseRuleset, 'The Gauntlet'], [challengeCourseRuleset, 'Master’s Challenge'], [masteryCourseRuleset, 'Original Mastery'], [localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Earlier Great Migration'], ['legacy-10', 'Original route']]
+  const grouped = [[wildcardCourseRuleset, 'Wildcard solo'], [untamedCourseRuleset, "Untamed solo"], [gauntletCourseRuleset, 'The Gauntlet'], [challengeCourseRuleset, 'Master’s Challenge'], [masteryCourseRuleset, 'Original Mastery'], [localCourseRuleset, 'Raptor Great Migration'], [courseRuleset, 'Phase 05 Great Migration'], [legacyMigrationRuleset, 'Earlier Great Migration'], ['legacy-10', 'Original route']]
   const books = node('section', null, 'lodge-record-books')
   for (const [course, title] of grouped) {
     const selected = all.filter(entry => (entry.course ?? 'legacy-10') === course).sort((a,b) => b.score-a.score || a.id-b.id)

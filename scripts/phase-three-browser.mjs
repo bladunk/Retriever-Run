@@ -8,7 +8,8 @@ import { chromium, devices, webkit } from 'playwright'
 const args = process.argv.slice(2)
 const challenge = args.includes('challenge')
 const untamed = args.includes('untamed')
-const gauntlet = untamed || args.includes('gauntlet')
+const wildcard = args.includes('wildcard')
+const gauntlet = wildcard || untamed || args.includes('gauntlet')
 const mastery = gauntlet || challenge || args.includes('mastery')
 
 function checkTextureReplays(samples, reuse) {
@@ -288,7 +289,7 @@ try {
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    return origin + prefix + '?perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (untamed ? 'untamed' : gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
+    return origin + prefix + '?perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (wildcard ? 'wildcard' : untamed ? 'untamed' : gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
   }
 
   async function openAt(distance, seed, sceneQuality = quality) {
@@ -954,12 +955,12 @@ try {
     assert.ok(Number.isFinite(length) && length > 0 && length <= 10)
     const ticksPerFrame = 120 / fps
     const from = Array.from({length:19}, (_,index) => requested + index/2).find(time => {
-      const { pose } = simulateMastery(seed,time,{gauntlet:true})
+      const { pose } = simulateMastery(seed,time,{gauntlet:true,wildcard})
       return pose.lane === 0 && Math.abs(pose.x)<.03 && !pose.jump && !pose.slide
     })
     assert.ok(Number.isFinite(from), 'No neutral tracked point near the requested shot')
     const distance = distanceAtTime(from, challengeDirector)
-    const inputs = simulateMastery(seed,from+length+.1,{gauntlet:true}).trace.actions
+    const inputs = simulateMastery(seed,from+length+.1,{gauntlet:true,wildcard}).trace.actions
       .filter(action=>Math.floor(action/4) >= from*120)
       .map(action=>({ at:Math.floor(action/4)/120, key:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action%4] }))
     await openAt(distance,seed)
@@ -1061,7 +1062,7 @@ try {
     if (mastery) {
       assert.equal(from, 0, 'the Mastery reference replay starts at the Gulf')
       const { simulateMastery } = await import('./mastery-survey.mjs')
-      const reference = simulateMastery(seed, duration + 1,{challenge,gauntlet,untamed})
+      const reference = simulateMastery(seed, duration + 1,{challenge,gauntlet,untamed,wildcard})
       assert.equal(reference.contact, null, JSON.stringify(reference.contact))
       inputs = reference.trace.actions.map(action => ({
         at: Math.floor(action / 4) * tickSeconds, key: ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'][action % 4],

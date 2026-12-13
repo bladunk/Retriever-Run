@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Assignment 02 · [Operation Wildcard](WILDCARD.md)** is on [draft #67](https://github.com/bladunk/Retriever-Run/pull/67), branch codex/operation-wildcard. Steadycam #66 merged at a11d7b9. At start, live RC.14.0 reported build a0f2c5f, manifest 69e774dfb18e985a2222. No deployment or competitive activation. Ordinary solo selects a separately versioned course, while tickets keep their original generator. Reuse the linked measurements, paired clips and ten-hunt diagnostic history. Next check human fork readability, late difficulty and Steadycam on an approved iPhone candidate. Keep puddles, new obstacle art, environment, navigation, archives and film in separate assignments. All launch, recovery and owner approvals remain open.
+
+### Historical Steadycam checkpoint
+
 **Assignment 01 · [Operation Steadycam](STEADYCAM.md)** is on [draft #66](https://github.com/bladunk/Retriever-Run/pull/66). Assignment 00 verified Photoreal #65 merged at ef8c59d and production 67eba16, manifest 32fca2fd95fa543ee6fd. The camera change is isolated on codex/operation-steadycam. Reuse its paired clips, framing surveys and CI results. Next collect owner iPhone feedback and cameraMotion traces before deciding on further tuning. Keep pending puddle, course variety, environment, navigation, archive and film work separate. All launch and backup commitments remain.
 
 ### Historical Photoreal checkpoint

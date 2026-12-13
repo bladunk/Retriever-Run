@@ -1,0 +1,142 @@
+{
+  "reference": "599c47378078cdf63f3d742c59d299a90ce19e4a",
+  "coastAtSeconds": 522,
+  "rows": [
+    {
+      "seed": 7,
+      "course": "migration-30-gauntlet-1",
+      "elapsed": 523.4206033083055,
+      "traceSHA256": "8bfddf298f7cbe61e9b7cbfd6b1aae11e0217aa253749655fe21264d523d9dae",
+      "metrics": {
+        "score": 26259,
+        "distance": 13719,
+        "duration": 523421,
+        "retrieves": 26,
+        "combo": 96,
+        "nearMisses": 0,
+        "cleanStreak": 124
+      },
+      "identical": true,
+      "verified": true
+    },
+    {
+      "seed": 7,
+      "course": "migration-30-challenge-1",
+      "elapsed": 523.6160489545504,
+      "traceSHA256": "ade2e4ada5f31b4123bc56734e8c6e464f962467be9464dea11b543e43574c69",
+      "metrics": {
+        "score": 26219,
+        "distance": 13725,
+        "duration": 523616,
+        "retrieves": 16,
+        "combo": 36,
+        "nearMisses": 0,
+        "cleanStreak": 34
+      },
+      "identical": true,
+      "verified": true
+    },
+    {
+      "seed": 7,
+      "course": "migration-30-mastery-1",
+      "elapsed": 522.6818597981188,
+      "traceSHA256": "b7f97438d2c9dcd646a49c1774407d6f992294bb527f7afa1c3ba96c77214b3e",
+      "metrics": {
+        "score": 27854,
+        "distance": 13698,
+        "duration": 522682,
+        "retrieves": 19,
+        "combo": 88,
+        "nearMisses": 0,
+        "cleanStreak": 34
+      },
+      "identical": true,
+      "verified": true
+    },
+    {
+      "seed": 7,
+      "course": "migration-30-untamed-solo-1",
+      "elapsed": 523.2794899217909,
+      "traceSHA256": "48cceb1ee422079f950755b5fafd1160427805f406778411a030aaa96336a9a7",
+      "metrics": {
+        "score": 25991,
+        "distance": 13715,
+        "duration": 523279,
+        "retrieves": 25,
+        "combo": 96,
+        "nearMisses": 0,
+        "cleanStreak": 89
+      },
+      "identical": true,
+      "verified": null
+    },
+    {
+      "seed": 2530698129,
+      "course": "migration-30-gauntlet-1",
+      "elapsed": 523.1683738461962,
+      "traceSHA256": "32e0c9229ed3bd042d993d62227e218f15f9b9468a6523a39ae591a2afeb3538",
+      "metrics": {
+        "score": 25694,
+        "distance": 13712,
+        "duration": 523168,
+        "retrieves": 21,
+        "combo": 67,
+        "nearMisses": 0,
+        "cleanStreak": 161
+      },
+      "identical": true,
+      "verified": true
+    },
+    {
+      "seed": 2530698129,
+      "course": "migration-30-challenge-1",
+      "elapsed": 523.1557201499452,
+      "traceSHA256": "88389c708498bc26ebf1e24e364c64f2854442c4fed1f0036c48b36a548674b8",
+      "metrics": {
+        "score": 26440,
+        "distance": 13712,
+        "duration": 523156,
+        "retrieves": 14,
+        "combo": 62,
+        "nearMisses": 0,
+        "cleanStreak": 50
+      },
+      "identical": true,
+      "verified": true
+    },
+    {
+      "seed": 2530698129,
+      "course": "migration-30-mastery-1",
+      "elapsed": 522.4652908302492,
+      "traceSHA256": "9473772860fd24d7f90268f0e29283e2469460d92f7edf9a663a1fbcbe844782",
+      "metrics": {
+        "score": 28088,
+        "distance": 13692,
+        "duration": 522465,
+        "retrieves": 17,
+        "combo": 91,
+        "nearMisses": 0,
+        "cleanStreak": 50
+      },
+      "identical": true,
+      "verified": true
+    },
+    {
+      "seed": 2530698129,
+      "course": "migration-30-untamed-solo-1",
+      "elapsed": 524.1833091643981,
+      "traceSHA256": "5d2abc6213d3bf826fb2b7a9c3cc90eeb448e00ac6f6a32043276f80fa784087",
+      "metrics": {
+        "score": 25519,
+        "distance": 13741,
+        "duration": 524183,
+        "retrieves": 20,
+        "combo": 67,
+        "nearMisses": 0,
+        "cleanStreak": 134
+      },
+      "identical": true,
+      "verified": null
+    }
+  ]
+}
