@@ -13,10 +13,14 @@ parser.add_argument("--full", action="store_true")
 parser.add_argument("--endless", action="store_true", help="Keep the continuous Untamed high-cadence section")
 parser.add_argument("--bends", action="store_true", help="Use matching pre-Endless intervals for camera review")
 parser.add_argument("--verify-only", action="store_true", help="Check an existing encode against the original frames")
+parser.add_argument('--window', nargs=2, type=int, metavar=('START','END'),
+                    help='Continuous study interval in simulated seconds from a tick-zero recording')
 args = parser.parse_args()
+if args.window and (any((args.full, args.endless, args.bends)) or not 0 <= args.window[0] < args.window[1]):
+    parser.error('Use one continuous increasing window without any montage flags')
 frames = sorted((int(file.stem), file.resolve()) for file in args.frames.glob("*.jpg"))
-if not frames or frames[0][0] != 0 or frames[-1][0] < 635 * 120:
-    raise SystemExit("A full 635 second recording is required")
+if not frames or frames[0][0] != 0 or frames[-1][0] < (args.window[1] if args.window else 635) * 120:
+    raise SystemExit("Recording does not cover the entire requested interval")
 # Short views at entry to each territory, then the full first 15 s of
 # Endless. Every source interval within each cut keeps its original length.
 spans = [(0, 635)] if args.full else (
@@ -25,6 +29,8 @@ if args.endless:
     spans = [(454,494)]
 if args.bends:
     spans = [(0,12),(59,72),(359,373),(421,445)]
+if args.window:
+    spans = [tuple(args.window)]
 expected_ticks = []
 elapsed = 0
 with TemporaryDirectory() as scratch:
@@ -44,7 +50,7 @@ with TemporaryDirectory() as scratch:
     if not args.verify_only:
         run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",str(cue),"-an",
          "-vf","pad=ceil(iw/2)*2:ceil(ih/2)*2","-fps_mode","vfr","-c:v","libx264",
-         "-threads","2","-bf","0","-crf","24" if args.full else "16","-pix_fmt","yuv420p","-movflags","+faststart",str(args.output)],check=True)
+         "-threads","2","-bf","0","-crf","24" if args.full else "20" if args.window else "16","-pix_fmt","yuv420p","-movflags","+faststart",str(args.output)],check=True)
 
 # The final PTS must include the end of the run. A nominal rate or a frame
 # count alone can miss timing drift and variable-rate encoder reordering.

@@ -57,13 +57,21 @@ export function riverMargin(index, seed, key, earth, landmark, sign, distant) {
     if (distant) {
       for (let n=0;n<groves;n++) {
         const at = start+random()*30
-        const x = side*(17+random()*41)
+        const x = side*((key==='ozark'? 32 : 23)+random()*35)
         const y=earth(at,x)
         if (y<-.7 || groves<3 && random()<.43) continue
         const high = key==='mountain'
-        const h=(5.4+random()*7.4)*(high ? .85-pass.ridge*.6 : groves<3?.68:1)
+        const h=(6.1+random()*8.1)*(high ? .85-pass.ridge*.6 : groves<3?.68:1)
         const snow = high && random()<.67+pass.ridge-.72*thaw
-        card(at,x,y-h*.18,h*(1.04+random()*.68),h,side*(random()-.35),high?Number(snow):forest,.67+random()*.33)
+        const cell=high?Number(snow):forest
+        const light=.64+random()*.30
+        const width=h*(1.03+random()*.43)
+        card(at,x,y-h*.16,width,h,side*(random()-.35),cell,light)
+        // A recessed, oblique second stand breaks up the profile at bends.
+        if (groves>=3) {
+          const dx=x+side*4.5
+          card(at,dx,earth(at,dx)-h*.13,width*.82,h*.76,side*1.12,cell,light*.86)
+        }
       }
       continue
     }
@@ -71,7 +79,7 @@ export function riverMargin(index, seed, key, earth, landmark, sign, distant) {
     // trail, reeds follow actual shallows. Keep a gap around signs.
     for (let n=0;n<density;n++) {
       const at=start+(n+random())*30/density
-      const pocket=.54+.32*Math.sin(at*.47+side)+.14*Math.sin(at*.89)
+      const pocket=.52+.28*Math.sin(at*.47+side)+.19*Math.sin(at*.89+side*3)
       const far=random()<.38
       const x=side*(far ? 4.7+random()*9 : 3.56+random()**2*1.05+.32*Math.sin(at*.18))
       const y=earth(at,x)
@@ -82,7 +90,12 @@ export function riverMargin(index, seed, key, earth, landmark, sign, distant) {
       const cell=wet?rush:thaw>.82 ? (n%3 ? 9 : 11) : thaw>.35 ? 6 : dry
       const w=Math.min(h*(1.42+random()),far?3.5:1.45)
       card(at,x,y-h*.14,w,h,(random()-.5)*1.84,cell,.66+.34*random())
-      if (pocket>.53) card(at,x+.14*side,y-h*.16,w*.91,h*.79,side*1.14,cell,.76)
+      if (pocket>.38) {
+        const edge=x+.23*side
+        const rise=earth(at,edge)
+        card(at,edge,rise-h*.14,w*.93,h*(.53+.42*pocket),side*1.19,
+          wet||far ? cell : n%4 ? dry : 6,.8)
+      }
     }
     for (let n=0;n<16;n++) {
       const at=start+random()*30

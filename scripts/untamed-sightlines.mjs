@@ -33,12 +33,15 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       const height=trees[i+3]
       if(Math.abs(pos.x+centerAt(index*30)-centerAt(index*30-pos.z))>20) continue
       const choice=variants[0]===variants[1]?0:trees[i+6]
-      const compact=!high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
+      const slope=after && process.argv.includes('--ozark-slope') && territory==='ozark' && choice===1
+      const compact=slope || !high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
       const shape=territory==='cypress'?cypressModel(choice?2:Math.abs(index)%2)
-        :forestModel(variants[choice],compact,Math.abs(index+choice)%2)
+        :forestModel(variants[choice],compact,Math.abs(index+choice)%2,slope)
       const object=new T.Mesh(shape,material)
-      const width=height*(after?.81+n%5*.093:.82+n%5*.109)
-      const spread=after ? fitGrove(index,pos,height,width,shape) : width
+      // Wild Frontier lacked the envelope. Untamed and later baselines already fit it.
+      const fitted=after || process.argv.includes('--fitted-baseline')
+      const width=height*(fitted?.81+n%5*.093:.82+n%5*.109)
+      const spread=fitted ? fitGrove(index,pos,height,width,shape) : width
       object.scale.set(spread,height,spread)
       object.rotation.set(.035*Math.sin(i),trees[i+4],.044*Math.cos(n*1.91))
       object.position.copy(pos)

@@ -131,7 +131,9 @@ export function createFieldMaterial() {
             vec3 sod = mix(vec3(.51,.64,.34),vec3(.46,.61,.57),north);
             float shade = smoothstep(-.82,.65, .62*sin(vFieldUv.y*.43+bankDrift*.79)+.46*pockets);
             diffuseColor.rgb *= mix(vec3(1.),sod,verge*(.75-.54*wash));
-            diffuseColor.rgb *= .77+.32*shade+.18*wash;
+            // Leave high-frequency relief to the measured surface. A repeating
+            // transverse sine used to read as a succession of speed bumps.
+            diffuseColor.rgb *= .91+.11*shade+.075*wash;
             fieldPbr.b -= .23*(1.-wash)*verge;
             float frost = smoothstep(13.,14.,vRegionalSurface.x);
             diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.68,.78,.87),vec3(1.08,1.11,1.1),duff),
@@ -171,6 +173,27 @@ export function createFieldMaterial() {
                 scan = mix(scan,scannedSurface(slot+1.,scanUV,dx,dy),regionalBlend);
               float detailShade = dot(scan, vec3(.25,.60,.15));
               vec3 reliefTone = mix(vec3(.43), vec3(1.96), scan);
+              if (!onWood) {
+                // Interlock two physical footprints at breaks in the dirt.
+                // Both coordinates stay fixed as the floating origin advances.
+                vec2 bankUV = vec2(scanUV.y,-scanUV.x)*.39 + vec2(.32,.18);
+                vec3 broad = scannedSurface(slot,bankUV,vec2(dx.y,-dx.x)*.39,vec2(dy.y,-dy.x)*.39);
+                if (regionalBlend > .004 && slot < 14.)
+                  broad = mix(broad,scannedSurface(slot+1.,bankUV,vec2(dx.y,-dx.x)*.39,
+                    vec2(dy.y,-dy.x)*.39),regionalBlend);
+                float shoulder = smoothstep(.55,1.24,abs(vFieldUv.x)+broad.g*.46-.18);
+                float cover = smoothstep(.36,.63,broad.g+.34*(grain.g-.5));
+                float bed = smoothstep(.23,.77,detailShade+.31*(cover-.5));
+                vec3 mineral = mix(vec3(.61,.53,.45),vec3(1.42,1.36,1.23),bed);
+                float grass = smoothstep(.0,.88,shoulder*cover);
+                float ice = smoothstep(12.6,14.,vRegionalSurface.x);
+                vec3 pasture = mix(vec3(.73,.94,.53),vec3(.75,.87,.97),ice);
+                // Keep alpine snow soft at a grazing angle. Mud and loose
+                // gravel tolerate higher microcontrast on the shoulder.
+                float rough = (.55 + .31*shoulder)*(1.-.91*ice);
+                reliefTone *= mix(vec3(1.),mineral,rough) * mix(vec3(1.),pasture,grass);
+                reliefTone *= 1. + (.24*cover + .13*bed - .17)*rough;
+              }
               diffuseColor.rgb *= mix(vec3(1.), reliefTone * (onMetal ? 1.13 : 1.07), amount * (onWood ? .79 : .91));
               fieldPbr.b += amount * (onMetal ? -.27 : .37 * (detailShade - .51));
               if (onMetal) fieldPbr.rg = mix(vec2(.5), fieldPbr.rg,.2);
@@ -228,7 +251,17 @@ export function createFieldMaterial() {
           }
         }` : ''}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-        if (onGround) roughnessFactor = clamp(fieldPbr.b * .83 + .21 - fieldWet * .36, .28, 1.);`)
+        if (onGround) {
+          roughnessFactor = clamp(fieldPbr.b * .83 + .21 - fieldWet * .36, .28, 1.);
+          // Low skips the normal map. The wet Ozark gravel banks then
+          // reflect the sun as a single flat mirror at grazing angles.
+          if (!onWood && fieldDetail < .5) {
+            float gravel = max(0., 1. - abs(vRegionalSurface.x - 4.));
+            float bank = smoothstep(.78, 1.5, abs(vFieldUv.x));
+            float wetBank = gravel * smoothstep(.06,.32,fieldWet) * bank;
+            roughnessFactor = max(roughnessFactor, wetBank * .79);
+          }
+        }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         if (onGround && fieldDetail > .0) {
           vec3 dp1 = dFdx(-vViewPosition), dp2 = dFdy(-vViewPosition);

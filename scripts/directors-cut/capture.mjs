@@ -21,7 +21,8 @@ const server = createServer(async (req, res) => {
 })
 await new Promise(done => server.listen(0,'127.0.0.1',done))
 const url = 'http://127.0.0.1:' + server.address().port + '/index.html'
-const takes = {
+// Explicit local review switch. Default Director's Cut take list is unchanged.
+const takes = process.env.PHOTOREAL_STUDY === '1' ? (await import('../art/photoreal-takes.mjs')).takes : {
   dawn: [4.2, { territory:1, camera:'shore', light:'dawn', offset:5 }, { Yaw:-.97, Elevation:-.25 }],
   companion: [4.7, { territory:2, 'director-camera':'companion', view:'dog', motion:'Run', vest:'marsh-vest', neckwear:'brass-collar', offset:11, light:'mist' }],
   cypress: [4.7, { territory:2, view:'dog', motion:'Run', camera:'tracking', vest:'marsh-vest', neckwear:'brass-collar', offset:17 }, { Distance:1.38, Yaw:2.05, Elevation:-.52 }],
@@ -35,6 +36,10 @@ const browser = await chromium.launch({
 })
 try {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor:1, serviceWorkers:'block' })
+  if (process.env.PHOTOREAL_STUDY === '1') {
+    await ctx.route('**/*', route => route.request().url().startsWith(new URL(url).origin+'/')
+      ? route.continue() : route.abort())
+  }
   const page = await ctx.newPage()
   page.on('pageerror', error => console.error(error.message))
   for (const [id,[seconds,params,camera]] of Object.entries(takes)) {

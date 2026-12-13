@@ -1,0 +1,64 @@
+{
+  "browser": "chromium",
+  "viewport": {
+    "width": 430,
+    "height": 932
+  },
+  "menuReturns": [],
+  "replays": [
+    {
+      "startAndSkipMs": 3775,
+      "heap": 73509425,
+      "created": 2,
+      "removed": 2,
+      "ended": 0
+    },
+    {
+      "startAndSkipMs": 2486,
+      "heap": 81155918,
+      "created": 3,
+      "removed": 3,
+      "ended": 0
+    }
+  ],
+  "waits": 1,
+  "openingLayout": {
+    "skip": {
+      "left": 358,
+      "top": 8,
+      "right": 418,
+      "bottom": 52,
+      "height": 44
+    },
+    "video": {
+      "inline": true,
+      "fit": "contain"
+    },
+    "viewport": {
+      "width": 430,
+      "height": 932
+    }
+  },
+  "unavailableRecovery": true,
+  "decoderRecovery": true,
+  "firstFrame": {
+    "time": 0.26,
+    "paused": false,
+    "muted": true,
+    "src": "blob:http://127.0.0.1:34295/3257d706-60f9-4207-9915-bcbece3cd990",
+    "ready": 4,
+    "decoded": 12,
+    "dropped": 2,
+    "heap": 176787883
+  },
+  "firstPlaybackTiming": {
+    "opened": 2417.7000000029802,
+    "openToSourceMs": 440.40000000596046,
+    "openToFirstVideoFrameMs": 663.8999999970197,
+    "sourceToFirstVideoFrameMs": 223.4999999910592
+  },
+  "skipMs": 3489,
+  "skipToDialogCloseMs": 6.600000008940697,
+  "audioGesture": true,
+  "offlineWithoutFilmRequests": true
+}

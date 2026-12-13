@@ -191,7 +191,11 @@ export const marshWater = new T.ShaderMaterial({
       float trunks = smoothstep(.43,.79,.54 + .21*sin((p.x + broad*.10)*2.9 + .36*sin(p.y*.36)) + .17*seam);
       vec3 stand = mix(vec3(.046,.051,.034),vec3(.095,.093,.062),.65 - .65*trunks);
       float canopyImage = clamp(bankCanopy,0.,1.) * (1. - .54*crossing) * (.45 + graze*.44);
-      mirrored = mix(mirrored,stand,canopyImage * mix(.64,1.,southernWater));
+      // Break the reflected crown into dark pools and slivers of open
+      // sky. Wave normals govern both the streaks and the reflected plate.
+      float broken = smoothstep(-.5,.65,ripple*.35 + crossWave*.72 + seam*.45);
+      float gaps = (1.-crossing)*(.26*broken - .13 + .16*(trunks-.5));
+      mirrored = mix(mirrored,stand,clamp(canopyImage * (mix(.64,1.,southernWater)+gaps),0.,1.));
       if (waterDetail > 1.5) {
         float wake = sin(dot(p, flow) * 5.7 + waterClock*2.17 + broad*1.16) * crossWave;
         mirrored *= .94 + wake * .11;

@@ -147,7 +147,17 @@ export function tintLabradorCoat(material, modelToRest, breed = 'lab') {
           normal = normalize(normal - (tangent*dFdx(grain) + bitangent*dFdy(grain))*scale);
         }
       `)
-
+    if (breed === 'lab') {
+      // Broad grazing scatter survives minification better than painting
+      // more individual hairs. Follow the deformed normal and actual light.
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+        float grazing = 1. - clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+        float guardLight = smoothstep(.14,.97,grazing) * warmFur * (.25 + .75*smoothstep(.1,1.62,p.y));
+        vec3 skyCoat = sqrt(max(vec3(0.),outgoingLight*diffuseColor.rgb));
+        outgoingLight += guardLight * skyCoat * vec3(.53,.46,.36);
+        #include <opaque_fragment>
+      `)
+    }
   }
   return coat => {
     material.color.setHex(coat.color)

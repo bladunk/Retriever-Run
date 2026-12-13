@@ -2,6 +2,10 @@
 
 ## Resume here
 
+Untamed #64 merged with Operation Forge #63 on main ef99da4. Pages was independently verified at **706b41b**, manifest `d003664b9f87387dd5e2`. [Photoreal #65](https://github.com/bladunk/Retriever-Run/pull/65) is a draft. Read the [latest checkpoint](PHOTOREAL_HANDOFF.md), [implementation report](PHOTOREAL_REPORT.md) and [review gallery](evidence/photoreal/README.md). The owner assigned RC.14.0 to Photoreal. Gold Master remains a separate gate. Preserve the [launch sequence](LAUNCH_RUNBOOK.md), competition state and all outstanding device and owner decisions.
+
+### Previous Untamed handoff
+
 Published Wild Frontier RC.13.2 build **815fb89** was independently retrieved at manifest
 `9c1025e726cf6cfda057`. [Untamed](UNTAMED_REPORT.md) is a draft on top of PR #62 and Operation Forge #63. Candidate cc79ad5 and its [verification ledger](evidence/untamed/HANDOFF.md) are on codex/untamed. Review the
 [gallery](evidence/untamed/README.md), the separate solo Endless option under Settings → Controls and display,

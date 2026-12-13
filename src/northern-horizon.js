@@ -119,8 +119,10 @@ export function createNorthernHorizon(scene) {
           vec3 snow = mix(vec3(.235,.337,.447),vec3(.89,.92,.94),faceLight*.88+.12);
           snow *= .92+erosion*.071+face.y*.025;
           vec3 shade = mix(rock,snow,snowfield);
-          float forest = (1.-smoothstep(.15,.49,face.x))*(.73+.21*gullies);
-          shade = mix(shade,vec3(.092,.132,.114)*(.71+.48*faceLight),forest*(1.-finish*.55));
+          float chute = smoothstep(.32,.84,erosion+.46*strata-.31*gullies);
+          float forest = (1.-smoothstep(.16,.51,face.x+.12*chute))*(.76+.21*gullies);
+          shade *= .96+.08*strata-.22*chute;
+          shade = mix(shade,vec3(.092,.132,.114)*(.49+.58*faceLight+.16*erosion),forest*(1.-finish*.55));
           float separation = (.72+layer*.21)*smoothstep(-.09,.27,face.x)*amount;
           gl_FragColor = vec4(mix(haze,shade,.53+layer*.32),separation);
           #include <tonemapping_fragment>

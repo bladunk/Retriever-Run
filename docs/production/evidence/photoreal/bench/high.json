@@ -1,0 +1,506 @@
+[
+  {
+    "location": "mountain",
+    "before": {
+      "draws": 68,
+      "triangles": 193791,
+      "geometries": 64,
+      "textures": 18,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 68,
+      "triangles": 194019,
+      "geometries": 64,
+      "textures": 21,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "foothills",
+    "before": {
+      "draws": 61,
+      "triangles": 231178,
+      "geometries": 62,
+      "textures": 20,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 1
+    },
+    "after": {
+      "draws": 61,
+      "triangles": 231386,
+      "geometries": 62,
+      "textures": 22,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 1
+    }
+  },
+  {
+    "location": "boreal",
+    "before": {
+      "draws": 58,
+      "triangles": 224300,
+      "geometries": 58,
+      "textures": 22,
+      "programs": 21,
+      "residentTiles": 6,
+      "residentPacks": 1
+    },
+    "after": {
+      "draws": 65,
+      "triangles": 259004,
+      "geometries": 61,
+      "textures": 22,
+      "programs": 21,
+      "residentTiles": 6,
+      "residentPacks": 1
+    }
+  },
+  {
+    "location": "parklands",
+    "before": {
+      "draws": 66,
+      "triangles": 239944,
+      "geometries": 57,
+      "textures": 17,
+      "programs": 22,
+      "residentTiles": 6,
+      "residentPacks": 1
+    },
+    "after": {
+      "draws": 66,
+      "triangles": 242280,
+      "geometries": 57,
+      "textures": 19,
+      "programs": 22,
+      "residentTiles": 6,
+      "residentPacks": 1
+    }
+  },
+  {
+    "location": "manitoba",
+    "before": {
+      "draws": 54,
+      "triangles": 154347,
+      "geometries": 54,
+      "textures": 20,
+      "programs": 20,
+      "residentTiles": 6,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 58,
+      "triangles": 163526,
+      "geometries": 53,
+      "textures": 19,
+      "programs": 20,
+      "residentTiles": 6,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "dakota",
+    "before": {
+      "draws": 68,
+      "triangles": 163950,
+      "geometries": 58,
+      "textures": 20,
+      "programs": 24,
+      "residentTiles": 6,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 68,
+      "triangles": 166168,
+      "geometries": 61,
+      "textures": 22,
+      "programs": 24,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "prairie",
+    "before": {
+      "draws": 67,
+      "triangles": 164818,
+      "geometries": 59,
+      "textures": 21,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 67,
+      "triangles": 167018,
+      "geometries": 59,
+      "textures": 20,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "sandhills",
+    "before": {
+      "draws": 53,
+      "triangles": 140215,
+      "geometries": 51,
+      "textures": 22,
+      "programs": 21,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 53,
+      "triangles": 142439,
+      "geometries": 51,
+      "textures": 20,
+      "programs": 21,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "platte",
+    "before": {
+      "draws": 69,
+      "triangles": 162863,
+      "geometries": 60,
+      "textures": 20,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 65,
+      "triangles": 158286,
+      "geometries": 57,
+      "textures": 16,
+      "programs": 23,
+      "residentTiles": 6,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "farm",
+    "before": {
+      "draws": 76,
+      "triangles": 235859,
+      "geometries": 60,
+      "textures": 23,
+      "programs": 25,
+      "residentTiles": 6,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 76,
+      "triangles": 238073,
+      "geometries": 63,
+      "textures": 21,
+      "programs": 25,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "ozark",
+    "before": {
+      "draws": 68,
+      "triangles": 140726,
+      "geometries": 59,
+      "textures": 16,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 1
+    },
+    "after": {
+      "draws": 68,
+      "triangles": 177870,
+      "geometries": 61,
+      "textures": 21,
+      "programs": 21,
+      "residentTiles": 7,
+      "residentPacks": 1
+    }
+  },
+  {
+    "location": "timber",
+    "before": {
+      "draws": 71,
+      "triangles": 248169,
+      "geometries": 58,
+      "textures": 23,
+      "programs": 24,
+      "residentTiles": 6,
+      "residentPacks": 3
+    },
+    "after": {
+      "draws": 71,
+      "triangles": 250411,
+      "geometries": 58,
+      "textures": 22,
+      "programs": 24,
+      "residentTiles": 6,
+      "residentPacks": 3
+    }
+  },
+  {
+    "location": "flyway",
+    "before": {
+      "draws": 69,
+      "triangles": 198794,
+      "geometries": 58,
+      "textures": 20,
+      "programs": 24,
+      "residentTiles": 6,
+      "residentPacks": 3
+    },
+    "after": {
+      "draws": 69,
+      "triangles": 201080,
+      "geometries": 58,
+      "textures": 22,
+      "programs": 24,
+      "residentTiles": 6,
+      "residentPacks": 3
+    }
+  },
+  {
+    "location": "cypress",
+    "before": {
+      "draws": 64,
+      "triangles": 172839,
+      "geometries": 51,
+      "textures": 18,
+      "programs": 20,
+      "residentTiles": 6,
+      "residentPacks": 3
+    },
+    "after": {
+      "draws": 64,
+      "triangles": 175033,
+      "geometries": 51,
+      "textures": 18,
+      "programs": 21,
+      "residentTiles": 6,
+      "residentPacks": 3
+    }
+  },
+  {
+    "location": "gulf",
+    "before": {
+      "draws": 72,
+      "triangles": 175025,
+      "geometries": 59,
+      "textures": 22,
+      "programs": 21,
+      "residentTiles": 7,
+      "residentPacks": 3
+    },
+    "after": {
+      "draws": 71,
+      "triangles": 177155,
+      "geometries": 58,
+      "textures": 26,
+      "programs": 20,
+      "residentTiles": 7,
+      "residentPacks": 3
+    }
+  },
+  {
+    "location": "alpine-0",
+    "before": {
+      "draws": 65,
+      "triangles": 199779,
+      "geometries": 62,
+      "textures": 20,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 65,
+      "triangles": 199989,
+      "geometries": 62,
+      "textures": 20,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-1",
+    "before": {
+      "draws": 58,
+      "triangles": 179877,
+      "geometries": 60,
+      "textures": 20,
+      "programs": 24,
+      "residentTiles": 6,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 58,
+      "triangles": 180029,
+      "geometries": 63,
+      "textures": 19,
+      "programs": 24,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-2",
+    "before": {
+      "draws": 66,
+      "triangles": 192245,
+      "geometries": 63,
+      "textures": 19,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 66,
+      "triangles": 192417,
+      "geometries": 63,
+      "textures": 20,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-3",
+    "before": {
+      "draws": 63,
+      "triangles": 198602,
+      "geometries": 62,
+      "textures": 20,
+      "programs": 23,
+      "residentTiles": 6,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 63,
+      "triangles": 198774,
+      "geometries": 62,
+      "textures": 19,
+      "programs": 23,
+      "residentTiles": 6,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-4",
+    "before": {
+      "draws": 56,
+      "triangles": 197563,
+      "geometries": 60,
+      "textures": 19,
+      "programs": 23,
+      "residentTiles": 6,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 56,
+      "triangles": 197753,
+      "geometries": 60,
+      "textures": 21,
+      "programs": 23,
+      "residentTiles": 6,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-5",
+    "before": {
+      "draws": 68,
+      "triangles": 204667,
+      "geometries": 64,
+      "textures": 19,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 68,
+      "triangles": 204877,
+      "geometries": 64,
+      "textures": 23,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-6",
+    "before": {
+      "draws": 64,
+      "triangles": 194341,
+      "geometries": 63,
+      "textures": 23,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 64,
+      "triangles": 194535,
+      "geometries": 63,
+      "textures": 20,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-7",
+    "before": {
+      "draws": 67,
+      "triangles": 200379,
+      "geometries": 63,
+      "textures": 24,
+      "programs": 23,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 67,
+      "triangles": 200583,
+      "geometries": 63,
+      "textures": 20,
+      "programs": 21,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  },
+  {
+    "location": "alpine-8",
+    "before": {
+      "draws": 69,
+      "triangles": 216756,
+      "geometries": 63,
+      "textures": 21,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 0
+    },
+    "after": {
+      "draws": 69,
+      "triangles": 216990,
+      "geometries": 63,
+      "textures": 20,
+      "programs": 22,
+      "residentTiles": 7,
+      "residentPacks": 0
+    }
+  }
+]

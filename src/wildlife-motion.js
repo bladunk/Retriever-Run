@@ -185,9 +185,15 @@ export function encounterPose(event, animal, ahead, elapsed, unit, out) {
   const phase = tau*cadence*age + seed
   // Quicker power stroke and delayed primaries. The leader's track and
   // discovery sample are independent of these wing and body rotations.
-  const stroke = phase+.18*Math.sin(phase)
+  const broadWing = family === 'goose' || family === 'crane' || family === 'raptor'
+  const stroke = phase + (broadWing ? .23 : .17)*Math.sin(phase)
   out.wing = (Math.sin(stroke)*amplitude + .10)*(1-glide) + glide*.055
-  out.tip = Math.sin(stroke-1.07)*.42*(1-glide) - .09
+  // Longer outer primaries flex behind the wrist on the recovery
+  // stroke and flatten in a glide. No change to the encounter track.
+  const flex = broadWing ? .51 : .36
+  const lag = broadWing ? 1.22 : .91
+  out.tip = (Math.sin(stroke-lag)*flex - .074*Math.cos(2*stroke))*(1-glide) - .09 + .06*glide
+  out.pitch += .024*Math.cos(stroke-.55)*(1-glide)
   out.roll += (.035+.047*glide)*Math.sin(age*1.6+seed)
   out.rig = glide > .68 ? 'Glide' : 'Fly'
   if (out.rig === 'Glide') out.state = 'glide'

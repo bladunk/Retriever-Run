@@ -1,0 +1,1018 @@
+{
+  "box": [
+    62,
+    670,
+    328,
+    746
+  ],
+  "results": [
+    {
+      "side": "before",
+      "key": "mountain",
+      "correlation_and_lag_px": [
+        [
+          0.27850762677042085,
+          8
+        ],
+        [
+          0.2750646462917617,
+          9
+        ],
+        [
+          0.2683954115871084,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 6.078947368421052,
+      "median_strength": 4.109022556390977
+    },
+    {
+      "side": "before",
+      "key": "foothills",
+      "correlation_and_lag_px": [
+        [
+          0.7528251672823282,
+          8
+        ],
+        [
+          0.7453144838965059,
+          9
+        ],
+        [
+          0.7357046713903325,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 3.2706766917293235,
+      "median_strength": 2.1203007518796992
+    },
+    {
+      "side": "before",
+      "key": "boreal",
+      "correlation_and_lag_px": [
+        [
+          0.719140148990329,
+          8
+        ],
+        [
+          0.7111117528562265,
+          9
+        ],
+        [
+          0.701059074072748,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 3.112781954887218,
+      "median_strength": 1.981203007518797
+    },
+    {
+      "side": "before",
+      "key": "parklands",
+      "correlation_and_lag_px": [
+        [
+          0.735961225002152,
+          8
+        ],
+        [
+          0.724803466701148,
+          9
+        ],
+        [
+          0.7138889027612932,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 3.8045112781954886,
+      "median_strength": 2.3045112781954886
+    },
+    {
+      "side": "before",
+      "key": "manitoba",
+      "correlation_and_lag_px": [
+        [
+          0.6700093496284115,
+          8
+        ],
+        [
+          0.6649327635482661,
+          9
+        ],
+        [
+          0.6566049246662711,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 58,
+      "boundary_strength": 4.447368421052632,
+      "median_strength": 3.030075187969925
+    },
+    {
+      "side": "before",
+      "key": "dakota",
+      "correlation_and_lag_px": [
+        [
+          0.43398308104057254,
+          8
+        ],
+        [
+          0.4196176003513133,
+          9
+        ],
+        [
+          0.40658651590476375,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 4.947368421052632,
+      "median_strength": 3.2706766917293235
+    },
+    {
+      "side": "before",
+      "key": "prairie",
+      "correlation_and_lag_px": [
+        [
+          0.6964537569328431,
+          8
+        ],
+        [
+          0.6792605213911241,
+          9
+        ],
+        [
+          0.6588450787877419,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 3.2669172932330826,
+      "median_strength": 2.056390977443609
+    },
+    {
+      "side": "before",
+      "key": "sandhills",
+      "correlation_and_lag_px": [
+        [
+          0.7771741108065882,
+          8
+        ],
+        [
+          0.763087692788015,
+          9
+        ],
+        [
+          0.7479372638212223,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 3.4661654135338344,
+      "median_strength": 2.4586466165413534
+    },
+    {
+      "side": "before",
+      "key": "platte",
+      "correlation_and_lag_px": [
+        [
+          0.5464385488943043,
+          8
+        ],
+        [
+          0.5316872673751524,
+          9
+        ],
+        [
+          0.5151334532003375,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 6.071428571428571,
+      "median_strength": 3.7781954887218046
+    },
+    {
+      "side": "before",
+      "key": "farm",
+      "correlation_and_lag_px": [
+        [
+          0.8205429922976278,
+          8
+        ],
+        [
+          0.8125371198847058,
+          9
+        ],
+        [
+          0.8031641322420301,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 2.6654135338345863,
+      "median_strength": 1.6616541353383458
+    },
+    {
+      "side": "before",
+      "key": "ozark",
+      "correlation_and_lag_px": [
+        [
+          0.4344850627978697,
+          8
+        ],
+        [
+          0.4125016408885427,
+          9
+        ],
+        [
+          0.39062390048004264,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 4.12406015037594,
+      "median_strength": 2.4473684210526314
+    },
+    {
+      "side": "before",
+      "key": "timber",
+      "correlation_and_lag_px": [
+        [
+          0.3581682860994276,
+          8
+        ],
+        [
+          0.35022514478779015,
+          9
+        ],
+        [
+          0.348210105184386,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 58,
+      "boundary_strength": 3.289473684210526,
+      "median_strength": 2.1466165413533833
+    },
+    {
+      "side": "before",
+      "key": "flyway",
+      "correlation_and_lag_px": [
+        [
+          0.8547137557343815,
+          8
+        ],
+        [
+          0.8469921418702626,
+          9
+        ],
+        [
+          0.8381513753657263,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 2.424812030075188,
+      "median_strength": 1.3759398496240602
+    },
+    {
+      "side": "before",
+      "key": "cypress",
+      "correlation_and_lag_px": [
+        [
+          0.15893456244788762,
+          8
+        ],
+        [
+          0.14459341182246147,
+          9
+        ],
+        [
+          0.1296281328553911,
+          13
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 4.43609022556391,
+      "median_strength": 2.4323308270676693
+    },
+    {
+      "side": "before",
+      "key": "gulf",
+      "correlation_and_lag_px": [
+        [
+          0.09946940849514598,
+          8
+        ],
+        [
+          0.07952070546695117,
+          9
+        ],
+        [
+          0.06418764392311982,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 61,
+      "boundary_strength": 9.428571428571429,
+      "median_strength": 5.590225563909774
+    },
+    {
+      "side": "before",
+      "key": "alpine-0",
+      "correlation_and_lag_px": [
+        [
+          0.4285666025706716,
+          8
+        ],
+        [
+          0.4193046812292042,
+          9
+        ],
+        [
+          0.4130415570032997,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 28,
+      "boundary_strength": 6.296992481203008,
+      "median_strength": 4.496240601503759
+    },
+    {
+      "side": "before",
+      "key": "alpine-1",
+      "correlation_and_lag_px": [
+        [
+          0.4160772637997038,
+          8
+        ],
+        [
+          0.41041992695063717,
+          9
+        ],
+        [
+          0.40775013962036777,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 58,
+      "boundary_strength": 5.7556390977443606,
+      "median_strength": 4.409774436090226
+    },
+    {
+      "side": "before",
+      "key": "alpine-2",
+      "correlation_and_lag_px": [
+        [
+          0.6475245627559502,
+          9
+        ],
+        [
+          0.6462219293414991,
+          10
+        ],
+        [
+          0.646085645874231,
+          8
+        ]
+      ],
+      "strongest_boundary_y": 71,
+      "boundary_strength": 6.43609022556391,
+      "median_strength": 4.582706766917293
+    },
+    {
+      "side": "before",
+      "key": "alpine-3",
+      "correlation_and_lag_px": [
+        [
+          0.429779257579366,
+          8
+        ],
+        [
+          0.4160818935592659,
+          9
+        ],
+        [
+          0.4077776537915287,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 5.56390977443609,
+      "median_strength": 4.172932330827067
+    },
+    {
+      "side": "before",
+      "key": "alpine-5",
+      "correlation_and_lag_px": [
+        [
+          0.6937590416147246,
+          8
+        ],
+        [
+          0.6855258237122088,
+          9
+        ],
+        [
+          0.6795322205231709,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 5.597744360902255,
+      "median_strength": 3.924812030075188
+    },
+    {
+      "side": "before",
+      "key": "alpine-6",
+      "correlation_and_lag_px": [
+        [
+          0.6098525687865651,
+          8
+        ],
+        [
+          0.59608287686105,
+          9
+        ],
+        [
+          0.585268478840192,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 68,
+      "boundary_strength": 5.616541353383458,
+      "median_strength": 4.007518796992481
+    },
+    {
+      "side": "before",
+      "key": "alpine-7",
+      "correlation_and_lag_px": [
+        [
+          0.37939211140036466,
+          8
+        ],
+        [
+          0.37070230099143525,
+          9
+        ],
+        [
+          0.36843605990177447,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 5.409774436090226,
+      "median_strength": 3.601503759398496
+    },
+    {
+      "side": "before",
+      "key": "alpine-4",
+      "correlation_and_lag_px": [
+        [
+          0.4550516982550079,
+          8
+        ],
+        [
+          0.44112545647285567,
+          9
+        ],
+        [
+          0.42986209259767383,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 5.466165413533835,
+      "median_strength": 3.924812030075188
+    },
+    {
+      "side": "before",
+      "key": "alpine-8",
+      "correlation_and_lag_px": [
+        [
+          0.5792830364133001,
+          8
+        ],
+        [
+          0.559313079765098,
+          9
+        ],
+        [
+          0.5398665718277342,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 58,
+      "boundary_strength": 6.052631578947368,
+      "median_strength": 4.37218045112782
+    },
+    {
+      "side": "after",
+      "key": "mountain",
+      "correlation_and_lag_px": [
+        [
+          0.22172999948661093,
+          8
+        ],
+        [
+          0.21692791035448233,
+          9
+        ],
+        [
+          0.21101069467157918,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 6.7105263157894735,
+      "median_strength": 4.379699248120301
+    },
+    {
+      "side": "after",
+      "key": "foothills",
+      "correlation_and_lag_px": [
+        [
+          0.4866429501784362,
+          8
+        ],
+        [
+          0.4765780888394603,
+          9
+        ],
+        [
+          0.46485921974723676,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 51,
+      "boundary_strength": 3.308270676691729,
+      "median_strength": 2.0714285714285716
+    },
+    {
+      "side": "after",
+      "key": "boreal",
+      "correlation_and_lag_px": [
+        [
+          0.2906870430739764,
+          8
+        ],
+        [
+          0.28267875986954294,
+          9
+        ],
+        [
+          0.2731983176471685,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 3.8045112781954886,
+      "median_strength": 2.473684210526316
+    },
+    {
+      "side": "after",
+      "key": "parklands",
+      "correlation_and_lag_px": [
+        [
+          0.3715323961736206,
+          15
+        ],
+        [
+          0.370515495025897,
+          14
+        ],
+        [
+          0.36937748543525073,
+          8
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 4.616541353383458,
+      "median_strength": 2.6766917293233083
+    },
+    {
+      "side": "after",
+      "key": "manitoba",
+      "correlation_and_lag_px": [
+        [
+          0.3391990180125445,
+          8
+        ],
+        [
+          0.33170115817026624,
+          9
+        ],
+        [
+          0.3194643683181325,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 6.0,
+      "median_strength": 4.0
+    },
+    {
+      "side": "after",
+      "key": "dakota",
+      "correlation_and_lag_px": [
+        [
+          0.19460947788886934,
+          8
+        ],
+        [
+          0.1895162589977145,
+          9
+        ],
+        [
+          0.18433252098891886,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 6.067669172932331,
+      "median_strength": 4.015037593984962
+    },
+    {
+      "side": "after",
+      "key": "prairie",
+      "correlation_and_lag_px": [
+        [
+          0.29709183874524525,
+          8
+        ],
+        [
+          0.2786481537146643,
+          9
+        ],
+        [
+          0.26010199869582057,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 4.30827067669173,
+      "median_strength": 2.293233082706767
+    },
+    {
+      "side": "after",
+      "key": "sandhills",
+      "correlation_and_lag_px": [
+        [
+          0.28221925678321663,
+          8
+        ],
+        [
+          0.2562725158356143,
+          9
+        ],
+        [
+          0.2325690873448237,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 51,
+      "boundary_strength": 8.424812030075188,
+      "median_strength": 5.003759398496241
+    },
+    {
+      "side": "after",
+      "key": "platte",
+      "correlation_and_lag_px": [
+        [
+          0.20575485061840332,
+          8
+        ],
+        [
+          0.18878768070760962,
+          9
+        ],
+        [
+          0.16621169068555025,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 9.890977443609023,
+      "median_strength": 5.785714285714286
+    },
+    {
+      "side": "after",
+      "key": "farm",
+      "correlation_and_lag_px": [
+        [
+          0.6561031033093436,
+          8
+        ],
+        [
+          0.6464228061466437,
+          9
+        ],
+        [
+          0.6334162683421015,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 2.969924812030075,
+      "median_strength": 1.7894736842105263
+    },
+    {
+      "side": "after",
+      "key": "ozark",
+      "correlation_and_lag_px": [
+        [
+          0.1623045460456073,
+          8
+        ],
+        [
+          0.13926869989454183,
+          9
+        ],
+        [
+          0.13620991617716896,
+          13
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 4.921052631578948,
+      "median_strength": 2.6390977443609023
+    },
+    {
+      "side": "after",
+      "key": "timber",
+      "correlation_and_lag_px": [
+        [
+          0.362203204008522,
+          8
+        ],
+        [
+          0.356220637207572,
+          9
+        ],
+        [
+          0.3556464744510933,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 45,
+      "boundary_strength": 4.184210526315789,
+      "median_strength": 2.6954887218045114
+    },
+    {
+      "side": "after",
+      "key": "flyway",
+      "correlation_and_lag_px": [
+        [
+          0.46174982070877496,
+          8
+        ],
+        [
+          0.4528233260697941,
+          9
+        ],
+        [
+          0.44359419125697774,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 3.026315789473684,
+      "median_strength": 1.7142857142857142
+    },
+    {
+      "side": "after",
+      "key": "cypress",
+      "correlation_and_lag_px": [
+        [
+          0.32714595986205436,
+          8
+        ],
+        [
+          0.30794694085238095,
+          9
+        ],
+        [
+          0.2889720575162885,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 4.864661654135339,
+      "median_strength": 2.6052631578947367
+    },
+    {
+      "side": "after",
+      "key": "gulf",
+      "correlation_and_lag_px": [
+        [
+          0.1005220737505165,
+          8
+        ],
+        [
+          0.08072054909569235,
+          9
+        ],
+        [
+          0.06534878805659955,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 61,
+      "boundary_strength": 9.526315789473685,
+      "median_strength": 5.454887218045113
+    },
+    {
+      "side": "after",
+      "key": "alpine-0",
+      "correlation_and_lag_px": [
+        [
+          0.3456693442972219,
+          8
+        ],
+        [
+          0.3283463394503342,
+          9
+        ],
+        [
+          0.31432653105105096,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 28,
+      "boundary_strength": 6.996240601503759,
+      "median_strength": 4.7669172932330826
+    },
+    {
+      "side": "after",
+      "key": "alpine-1",
+      "correlation_and_lag_px": [
+        [
+          0.32859675209981126,
+          8
+        ],
+        [
+          0.3244367993494184,
+          9
+        ],
+        [
+          0.32275657051871726,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 31,
+      "boundary_strength": 6.195488721804511,
+      "median_strength": 4.593984962406015
+    },
+    {
+      "side": "after",
+      "key": "alpine-2",
+      "correlation_and_lag_px": [
+        [
+          0.40264753357816857,
+          10
+        ],
+        [
+          0.3995584529426426,
+          9
+        ],
+        [
+          0.396373530108708,
+          8
+        ]
+      ],
+      "strongest_boundary_y": 51,
+      "boundary_strength": 6.462406015037594,
+      "median_strength": 4.853383458646617
+    },
+    {
+      "side": "after",
+      "key": "alpine-3",
+      "correlation_and_lag_px": [
+        [
+          0.3959366563628853,
+          8
+        ],
+        [
+          0.38197811206512805,
+          9
+        ],
+        [
+          0.37286010841267364,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 68,
+      "boundary_strength": 6.1992481203007515,
+      "median_strength": 4.515037593984962
+    },
+    {
+      "side": "after",
+      "key": "alpine-4",
+      "correlation_and_lag_px": [
+        [
+          0.3890784045463501,
+          8
+        ],
+        [
+          0.37526681749658647,
+          9
+        ],
+        [
+          0.3646357515878422,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 6.161654135338346,
+      "median_strength": 4.2368421052631575
+    },
+    {
+      "side": "after",
+      "key": "alpine-5",
+      "correlation_and_lag_px": [
+        [
+          0.49801074678604285,
+          8
+        ],
+        [
+          0.4879525916829048,
+          9
+        ],
+        [
+          0.4835308445123389,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 74,
+      "boundary_strength": 6.109022556390977,
+      "median_strength": 4.169172932330827
+    },
+    {
+      "side": "after",
+      "key": "alpine-6",
+      "correlation_and_lag_px": [
+        [
+          0.4638702606220024,
+          8
+        ],
+        [
+          0.44987468433160943,
+          9
+        ],
+        [
+          0.44105539233489455,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 58,
+      "boundary_strength": 6.018796992481203,
+      "median_strength": 4.296992481203008
+    },
+    {
+      "side": "after",
+      "key": "alpine-7",
+      "correlation_and_lag_px": [
+        [
+          0.28440196736567264,
+          8
+        ],
+        [
+          0.2745022092038021,
+          9
+        ],
+        [
+          0.27221574301256996,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 34,
+      "boundary_strength": 5.612781954887218,
+      "median_strength": 3.827067669172932
+    },
+    {
+      "side": "after",
+      "key": "alpine-8",
+      "correlation_and_lag_px": [
+        [
+          0.45647102366771836,
+          8
+        ],
+        [
+          0.4318382090320157,
+          9
+        ],
+        [
+          0.4072081885319834,
+          10
+        ]
+      ],
+      "strongest_boundary_y": 58,
+      "boundary_strength": 6.428571428571429,
+      "median_strength": 4.601503759398496
+    }
+  ]
+}

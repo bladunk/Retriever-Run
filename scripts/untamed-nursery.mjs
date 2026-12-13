@@ -39,15 +39,20 @@ try {
         }
       }
     }
+    // Grow into the available sky instead of clipping a rectangular hedge.
     function grove(x,y,h,hue) {
+      h=Math.min(h, (Math.min(x,512-x)-11)/.51, 422)
+      const lean=(r()-.5)*.11
       stroke(x,y,x,y-h*.87,4,'#403728')
       for(let k=0;k<58;k++) {
-        const arm=(r()-.5)*h*.78,top=h*(.45+r()*.45)-Math.abs(arm)*.5
+        const arm=((r()-.5)*.64+lean)*h
+        const top=h*(.35+r()*.59)-Math.abs(arm)*.51
+        const lit=(r()-.5)*15-13*arm/h
         stroke(x,y-h*.25,x+arm,y-top,1.9,'#433725')
         for(let j=0;j<84;j++) {
           const a=r()*6.283,b=Math.sqrt(r()),dy=Math.sin(a)*b
-          const light=19+24*r()-9*dy+top/h*12
-          dab(x+arm+h*.14*Math.cos(a)*b,y-top+h*.14*dy,h*.014,h*.009,a,ink(hue+r()*14,22+r()*30,light))
+          const light=13+15*r()-11*dy+top/h*17+lit
+          dab(x+arm+h*.114*Math.cos(a)*b,y-top+h*.121*dy,h*.012,h*.007,a,ink(hue+r()*14,22+r()*30,light))
         }
       }
     }
@@ -57,12 +62,12 @@ try {
       c.beginPath(); c.rect(8,8,496,496); c.clip()
       if(slot<4) {
         for(let i=0;i<14;i++) {
-          const x=47+r()*420, h=(.47+.53*Math.sin(x*.0061))*(154+r()*315)
+          const x=32+r()*448, h=Math.min((.43+.57*Math.sin(x*.0061))*(153+r()*309), (Math.min(x,512-x)-13)*2.9)
           if(slot<2) spruce(x,505,h,slot===1)
-          else grove(x,505,h,slot===2?36:77)
+          else grove(x,505,h,slot===2?35:75)
         }
       } else if(slot===7 || slot===11) {
-        for(let i=0;i<15;i++) grove(80+r()*340,507,120+r()*230,slot===7?74:24)
+        for(let i=0;i<15;i++) grove(46+r()*420,507,94+r()*256,slot===7?74:24)
       } else if(slot<12) {
         const hue=[47,68,39,0,99,67,44][slot-4]
         for(let i=0;i<492;i++) {

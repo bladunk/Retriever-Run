@@ -377,7 +377,47 @@ try {
     console.log(engine.name() + ' captured ' + label)
   }
 
-  if (args.includes('gesture-check')) {
+  if (args.includes('context-check')) {
+    // Exercise the real canvas. A paused simulation must not advance or
+    // accept a restart while its GPU resources are invalid.
+    await runAt(0, 7)
+    const snapshot = () => page.evaluate(() => {
+      const p = window.retrieverPerformance()
+      return { mode:document.querySelector('#game').dataset.mode,
+        ticks:window.retrieverSimulationState().ticks, draws:p.draws,
+        geometries:p.geometries, textures:p.textures, tiles:p.residentTiles }
+    })
+    const before = await snapshot()
+    await page.evaluate(() => {
+      const gl = document.querySelector('#trail').getContext('webgl2')
+      const loss = gl.getExtension('WEBGL_lose_context')
+      if (!loss) throw new Error('Context loss extension unavailable')
+      window.phaseThreeQA.loss = loss
+      loss.loseContext()
+    })
+    await page.waitForFunction(() => document.querySelector('#primary').disabled &&
+      document.querySelector('#game').dataset.mode === 'paused')
+    await page.keyboard.press('p')
+    const lost = await snapshot()
+    assert.equal(lost.mode, 'paused')
+    await page.evaluate(() => window.phaseThreeQA.loss.restoreContext())
+    await page.waitForFunction(() => !document.querySelector('#primary').disabled)
+    const restored = await snapshot()
+    assert.equal(restored.mode, 'paused')
+    assert.equal(restored.ticks, lost.ticks)
+    await page.locator('#primary').tap()
+    await page.evaluate(() => {
+      window.phaseThreeQA.limit = 10
+      window.phaseThreeQA.advanceBy = 40
+    })
+    await page.waitForFunction(() => window.retrieverSimulationState().ticks >= 60 &&
+      window.retrieverPerformance().draws > 20, null, { timeout:60000 })
+    const resumed = await snapshot()
+    assert.equal(resumed.mode,'running')
+    assert.ok(resumed.geometries <= 130 && resumed.tiles <= 7)
+    await capture('resumed')
+    await writeFile(resolve(output,'context.json'), JSON.stringify({before,lost,restored,resumed},null,2)+'\n')
+  } else if (args.includes('gesture-check')) {
     await runAt(0, 7)
     const swipe = async (dx,dy) => {
       const x = viewport.width / 2

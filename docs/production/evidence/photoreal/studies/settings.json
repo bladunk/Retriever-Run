@@ -1,0 +1,184 @@
+{
+  "studio": {
+    "aurora": {
+      "fps": 1,
+      "seconds": 1,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 15,
+        "camera": "trail",
+        "nature": "aurora",
+        "offset": 47
+      }
+    },
+    "boreal-snow": {
+      "fps": 1,
+      "seconds": 1,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 13,
+        "camera": "grove",
+        "light": "snow",
+        "offset": 17
+      }
+    },
+    "coast-dawn": {
+      "fps": 1,
+      "seconds": 1,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 1,
+        "camera": "shore",
+        "light": "dawn",
+        "offset": 7
+      }
+    },
+    "delta-mist": {
+      "fps": 1,
+      "seconds": 1,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 3,
+        "camera": "trail",
+        "light": "mist",
+        "offset": 16
+      }
+    },
+    "flight": {
+      "fps": 1,
+      "seconds": 2,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 7,
+        "view": "wildlife",
+        "species": "crane",
+        "motion": "Glide",
+        "camera": "side",
+        "light": "dawn"
+      }
+    },
+    "mountain-sun": {
+      "fps": 1,
+      "seconds": 1,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 14,
+        "camera": "trail",
+        "nature": "sunbreak",
+        "offset": 13
+      }
+    },
+    "ozark-grove": {
+      "fps": 1,
+      "seconds": 2,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 5,
+        "camera": "grove",
+        "light": "overcast",
+        "offset": 13
+      }
+    },
+    "ozark-river": {
+      "fps": 1,
+      "seconds": 1,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 5,
+        "camera": "shore",
+        "light": "rain",
+        "offset": 16
+      }
+    },
+    "prairie-rain": {
+      "fps": 1,
+      "seconds": 1,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 9,
+        "camera": "shore",
+        "light": "rain",
+        "offset": 16
+      }
+    },
+    "side-run": {
+      "fps": 1,
+      "seconds": 2,
+      "viewport": {
+        "width": 390,
+        "height": 693
+      },
+      "quality": "high",
+      "params": {
+        "territory": 2,
+        "view": "dog",
+        "motion": "Run",
+        "camera": "side",
+        "offset": 9,
+        "light": "dawn"
+      }
+    }
+  },
+  "banks": [
+    {
+      "tick": 15003,
+      "seconds": 125.025,
+      "beforeBright": 0,
+      "afterBright": 0
+    },
+    {
+      "tick": 15381,
+      "seconds": 128.175,
+      "beforeBright": 6,
+      "afterBright": 0
+    },
+    {
+      "tick": 16704,
+      "seconds": 139.2,
+      "beforeBright": 31,
+      "afterBright": 0
+    },
+    {
+      "tick": 17649,
+      "seconds": 147.075,
+      "beforeBright": 129,
+      "afterBright": 0
+    }
+  ]
+}

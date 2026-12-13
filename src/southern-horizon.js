@@ -15,13 +15,14 @@ const profile = region => silhouettes[region.index] ?? none
 
 function silhouetteGeometry(radius, layer) {
   const positions = [], samples = [], indices = []
-  const segments = 170
+  const segments = 704
   for (let i = 0; i <= segments; i++) {
     const unit = i / segments
     const azimuth = (unit - .5) * 2.92
-    const angle = i * .22 + layer * 4.8
+    const angle = unit * 37.4 + layer * 4.8
     const spine = Math.max(.06, .54 + .26 * Math.sin(angle * .23) + .15 * Math.cos(angle * .57 + 3))
-    const crowns = Math.max(0, .54 + .23 * Math.sin(angle * 1.21 + layer) + .16 * Math.cos(angle * 3.41))
+    const crowns = Math.max(0, .54 + .23 * Math.sin(angle * 1.21 + layer) + .16 * Math.cos(angle * 3.41)
+      + .062 * Math.sin(i * 2.12 + layer) + .075 * Math.cos(i * .86))
     for (let row = 0; row < 2; row++) {
       positions.push(Math.sin(azimuth) * radius, row, -Math.cos(azimuth) * radius)
       samples.push(spine, crowns, unit)
@@ -67,8 +68,10 @@ export function createSouthernHorizon(scene) {
         varying float height;
         void main() {
           float scarp = smoothstep(.0,.73,height);
-          float strata = .89 + .19*vSilhouette.y + .08*sin(vSilhouette.z*168. - height*4.);
-          float air = (.31 + layer*.24)*opacity*(.70+scarp*.30);
+          float fold = sin(vSilhouette.z*169. + height*6.7 + vSilhouette.y*3.);
+          float stand = .5 + .5*cos(vSilhouette.z*901.+fold*1.9-height*3.);
+          float strata = .68 + .32*vSilhouette.y + .072*fold + .066*stand;
+          float air = (.38 + layer*.29)*opacity*(.70+scarp*.30);
           vec3 hills = tint*strata*(.83 + scarp*.17) + vec3(.053,.044,.026)*contour.z;
           gl_FragColor = vec4(mix(haze, hills, air),1.);
           #include <tonemapping_fragment>

@@ -1,0 +1,28 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 568,
+      "avg_frame_rate": "43380/7621",
+      "duration": "635.083333",
+      "nb_frames": "3615",
+      "side_data_list": [
+        {}
+      ]
+    }
+  ],
+  "format": {
+    "size": "90259267",
+    "sha256": "84c6abc39ce20a3942f8dc188a8fbe8754479ec168a6a6260c1c418d641ec052"
+  },
+  "spans": [
+    [
+      0,
+      635
+    ]
+  ],
+  "source_timestamps_verified": 3615
+}
