@@ -57,3 +57,38 @@ The [territory registry](TERRITORIES.md) defines the compressed geography. These
 | Wilderness | [Banff](https://parks.canada.ca/pn-np/ab/banff) · Blue shadow under snow, glacial turquoise, distant stratified walls and an uneven conifer limit. |
 
 [theHunter](https://callofthewild.thehunter.com/) provided a useful example of light catching an animal’s outline against a darker habitat. The Rockstar landing page did not supply comparable environmental frames in this session. Neither title supplied game assets, exact compositions or measured rendering targets.
+## Final independent assessment
+
+These scores are an editorial assessment of the rendered candidate by the implementer. They are not a player survey, physical device grade or a comparison to another game’s production budget. They use a shared 0–100 scale. A 50 is plainly constructed scenery, 70 is effective at normal portrait size with visible flaws, 85 is convincing even on a second look, and 95 demands close inspection and natural motion from multiple angles. Technical quality judges the observed image and stability within this software review. Readability judges the player view. Animation includes environmental motion.
+
+| Location | Realism | Art | Authenticity | Immersion | Variety | Animation | Light | Technical | Readability | Wow | Why |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Gulf | 74 | 86 | 80 | 81 | 73 | 69 | 87 | 78 | 85 | 85 | The rising sun and wet glints sell the first turn. One narrow tree and repeated reed planes still stand out. |
+| Cypress | 70 | 82 | 77 | 80 | 69 | 64 | 82 | 76 | 79 | Channels and vertical depth work. Moss and high tufted crowns lack weight. |
+| Delta | 61 | 68 | 65 | 67 | 66 | 61 | 68 | 72 | 82 | 63 | Better view between cottonwoods. Too many trees share the same round masses. |
+| Timber | 68 | 78 | 74 | 75 | 69 | 62 | 76 | 68 | 74 | 73 | Canopy frames the water convincingly. Backlit foliage can turn into dark chips. High triangle cost. |
+| Ozark | 68 | 76 | 74 | 77 | 76 | 63 | 70 | 70 | 82 | 74 | Much better bank depth on bends. The pale stone stacks and faceted crowns still look manufactured. |
+| Farm | 63 | 70 | 72 | 69 | 73 | 66 | 71 | 67 | 79 | 66 | Machinery, tracks and stubble distinguish the fields. Repetitive spacing and bright wet margins remain. |
+| Platte | 65 | 75 | 76 | 73 | 71 | 72 | 76 | 74 | 83 | 74 | Distant cranes have space. The same sand texture becomes coarse underfoot. |
+| Sandhills | 56 | 65 | 62 | 62 | 52 | 57 | 69 | 74 | 88 | 56 | Long views are legible. Smooth shoulders and sparse tussocks do little to convey wind-shaped dunes. |
+| Potholes | 59 | 65 | 63 | 64 | 60 | 60 | 69 | 74 | 81 | 61 | Pond rims break the plain. A single view rarely establishes the scale of the depressions. |
+| Northern Dakota | 60 | 68 | 65 | 66 | 62 | 61 | 74 | 74 | 82 | 63 | Sloughs and cooler light register, but low wood lines and evenly spaced weeds repeat. |
+| Manitoba | 61 | 70 | 68 | 68 | 61 | 64 | 72 | 76 | 84 | 65 | Broken reflections help. The road still reads as a long raised causeway. |
+| Parklands | 64 | 74 | 70 | 71 | 67 | 61 | 76 | 73 | 79 | 71 | Amber clusters and pale stems give a strong season. Side branches can read as blades. |
+| Boreal | 70 | 79 | 75 | 78 | 71 | 65 | 80 | 72 | 78 | 77 | Excellent layered depth in mist. Dark tapered trees still repeat along the corridor. |
+| Foothills | 73 | 84 | 80 | 81 | 77 | 68 | 84 | 73 | 81 | 85 | Snow wall, water and the first exposed ridge form a strong reveal. Forest transitions at the foot remain stylized. |
+| Wilderness | 76 | 87 | 83 | 83 | 81 | 69 | 85 | 76 | 82 | 88 | Best scale and color separation. The near rock silhouettes cannot yet sustain the realism of the skyline. |
+
+| System | Realism | Art | Authenticity | Immersion | Variety | Animation | Light | Technical | Readability | Wow | Why |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Trees and shrubs | 63 | 71 | 69 | 71 | 72 | 55 | 70 | 71 | 79 | 68 | Actual branch depth in front, abrupt leaf silhouettes on inspection. Wind is limited. |
+| Ground and banks | 65 | 73 | 71 | 73 | 75 | 59 | 72 | 73 | 83 | 67 | More local variation. A broad three-lane ribbon remains visible around bends. |
+| Water | 70 | 78 | 73 | 77 | 76 | 74 | 79 | 77 | 83 | 76 | Wet shallows and broken reflections work. Reflected canopies cannot track individual trees. |
+| Weather and light | 72 | 81 | 75 | 79 | 82 | 71 | 81 | 76 | 78 | 80 | Strong dawn and mountain variation. Uniform haze and the missing cast shadows set a ceiling. |
+| Horizon and alpine passes | 78 | 87 | 82 | 83 | 79 | 67 | 84 | 78 | 83 | 87 | Strong atmosphere at trail scale. Long runs reveal a finite vocabulary. |
+| Labrador | 68 | 78 | 78 | 78 | 74 | 70 | 76 | 77 | 84 | 74 | Readable coat, ears and loping pose. The short gallop may slip at high speeds. |
+| Wildlife | 62 | 72 | 74 | 71 | 77 | 66 | 70 | 69 | 77 | 71 | Long-wing recovery helps silhouettes. Small body size and substitute models limit detail. |
+| Hazards and props | 55 | 63 | 62 | 64 | 67 | 57 | 68 | 75 | 80 | 57 | Quick recognition often comes from repetition. Low-poly roots and rocks are the most obvious game objects. |
+| Camera and chapter flow | 74 | 80 | 74 | 79 | 73 | 79 | 77 | 79 | 82 | 77 | Continuous heading and well-placed titles. A runner camera offers little view into the side habitats. |
+
+The best moments are the sunrise over the first bend and the Rockies. The largest remaining gap is the local environment at roughly two to twenty metres. Leaf edges, rocks and prop shapes are easy to identify as meshes. A second photograph behind them will not fix that. Browser rendering can accommodate better source meshes, baked detail, irregular growth patches and sparse secondary motion. Dynamic individual-tree shadows, deep multilayer canopy transparency, dense strand fur and full scene water reflections need a very different GPU budget on phones. Evaluate those only with hardware timings. The first next investment should be a single measured, capture-ready hardwood and rocky-bank kit, followed by the Sandhills and northern wetland ground cover.

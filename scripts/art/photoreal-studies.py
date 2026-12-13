@@ -14,6 +14,7 @@ parser.add_argument('after', type=Path, help='High Photoreal Art Studio takes')
 parser.add_argument('trial', type=Path, help='First Low pass frame directory')
 parser.add_argument('candidate', type=Path, help='Final Low pass frame directory')
 parser.add_argument('output', type=Path)
+parser.add_argument('--revised', type=Path, help='Replacement takes with corrected crown coordinates')
 args = parser.parse_args()
 args.output.mkdir(exist_ok=True, parents=True)
 record = {'studio': {}, 'banks': []}
@@ -49,6 +50,8 @@ for tick in [15003, 15381, 16704, 17649]:
 for file in sorted(args.before.glob('*/take.json')):
     name = file.parent.name
     right = args.after / name
+    if args.revised and (args.revised / name / 'take.json').exists():
+        right = args.revised / name
     study = json.loads(file.read_text())
     if study != json.loads((right / 'take.json').read_text()):
         raise ValueError('Take settings differ for ' + name)
