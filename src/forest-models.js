@@ -144,12 +144,15 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
     const sin = Math.sin(angle), cos = Math.cos(angle)
     for (let ring = 0; ring < 2; ring++) for (let n = 0; n < sides; n++) {
       const phase = (n + ring*.20) * Math.PI*2/sides
+      // Map the flanks to an annulus. Equal UV radii sample almost
+      // the same perimeter twice, stretching leaf edges into vertical bars.
+      const uvRadius = ring ? .219 : .112
       const contour = .76 + random()*.44
       const u = Math.cos(phase)*length*contour*(ring ? .82 : 1)
       const v = Math.sin(phase)*width*contour
       vertex(x+cos*u-sin*v, y+height*((ring ? .47 : -.30)+(random()-.5)*.27), z+sin*u+cos*v,
         tint, (ring ? .96 : .73)+random()*.31,
-        -axis - Math.cos(phase)*.219, .492 + Math.sin(phase)*.219)
+        -axis - Math.cos(phase)*uvRadius, .492 + Math.sin(phase)*uvRadius)
     }
     const sole = vertex(x+length*.12,y-height*.78,z,tint,.75,-axis,.492)
     const top = vertex(x-length*.15,y+height*.85,z,tint,1.08,-axis,.492)

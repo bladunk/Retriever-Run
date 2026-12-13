@@ -56,6 +56,26 @@ test('Ozark stands use varied 3D crowns and fit the fixed instance capacity acro
   assert.ok(species.size>=3)
 })
 
+test('leaf volume sides span real atlas area instead of stretching a narrow edge down the crown', () => {
+  for (const kind of ['oak','maple','willow','blackSpruce']) {
+    for (const [compact,slope] of [[false,false],[true,false],[true,true]]) {
+      const tree=forestModel(kind,compact,1,slope)
+      const {uv}=tree.attributes
+      let faces=0
+      for (let i=0;i<tree.index.count;i+=3) {
+        const [a,b,c]=tree.index.array.subarray(i,i+3)
+        if (uv.getX(a)>=0) continue
+        const du=j=>uv.getX(j)-uv.getX(a)
+        const dv=j=>uv.getY(j)-uv.getY(a)
+        const area=Math.abs(du(b)*dv(c)-du(c)*dv(b))*.5
+        assert.ok(area>.003,kind+' crown sampling area '+area)
+        faces++
+      }
+      assert.ok(faces>0)
+    }
+  }
+})
+
 test('distant vegetation stays behind the near bank and each batch is bounded',()=>{
   for (const {marker,key} of expeditionRegions) {
     const index=Math.floor(marker/30)+3

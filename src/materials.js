@@ -251,7 +251,17 @@ export function createFieldMaterial() {
           }
         }` : ''}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-        if (onGround) roughnessFactor = clamp(fieldPbr.b * .83 + .21 - fieldWet * .36, .28, 1.);`)
+        if (onGround) {
+          roughnessFactor = clamp(fieldPbr.b * .83 + .21 - fieldWet * .36, .28, 1.);
+          // Low skips the normal map. The wet Ozark gravel banks then
+          // reflect the sun as a single flat mirror at grazing angles.
+          if (!onWood && fieldDetail < .5) {
+            float gravel = max(0., 1. - abs(vRegionalSurface.x - 4.));
+            float bank = smoothstep(.78, 1.5, abs(vFieldUv.x));
+            float wetBank = gravel * smoothstep(.06,.32,fieldWet) * bank;
+            roughnessFactor = max(roughnessFactor, wetBank * .79);
+          }
+        }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         if (onGround && fieldDetail > .0) {
           vec3 dp1 = dFdx(-vViewPosition), dp2 = dFdy(-vViewPosition);

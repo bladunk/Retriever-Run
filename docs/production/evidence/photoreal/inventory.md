@@ -1,12 +1,12 @@
 # Package inventory
 
-Build e9b6fe9 uses [these exact paths, hashes, license references and cache policies](candidate-manifest.json). The comparison is the [retrieved published package](rollback/content-manifest.json). Values below are logical bytes before HTTP compression. A fresh device may request only the required set. For changes we count each candidate entry with a digest absent from the old set. This is a content comparison, not a network trace.
+Build 3376aee uses [these exact paths, hashes, license references and cache policies](candidate-manifest.json). The comparison is the [retrieved published package](rollback/content-manifest.json). Values below are logical bytes before HTTP compression. A fresh device may request only the required set. For changes we count each candidate entry with a digest absent from the old set. This is a content comparison, not a network trace.
 
 | Content group | Files | Required bytes | All bytes | Changed bytes |
 |---|---:|---:|---:|---:|
 | Opening film | 2 | 114,950 | 49,293,809 | 0 |
 | Application shell | 7 | 146,664 | 146,664 | 54,324 |
-| Game engine and trail | 12 | 2,752,748 | 2,752,748 | 1,864,078 |
+| Game engine and trail | 12 | 2,753,258 | 2,753,258 | 1,864,588 |
 | Terrain and vegetation | 7 | 1,575,326 | 1,575,326 | 831,934 |
 | Territory vegetation | 3 | 117,772 | 117,772 | 0 |
 | Surface scans and building finishes | 2 | 3,096,626 | 3,096,626 | 0 |
@@ -23,7 +23,7 @@ Build e9b6fe9 uses [these exact paths, hashes, license references and cache poli
 | Boyd artwork and icons | 7 | 1,233,421 | 1,233,421 | 0 |
 | Music and wildlife audio | 3 | 376,980 | 376,980 | 0 |
 | Developer diagnostics | 2 | 0 | 17,436 | 17,436 |
-| **Total** | 322 | 23,106,676 | 72,302,971 | 2,800,309 |
+| **Total** | 322 | 23,107,186 | 72,303,481 | 2,800,819 |
 
 Pages shared base 706b41b and the local candidate have different runtime configuration. The complete-build comparison includes those differences. See [production verification](bench/production.json), [local verification](bench/candidate.json) and [license ledger](../../ASSET_LICENSES.md). The 322 manifest entries exclude 196,251 bytes in two package files. Worker and manifest metadata, headers, filesystem blocks, rollback caches and browser storage overhead are outside these totals. An upgrade may temporarily hold both versions.
 

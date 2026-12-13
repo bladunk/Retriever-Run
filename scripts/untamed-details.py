@@ -6,8 +6,9 @@ from PIL import Image
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('before',type=Path)
 parser.add_argument('after',type=Path)
+parser.add_argument('--root',type=Path,default=Path('docs/production/evidence/untamed'))
 args=parser.parse_args()
-root=Path('docs/production/evidence/untamed')
+root=args.root
 out=root/'details'
 out.mkdir(exist_ok=True)
 
