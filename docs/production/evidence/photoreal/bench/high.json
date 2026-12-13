@@ -14,7 +14,7 @@
       "draws": 68,
       "triangles": 194019,
       "geometries": 64,
-      "textures": 19,
+      "textures": 21,
       "programs": 23,
       "residentTiles": 7,
       "residentPacks": 0
@@ -35,7 +35,7 @@
       "draws": 61,
       "triangles": 231386,
       "geometries": 62,
-      "textures": 21,
+      "textures": 22,
       "programs": 22,
       "residentTiles": 7,
       "residentPacks": 1
@@ -53,10 +53,10 @@
       "residentPacks": 1
     },
     "after": {
-      "draws": 58,
-      "triangles": 226618,
-      "geometries": 58,
-      "textures": 20,
+      "draws": 65,
+      "triangles": 259004,
+      "geometries": 61,
+      "textures": 22,
       "programs": 21,
       "residentTiles": 6,
       "residentPacks": 1
@@ -74,10 +74,10 @@
       "residentPacks": 1
     },
     "after": {
-      "draws": 59,
-      "triangles": 219256,
-      "geometries": 56,
-      "textures": 22,
+      "draws": 66,
+      "triangles": 242280,
+      "geometries": 57,
+      "textures": 19,
       "programs": 22,
       "residentTiles": 6,
       "residentPacks": 1
@@ -95,10 +95,10 @@
       "residentPacks": 0
     },
     "after": {
-      "draws": 54,
-      "triangles": 156589,
+      "draws": 58,
+      "triangles": 163526,
       "geometries": 53,
-      "textures": 22,
+      "textures": 19,
       "programs": 20,
       "residentTiles": 6,
       "residentPacks": 0
@@ -118,10 +118,10 @@
     "after": {
       "draws": 68,
       "triangles": 166168,
-      "geometries": 58,
+      "geometries": 61,
       "textures": 22,
       "programs": 24,
-      "residentTiles": 6,
+      "residentTiles": 7,
       "residentPacks": 0
     }
   },
@@ -140,7 +140,7 @@
       "draws": 67,
       "triangles": 167018,
       "geometries": 59,
-      "textures": 19,
+      "textures": 20,
       "programs": 23,
       "residentTiles": 7,
       "residentPacks": 0
@@ -182,7 +182,7 @@
       "draws": 65,
       "triangles": 158286,
       "geometries": 57,
-      "textures": 19,
+      "textures": 16,
       "programs": 23,
       "residentTiles": 6,
       "residentPacks": 0
@@ -200,10 +200,10 @@
       "residentPacks": 0
     },
     "after": {
-      "draws": 80,
-      "triangles": 244347,
+      "draws": 76,
+      "triangles": 238073,
       "geometries": 63,
-      "textures": 19,
+      "textures": 21,
       "programs": 25,
       "residentTiles": 7,
       "residentPacks": 0
@@ -224,7 +224,7 @@
       "draws": 68,
       "triangles": 177870,
       "geometries": 61,
-      "textures": 17,
+      "textures": 21,
       "programs": 21,
       "residentTiles": 7,
       "residentPacks": 1
@@ -263,12 +263,12 @@
       "residentPacks": 3
     },
     "after": {
-      "draws": 73,
-      "triangles": 207925,
-      "geometries": 61,
-      "textures": 21,
+      "draws": 69,
+      "triangles": 201080,
+      "geometries": 58,
+      "textures": 22,
       "programs": 24,
-      "residentTiles": 7,
+      "residentTiles": 6,
       "residentPacks": 3
     }
   },
@@ -287,8 +287,8 @@
       "draws": 64,
       "triangles": 175033,
       "geometries": 51,
-      "textures": 24,
-      "programs": 20,
+      "textures": 18,
+      "programs": 21,
       "residentTiles": 6,
       "residentPacks": 3
     }
@@ -308,8 +308,8 @@
       "draws": 71,
       "triangles": 177155,
       "geometries": 58,
-      "textures": 22,
-      "programs": 21,
+      "textures": 26,
+      "programs": 20,
       "residentTiles": 7,
       "residentPacks": 3
     }
@@ -326,12 +326,12 @@
       "residentPacks": 0
     },
     "after": {
-      "draws": 61,
-      "triangles": 192960,
-      "geometries": 59,
-      "textures": 18,
+      "draws": 65,
+      "triangles": 199989,
+      "geometries": 62,
+      "textures": 20,
       "programs": 22,
-      "residentTiles": 6,
+      "residentTiles": 7,
       "residentPacks": 0
     }
   },
@@ -349,10 +349,10 @@
     "after": {
       "draws": 58,
       "triangles": 180029,
-      "geometries": 60,
-      "textures": 20,
+      "geometries": 63,
+      "textures": 19,
       "programs": 24,
-      "residentTiles": 6,
+      "residentTiles": 7,
       "residentPacks": 0
     }
   },
@@ -371,7 +371,7 @@
       "draws": 66,
       "triangles": 192417,
       "geometries": 63,
-      "textures": 16,
+      "textures": 20,
       "programs": 22,
       "residentTiles": 7,
       "residentPacks": 0
@@ -389,12 +389,12 @@
       "residentPacks": 0
     },
     "after": {
-      "draws": 67,
-      "triangles": 205866,
-      "geometries": 65,
+      "draws": 63,
+      "triangles": 198774,
+      "geometries": 62,
       "textures": 19,
       "programs": 23,
-      "residentTiles": 7,
+      "residentTiles": 6,
       "residentPacks": 0
     }
   },
@@ -410,12 +410,12 @@
       "residentPacks": 0
     },
     "after": {
-      "draws": 60,
-      "triangles": 205590,
-      "geometries": 63,
-      "textures": 17,
+      "draws": 56,
+      "triangles": 197753,
+      "geometries": 60,
+      "textures": 21,
       "programs": 23,
-      "residentTiles": 7,
+      "residentTiles": 6,
       "residentPacks": 0
     }
   },
@@ -434,7 +434,7 @@
       "draws": 68,
       "triangles": 204877,
       "geometries": 64,
-      "textures": 19,
+      "textures": 23,
       "programs": 23,
       "residentTiles": 7,
       "residentPacks": 0
@@ -454,10 +454,10 @@
     "after": {
       "draws": 64,
       "triangles": 194535,
-      "geometries": 60,
+      "geometries": 63,
       "textures": 20,
       "programs": 23,
-      "residentTiles": 6,
+      "residentTiles": 7,
       "residentPacks": 0
     }
   },
@@ -476,7 +476,7 @@
       "draws": 67,
       "triangles": 200583,
       "geometries": 63,
-      "textures": 21,
+      "textures": 20,
       "programs": 21,
       "residentTiles": 7,
       "residentPacks": 0
@@ -497,7 +497,7 @@
       "draws": 69,
       "triangles": 216990,
       "geometries": 63,
-      "textures": 22,
+      "textures": 20,
       "programs": 22,
       "residentTiles": 7,
       "residentPacks": 0

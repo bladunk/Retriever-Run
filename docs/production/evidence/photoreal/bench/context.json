@@ -1,0 +1,34 @@
+{
+  "before": {
+    "mode": "running",
+    "ticks": 0,
+    "draws": 60,
+    "geometries": 48,
+    "textures": 22,
+    "tiles": 5
+  },
+  "lost": {
+    "mode": "paused",
+    "ticks": 0,
+    "draws": 60,
+    "geometries": 48,
+    "textures": 22,
+    "tiles": 5
+  },
+  "restored": {
+    "mode": "paused",
+    "ticks": 0,
+    "draws": 60,
+    "geometries": 48,
+    "textures": 22,
+    "tiles": 5
+  },
+  "resumed": {
+    "mode": "running",
+    "ticks": 62,
+    "draws": 63,
+    "geometries": 47,
+    "textures": 17,
+    "tiles": 7
+  }
+}

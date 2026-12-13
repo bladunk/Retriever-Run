@@ -41,6 +41,7 @@ node scripts/untamed-sightlines.mjs "$S/base" --fitted-baseline --ozark-slope
 node scripts/untamed-sightlines.mjs "$S/base" --fitted-baseline --ozark-slope --sides
 node scripts/restore-photoreal-baseline.mjs dist "$S/pages"
 APP_AUDIT=1 REPLAYS=3 UNTAMED_CHECK=1 node scripts/directors-cut/browser.mjs dist "$S/upgrade" 390x844 "$S/pages"
+FILM_FAULTS=1 REPLAYS=2 node scripts/directors-cut/browser.mjs dist "$S/faults" 430x932
 
 capture_positions() {
   FIELD_BUILD="$1" FIELD_QA_OUTPUT="$2" node scripts/phase-three-browser.mjs gauntlet webkit high frontier-pairs jpeg "${@:3}"
@@ -78,9 +79,14 @@ done
 FIELD_BUILD="$PWD/dist" FIELD_QA_OUTPUT="$S/animals" node scripts/phase-three-browser.mjs living webkit high jpeg only=mallard only=crane only=deer only=eagle
 FIELD_BUILD="$PWD/dist" FIELD_QA_OUTPUT="$S/flight" node scripts/phase-three-browser.mjs living webkit high jpeg encounter-motion short-motion only=crane
 FIELD_BUILD="$PWD/dist" FIELD_QA_OUTPUT="$S/touch" node scripts/phase-three-browser.mjs gauntlet webkit balanced small fast gesture-check offline
+FIELD_BUILD="$PWD/dist" FIELD_QA_OUTPUT="$S/context" node scripts/phase-three-browser.mjs gauntlet balanced small fast context-check offline jpeg
 FIELD_BUILD="$PWD/dist" FIELD_QA_OUTPUT="$S/restarts" node scripts/phase-three-browser.mjs gauntlet webkit auto small fast restart-cycle offline cycles=3
 ```
 
 ### Runtime checkpoint 9ea6410
 
-The production changes are frozen at 9ea6410. The second checkout p-ver built an identical package and GitHub ran 293 tests successfully. The first wet-gravel-only take was retired in the Parklands after its comparison frames were saved. The remaining validation takes use 3376aee. If interrupted, check the PR for matching final checksums first. The recovery path for this workstation is p-final-take.log and p-final-take/frames, then p-final-films.log. Never mix frames from the earlier partial takes with the full run. The last matched view directories are p8-pairs and p8-late. Run the gallery and benchmark commands above against the completed raw evidence before signing off. Preserve all manual acceptance requirements.
+The production changes are frozen at 9ea6410. The second checkout p-ver built an identical package and GitHub ran 293 tests successfully. The first wet-gravel-only take was retired in the Parklands after its comparison frames were saved. The remaining validation takes use 3376aee. If interrupted, check the PR for matching final checksums first. The recovery path for this workstation is p-final-take.log and p-final-take/frames, then p-final-films.log. Never mix frames from the earlier partial takes with the full run. The last matched view directories are p8-pairs and p8-late. The final take completed at tick 76,209. The gallery and benchmark now use the completed run. The report generator separates the hunt counter from the application build identifier. Both clocks and the raw samples remain available in the evidence directory.
+
+### Resume after review
+
+Inspect [draft #65](https://github.com/bladunk/Retriever-Run/pull/65), its current head checks and the film checksums before repeating any capture. Compare the moving Ozark pair, High gallery and Foothills sightline first. The remaining work is owner visual judgment, a private device preview if enabled, and the [native checklist](PHOTOREAL_REPORT.md#device-acceptance-and-rollback). Collect cold and warmed diagnostics separately. No approval to publish, merge or change backend state is implied.

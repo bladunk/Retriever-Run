@@ -58,7 +58,7 @@ function take(root) {
   assert.ok(run.samples.every(x=>x.tiles<=7 && x.packs<=3))
   const actors = details.wildlifeModels
   return {
-    id:details.build.id,
+    huntNumber:finish.hunt.id,
     seconds:run.elapsed,
     wallSeconds:Math.round(run.wallSeconds),
     inputs:run.executed,
@@ -67,6 +67,7 @@ function take(root) {
     triangles:peaks(run.samples,['triangles']).triangles,
     ...peaks(run.samples,['tiles','packs']),
     ...finish.hunt,
+    id:details.build.id,
     tailCPU:details.cpuMs,
     tailPresentation:details.presentationMs,
     finish:finish.geometries, title:title.geometries, next:next.geometries,
