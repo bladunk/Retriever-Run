@@ -4,6 +4,8 @@
 
 [Ozark in motion](ozark.mp4) · [Low and High](presets.mp4) · [Material, tree and animal details](details.md) · [Audit](../../PHOTOREAL_AUDIT.md) · [Performance](bench/summary.md)
 
+The 79.675-second reel and 39.925-second Endless excerpt come from the same guided WebKit Low take as the continuous film. That run follows 15 territories into 185 seconds of uninterrupted solo Endless. The 320 × 568 canvas was sampled at 12 or 4.44 images per simulated second, with original timing preserved. The films omit HTML and audio. For the actual on-screen announcements see the [arrival samples](chapters/). [Film checksums](films.sha256) · [Comparison checksums](comparisons.sha256) · [Continuous timing](migration.json).
+
 The left image shows Untamed. The right shows Photoreal. Select a frame for a larger view. Each pair uses the same Gauntlet course, seed 7, time, lane, hazards, weather and gameplay camera, with the interface hidden. The two links below each location show its original HUD. These are frozen review positions, so title timing belongs to the separate moving run.
 
 WebKit High at 390 × 844 CSS pixels, DPR 0.70. The later seven passes use the local Art Studio to reach beyond the production diagnostic distance. The actual running Low views and chapter samples are from the existing solo Untamed course. The first chapter shown during migration is Cypress. Endless follows the Rockies.
