@@ -71,6 +71,7 @@ export function careerRoom(player, insignia, navigate, retained, target) {
   const records = node('section',null,'sporting-career-records')
   const preview = node('dl')
   for (const [label,value] of [
+    ['Wildcard score',player.wildcardBest?number(player.wildcardBest):'—'],
     ['Gauntlet score',player.gauntletBest?number(player.gauntletBest):'—'],
     ['Longest hunt',player.records.duration?duration(player.records.duration):'—'],
     ['Farthest',player.profile.farthest?meters(player.profile.farthest):'—'],

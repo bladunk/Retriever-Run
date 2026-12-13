@@ -11,12 +11,12 @@ import { equipmentFamilies } from '../src/kennel-ui.js'
 import { createMasteryCourse } from '../src/mastery-course.js'
 import { verifyChallengeReplay, verifyMasteryReplay } from '../src/ranked-replay.js'
 import { advance, collect, createCourse, newRun, reactionWindow } from '../src/runner.js'
-import { challengeCourseRuleset, gauntletCourseRuleset, courseRuleset, localCourseRuleset, masteryCourseRuleset,
+import { wildcardCourseRuleset, challengeCourseRuleset, gauntletCourseRuleset, courseRuleset, localCourseRuleset, masteryCourseRuleset,
   personalCourseScore, selectHuntCourse } from '../src/ruleset.js'
 
-test('solo hunts select Gauntlet while tickets and explicit practice retain their edition', () => {
-  assert.equal(selectHuntCourse(),gauntletCourseRuleset)
-  assert.equal(selectHuntCourse({preset:'phase05'}),gauntletCourseRuleset)
+test('solo hunts select Wildcard while tickets and explicit practice retain their edition', () => {
+  assert.equal(selectHuntCourse(),wildcardCourseRuleset)
+  assert.equal(selectHuntCourse({preset:'phase05'}),wildcardCourseRuleset)
   assert.equal(selectHuntCourse({preview:true,preset:'challenge'}),challengeCourseRuleset)
   assert.equal(selectHuntCourse({preview:true,preset:'mastery'}),masteryCourseRuleset)
   assert.equal(selectHuntCourse({preview:true,preset:'phase05'}),courseRuleset)

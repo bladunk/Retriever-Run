@@ -200,7 +200,7 @@ export function clearsHazard(lane, item, action, pace, grace = gateGrace) {
   return true
 }
 
-export function validateRow(previous, row, maxSpeed, minSpeed = 11) {
+export function validateRow(previous, row, maxSpeed, minSpeed = 11, regionalJumps = false) {
   if (row.at <= previous.at || maxSpeed < minSpeed || !laneReachable(previous, row.at, row.lane, maxSpeed)) return false
   let lastGate = previous.gate
   for (const item of row.entities) {
@@ -216,7 +216,8 @@ export function validateRow(previous, row, maxSpeed, minSpeed = 11) {
       if (!clearsHazard(row.lane, item, 'run', minSpeed)) return false
       continue
     }
-    const action = item.type === 'branch' ? 'slide' : item.type === 'stream' ? 'jump' : null
+    const jumpGate = item.type === 'stream' || (regionalJumps && obstacles[item.type]?.route === 'jump')
+    const action = item.type === 'branch' ? 'slide' : jumpGate ? 'jump' : null
     if (!action || (!item.wide && item.lane !== row.lane)) return false
     const duration = action === 'jump' ? jumpDuration : slideDuration
     if (lastGate && (item.distance - lastGate.distance) / maxSpeed < (duration + lastGate.duration) / 2 + reactionWindow) return false
@@ -227,7 +228,7 @@ export function validateRow(previous, row, maxSpeed, minSpeed = 11) {
 }
 
 const territoryWeight = (definition, territory) => definition.weights[territory] ?? definition.weights.at(-1)
-export function createCourse(seed = 1, rules = director) {
+export function createCourse(seed = 1, rules = director, variety) {
   const random = typeof seed === 'function' ? seed : seededRandom(seed)
   const pick = (items) => items[Math.floor(random() * items.length)]
   const between = ([min, max]) => min + random() * (max - min)
@@ -273,7 +274,7 @@ export function createCourse(seed = 1, rules = director) {
       !previous.gateAhead && (index === 8 || (time - lastTree >= 28 && nextGoose - time > 1.8 && index > 9 &&
         random() < .09 * territoryWeight(obstacles['leaning-tree'], territory)))
     const gate = !signature && !goose && !washout && (index === 1 || pairPending ||
-      index > 6 && !requiredLane && nextGoose - time > 1.45 && (followAction || random() < stage.action))
+      index > 6 && !requiredLane && nextGoose - time > 1.45 && (followAction || random() < (variety?.actionChance(stage.action) ?? stage.action)))
     const overhead = previousGateType === 'branch' ? .24 : .43 + Math.min(10, territory) * .024
     const gateType = gate ? pairPending || (index > 5 && random() < overhead ? 'branch' : 'stream') : null
     const adjacent = reachable.filter(slot => Math.abs(slot - previous.lane) === 1)
@@ -282,8 +283,11 @@ export function createCourse(seed = 1, rules = director) {
     const chuteSwitch = gateType === 'branch' && index > 10 && adjacent.length &&
       (crossingSlide || random() < Math.min(.96, .80 * progress + Math.max(0, stage.level - 20) * .015))
     const nextLanes = requiredLane ? reachable.filter(slot => slot !== previous.lane) : reachable
-    const lane = signature ? 1 : farChute ? -previous.lane : chuteSwitch ? pick(adjacent) : index < 2 || gate ? previous.lane :
+    let lane = signature ? 1 : farChute ? -previous.lane : chuteSwitch ? pick(adjacent) : index < 2 || gate ? previous.lane :
       pick(nextLanes.length ? nextLanes : reachable.length ? reachable : [previous.lane])
+    // A solo director may reweight legal exits only on ordinary open rows.
+    if (variety && index > 6 && !signature && !gate && !washout && !goose && nextLanes.length)
+      lane = variety.lane(lane, previous.lane, nextLanes)
     const row = { at, time, lane, id: index, pattern: 'single', exits: [lane], entities: [] }
     const add = (type, slot, distance, hazard = false, wide = false) => {
       row.entities.push({ type, lane: slot, distance, hazard, wide })
@@ -388,7 +392,17 @@ export function createCourse(seed = 1, rules = director) {
     pairPending = undefined
     requiredLane = false
     followAction = false
+    if (variety) {
+      // Early migration only guarantees the primary line here. A timed
+      // gate is checked separately, so this is a lateral margin only.
+      const travel = Math.max(...(previous.exits ?? [previous.lane]).map(slot => Math.abs(slot - lane)))
+      row.laneReserve = (at - (previous.end ?? previous.at) - 3.10) / maximum - laneSetup[travel]
+    }
     if (!validateRow(previous, row, maximum, speedAtTime(Math.max(0, time - .5), rules))) {
+      if (variety) {
+        row.laneReserve = null
+        row.rejected = 1
+      }
       row.pattern = 'recovery'
       row.lane = previous.lane
       row.entities = [{ type: 'treat', lane: row.lane, distance: at, hazard: false, wide: false }]

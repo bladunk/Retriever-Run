@@ -54,7 +54,9 @@ import { challengeDirector, courseStages, director, distanceAtTime, localDirecto
 import { challengeCourseRuleset, challengeReplayVersion, gauntletCourseRuleset, gauntletReplayVersion, localCourseRuleset, masteryCourseRuleset, personalCourseScore, selectHuntCourse, usesMasteryMovement } from './ruleset.js'
 import { challengePressure, createChallengeCourse } from './challenge-course.js'
 import { createUntamedCourse } from './untamed-course.js'
-import { untamedCourseRuleset } from './ruleset.js'
+import { courseDiagnostics, courseHistory } from './course-diagnostics.js'
+import { createWildcardCourse, wildcardPressure } from './wildcard-course.js'
+import { wildcardCourseRuleset, untamedCourseRuleset } from './ruleset.js'
 import { createGauntletCourse, gauntletPressure, gauntletPreviewTimes } from './gauntlet-course.js'
 import { createMasteryCourse } from './mastery-course.js'
 import { collectMastery, createSkillTracker, sweptPickup } from './mastery-events.js'
@@ -137,8 +139,11 @@ const cameraMotion = localPerformance ? createCameraMotion() : null
 const performanceProbe = localPerformance ? createPerformanceProbe(undefined, flags.get('resources') !== '0') : null
 const sound = createSound(background, performanceProbe)
 const acceptedInputs = []
+const courses = performanceProbe ? courseHistory() : null
+let huntPatterns
 let lastCompletedHunt
 function activeChallengePressure(seconds) {
+  if (runCourse === wildcardCourseRuleset) return wildcardPressure(seconds)
   if (runCourse === untamedCourseRuleset && seconds >= masteryStart) return { phase:'Untamed Endless' }
   return runCourse === untamedCourseRuleset || runCourse === gauntletCourseRuleset ? gauntletPressure(seconds) : challengePressure(seconds)
 }
@@ -146,22 +151,25 @@ function huntDiagnostics() {
   const course = runCourse
   const gauntlet = course === gauntletCourseRuleset
   const untamed = course === untamedCourseRuleset
-  const challenge = untamed || gauntlet || course === challengeCourseRuleset
+  const wildcard = course === wildcardCourseRuleset
+  const challenge = wildcard || untamed || gauntlet || course === challengeCourseRuleset
   const stage = stageAt(run.elapsed)
   const endless = run.mastery && run.elapsed >= masteryStart
-  return { ruleset:course, course, difficultyVersion:course, replayVersion:untamed ? null : gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion :
+  return { ruleset:course, course, difficultyVersion:course, replayVersion:wildcard || untamed ? null : gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion :
     course === masteryCourseRuleset ? masteryReplayVersion : course === courseRuleset ? rankedVersion : null,
     rankedEligible:Boolean(runPermit), seed:signSeed, elapsed:run.elapsed, speed:run.speed, stage:stage.level,
     endlessElapsed:endless ? run.elapsed - masteryStart : null,
     endlessPhase:endless ? challenge ? activeChallengePressure(run.elapsed).phase : 'Original Mastery Endless' : null,
     pressure:challenge ? activeChallengePressure(run.elapsed) : run.mastery ? endlessPressure(run.elapsed) : null,
-    generatedPatterns:gauntlet || untamed ? nextRow.statistics() : null,
+    encounteredPatterns:huntPatterns?.read(),
+    generatedPatterns:wildcard || gauntlet || untamed ? nextRow.statistics() : null,
     pickupRules:endless && challenge ? 'wildlife-only · Good Boy retired' : 'treats and retrieves' }
 }
 if (performanceProbe) {
   const readPerformance = () => ({
     ...performanceProbe.read(), audio: sound.resources(), build: runningBuild,
     cameraMotion: cameraMotion.read(),
+    courseHistory:courses.read(),
     activeHunt: mode === 'running' || mode === 'paused' ? huntDiagnostics() : null,
     lastCompletedHunt: lastCompletedHunt ?? null,
     idlePreviewRuleset: mode === 'title' ? runCourse : null,
@@ -939,6 +947,7 @@ function release(entity) {
 
 function populate() {
   while (row.at < run.distance + 102) {
+    huntPatterns?.queue(row)
     for (const entity of row.entities) {
       if (entity.type !== 'goose' && (entity.type !== 'washout' || entity.span)) entity.model = acquire(entity)
       entities.push(entity)
@@ -984,6 +993,7 @@ function onAction(move, origin) {
     acceptedInputs.push({ move, tick:ticks, elapsed:run.elapsed,
       ...origin, acceptedAt:performanceProbe.stamp() })
   }
+  huntPatterns?.input(move)
   runTrace?.add(ticks, move)
   runStatistics.action(move)
   if (move === 'left' || move === 'right') {
@@ -1004,6 +1014,7 @@ function step(dt) {
   ticks++
 
   const impacted = firstContact(previous, run, entities, contact)
+  huntPatterns?.advance(run.distance,impacted?.rowId)
   if (impacted) {
     if (!studioRequested) incidentCapture.fatal({ seed: signSeed, ruleset: runCourse, territory: regionAt(contact.elapsed).key,
       stage: stageAt(contact.elapsed).level, tick: ticks, before: previous, after: run, contact, entities,
@@ -1239,9 +1250,10 @@ function showTitleRecord() {
   ui['title-rank'].textContent = careerLine(player)
   ui['title-xp'].max = career.span
   ui['title-xp'].value = career.within
-  ui.record.hidden = !player.gauntletBest && !player.challengeBest && !player.masteryBest && !profile.best && !profile.farthest
+  ui.record.hidden = !player.wildcardBest && !player.gauntletBest && !player.challengeBest && !player.masteryBest && !profile.best && !profile.farthest
   const earlierBest = player.challengeBest || player.masteryBest || profile.best
-  const record = player.gauntletBest ? 'Gauntlet best ' + format.format(player.gauntletBest)
+  const record = player.wildcardBest ? 'Wildcard best ' + format.format(player.wildcardBest)
+    : player.gauntletBest ? 'Gauntlet best ' + format.format(player.gauntletBest)
     : earlierBest ? 'Earlier best ' + format.format(earlierBest) : ''
   ui.record.textContent = [record, 'Longest run ' + format.format(profile.farthest) + ' m'].filter(Boolean).join('  ·  ')
   const next = career.nextRank
@@ -1315,6 +1327,7 @@ function setMode(value, options = {}) {
     const runner = lodge.current()
     const previousBest = personalCourseScore(runner,runCourse)
     const completed = huntDiagnostics()
+    if (!diagnosticsRequested) courses?.finish(completed.encounteredPatterns,contact)
     if (!diagnosticsRequested) lastCompletedHunt = { ...completed, score:score(run), distance:run.distance,
       retrieves:run.retrieves, combo:run.bestStreak, cause:contact.type }
     ui['report-course'].textContent = completed.course + (completed.rankedEligible ? ' · Ranked entry' : ' · Local hunt')
@@ -1415,7 +1428,8 @@ function resetTrail(seed) {
   for (const effect of effects) release(effect)
   entities.length = 0
   effects.length = 0
-  runRules = runCourse === untamedCourseRuleset || runCourse === gauntletCourseRuleset || runCourse === challengeCourseRuleset ? challengeDirector : runCourse === masteryCourseRuleset ? masteryDirector : runCourse === courseRuleset ? director : localDirector
+  runRules = runCourse === wildcardCourseRuleset || runCourse === untamedCourseRuleset || runCourse === gauntletCourseRuleset || runCourse === challengeCourseRuleset ? challengeDirector : runCourse === masteryCourseRuleset ? masteryDirector : runCourse === courseRuleset ? director : localDirector
+  huntPatterns = courses ? courseDiagnostics(runCourse,seed) : null
   run = newRun(runRules)
   skill = run.mastery ? createSkillTracker() : undefined
   recap.reset()
@@ -1428,7 +1442,8 @@ function resetTrail(seed) {
   setTerrainSeed(seed)
   currentTerritory = null
   chapter.reset()
-  nextRow = runCourse === untamedCourseRuleset ? createUntamedCourse(seed)
+  nextRow = runCourse === wildcardCourseRuleset ? createWildcardCourse(seed)
+    : runCourse === untamedCourseRuleset ? createUntamedCourse(seed)
     : runCourse === gauntletCourseRuleset ? createGauntletCourse(seed)
     : run.challenge ? createChallengeCourse(seed) : run.mastery ? createMasteryCourse(seed) : createCourse(seed, runRules)
   row = nextRow()
@@ -1478,7 +1493,7 @@ function start(ticket, inputAt) {
   runPermit = !diagnosticsRequested && ticket?.profile === runPlayer &&
     ticket.owner === camp.member(runPlayer)?.identity ? ticket : null
   runTrace = runPermit ? recordRankedActions(runPermit.course) : null
-  runCourse = selectHuntCourse({ ticket:runPermit, untamed:document.getElementById('untamed-solo').checked,
+  runCourse = selectHuntCourse({ ticket:runPermit, solo:document.getElementById('solo-course').value,
     preview:collisionRequested || studioRequested && flags.has('course'),
     preset:flags.get('course') })
   const trailStart = performanceProbe?.stamp()

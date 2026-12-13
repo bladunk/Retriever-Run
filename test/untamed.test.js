@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import { createGauntletCourse } from '../src/gauntlet-course.js'
 import { createUntamedCourse } from '../src/untamed-course.js'
-import { gauntletCourseRuleset, untamedCourseRuleset, selectHuntCourse } from '../src/ruleset.js'
+import { wildcardCourseRuleset, gauntletCourseRuleset, untamedCourseRuleset, selectHuntCourse } from '../src/ruleset.js'
 import { simulateMastery } from '../scripts/mastery-survey.mjs'
 import { verifyGauntletReplay } from '../src/ranked-replay.js'
 import { openLodge, saveKey } from '../src/lodge-save.js'
@@ -19,7 +19,7 @@ import { skyline, updateHorizon, horizonShader } from '../src/frontier-sky.js'
 import { alpineView } from '../src/alpine-landscape.js'
 
 test('Untamed is local, respects a signed ticket and preserves every row through the handoff', () => {
-  assert.equal(selectHuntCourse(),gauntletCourseRuleset)
+  assert.equal(selectHuntCourse(),wildcardCourseRuleset)
   assert.equal(selectHuntCourse({untamed:true}),untamedCourseRuleset)
   assert.equal(selectHuntCourse({untamed:true,ticket:{course:gauntletCourseRuleset}}),gauntletCourseRuleset)
   for (const seed of [0,1,7,13,1001,2530698129]) {
