@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Assignment 01 · [Operation Steadycam](STEADYCAM.md)** is on [draft #66](https://github.com/bladunk/Retriever-Run/pull/66). Assignment 00 verified Photoreal #65 merged at ef8c59d and production 67eba16, manifest 32fca2fd95fa543ee6fd. The camera change is isolated on codex/operation-steadycam. Reuse its paired clips, framing surveys and CI results. Next collect owner iPhone feedback and cameraMotion traces before deciding on further tuning. Keep pending puddle, course variety, environment, navigation, archive and film work separate. All launch and backup commitments remain.
+
+### Historical Photoreal checkpoint
+
 Untamed #64 merged with Operation Forge #63 on main ef99da4. Pages was independently verified at **706b41b**, manifest `d003664b9f87387dd5e2`. [Photoreal #65](https://github.com/bladunk/Retriever-Run/pull/65) is a draft. Read the [latest checkpoint](PHOTOREAL_HANDOFF.md), [implementation report](PHOTOREAL_REPORT.md) and [review gallery](evidence/photoreal/README.md). The owner assigned RC.14.0 to Photoreal. Gold Master remains a separate gate. Preserve the [launch sequence](LAUNCH_RUNBOOK.md), competition state and all outstanding device and owner decisions.
 
 ### Previous Untamed handoff
