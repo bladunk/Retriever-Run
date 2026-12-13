@@ -2,6 +2,8 @@
 
 [Highlights](highlights.mp4) · [Turns, side by side](turns.mp4) · [Solo Endless](endless.mp4) · [Continuous migration](migration.mp4) · [Report](../../PHOTOREAL_REPORT.md)
 
+[Ozark in motion](ozark.mp4) · [Low and High](presets.mp4) · [Material, tree and animal details](details.md) · [Audit](../../PHOTOREAL_AUDIT.md) · [Performance](bench/summary.md)
+
 The left image shows Untamed. The right shows Photoreal. Select a frame for a larger view. Each pair uses the same Gauntlet course, seed 7, time, lane, hazards, weather and gameplay camera, with the interface hidden. The two links below each location show its original HUD. These are frozen review positions, so title timing belongs to the separate moving run.
 
 WebKit High at 390 × 844 CSS pixels, DPR 0.70. The later seven passes use the local Art Studio to reach beyond the production diagnostic distance. The actual running Low views and chapter samples are from the existing solo Untamed course. The first chapter shown during migration is Cypress. Endless follows the Rockies.

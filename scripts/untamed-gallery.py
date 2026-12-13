@@ -111,7 +111,7 @@ for key,name,at in regions:
             links.append('[Chapter](chapters/arrival-'+str(at)+'.jpg)')
     lines.extend([entry,'',' · '.join(links),'','[!['+name+' comparison]('+pair+')]('+pair+')',''])
 if args.photoreal:
-    lines.insert(3, '[Ozark in motion](ozark.mp4) · [Low and High](presets.mp4) · [Material, tree and animal details](details.md) · [Audit](../../PHOTOREAL_AUDIT.md) · [Performance](bench/summary.md)\n')
+    lines.insert(4, '[Ozark in motion](ozark.mp4) · [Low and High](presets.mp4) · [Material, tree and animal details](details.md) · [Audit](../../PHOTOREAL_AUDIT.md) · [Performance](bench/summary.md)\n')
     lines=[line.replace('Untamed','Photoreal').replace('Wild Frontier','Untamed')
            .replace('UNTAMED_REPORT','PHOTOREAL_REPORT')
            .replace('Untamed cycles its first six passes at the last three positions. ','')

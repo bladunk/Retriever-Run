@@ -79,7 +79,7 @@
       }
     ],
     "beforeTiles": 6,
-    "afterTiles": 7,
+    "afterTiles": 6,
     "beforeGeometries": 58,
     "afterGeometries": 58
   },
@@ -243,9 +243,9 @@
       }
     ],
     "beforeTiles": 6,
-    "afterTiles": 6,
+    "afterTiles": 7,
     "beforeGeometries": 58,
-    "afterGeometries": 58
+    "afterGeometries": 61
   },
   {
     "label": "manitoba",
@@ -306,7 +306,7 @@
     "beforeTiles": 6,
     "afterTiles": 6,
     "beforeGeometries": 57,
-    "afterGeometries": 56
+    "afterGeometries": 57
   },
   {
     "label": "boreal",
@@ -329,7 +329,7 @@
     "beforeTiles": 6,
     "afterTiles": 6,
     "beforeGeometries": 58,
-    "afterGeometries": 58
+    "afterGeometries": 61
   },
   {
     "label": "foothills",
@@ -416,9 +416,9 @@
       }
     ],
     "beforeTiles": 7,
-    "afterTiles": 6,
+    "afterTiles": 7,
     "beforeGeometries": 62,
-    "afterGeometries": 59
+    "afterGeometries": 62
   },
   {
     "label": "alpine-1",
@@ -433,7 +433,7 @@
     "slide": 0,
     "hazards": [],
     "beforeTiles": 6,
-    "afterTiles": 6,
+    "afterTiles": 7,
     "beforeGeometries": 60,
     "afterGeometries": 60
   },
@@ -499,9 +499,9 @@
       }
     ],
     "beforeTiles": 6,
-    "afterTiles": 7,
+    "afterTiles": 6,
     "beforeGeometries": 62,
-    "afterGeometries": 65
+    "afterGeometries": 62
   },
   {
     "label": "alpine-4",
@@ -516,7 +516,7 @@
     "slide": 0,
     "hazards": [],
     "beforeTiles": 6,
-    "afterTiles": 7,
+    "afterTiles": 6,
     "beforeGeometries": 60,
     "afterGeometries": 60
   },
@@ -582,9 +582,9 @@
       }
     ],
     "beforeTiles": 7,
-    "afterTiles": 6,
+    "afterTiles": 7,
     "beforeGeometries": 60,
-    "afterGeometries": 60
+    "afterGeometries": 63
   },
   {
     "label": "alpine-7",
