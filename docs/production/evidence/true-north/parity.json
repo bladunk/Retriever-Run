@@ -1,0 +1,435 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    7,
+    2530698129,
+    2654435761,
+    1013904226,
+    3668339987,
+    2027808452,
+    387276917,
+    3041712678,
+    1401181143,
+    4055616904,
+    2415085369,
+    774553834,
+    3428989595,
+    1788458060,
+    147926525,
+    2802362286,
+    1161830751,
+    3816266512,
+    2175734977,
+    535203442,
+    3189639203,
+    1549107668,
+    4203543429,
+    2563011894,
+    922480359,
+    3576916120,
+    1936384585,
+    295853050,
+    2950288811
+  ],
+  "stages": [
+    {
+      "phase": "opening",
+      "rows": 5229,
+      "water": 1807,
+      "puddle": 668,
+      "stream": 1094,
+      "washout": 585,
+      "forks": 46,
+      "fallbacks": 0,
+      "minReserve": 0.46935150221252303,
+      "checkedExits": 0
+    },
+    {
+      "phase": "late",
+      "rows": 5019,
+      "water": 756,
+      "puddle": 0,
+      "stream": 756,
+      "washout": 0,
+      "forks": 48,
+      "fallbacks": 0,
+      "minReserve": 0.4851334809069521,
+      "checkedExits": 1038
+    },
+    {
+      "phase": "endless",
+      "rows": 3923,
+      "water": 673,
+      "puddle": 0,
+      "stream": 673,
+      "washout": 0,
+      "forks": 50,
+      "fallbacks": 0,
+      "minReserve": 0.4850208233795128,
+      "checkedExits": 889
+    }
+  ],
+  "regions": [
+    {
+      "puddle": 68,
+      "stream": 89,
+      "washout": 0
+    },
+    {
+      "puddle": 89,
+      "stream": 145,
+      "washout": 0
+    },
+    {
+      "puddle": 109,
+      "stream": 150,
+      "washout": 0
+    },
+    {
+      "puddle": 104,
+      "stream": 153,
+      "washout": 0
+    },
+    {
+      "puddle": 63,
+      "stream": 170,
+      "washout": 0
+    },
+    {
+      "puddle": 100,
+      "stream": 195,
+      "washout": 234
+    },
+    {
+      "puddle": 135,
+      "stream": 192,
+      "washout": 351
+    },
+    {
+      "puddle": 0,
+      "stream": 90,
+      "washout": 0
+    },
+    {
+      "puddle": 0,
+      "stream": 91,
+      "washout": 0
+    },
+    {
+      "puddle": 0,
+      "stream": 90,
+      "washout": 0
+    },
+    {
+      "puddle": 0,
+      "stream": 89,
+      "washout": 0
+    },
+    {
+      "puddle": 0,
+      "stream": 93,
+      "washout": 0
+    },
+    {
+      "puddle": 0,
+      "stream": 87,
+      "washout": 0
+    },
+    {
+      "puddle": 0,
+      "stream": 109,
+      "washout": 0
+    },
+    {
+      "puddle": 0,
+      "stream": 780,
+      "washout": 0
+    }
+  ],
+  "runs": [
+    {
+      "course": "gauntlet",
+      "seed": 7,
+      "verified": true,
+      "contact": "rock",
+      "inputs": 650,
+      "metrics": {
+        "score": 26259,
+        "distance": 13719,
+        "duration": 523421,
+        "retrieves": 26,
+        "combo": 96,
+        "nearMisses": 0,
+        "cleanStreak": 124
+      }
+    },
+    {
+      "course": "gauntlet",
+      "seed": 2530698129,
+      "verified": true,
+      "contact": "fallen",
+      "inputs": 644,
+      "metrics": {
+        "score": 25694,
+        "distance": 13712,
+        "duration": 523168,
+        "retrieves": 21,
+        "combo": 67,
+        "nearMisses": 0,
+        "cleanStreak": 161
+      }
+    },
+    {
+      "course": "challenge",
+      "seed": 7,
+      "verified": true,
+      "contact": "snowmobile",
+      "inputs": 468,
+      "metrics": {
+        "score": 26219,
+        "distance": 13725,
+        "duration": 523616,
+        "retrieves": 16,
+        "combo": 36,
+        "nearMisses": 0,
+        "cleanStreak": 34
+      }
+    },
+    {
+      "course": "challenge",
+      "seed": 2530698129,
+      "verified": true,
+      "contact": "rock",
+      "inputs": 496,
+      "metrics": {
+        "score": 26440,
+        "distance": 13712,
+        "duration": 523156,
+        "retrieves": 14,
+        "combo": 62,
+        "nearMisses": 0,
+        "cleanStreak": 50
+      }
+    },
+    {
+      "course": "mastery",
+      "seed": 7,
+      "verified": true,
+      "contact": "branch",
+      "inputs": 458,
+      "metrics": {
+        "score": 27854,
+        "distance": 13698,
+        "duration": 522682,
+        "retrieves": 19,
+        "combo": 88,
+        "nearMisses": 0,
+        "cleanStreak": 34
+      }
+    },
+    {
+      "course": "mastery",
+      "seed": 2530698129,
+      "verified": true,
+      "contact": "branch",
+      "inputs": 491,
+      "metrics": {
+        "score": 28088,
+        "distance": 13692,
+        "duration": 522465,
+        "retrieves": 17,
+        "combo": 91,
+        "nearMisses": 0,
+        "cleanStreak": 50
+      }
+    },
+    {
+      "course": "untamed",
+      "seed": 7,
+      "verified": false,
+      "contact": "fallen",
+      "inputs": 588,
+      "metrics": {
+        "score": 25991,
+        "distance": 13715,
+        "duration": 523279,
+        "retrieves": 25,
+        "combo": 96,
+        "nearMisses": 0,
+        "cleanStreak": 89
+      }
+    },
+    {
+      "course": "untamed",
+      "seed": 2530698129,
+      "verified": false,
+      "contact": "fallen",
+      "inputs": 579,
+      "metrics": {
+        "score": 25519,
+        "distance": 13741,
+        "duration": 524183,
+        "retrieves": 20,
+        "combo": 67,
+        "nearMisses": 0,
+        "cleanStreak": 134
+      }
+    },
+    {
+      "course": "wildcard",
+      "seed": 7,
+      "verified": false,
+      "contact": "rock",
+      "inputs": 520,
+      "metrics": {
+        "score": 24938,
+        "distance": 13730,
+        "duration": 523774,
+        "retrieves": 19,
+        "combo": 73,
+        "nearMisses": 0,
+        "cleanStreak": 57
+      }
+    },
+    {
+      "course": "wildcard",
+      "seed": 2530698129,
+      "verified": false,
+      "contact": "drift",
+      "inputs": 517,
+      "metrics": {
+        "score": 24384,
+        "distance": 13712,
+        "duration": 523171,
+        "retrieves": 15,
+        "combo": 86,
+        "nearMisses": 0,
+        "cleanStreak": 57
+      }
+    }
+  ],
+  "routes": [
+    {
+      "seed": 0,
+      "alternative": false,
+      "delay": 0.42,
+      "ticks": 76200,
+      "metrics": {
+        "score": 28020,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 21,
+        "combo": 64,
+        "nearMisses": 0,
+        "cleanStreak": 103
+      }
+    },
+    {
+      "seed": 0,
+      "alternative": true,
+      "delay": 0.46,
+      "ticks": 76200,
+      "metrics": {
+        "score": 27688,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 29,
+        "combo": 48,
+        "nearMisses": 0,
+        "cleanStreak": 52
+      }
+    },
+    {
+      "seed": 1,
+      "alternative": false,
+      "delay": 0.42,
+      "ticks": 76200,
+      "metrics": {
+        "score": 29174,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 20,
+        "combo": 111,
+        "nearMisses": 0,
+        "cleanStreak": 65
+      }
+    },
+    {
+      "seed": 1,
+      "alternative": true,
+      "delay": 0.46,
+      "ticks": 76200,
+      "metrics": {
+        "score": 28144,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 28,
+        "combo": 74,
+        "nearMisses": 0,
+        "cleanStreak": 65
+      }
+    },
+    {
+      "seed": 2,
+      "alternative": false,
+      "delay": 0.42,
+      "ticks": 76200,
+      "metrics": {
+        "score": 29332,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 27,
+        "combo": 61,
+        "nearMisses": 0,
+        "cleanStreak": 61
+      }
+    },
+    {
+      "seed": 2,
+      "alternative": true,
+      "delay": 0.46,
+      "ticks": 76200,
+      "metrics": {
+        "score": 28082,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 29,
+        "combo": 42,
+        "nearMisses": 0,
+        "cleanStreak": 33
+      }
+    },
+    {
+      "seed": 7,
+      "alternative": false,
+      "delay": 0.42,
+      "ticks": 76200,
+      "metrics": {
+        "score": 28922,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 25,
+        "combo": 73,
+        "nearMisses": 0,
+        "cleanStreak": 57
+      }
+    },
+    {
+      "seed": 7,
+      "alternative": true,
+      "delay": 0.46,
+      "ticks": 76200,
+      "metrics": {
+        "score": 28164,
+        "distance": 16964,
+        "duration": 635000,
+        "retrieves": 28,
+        "combo": 54,
+        "nearMisses": 0,
+        "cleanStreak": 81
+      }
+    }
+  ]
+}
