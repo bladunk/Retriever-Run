@@ -1,0 +1,518 @@
+[
+  {
+    "scene": "Gulf Coast",
+    "take": {
+      "fps": 15,
+      "seconds": 4,
+      "from": 0,
+      "inputs": 2,
+      "seed": 7
+    },
+    "inputs": [
+      {
+        "at": 2.816666666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 3.8333333333333335,
+        "key": "ArrowLeft"
+      }
+    ],
+    "executed": 2,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 4,
+      "distance": 45.76213333333334
+    },
+    "samples": {
+      "Original": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "3376aee"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 19,
+          "peakGeometries": 57,
+          "presentation": {
+            "samples": 70,
+            "maxMs": 505,
+            "over20": 70,
+            "over33_3": 70,
+            "over50": 70,
+            "over100": 70,
+            "averageMs": 278.13
+          },
+          "cpu": {
+            "samples": 71,
+            "maxMs": 466,
+            "over20": 69,
+            "over33_3": 68,
+            "over50": 67,
+            "over100": 67,
+            "averageMs": 198.77
+          },
+          "averageFPS": 3.6
+        }
+      },
+      "Steadycam": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "6188754"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 23,
+          "peakGeometries": 56,
+          "presentation": {
+            "samples": 70,
+            "maxMs": 1222,
+            "over20": 70,
+            "over33_3": 70,
+            "over50": 70,
+            "over100": 70,
+            "averageMs": 752.09
+          },
+          "cpu": {
+            "samples": 71,
+            "maxMs": 829,
+            "over20": 71,
+            "over33_3": 71,
+            "over50": 71,
+            "over100": 69,
+            "averageMs": 536.28
+          },
+          "averageFPS": 1.3
+        }
+      },
+      "True North": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "53a6943"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 22,
+          "peakGeometries": 58,
+          "presentation": {
+            "samples": 68,
+            "maxMs": 1036,
+            "over20": 68,
+            "over33_3": 68,
+            "over50": 68,
+            "over100": 68,
+            "averageMs": 658.81
+          },
+          "cpu": {
+            "samples": 69,
+            "maxMs": 698,
+            "over20": 69,
+            "over33_3": 69,
+            "over50": 69,
+            "over100": 69,
+            "averageMs": 472.51
+          },
+          "averageFPS": 1.5
+        }
+      }
+    }
+  },
+  {
+    "scene": "Cypress",
+    "take": {
+      "fps": 15,
+      "seconds": 7,
+      "from": 38.5,
+      "inputs": 4,
+      "seed": 9
+    },
+    "inputs": [
+      {
+        "at": 40.833333333333336,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 42.275,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 42.44166666666667,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 43.75833333333333,
+        "key": "ArrowLeft"
+      }
+    ],
+    "executed": 4,
+    "state": {
+      "ticks": 840,
+      "mode": "running",
+      "elapsed": 45.500001567277636,
+      "distance": 728.5334275962715
+    },
+    "samples": {
+      "Original": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "3376aee"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 19,
+          "peakGeometries": 70,
+          "presentation": {
+            "samples": 127,
+            "maxMs": 592,
+            "over20": 127,
+            "over33_3": 127,
+            "over50": 126,
+            "over100": 118,
+            "averageMs": 256.69
+          },
+          "cpu": {
+            "samples": 128,
+            "maxMs": 689,
+            "over20": 125,
+            "over33_3": 125,
+            "over50": 122,
+            "over100": 116,
+            "averageMs": 174.59
+          },
+          "averageFPS": 3.9
+        }
+      },
+      "Steadycam": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "6188754"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 23,
+          "peakGeometries": 70,
+          "presentation": {
+            "samples": 130,
+            "maxMs": 1907,
+            "over20": 130,
+            "over33_3": 130,
+            "over50": 130,
+            "over100": 130,
+            "averageMs": 983.75
+          },
+          "cpu": {
+            "samples": 131,
+            "maxMs": 1358,
+            "over20": 130,
+            "over33_3": 128,
+            "over50": 128,
+            "over100": 126,
+            "averageMs": 643.13
+          },
+          "averageFPS": 1
+        }
+      },
+      "True North": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "53a6943"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 20,
+          "peakGeometries": 70,
+          "presentation": {
+            "samples": 126,
+            "maxMs": 898,
+            "over20": 126,
+            "over33_3": 126,
+            "over50": 126,
+            "over100": 124,
+            "averageMs": 519.06
+          },
+          "cpu": {
+            "samples": 127,
+            "maxMs": 638,
+            "over20": 124,
+            "over33_3": 124,
+            "over50": 124,
+            "over100": 117,
+            "averageMs": 337
+          },
+          "averageFPS": 1.9
+        }
+      }
+    }
+  },
+  {
+    "scene": "Ozark",
+    "take": {
+      "fps": 15,
+      "seconds": 4,
+      "from": 120,
+      "inputs": 3,
+      "seed": 7
+    },
+    "inputs": [
+      {
+        "at": 120.29166666666667,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 122.74166666666666,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 123.69166666666666,
+        "key": "ArrowRight"
+      }
+    ],
+    "executed": 3,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 124.00000669635259,
+      "distance": 2471.676227846653
+    },
+    "samples": {
+      "Original": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "3376aee"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 20,
+          "peakGeometries": 70,
+          "presentation": {
+            "samples": 89,
+            "maxMs": 661,
+            "over20": 89,
+            "over33_3": 89,
+            "over50": 89,
+            "over100": 86,
+            "averageMs": 450.47
+          },
+          "cpu": {
+            "samples": 90,
+            "maxMs": 514,
+            "over20": 84,
+            "over33_3": 84,
+            "over50": 81,
+            "over100": 81,
+            "averageMs": 315.99
+          },
+          "averageFPS": 2.2
+        }
+      },
+      "Steadycam": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "6188754"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 21,
+          "peakGeometries": 70,
+          "presentation": {
+            "samples": 87,
+            "maxMs": 1504,
+            "over20": 87,
+            "over33_3": 87,
+            "over50": 87,
+            "over100": 87,
+            "averageMs": 802.61
+          },
+          "cpu": {
+            "samples": 88,
+            "maxMs": 1122,
+            "over20": 88,
+            "over33_3": 84,
+            "over50": 83,
+            "over100": 81,
+            "averageMs": 563.02
+          },
+          "averageFPS": 1.2
+        }
+      },
+      "True North": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "53a6943"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 18,
+          "peakGeometries": 70,
+          "presentation": {
+            "samples": 83,
+            "maxMs": 1589,
+            "over20": 83,
+            "over33_3": 83,
+            "over50": 83,
+            "over100": 83,
+            "averageMs": 931.1
+          },
+          "cpu": {
+            "samples": 84,
+            "maxMs": 1023,
+            "over20": 84,
+            "over33_3": 84,
+            "over50": 84,
+            "over100": 81,
+            "averageMs": 631.3
+          },
+          "averageFPS": 1.1
+        }
+      }
+    }
+  },
+  {
+    "scene": "Rockies",
+    "take": {
+      "fps": 15,
+      "seconds": 4,
+      "from": 435.5,
+      "inputs": 6,
+      "seed": 7
+    },
+    "inputs": [
+      {
+        "at": 435.575,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 436.4916666666667,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 437.0416666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 437.98333333333335,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 438.56666666666666,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 439.5083333333333,
+        "key": "ArrowLeft"
+      }
+    ],
+    "executed": 5,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 439.5000304885434,
+      "distance": 11284.486200000272
+    },
+    "samples": {
+      "Original": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "3376aee"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 21,
+          "peakGeometries": 74,
+          "presentation": {
+            "samples": 84,
+            "maxMs": 1123,
+            "over20": 84,
+            "over33_3": 84,
+            "over50": 84,
+            "over100": 84,
+            "averageMs": 648.15
+          },
+          "cpu": {
+            "samples": 85,
+            "maxMs": 906,
+            "over20": 82,
+            "over33_3": 82,
+            "over50": 82,
+            "over100": 81,
+            "averageMs": 494.45
+          },
+          "averageFPS": 1.5
+        }
+      },
+      "Steadycam": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "6188754"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 21,
+          "peakGeometries": 74,
+          "presentation": {
+            "samples": 83,
+            "maxMs": 1230,
+            "over20": 83,
+            "over33_3": 83,
+            "over50": 83,
+            "over100": 83,
+            "averageMs": 675.81
+          },
+          "cpu": {
+            "samples": 84,
+            "maxMs": 804,
+            "over20": 82,
+            "over33_3": 81,
+            "over50": 81,
+            "over100": 80,
+            "averageMs": 500.67
+          },
+          "averageFPS": 1.5
+        }
+      },
+      "True North": {
+        "build": {
+          "version": "1.0.0-rc.14.0",
+          "id": "53a6943"
+        },
+        "hunt": {
+          "id": 1,
+          "discarded": 0,
+          "peakTextures": 20,
+          "peakGeometries": 74,
+          "presentation": {
+            "samples": 84,
+            "maxMs": 1529,
+            "over20": 84,
+            "over33_3": 84,
+            "over50": 84,
+            "over100": 84,
+            "averageMs": 907.92
+          },
+          "cpu": {
+            "samples": 85,
+            "maxMs": 984,
+            "over20": 85,
+            "over33_3": 85,
+            "over50": 84,
+            "over100": 83,
+            "averageMs": 644.35
+          },
+          "averageFPS": 1.1
+        }
+      }
+    }
+  }
+]
