@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { rainTracks } from './trail-water.js'
 import { fieldAtlasShader } from './field-atlas-shader.js'
 import { landscapeMap, landscapeReady } from './landscape-atlas.js'
 import { gulfMap, gulfProperties, gulfReady, gulfScans } from './gulf-surfaces.js'
@@ -251,8 +252,9 @@ export function createFieldMaterial() {
           }
         }` : ''}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        ${rainTracks}
         if (onGround) {
-          roughnessFactor = clamp(fieldPbr.b * .83 + .21 - fieldWet * .36, .28, 1.);
+          roughnessFactor = mix(clamp(fieldPbr.b * .83 + .21 - fieldWet * .36, .28, 1.), .49, standing);
           // Low skips the normal map. The wet Ozark gravel banks then
           // reflect the sun as a single flat mirror at grazing angles.
           if (!onWood && fieldDetail < .5) {

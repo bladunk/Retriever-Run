@@ -5,7 +5,7 @@ const shared = [2.6, 2.2, 2.1, 1.8, 1.7, 2.2, 1.8, 2, 2.25, 1.9]
 export const obstacles = {
   log: { name: 'Fallen log', family: 'timber', route: 'jump', weights: shared },
   root: { name: 'Exposed root', family: 'timber', route: 'jump', weights: [1.9, 2.7, 1.4, 2.5, 1.7, 1.65, 1.8, 1.8, 1.85, 1.7] },
-  puddle: { name: 'Puddle', family: 'water', route: 'jump', weights: [1.8, 1.9, 2.4, 1.8, 1.3, 1.8, 1.75, 1.3, .85, 1] },
+  puddle: { name: 'Deep wash', family: 'water', route: 'jump', weights: [1.8, 1.9, 2.4, 1.8, 1.3, 1.8, 1.75, 1.3, .85, 1] },
   branch: { name: 'Storm-bent timber', family: 'canopy', route: 'slide', weights: [.65, .90, .60, 1.1, .55, .55, .65, .92, 1.15, .86] },
   fence: { name: 'Fence', family: 'farming', route: 'jump', weights: [1.5, .61, 1.1, .62, 2, 1.57, 1.4, 1, .72, .56] },
   tree: { name: 'Tree trunk', family: 'timber', route: 'dodge', weights: [.68, 1.2, .68, 1.5, .80, .62, .80, 1.63, 1.70, 1.30] },

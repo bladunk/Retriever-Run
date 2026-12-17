@@ -20,44 +20,7 @@ const colors = new Map()
 const pickupMaterial = new T.MeshLambertMaterial({ vertexColors: true })
 const baked = new Map()
 const hardwood = new Set([0x514033, 0xb18354, 0xb67c45, 0x8c7b58])
-const crossingSurface = streamRibbon()
-const crossingWater = depthGeometry(crossingSurface.clone())
-const bankMaterial = new T.MeshLambertMaterial({ color: 0xffffff, vertexColors: true })
-const creekBed = crossingSurface.clone()
-const bedPosition = creekBed.attributes.position
-const bedColor = new Float32Array(bedPosition.count * 3)
-const sedimentTone = new T.Color()
-for (let n = 0; n < bedPosition.count; n++) {
-  const u = creekBed.attributes.uv.getX(n)
-  const v = creekBed.attributes.uv.getY(n)
-  const edge = Math.abs(v * 2 - 1)
-  const ripple = .5 + .5 * Math.sin(u * 128 + v * 39)
-  sedimentTone.setHex(edge > .80 ? 0x817058 : 0x494133).multiplyScalar(.82 + ripple * .31).toArray(bedColor, n * 3)
-}
-creekBed.setAttribute('color', new T.BufferAttribute(bedColor, 3))
 const wheel = new T.CylinderGeometry(1, 1, 1, 12).rotateZ(Math.PI / 2)
-
-function depthGeometry(geometry) {
-  const uv = geometry.attributes.uv
-  const depths = new Float32Array(uv.count)
-  for (let n = 0; n < depths.length; n++) {
-    const across = uv.getY(n) * 2 - 1
-    depths[n] = 1 + (1 - Math.abs(across)) * .74
-  }
-  geometry.setAttribute('marshDepth', new T.BufferAttribute(depths, 1))
-  return geometry
-}
-
-function fitStream(object) {
-  const bed = new T.Mesh(creekBed, bankMaterial)
-  bed.scale.set(7.41, 1, 2.23)
-  bed.position.y = .013
-  const mesh = new T.Mesh(crossingWater, marshWater)
-  mesh.scale.set(7.24, 1, 2.12)
-  mesh.position.y = .023
-  object.add(bed, mesh)
-  return object
-}
 
 export function prepareWashout(object, entity) {
   let surface = object.children[0]
@@ -85,22 +48,6 @@ export function prepareWashout(object, entity) {
   }
   position.needsUpdate = true
   surface.geometry.computeBoundingSphere()
-}
-
-function streamRibbon() {
-  const width = 22
-  const geometry = new T.PlaneGeometry(1, 1, width, 8)
-  geometry.rotateX(-Math.PI / 2)
-  const positions = geometry.attributes.position
-  for (let i = 0; i < positions.count; i++) {
-    const x = positions.getX(i)
-    const z = positions.getZ(i)
-    positions.setZ(i, z * (.91 + .11 * Math.cos(x * 21) + .04 * Math.sin(x * 41 + z)) +
-      .11 * Math.sin(x * 8.6) + .035 * Math.sin(x * 19 + z * 4))
-    positions.setY(i, .021 * Math.sin(x * 19) * Math.abs(z * 2))
-  }
-  geometry.computeVertexNormals()
-  return geometry
 }
 
 function compact(object, key, hazard) {
@@ -146,7 +93,7 @@ export function createHazard(parent, type, x = 0, z = 0, wide = false, variant =
   const object = group(parent, x, 0, z)
   const key = 'hazard-' + type + (wide ? '-wide' : '')
   if (type === 'puddle') return object.add(createPuddleSurface(marshWater))
-  if (type === 'stream') return fitStream(object)
+  if (type === 'stream') return object.add(createPuddleSurface(marshWater, true))
   if (type === 'washout') return object
   if (type === 'rock') {
     object.add(rockMesh(variant, turn))

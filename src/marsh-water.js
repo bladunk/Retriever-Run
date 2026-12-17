@@ -57,27 +57,52 @@ export const marshWater = new T.ShaderMaterial({
     varying vec2 puddleUV;
     #include <fog_pars_fragment>
 
-    vec3 trailPool(vec2 p, float edge) {
-      float variation = sin(p.x*73. + sin(p.y*57.)*2.) * cos(p.y*64.-p.x*39.);
-      float fringe = sin(p.x*9.6+p.y*12.2 + .7*sin(p.x*19. - p.y*4.));
-      float margin = ${puddleMargin.toFixed(2)} * (.61 + .24*fringe + .13*variation);
-      if (edge > margin) discard;
-      float water = 1.-smoothstep(-.012,.026+.013*fringe,edge);
-      float graze = pow(1.-max(0.,normalize(cameraPosition-waterPoint).y),2.);
-      float swell = sin(p.x*4.7+p.y*6.1+sin(p.y*5.3)*1.3+waterClock*.64);
-      float bands = swell * cos(p.x*9.1 - p.y*4.2 + waterClock*1.27);
-      float textureFade = 1.-smoothstep(.025,.16,length(fwidth(p)));
-      vec3 wetGravel = mix(vec3(.066,.058,.041),vec3(.139,.122,.091),smoothstep(.0,margin, edge));
-      wetGravel = mix(wetGravel,mix(wetGravel,waterTint,.22),waterWeather*.45);
-      wetGravel *= 1. + variation*.31*textureFade;
-      vec3 skyImage = mix(waterSky,waterHorizon, .35 + .20*bands*textureFade);
-      skyImage = mix(skyImage,max(skyImage,vec3(.185,.242,.251)),twilight*.88);
-      float shallow = smoothstep(.035,.26,-edge + variation*.036);
-      vec3 silt = mix(vec3(.114,.095,.067),mix(vec3(.042,.059,.049),waterTint*.49,.42),shallow);
-      vec3 reflected = mix(silt,skyImage * vec3(.37,.43,.45),(.18 + graze*.30) * (1. - waterWeather*.39));
-      reflected *= .98 + .038*bands*textureFade;
-      reflected += (1.-smoothstep(.014,.059,abs(edge+.027))) * vec3(.023,.019,.010);
-      return mix(wetGravel,reflected,water);
+    // The incised lip follows the contact envelope. A shallower braided
+    // feeder carries silt across the shoulder and into the channel.
+    vec3 trailChannel(vec2 p, float edge, bool ford) {
+      float outflow = puddleUV.x * (bedDepth < 3.5 ? -1. : 1.);
+      float grain = sin(p.x*73. + sin(p.y*57.)*2.) * cos(p.y*64.-p.x*39.);
+      float bend = sin(p.y*1.28+p.x*2.1) + .34*sin(p.x*6.-p.y*3.3);
+      float shelf = sin(p.x*8.+p.y*13.) * cos(p.x*4.-p.y*5.);
+      float wash = edge + .048*bend + .04*shelf + .021*grain;
+      float farBank = smoothstep(3.05,4.35,abs(puddleUV.x));
+      float line = puddleUV.y + bend*(ford ? farBank*.32 : .26) + .056*shelf;
+      // Flare at the eroded mouth. Keep the downstream shoal lighter
+      // than the dark cut so a safe lane reads across the flow.
+      float width = ford ? .73 + .075*bend : .24 + .09*shelf + .068*bend
+        + .27*(1.-smoothstep(.55,1.85,outflow)) + .16*smoothstep(2.5,4.,outflow);
+      float feeder = abs(line)-width;
+      if (!ford) {
+        float fork = abs(line+.31*sin(outflow*1.8+p.y*.64))-.086;
+        feeder = max(-outflow,min(feeder,fork));
+      }
+      float contour = min(wash,feeder) + .036*shelf + .034*grain;
+      float margin = ${puddleMargin.toFixed(2)} * (1.24 + .49*shelf + .26*grain);
+      if (contour > margin) discard;
+
+      float detail = 1.-smoothstep(.035,.22,length(fwidth(p)));
+      float sun = sin(21.*line + 2.8*bend + waterClock*2.);
+      float riffle = sin(31.*p.y + 2.*sun + 7.1*p.x - waterClock*2.7);
+      float streak = cos(outflow*8.2 - waterClock*3.1 + 2.8*line);
+      float glint = smoothstep(.92,1.,riffle)*smoothstep(.0,1.,streak);
+      vec3 bank = mix(vec3(.048,.031,.021),vec3(.133,.090,.050),smoothstep(.0,margin,contour));
+      bank *= 1. + (.48*grain+.18*shelf)*detail;
+      float deep = ford ? 1. : 1.-smoothstep(-.065,.095,wash);
+      vec3 silt = mix(vec3(.115,.087,.056),waterTint,.34 + .20*waterProfile.z);
+      vec3 reflected = mix(waterHorizon,waterSky,.55+.24*sun);
+      vec3 shallows = mix(silt,reflected,.215+.10*riffle+.05*sun);
+      shallows *= .63+.37*smoothstep(0.,.14,-contour);
+      shallows += .14*glint*detail;
+      vec3 current = mix(vec3(.009,.044,.049),waterTint*.36,.38);
+      current = mix(current,reflected * vec3(.64,.86,.94),.22+.11*sun+.08*riffle*detail);
+      current = mix(current,silt,.28*waterProfile.x);
+      // The contact edge has a shadowed drop followed by whitewater.
+      current *= .42+.58*smoothstep(.02,.23,-contour);
+      float crest = 1.-smoothstep(.015,.09,abs(contour+.115+.042*sun));
+      float foam = crest * max(.0,.22+.27*streak+.16*grain+.11*sun);
+      foam += .23*smoothstep(.65,.95,riffle)*smoothstep(.05,.86,streak)*detail;
+      current += vec3(.95,.93,.77) * (foam + glint*.44*detail);
+      return mix(mix(shallows,current,deep),bank,smoothstep(-.025,.025,contour));
     }
 
     void main() {
@@ -88,7 +113,9 @@ export const marshWater = new T.ShaderMaterial({
         vec3 x = pool.x-puddleWidths, z = pool.y-puddleLengths;
         vec3 corner = max(x,0.)*max(x,0.) + max(z,0.)*max(z,0.);
         vec3 edges = sqrt(corner) + min(max(x,z),0.);
-        gl_FragColor = vec4(trailPool(p,min(edges.x,min(edges.y,edges.z))),1.);
+        bool ford = bedDepth > 4.5;
+        float edge = ford ? max(pool.y-.73,pool.x-3.54) : min(edges.x,min(edges.y,edges.z));
+        gl_FragColor = vec4(trailChannel(p,edge,ford),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         #include <fog_fragment>
