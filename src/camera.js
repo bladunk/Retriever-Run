@@ -15,11 +15,10 @@ export function newCameraState() {
 }
 
 export function updateFollow(camera, layout, distance, laneOffset, dt, comfort) {
-  // Take a spatial mean of the tangent over a bend, centred just beyond
-  // the runner. A time filter on a short forward chord lost its lead at
-  // high speed, then chased the path at the rate limit on the next bend.
-  const span = comfort ? 55 : 46
-  const focus = distance + (comfort ? 4 : 5)
+  // A short, nearly symmetric chord follows the local tangent with a
+  // small lead. Keep the same framing on both sides of the bend.
+  const span = comfort ? 10 : 8
+  const focus = distance + (comfort ? 1.8 : 2.4)
   const desired = -Math.atan((centerAt(focus + span) - centerAt(focus - span)) / (2 * span))
   if (camera.heading === null) camera.heading = desired
   // Keep the safety limit for seeks, long frames and changes of preset.
@@ -31,14 +30,8 @@ export function updateFollow(camera, layout, distance, laneOffset, dt, comfort) 
 
   const x = Math.sin(camera.heading)
   const z = Math.cos(camera.heading)
-  // Follow the chord behind the runner, independent of the viewing lead.
-  // Constrain the cross-track correction so outer lanes stay in portrait.
-  const back = layout.back*z
-  const chord = centerAt(distance-back)-centerAt(distance)
-  const reach = comfort ? .15 : .25
-  const correction = reach * Math.tanh((chord - x * layout.back) * .36 / reach)
-  camera.x = x * layout.back + z * (camera.offset+correction)
-  camera.z = back - x * (camera.offset+correction)
+  camera.x = x * layout.back + z * camera.offset
+  camera.z = z * layout.back - x * camera.offset
   camera.y = layout.height
   camera.tx = camera.x - x * 24
   camera.tz = camera.z - z * 24

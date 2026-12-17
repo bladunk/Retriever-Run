@@ -1,4 +1,4 @@
-import { laneWidth, placeOnTrail, slopeAt, trailHeight } from './trail.js'
+import { courseSlope, laneWidth, placeInView, placeOnTrail, sampleCourseBasis, trailHeight } from './trail.js'
 
 export const diveApproach = 3.45
 export const diveExit = 1.80
@@ -19,7 +19,9 @@ export function diveWarning(entity, runnerDistance) {
   return age >= -diveWarningLead ? 'approach' : null
 }
 
-export function diveFrame(out, entity, runnerDistance, origin, companion = 0) {
+const at = {}, reference = {}
+
+export function diveFrame(out, entity, runnerDistance, origin, companion = 0, solver = false) {
   const age = diveAge(entity, runnerDistance)
   const side = entity.direction
   const line = Math.ceil(companion / 2)
@@ -28,13 +30,15 @@ export function diveFrame(out, entity, runnerDistance, origin, companion = 0) {
   const peel = separation * separation * (3 - 2 * separation)
   const distance = entity.distance - age * forwardSpeed + line * 1.60
   const offset = entity.lane * laneWidth + side * age * lateralSpeed + wing * line * (1.46 + peel * .58)
-  const heading = placeOnTrail(out, distance, offset, origin)
+  const heading = solver
+    ? placeOnTrail(out, distance, offset, origin, sampleCourseBasis(at,distance), sampleCourseBasis(reference,origin))
+    : placeInView(out, distance, offset, origin)
   const departure = 1 - Math.exp(-((age * age) / 1.13))
   out.y = trailHeight(entity.distance, entity.lane * laneWidth)
     + 1.237 + departure * 5.40 + (companion ? .28 * line + peel * 4.7 : 0)
   // The course is a curved coordinate frame. Use both flight velocity components
   // to set the nose direction while keeping the trajectory independent of the dog.
-  const forward = Math.hypot(1, slopeAt(distance)) * forwardSpeed
+  const forward = Math.hypot(1, courseSlope(distance)) * forwardSpeed
   out.angle = heading + Math.atan2(-side * lateralSpeed, -forward)
   out.pitch = Math.max(-.23, Math.min(.23, age * Math.exp(-age * age) * .43))
   out.roll = side * (companion ? .05 : -.16) * Math.sin(peel * Math.PI)

@@ -8,7 +8,7 @@ import {
 } from '../src/runner.js'
 import { traceContact } from '../src/collision.js'
 import { tickSeconds } from '../src/timing.js'
-import { centerAt, habitatAt, headingAt, placeOnTrail, segmentLength } from '../src/trail.js'
+import { centerAt, courseSlope, habitatAt, headingAt, placeOnTrail, segmentLength } from '../src/trail.js'
 
 test('difficulty follows the requested time curve and saturates', () => {
   for (const [seconds, level] of difficultyCurve) assert.equal(difficultyAt(seconds), level)
@@ -23,7 +23,7 @@ test('difficulty follows the requested time curve and saturates', () => {
 })
 
 test('trail is continuous across segments and lanes remain perpendicular to the local heading', () => {
-  const seenHeadings = []
+  const seenHeadings = [], signedHeadings = []
   for (let distance = 0; distance < 1200; distance += segmentLength) {
     const center = {}
     const right = {}
@@ -36,9 +36,15 @@ test('trail is continuous across segments and lanes remain perpendicular to the 
     assert.ok(Math.abs(centerAt(distance + .001) - centerAt(distance)) < .002)
     assert.equal(heading, headingAt(distance))
     seenHeadings.push(heading)
+    signedHeadings.push(-Math.atan(courseSlope(distance)))
   }
-  assert.ok(Math.min(...seenHeadings) < -.38)
-  assert.ok(Math.max(...seenHeadings) > .38)
+  // Keep the original amplitude on signed courses. The visible path
+  // must bend both ways while avoiding the former large heading swings.
+  assert.ok(Math.min(...signedHeadings) < -.38)
+  assert.ok(Math.max(...signedHeadings) > .38)
+  assert.ok(Math.min(...seenHeadings) < -.20)
+  assert.ok(Math.max(...seenHeadings) > .20)
+  assert.ok(seenHeadings.every(h => Math.abs(h) < .30))
   assert.equal(new Set(Array.from({ length: 10 }, (_, n) => habitatAt(n * 180))).size, 5)
 })
 

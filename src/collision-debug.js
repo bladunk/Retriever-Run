@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { distanceAtTime, primaryDuration, speedAtTime } from './difficulty.js'
-import { centerAt, laneWidth } from './trail.js'
+import { courseCenter, courseSlope, headingAt, laneWidth } from './trail.js'
 import { diveAge, diveWarning } from './dive.js'
 import { hazardFrame, isWaterHazard, obstacleVolumes, playerFrame, playerVolumes, volumeY } from './collision.js'
 
@@ -132,7 +132,12 @@ export function collisionDebug(scene) {
     draw(run, entities, mode, timings, camera, signs) {
       count = 0
       marker.visible = showVolumes && Boolean(death)
-      if (marker.visible) marker.position.set(death.contactX + centerAt(death.origin) - centerAt(run.distance), death.contactY, death.contactZ + run.distance - death.origin)
+      if (marker.visible) {
+        const angle = headingAt(run.distance) + Math.atan(courseSlope(run.distance))
+        const x = death.contactX + courseCenter(death.origin) - courseCenter(run.distance)
+        const z = death.contactZ + run.distance - death.origin
+        marker.position.set(Math.cos(angle)*x + Math.sin(angle)*z, death.contactY, Math.cos(angle)*z - Math.sin(angle)*x)
+      }
       playerFrame(transform, run, run.distance)
       for (const part of playerVolumes()) draw(part, transform, death?.part === part.name ? 'hit' : 'dog', transform.depth)
       for (const part of playerVolumes(true)) draw(part, transform, death?.part === part.name ? 'hit' : 'water', transform.depth)
