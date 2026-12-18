@@ -1,0 +1,113 @@
+{
+  "baseline": {
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "60b5dc2"
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 20,
+      "peakGeometries": 61,
+      "presentation": {
+        "samples": 82,
+        "maxMs": 360,
+        "over20": 82,
+        "over33_3": 82,
+        "over50": 82,
+        "over100": 79,
+        "averageMs": 241.55
+      },
+      "cpu": {
+        "samples": 83,
+        "maxMs": 249,
+        "over20": 80,
+        "over33_3": 80,
+        "over50": 79,
+        "over100": 75,
+        "averageMs": 155.41
+      },
+      "averageFPS": 4.1
+    },
+    "executed": 3,
+    "inputs": [
+      {
+        "at": 32.6,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 34.09166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 35.03333333333333,
+        "key": "ArrowRight"
+      }
+    ],
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 35.50000190502835,
+      "distance": 536.4530206474051
+    }
+  },
+  "master04": {
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "4c05a7c"
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 21,
+      "peakGeometries": 56,
+      "presentation": {
+        "samples": 81,
+        "maxMs": 388,
+        "over20": 81,
+        "over33_3": 81,
+        "over50": 81,
+        "over100": 79,
+        "averageMs": 243.43
+      },
+      "cpu": {
+        "samples": 82,
+        "maxMs": 284,
+        "over20": 80,
+        "over33_3": 79,
+        "over50": 79,
+        "over100": 77,
+        "averageMs": 161.07
+      },
+      "averageFPS": 4.1
+    },
+    "appearances": {
+      "crown": 2,
+      "moss": 3,
+      "snag": 1,
+      "pile": 1,
+      "fallen": 1
+    },
+    "executed": 3,
+    "inputs": [
+      {
+        "at": 32.6,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 34.09166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 35.03333333333333,
+        "key": "ArrowRight"
+      }
+    ],
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 35.50000190502835,
+      "distance": 536.4530206474051
+    }
+  }
+}

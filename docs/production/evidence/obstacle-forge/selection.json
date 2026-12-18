@@ -1,0 +1,218 @@
+[
+  {
+    "seed": 9,
+    "start": 31.5,
+    "shots": [
+      {
+        "time": 33.029,
+        "lane": 0,
+        "id": "moss",
+        "style": 0
+      },
+      {
+        "time": 33.029,
+        "lane": -1,
+        "id": "snag",
+        "style": 2
+      },
+      {
+        "time": 33.029,
+        "lane": 1,
+        "id": "crown",
+        "style": 2
+      },
+      {
+        "time": 34.519,
+        "lane": 0,
+        "id": "moss",
+        "style": 1
+      },
+      {
+        "time": 34.519,
+        "lane": 1,
+        "id": "pile",
+        "style": 0
+      },
+      {
+        "time": 35.928,
+        "lane": 0,
+        "id": "planks",
+        "style": 1
+      },
+      {
+        "time": 35.928,
+        "lane": -1,
+        "id": "knees",
+        "style": 1
+      },
+      {
+        "time": 37.46,
+        "lane": 0,
+        "id": "knees",
+        "style": 0
+      }
+    ]
+  },
+  {
+    "seed": 9,
+    "start": 66.5,
+    "shots": [
+      {
+        "time": 68.199,
+        "lane": 0,
+        "id": "moss",
+        "style": 1
+      },
+      {
+        "time": 68.199,
+        "lane": 1,
+        "id": "pile",
+        "style": 1
+      },
+      {
+        "time": 68.199,
+        "lane": -1,
+        "id": "post",
+        "style": 0
+      },
+      {
+        "time": 69.533,
+        "lane": 1,
+        "id": "knees",
+        "style": 1
+      },
+      {
+        "time": 72.2,
+        "lane": -1,
+        "id": "willow",
+        "style": 1
+      },
+      {
+        "time": 72.2,
+        "lane": 0,
+        "id": "crown",
+        "style": 0
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "start": 192.5,
+    "shots": [
+      {
+        "time": 195.19,
+        "lane": 1,
+        "id": "crown",
+        "style": 2
+      },
+      {
+        "time": 196.126,
+        "lane": 0,
+        "id": "wrack",
+        "style": 2
+      },
+      {
+        "time": 197.033,
+        "lane": -1,
+        "id": "gate",
+        "style": 2
+      },
+      {
+        "time": 197.033,
+        "lane": 0,
+        "id": "hay",
+        "style": 1
+      }
+    ]
+  },
+  {
+    "seed": 8,
+    "start": 383,
+    "shots": [
+      {
+        "time": 385.237,
+        "lane": -1,
+        "id": "shelf",
+        "style": 1
+      },
+      {
+        "time": 385.237,
+        "lane": 0,
+        "id": "ice",
+        "style": 0
+      },
+      {
+        "time": 385.237,
+        "lane": 1,
+        "id": "cairn",
+        "style": 0
+      },
+      {
+        "time": 386.749,
+        "lane": 0,
+        "id": "fir",
+        "style": 1
+      },
+      {
+        "time": 386.749,
+        "lane": 1,
+        "id": "ice",
+        "style": 1
+      },
+      {
+        "time": 388.233,
+        "lane": 0,
+        "id": "spruce",
+        "style": 1
+      },
+      {
+        "time": 388.233,
+        "lane": 1,
+        "id": "ice",
+        "style": 0
+      }
+    ]
+  },
+  {
+    "seed": 11,
+    "start": 467,
+    "shots": [
+      {
+        "time": 467.612,
+        "lane": -1,
+        "id": "ice",
+        "style": 2
+      },
+      {
+        "time": 467.612,
+        "lane": 1,
+        "id": "ice",
+        "style": 1
+      },
+      {
+        "time": 469.128,
+        "lane": 1,
+        "id": "fir",
+        "style": 1
+      },
+      {
+        "time": 469.128,
+        "lane": -1,
+        "id": "slats",
+        "style": 0
+      },
+      {
+        "time": 469.128,
+        "lane": 0,
+        "id": "ice",
+        "style": 0
+      },
+      {
+        "time": 472.167,
+        "lane": -1,
+        "id": "ice",
+        "style": 1
+      }
+    ]
+  }
+]

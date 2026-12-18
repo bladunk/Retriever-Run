@@ -90,7 +90,7 @@ export function renderHuntResults(ui, report, { player, motion, openRoom } = {})
   const progressPanel = treatment === 'short' ? details : panel
   const awards = ui['report-earned']
   awards.replaceChildren()
-  ui['report-outcome'].textContent = 'Hunt ended at ' + hazardName(report.hazard).toLowerCase()
+  ui['report-outcome'].textContent = 'Hunt ended at ' + (report.formName ?? hazardName(report.hazard)).toLowerCase()
   const scoreLabel = ui['report-headline'].querySelector('.record-card')
   const scoreNumber = scoreLabel?.querySelector('strong')
   const scoreTitle = scoreLabel?.querySelector('span')

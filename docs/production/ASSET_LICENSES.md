@@ -13,6 +13,12 @@ Each manifest group points to a license record in this register. Existing licens
 
 The existing Settings credits link to model and recording credits. Asset inventory decisions in 5.3 stay part of the intake history. The supplied scans whose web redistribution rights remain unconfirmed stay outside the runtime. [5.3 asset inventory](../../ASSET-INVENTORY-5.3.md)
 
+## Assignment 04 · Obstacle Forge
+
+`src/assets/obstacle-forge.bin` is original project geometry. The deterministic Node authoring script `scripts/art/obstacle-forge.mjs` uses Three.js (MIT), project timber profiles, fallen trees and low limbs. It builds the remaining pieces from splines, rings, cut faces, planks, leaf clusters, stone strata and steel fittings. The runtime reuses the field material and its existing texture credits below. No third-party meshes, new scans, generated pictures or reference photos were imported. Studio plates and the labeled field reel are review evidence only. The typeface in those baked labels is DejaVu, with no font files distributed.
+
+Rebuild with `node scripts/art/obstacle-forge.mjs` on Node 24. The reviewed file has 3,482,452 bytes and SHA-256 `45c3709ea422d6765594532eecd79aa1e77ed2752c3e85d4626d4c8f0ea260d3`. The offline manifest identifies it as original.
+
 ## Intake and conversion
 
 1. Record upstream title, creator, source URL, exact license and date checked, required attribution, original files and redistribution restrictions before converting. Save evidence with the asset review.

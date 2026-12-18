@@ -13,6 +13,11 @@ import { hapticFeedback, rewardGroups } from './hunt-presentation.js'
 import * as T from 'three'
 import { createHazard, createPickup, prepareWashout } from './art.js'
 import { shallowRut } from './trail-water.js'
+import { dressWildcard } from './obstacle-forms.js'
+import { unpackObstacles, obstacleMesh } from './obstacle-pack.js'
+import { fieldMaterials } from './materials.js'
+import { contactShadow } from './contact-shadow.js'
+import obstaclePackUrl from './assets/obstacle-forge.bin?url'
 import { preparePuddle } from './puddle-art.js'
 import { createAtmosphere } from './atmosphere.js'
 import { discoveryStrength, planDiscoveries, skyDiscovery } from './environment-discoveries.js'
@@ -365,6 +370,15 @@ ui.lodge.addEventListener('click', () => { if (ui.lodge.open && !audioGesture) e
 sound.settings(profile)
 updateMusicButton()
 setTimeout(sound.preload, 250)
+
+// Start decoding alongside the opening terrain. Select the pack only at
+// reset so a late or failed read can never change a live obstacle.
+let obstaclePack
+fetch(obstaclePackUrl).then(response => {
+  if (!response.ok) throw new Error('Unavailable obstacle art')
+  return response.arrayBuffer()
+}).then(bytes => { obstaclePack = unpackObstacles(bytes) })
+  .catch(() => { /* The original models remain available offline. */ })
 
 const renderer = makeRenderer()
 if (renderer) initialize()
@@ -915,12 +929,22 @@ function initialize() {
   renderer.setAnimationLoop(render)
 }
 
+function regionalModel(entity) {
+  const object = new T.Group()
+  const stamp = contactShadow(entity.type)
+  if (entity.type === 'tree') stamp.scale.set(.96,1,1)
+  object.add(obstacleMesh(obstaclePack,entity.form,entity.formVariant,fieldMaterials.material),stamp)
+  scenery.add(object)
+  return object
+}
+
 function acquire(entity) {
   const variant = entity.type === 'fallen' ? fallenVariant(entity.distance, entity.lane) : entity.variant ?? 0
   const style = entity.type === 'rock' ? '-' + variant + '-' + entity.turn : entity.type === 'fallen' ? '-' + variant : ''
-  const key = entity.modelKey = entity.type + (entity.wide ? '-wide' : '') + style
+  const key = entity.modelKey = entity.form ? entity.form.id + '-' + entity.formVariant
+    : entity.type + (entity.wide ? '-wide' : '') + style
   const model = pool.get(key)?.pop()
-  const object = model ?? (entity.hazard
+  const object = model ?? (entity.form ? regionalModel(entity) : entity.hazard
     ? createHazard(scenery, entity.type, 0, 0, entity.wide, variant, entity.turn) : createPickup(scenery, entity.type))
   if (model) {
     object.visible = true
@@ -1025,6 +1049,7 @@ function step(dt) {
       if (entity.hazard && entity !== impacted) runStatistics.passed(previous, run, entity)
     }
     recap.record(run, stride)
+    contact.formName = impacted.form?.name
     contact.seed = signSeed
     contact.ruleset = runCourse
     contact.territory = regionAt(contact.elapsed).key
@@ -1339,6 +1364,7 @@ function setMode(value, options = {}) {
         improved: [], earned: [], placements: {}, gear: [], preview: true }
       : lodge.finalize(runPlayer, runStatistics, run, contact.type)
     if (report) {
+      if (contact.formName) report.formName = contact.formName
       completionNeedsSave = report.saved === false
       profile = lodge.current().profile
       const { line } = campfire.choose({
@@ -1447,6 +1473,7 @@ function resetTrail(seed) {
     : runCourse === untamedCourseRuleset ? createUntamedCourse(seed)
     : runCourse === gauntletCourseRuleset ? createGauntletCourse(seed)
     : run.challenge ? createChallengeCourse(seed) : run.mastery ? createMasteryCourse(seed) : createCourse(seed, runRules)
+  if (runCourse === wildcardCourseRuleset && obstaclePack) nextRow = dressWildcard(nextRow,seed)
   row = nextRow()
   if (previewRegion) {
     run.elapsed = previewElapsed

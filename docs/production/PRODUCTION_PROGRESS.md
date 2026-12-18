@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Assignment 04 · [Operation Obstacle Forge](OBSTACLE_FORGE.md)** is on [draft #69](https://github.com/bladunk/Retriever-Run/pull/69) at `codex/obstacle-forge`. True North & High Water #68 merged at `2bdfb4f`. A fresh Pages request reported RC.14.0 build `160f503`, manifest `66c1e63505a7c5c5bc47`. No merge, deployment, external preview or backend operation in this assignment.
+
+Runtime checkpoints are `54cc771` for integration, `b3785a7` for ground contact and tests, and `f3b20dd` for the final 51 cuts. Keep the validated Wildcard layout, deep washes and harmless ruts. Next review the [field footage](evidence/obstacle-forge/highlights.mp4) and obtain physical approval for silhouettes and frame pacing on an authorized candidate. Carry forward camera comfort, Wildcard difficulty, all launch, backup and device acceptance gates. Interconnected set pieces belong to Assignment 05.
+
+### Historical True North & High Water checkpoint
+
 **Assignment 03 · [True North & High Water](TRUE_NORTH.md)** is on [draft #68](https://github.com/bladunk/Retriever-Run/pull/68), branch `codex/true-north-high-water`. Wildcard #67 merged at `3c6f2ff`. Live manifest `a76405b89b12ab92953d` remains unchanged. Review camera `f347f8d` and water `4b8dd49` independently. Both comparisons, 32-seed parity and the physical checklist are in the report. Next obtain owner feedback on camera comfort and deep versus shallow water on an approved candidate. Preserve Wildcard's remaining human difficulty checks and all earlier launch, backup and acceptance gates. No external preview, release or backend operation.
 
 ### Historical Wildcard checkpoint

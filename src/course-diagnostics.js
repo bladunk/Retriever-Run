@@ -6,7 +6,7 @@ import { reactionWindow } from './runner.js'
 const count = (table,key) => { table[key]=(table[key] ?? 0)+1 }
 
 export function courseDiagnostics(course,seed) {
-  const summary = { course,seed,rows:0,obstacles:{},families:{},patterns:{},repeatedPatterns:0,
+  const summary = { course,seed,rows:0,obstacles:{},appearances:{},families:{},patterns:{},repeatedPatterns:0,
     jumpOpportunities:0, slideOpportunities:0, gates:{}, routeCounts:{}, choices:0, mixedChoices:0,
     recoveryRows:0, rejectedCandidates:0, fallbackRows:0, primarySweeps:0, consecutiveSweeps:0, primarySteps:{},
     mandatory:{ sequences:{}, lateralRows:0, maxLateralRows:0, consecutiveSweeps:0 },
@@ -21,6 +21,7 @@ export function courseDiagnostics(course,seed) {
     count(summary.families,row.family ?? row.pattern)
     if (previous?.pattern===row.pattern) summary.repeatedPatterns++
     for (const type of row.types) count(summary.obstacles,type)
+    for (const name of row.appearances) count(summary.appearances,name)
     if (row.mixed) summary.mixedChoices++
     if (row.action) count(summary.gates,row.action)
     summary.jumpOpportunities += Number(row.mixed || row.action==='jump' ||
@@ -76,6 +77,7 @@ export function courseDiagnostics(course,seed) {
   }
   function queue(row) {
     pending.push({ id:row.id,at:row.at,lane:row.lane,exits:row.exits.slice(),pattern:row.pattern,
+      appearances:row.entities.filter(i=>i.hazard && (i.type!=='washout'||i.span)).map(i=>i.form?.id ?? i.type),
       types:row.entities.filter(i=>i.hazard).map(i=>i.type), action:row.gate?.action,
       family:row.family, mixed:Boolean(row.alternateGate), directed:row.sequence!==undefined, reserve:row.decisionReserve, laneReserve:row.laneReserve,
       rejected:row.rejected, recovery:row.recovery, fallback:row.fallback || row.pattern==='recovery' })
