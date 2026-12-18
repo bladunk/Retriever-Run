@@ -2,16 +2,19 @@
 import { createWildcardCourse } from '../src/wildcard-course.js'
 import { dressWildcard } from '../src/obstacle-forms.js'
 import { wildernessCourse, encounters } from '../src/wilderness-encounters.js'
+import { primaryDuration } from '../src/difficulty.js'
 import { simulateMastery } from './mastery-survey.mjs'
 const preferred=['gulf','timber','ozark','farm','platte','prairie','boreal','mountain','mountain']
 const choices=Object.fromEntries(encounters.map(e=>[e.id,[]]))
 for(let seed=1;seed<=36;seed++) {
   const next=wildernessCourse(dressWildcard(createWildcardCourse(seed),seed),seed)
   const rows=[]
-  for(let r=next();r.time<690;r=next()) rows.push(r)
-  const inputs=simulateMastery(seed,690,{wildcard:true}).trace.actions
+  for(let r=next();r.time<primaryDuration+42;r=next()) rows.push(r)
+  const inputs=simulateMastery(seed,primaryDuration+42,{wildcard:true}).trace.actions
   let index=0,lane=0,busy=0
-  for(let start=1;start<680;start+=.5) {
+  // The production diagnostics seek portal clamps the distance after
+  // primaryDuration + 32. Leave headroom for the Endless speed ramp.
+  for(let start=1;start<=primaryDuration+30;start+=.5) {
     while(index<inputs.length&&inputs[index]<start*480){
       const at=inputs[index]/480,key=inputs[index++]%4
       lane+=key===0?-1:key===1?1:0
