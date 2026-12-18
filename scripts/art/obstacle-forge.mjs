@@ -109,7 +109,7 @@ function slab(x,y,z,w,h,d,tint,layer=6,tilt=0) {
   const corners=Array.from({length:9},()=>1+jitter(.25))
   for(let i=0;i<p.count;i++) {
     const a=Math.round(Math.atan2(p.getX(i),p.getZ(i))*9/tau)
-    const shrink=(Math.abs(p.getY(i))>.42?.78:1)*corners[(a+9)%9]
+    const shrink=(Math.abs(p.getY(i))>.42?.83:1)*corners[(a+9)%9]
     p.setXYZ(i,p.getX(i)*w*shrink*.5,p.getY(i)*h+p.getX(i)*tilt,p.getZ(i)*d*shrink*.5)
   }
   g.computeVertexNormals()
@@ -144,12 +144,22 @@ function spray(x,y,z,r,h,palette,count=14,blade=.024) {
 // Tidal wood traps rafts of broken cane. The spruce uses the same
 // diagonally lodged timber hull beneath layers of snapped green sprays.
 function lodged(fir) {
-  append(timberProfile('drift').geometry,fir?0x644635:0xbd9664)
+  // The base log hangs 10 cm above the local trail plane. Extend only
+  // the underside into the soil, preserving the silhouette at jump height.
+  const lodgedWood=timberProfile('drift').geometry.clone()
+  const p=lodgedWood.attributes.position
+  for(let i=0;i<p.count;i++) {
+    const y=p.getY(i)
+    if(y<.23)p.setY(i,y-(.23-y)*.92)
+  }
+  lodgedWood.computeVertexNormals()
+  append(lodgedWood,fir?0x644635:0xbd9664)
   for(let i=0;i<13;i++) {
     const x=i*.131-.78, z=-x*.2
     if(fir) {
       spray(x,.37+jitter(.13),z+.12,.23,.16,needles,19,.036)
-      if((i+style)%3===0) slab(x,.53,z+.12,.37,.094,.27,snow,0,.025)
+      if((i+style)%4===0) slab(x,.472,z+.12,.43+jitter(.31),.082,.247,snow,0,jitter(.088))
+      if(i%2===1) spray(x,.38,z+.04,.32,.22,needles,21,.063)
     } else {
       const y=.19+random()*.22
       stave([[x-.21,y,z+.16,.025],[x,y+.09,z+.27,.032],[x+.19,y+.14,z+.12,.012]],pick(straw),2,5)
@@ -171,16 +181,19 @@ function knees() {
 }
 
 function shelf() {
-  for(let i=0;i<4;i++) {
-    const x=(i-1.5)*.46
-    const h=.56-.12*Math.abs(x)+jitter(.093)
-    const tilt=jitter(.063)
-    for(let j=0;j<3;j++) {
-      slab(x+jitter(.045),h*(j+.5)/3,jitter(.062),.72-j*.039,h*.39,.68-j*.037,
-        pick([0x938272,0xc6ad84,0xa59581,0x786656]),6,tilt)
-    }
-    slab(x+.056,.048,.31,.31,.115,.17,clay)
-    if ((i+style)%2) spray(x-.09,.022,.26,.21,.20,sage,8)
+  // Fracture lines across neighbouring ledges share the same dip.
+  const dip=[.071,-.056,.029][style]
+  const stone=[0x938272,0xc6ad84,0xa59581,0x786656]
+  slab(0,.14,0,1.98,.316,.72,stone[3],6,dip)
+  for (const [x,w] of [[-.59,.765],[.23,1.16],[.78,.393]]) {
+    const h=.462+dip*x+jitter(.083)
+    slab(x,h*.49,0,w,h,.635,pick(stone),6,dip)
+    slab(x-.042,h-.024,.031,w*1.08,.118,.68,pick(stone),6,dip)
+  }
+  for(let i=0;i<13;i++) {
+    const x=jitter(1.82), h=.057+random()**2*.16
+    slab(x,h*.42,.28+jitter(.115),h*1.76,h,h*1.34,pick(stone),6,jitter(.077))
+    if(i%4===0) spray(x,.027,.335,.18,.224,sage,8)
   }
 }
 
@@ -221,8 +234,8 @@ function stump(id) {
   if(id==='cairn') {
     const stones=[0x9f9a8e,0x776b62,0x61584f,0xc6b79d]
     for (let i=0;i<6;i++) {
-      const w=.66-i*.064
-      slab(.018*i-.055+jitter(.054),.11+.198*i,0,w,.232,w*.83,pick(stones),6,jitter(.024))
+      const w=.675-i*.074+jitter(.098)
+      slab(.018*i-.055+jitter(.054),.099+.185*i,jitter(.072),w,.211,w*(.76+random()*.22),pick(stones),6,jitter(.049))
     }
     slab(.21,.05,.16,.3,.116,.235,stones[0])
     return
@@ -252,7 +265,7 @@ function stump(id) {
 }
 
 function wagon() {
-  board(0,.64,0,1.27,.29,1.93,0x964528)
+  board(0,.64,0,1.27,.29,1.93,[0x964528,0x425e4f,0x774524][style])
   for(const sign of [-1,1]) {
     const x=sign*.747
     const tyre=new T.TorusGeometry(.395,.125,7,18)
@@ -265,10 +278,10 @@ function wagon() {
       .34,.052,.101,0x29231e,sign*.082,0,i*tau/14)
   }
   for(let j=0;j<4;j++) for(const side of [-1,1]) {
-    const y=.968+j*.396, x=.282*side, z=j===0?0:.32
+    const y=.968+j*.396, x=.282*side+jitter(.043), z=j===0?0:.32
     board(x,y,z,.554,.383,j===0?1.81:1.12,pick(straw),jitter(.05))
     for(const dx of [-.147,.147]) board(x+dx,y,.901,.022,.397,.026,0x796140,0)
-    for(let k=0;k<4;k++) spray(x+jitter(.3),y-.18,.876,.135,.106,straw,10,.014)
+    for(let k=0;k<5;k++) spray(x+jitter(.386),y-.157,.907,.117,.129,straw,10,.016)
   }
   board(0,.66,.997,1.32,.19,.085,0xab4927)
   for (const x of [-.52,.52]) board(x,.66,1.054,.129,.074,.036,0xeddcb7,0,5)
@@ -278,46 +291,52 @@ function overhead(id) {
   const fir=id==='fir', willow=id==='willow'
   append(lowTimber().geometry,fir?0x55453a:undefined)
   // The bottom of the slide aperture and the trunk stay unobstructed.
-  for(let i=0;i<8;i++) {
-    const x=-.92+i*.24
-    const y=1.53+.14*x*x
-    const reach=.38+random()*.37
-    stave([[x,y,.04,.058],[x+.095,y+.14,.13,.042],[x+.025,y+reach,.064,.012]],bark,4,5)
+  const sites=[[-.84,-.49,-.26,.36,.52],[-.78,-.6,-.14,.19,.32,.68],[-.68,-.27,.14,.38,.67]][style]
+  for(const site of sites) {
+    const x=site+jitter(.069), y=1.45+.11*x*x
+    const reach=.24+random()*.46, bend=jitter(.36)
+    stave([[x,y,.025,.065],[x+bend*.5,y+.14,.098,.045],[x+bend,y+reach,.061,.021]],bark,4,5)
+    const tip=x+bend
     if(fir) {
-      for(let j=0;j<3;j++) spray(x+.065,y+reach*(.5+.20*j),.14,.245-.044*j,-.14,needles,14,.041)
-      slab(x+.063,y+reach*.8,.126,.376,.112,.318,snow,0,jitter(.055))
+      for(let j=0;j<3;j++) spray(tip,y+reach*(.51+.22*j),.105,.365-.045*j,-.208,needles,21,.052)
+      slab(tip,y+reach*.88,.126,.428,.064,.318,snow,0,jitter(.055))
     } else if (willow) {
-      spray(x+.062,y+reach,.11,.238,-.43,sage,27,.035)
-      spray(x+.036,y+.23,.14,.183,-.127,sage,11,.027)
+      spray(tip,y+reach,.11,.315,-.21,sage,31,.062)
+      for(let i=-2;i<=2;i++) spray(tip+i*.082,y+reach-.07,.21,.107,-reach-.043,sage,10,.028)
     } else {
       const moss=[0x859175,0x6a7156,0xa6ae8b,0x5a6449]
-      spray(x+.02,y+.19,.13,.164,-.238,moss,18,.021)
-      spray(x+.02,y+reach,.087,.121,-.411,moss,15,.017)
+      spray(tip,y+reach,.08,.322,.109,[0x314526,0x324730,0x496434],25,.061)
+      for(let i=-2;i<=2;i++){
+        const u=tip+i*.066, v=y+reach-.012
+        const drop=reach+random()*.142
+        stave([[u,v,.116,.029],[u-.031,v-drop*.46,.192,.025],[u-.014,v-drop,.184,.008]],pick(moss),0,4)
+        spray(u,v,.164,.109,-drop,moss,19,.015)
+      }
     }
   }
-  for(let i=0;i<4;i++) spray(.55,2.39+i*.134,0,.407,.22,fir?needles:sage,16,.053)
+  for(let i=0;i<4;i++) spray(.62+jitter(.13),2.33+i*.134,0,.414,.24,fir?needles:sage,23,.064)
 }
 
 function fan(iced) {
   const {side,lift,rake}=fallenTimbers[style]
   append(fallenTimberModel(style),iced?0x726559:undefined)
   for(let i=-5;i<=5;i++) {
-    const x=i*.14*side
-    const y=.36+(lift-.62)*Math.sqrt(1-(i/5.15)**2)
+    const x=(i*.14+jitter(.047))*side
+    const y=.36+(lift-.62)*Math.sqrt(1-(i/5.15)**2)+jitter(.225)
     const z=.51-y*rake
     stave([[-.37*side,.51,.626,.076],[x*.77,y*.72,.49,.061],[x,y,z,.025]],iced?0x65513d:bark,4,6)
     if (iced) {
-      slab(x,y,z,.38,.21,.32,0xbeced5,0,jitter(.059))
+      if((i+style)%3)slab(x,y,z,.309+jitter(.139),.099,.28,0xbeced5,0,jitter(.097))
       for(let j=-1;j<=1;j++) {
-        const tx=x+j*.062
-        stave([[tx,y,z+.09,.055],[tx,y-.14,z+.098,.042],[tx,y-.22-random()*.23,z+.115,.006]],
+        const tx=x+j*.062+jitter(.043)
+        stave([[x,y,z,.043],[tx,y-.14,z+.098,.031],[tx,y-.22-random()*.23,z+.115,.006]],
           j===0?0x9fbec9:snow,0,5)
       }
     } else {
-      for (let j=0;j<3;j++) spray(x,y-.22*j,z+.13+j*.13,.30,.295,sage,19,.072)
+      for (let j=0;j<3;j++) if(random()>.29) spray(x,y-.202*j,z+.057+j*.094,.263,.16+jitter(.32),sage,19,.061)
     }
   }
-  if (iced) for(let j=0;j<6;j++) slab((-.30+j*.19)*side,.77-.078*j,.67+j*.227,.384,.123,.513,snow,0,.037)
+  if (iced) for(let j=0;j<5;j++) slab((-.30+j*.18)*side,.71-.078*j,.64+j*.214,.31+jitter(.165),.076,.44,snow,0,jitter(.084))
 }
 
 const recipes={
