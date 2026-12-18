@@ -1,0 +1,453 @@
+{
+  "cypressBaseline": {
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "60b5dc2"
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 23,
+      "peakGeometries": 66,
+      "presentation": {
+        "samples": 114,
+        "maxMs": 377,
+        "over20": 114,
+        "over33_3": 114,
+        "over50": 114,
+        "over100": 112,
+        "averageMs": 243.29
+      },
+      "cpu": {
+        "samples": 115,
+        "maxMs": 282,
+        "over20": 113,
+        "over33_3": 113,
+        "over50": 111,
+        "over100": 110,
+        "averageMs": 158.64
+      },
+      "averageFPS": 4.1
+    },
+    "executed": 5,
+    "inputs": [
+      {
+        "at": 32.6,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 34.09166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 35.03333333333333,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 36.44166666666667,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 36.608333333333334,
+        "key": "ArrowLeft"
+      }
+    ],
+    "state": {
+      "ticks": 720,
+      "mode": "running",
+      "elapsed": 37.500001905028235,
+      "distance": 574.1895009711075
+    }
+  },
+  "clips": [
+    {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "4c05a7c"
+      },
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 24,
+        "peakGeometries": 61,
+        "presentation": {
+          "samples": 113,
+          "maxMs": 1214,
+          "over20": 113,
+          "over33_3": 113,
+          "over50": 113,
+          "over100": 113,
+          "averageMs": 733.22
+        },
+        "cpu": {
+          "samples": 114,
+          "maxMs": 912,
+          "over20": 114,
+          "over33_3": 114,
+          "over50": 112,
+          "over100": 111,
+          "averageMs": 483.8
+        },
+        "averageFPS": 1.4
+      },
+      "executed": 5,
+      "inputs": [
+        {
+          "at": 32.6,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 34.09166666666667,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 35.03333333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 36.44166666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 36.608333333333334,
+          "key": "ArrowLeft"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 37.500001905028235,
+        "distance": 574.1895009711075
+      },
+      "appearances": {
+        "crown": 2,
+        "moss": 3,
+        "snag": 1,
+        "pile": 1,
+        "fallen": 1,
+        "planks": 1,
+        "knees": 2,
+        "rock": 1
+      },
+      "take": {
+        "fps": 15,
+        "seconds": 6,
+        "from": 31.5,
+        "inputs": 5,
+        "seed": 9
+      }
+    },
+    {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "4c05a7c"
+      },
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 22,
+        "peakGeometries": 66,
+        "presentation": {
+          "samples": 115,
+          "maxMs": 1079,
+          "over20": 115,
+          "over33_3": 115,
+          "over50": 115,
+          "over100": 115,
+          "averageMs": 457.93
+        },
+        "cpu": {
+          "samples": 116,
+          "maxMs": 1010,
+          "over20": 116,
+          "over33_3": 113,
+          "over50": 113,
+          "over100": 111,
+          "averageMs": 398.45
+        },
+        "averageFPS": 2.2
+      },
+      "executed": 3,
+      "inputs": [
+        {
+          "at": 67.76666666666667,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 68.7,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 71.76666666666667,
+          "key": "ArrowDown"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 72.50000104166432,
+        "distance": 1286.8017503834988
+      },
+      "appearances": {
+        "wrack": 1,
+        "tree": 1,
+        "moss": 1,
+        "pile": 1,
+        "post": 1,
+        "log": 1,
+        "knees": 1,
+        "rock": 1,
+        "willow": 1,
+        "fallen": 1,
+        "crown": 1
+      },
+      "take": {
+        "fps": 15,
+        "seconds": 6,
+        "from": 66.5,
+        "inputs": 3,
+        "seed": 9
+      }
+    },
+    {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "4c05a7c"
+      },
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 73,
+        "presentation": {
+          "samples": 113,
+          "maxMs": 412,
+          "over20": 113,
+          "over33_3": 113,
+          "over50": 113,
+          "over100": 110,
+          "averageMs": 306.06
+        },
+        "cpu": {
+          "samples": 114,
+          "maxMs": 299,
+          "over20": 113,
+          "over33_3": 113,
+          "over50": 110,
+          "over100": 103,
+          "averageMs": 223.83
+        },
+        "averageFPS": 3.3
+      },
+      "executed": 5,
+      "inputs": [
+        {
+          "at": 192.71666666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 193.71666666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 194.65833333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 195.675,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 197.51666666666668,
+          "key": "ArrowLeft"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 198.5000161209623,
+        "distance": 4391.302226047032
+      },
+      "appearances": {
+        "log": 1,
+        "puddle": 2,
+        "stream": 1,
+        "crown": 1,
+        "root": 1,
+        "wrack": 1,
+        "gate": 1,
+        "hay": 1,
+        "goose": 2
+      },
+      "take": {
+        "fps": 15,
+        "seconds": 6,
+        "from": 192.5,
+        "inputs": 5,
+        "seed": 1
+      }
+    },
+    {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "4c05a7c"
+      },
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 77,
+        "presentation": {
+          "samples": 114,
+          "maxMs": 605,
+          "over20": 114,
+          "over33_3": 114,
+          "over50": 114,
+          "over100": 112,
+          "averageMs": 385.4
+        },
+        "cpu": {
+          "samples": 115,
+          "maxMs": 502,
+          "over20": 110,
+          "over33_3": 110,
+          "over50": 109,
+          "over100": 107,
+          "averageMs": 255.53
+        },
+        "averageFPS": 2.6
+      },
+      "executed": 7,
+      "inputs": [
+        {
+          "at": 383.2916666666667,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 384.2,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 384.78333333333336,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 385.71666666666664,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 386.31666666666666,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 387.775,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 388.71666666666664,
+          "key": "ArrowRight"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 389.0000017633986,
+        "distance": 9820.63219067832
+      },
+      "appearances": {
+        "branch": 1,
+        "fence": 1,
+        "rock": 2,
+        "shelf": 1,
+        "ice": 3,
+        "cairn": 1,
+        "fir": 1,
+        "spruce": 1,
+        "tree": 1
+      },
+      "take": {
+        "fps": 15,
+        "seconds": 6,
+        "from": 383,
+        "inputs": 7,
+        "seed": 8
+      }
+    },
+    {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "4c05a7c"
+      },
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 70,
+        "presentation": {
+          "samples": 111,
+          "maxMs": 344,
+          "over20": 111,
+          "over33_3": 111,
+          "over50": 111,
+          "over100": 105,
+          "averageMs": 209.79
+        },
+        "cpu": {
+          "samples": 112,
+          "maxMs": 316,
+          "over20": 110,
+          "over33_3": 109,
+          "over50": 107,
+          "over100": 101,
+          "averageMs": 152.71
+        },
+        "averageFPS": 4.8
+      },
+      "executed": 5,
+      "inputs": [
+        {
+          "at": 467.15833333333336,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 468.09166666666664,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 468.7,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 470.225,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 472.65,
+          "key": "ArrowLeft"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 473.00003157773347,
+        "distance": 12256.034989678375
+      },
+      "appearances": {
+        "stream": 1,
+        "ice": 4,
+        "fir": 1,
+        "slats": 1,
+        "branch": 1,
+        "tree": 1,
+        "rock": 1
+      },
+      "take": {
+        "fps": 15,
+        "seconds": 6,
+        "from": 467,
+        "inputs": 5,
+        "seed": 11
+      }
+    }
+  ]
+}

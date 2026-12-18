@@ -96,13 +96,13 @@ encoder.stdin.close()
 assert encoder.wait()==0
 assert {e['id'] for _,_,_,items in groups for e in items}==set(name)
 (out/'render.json').write_text(json.dumps(dict(cypressBaseline=baseline,clips=results),indent=2)+'\n')
-grid=Image.new('RGB',(1032,126+((len(groups)+2)//3)*695),pine)
+grid=Image.new('RGB',(1368,126+((len(groups)+3)//4)*695),pine)
 d=ImageDraw.Draw(grid)
 label(d,18,20,'RETRIEVER  RUN    /    GUIDED WILDCARD    /    BALANCED',20,gold)
 label(d,16,50,'The view on approach',44,serif=True)
 for j,(k,i,img,items) in enumerate(groups):
-    x=18+j%3*336
-    y=122+j//3*695
+    x=18+j%4*336
+    y=122+j//4*695
     grid.paste(img,(x,y))
     label(d,x,y+578,'%02d   /   %s    +%.1f s'%(k+1,places[k],i/15),15,gold)
     for l,e in enumerate(items):
