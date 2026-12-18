@@ -413,7 +413,7 @@ export function fillReport(ui, report, { heckle, previousBest = 0, player } = {}
   nextHonor.hidden = !next
   if (next) nextHonor.textContent = 'Within reach · ' + next.name + ' · ' + checkLabel(next.checks[0])
   ui['report-tallies'].replaceChildren(...rows([
-    ['Cause of death', hazardName(report.hazard)], ['Territory reached', expeditionRegions[report.territory - 1]?.name ?? '—'],
+    ['Cause of death', report.formName ?? hazardName(report.hazard)], ['Territory reached', expeditionRegions[report.territory - 1]?.name ?? '—'],
     ['Difficulty reached', 'Stage ' + stage.level + ' · ' + stage.group],
     ['Active time', duration(report.duration)], ['Treats collected', number(report.treats)],
     ['Logs jumped', number(report.logs)], ['Branches cleared', number(report.slidesCleared)],
