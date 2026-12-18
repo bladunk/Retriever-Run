@@ -18,11 +18,11 @@ cuts = [
     ('floodplain', 'Into flooded timber', 440),
     ('narrows', 'Limestone narrows', 352),
     ('pasture', 'Harvest crossing', 176),
-    ('ford', 'The gravel ford', 264),
-    ('breach', 'Beyond the washout', 256),
+    ('ford', 'The gravel ford', 352),
+    ('breach', 'Beyond the washout', 440),
     ('windfall', 'Boreal windfall', 528),
     ('snowline', 'At the snow line', 264),
-    ('rockslide', 'Below the rockslide', 304)
+    ('rockslide', 'Below the rockslide', 352)
 ]
 regions = dict(gulf='Gulf Coast Marsh', cypress='Southern Cypress Swamp', timber='Arkansas Flooded Timber',
                ozark='Ozark River Country', farm='Midwest Farm Country', platte='Platte River Valley',

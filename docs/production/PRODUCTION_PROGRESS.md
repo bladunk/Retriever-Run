@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Assignment 05 · [Operation Wilderness Encounters](WILDERNESS_ENCOUNTERS.md)** is on [draft #70](https://github.com/bladunk/Retriever-Run/pull/70), branch `codex/wilderness-encounters`. The base and rollback point are merged #69 `774f6a0`. Codex owns the solo presentation wrapper, shared bank pack and Forge bake, offline manifest classification, renderer integration, tests, capture utilities and evidence. The workspace disk was full. Work used a separate RAM checkout and branch pushes. Existing evidence was preserved.
+
+Checkpoint `6ca0178` adds nine seeded passages over solved Wildcard rows. `b0d9a76` refines the stone faces and tests geometry, pool reuse and course parity. `1e14cc6` records the survey, replay checks and offline soak. Next review the [field reel](evidence/wilderness-encounters/highlights.mp4) and follow the report's iPhone checklist on an approved candidate. Check cold first use, landmarks, outer lanes and maximum speed. Preserve True North, High Water, Wildcard, Forge and all open owner, backup, launch and competition gates. No merge, deployment, external preview, player reset or backend change.
+
+### Historical Obstacle Forge checkpoint
+
 **Assignment 04 · [Operation Obstacle Forge](OBSTACLE_FORGE.md)** is on [draft #69](https://github.com/bladunk/Retriever-Run/pull/69) at `codex/obstacle-forge`. True North & High Water #68 merged at `2bdfb4f`. A fresh Pages request reported RC.14.0 build `160f503`, manifest `66c1e63505a7c5c5bc47`. No merge, deployment, external preview or backend operation in this assignment.
 
 Runtime checkpoints are `54cc771` for integration, `b3785a7` for ground contact and tests, and `f3b20dd` for the final 51 cuts. Keep the validated Wildcard layout, deep washes and harmless ruts. Next review the [field footage](evidence/obstacle-forge/highlights.mp4) and obtain physical approval for silhouettes and frame pacing on an authorized candidate. Carry forward camera comfort, Wildcard difficulty, all launch, backup and device acceptance gates. Interconnected set pieces belong to Assignment 05.
