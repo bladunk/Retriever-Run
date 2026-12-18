@@ -1,0 +1,452 @@
+{
+  "original": [
+    {
+      "comfort": true,
+      "aspect": 0.46208530805687204,
+      "samples": 27001,
+      "meanErrorDeg": 1.0811,
+      "peakErrorDeg": 5.7791,
+      "peakAxisM": 0.0936,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 18.9609,
+      "yawTravelDeg": 3610.1294,
+      "peakYawDegS": 17.7617,
+      "outside": 0,
+      "targets": 54012,
+      "turns": [
+        {
+          "time": 38.5,
+          "path": -2.5809,
+          "view": -1.4799,
+          "yawDegS": 7.9146
+        },
+        {
+          "time": 39,
+          "path": 1.4023,
+          "view": 2.4092,
+          "yawDegS": 7.632
+        },
+        {
+          "time": 39.5,
+          "path": 5.1992,
+          "view": 6.1328,
+          "yawDegS": 7.2651
+        },
+        {
+          "time": 40,
+          "path": 8.7924,
+          "view": 9.6603,
+          "yawDegS": 6.852
+        },
+        {
+          "time": 40.5,
+          "path": 12.1813,
+          "view": 12.9698,
+          "yawDegS": 6.3908
+        },
+        {
+          "time": 41,
+          "path": 15.3562,
+          "view": 16.029,
+          "yawDegS": 5.8463
+        },
+        {
+          "time": 41.5,
+          "path": 18.2789,
+          "view": 18.7831,
+          "yawDegS": 5.1655
+        },
+        {
+          "time": 42,
+          "path": 20.8748,
+          "view": 21.1497,
+          "yawDegS": 4.2942
+        },
+        {
+          "time": 42.5,
+          "path": 23.0351,
+          "view": 23.0217,
+          "yawDegS": 3.1886
+        },
+        {
+          "time": 43,
+          "path": 24.6259,
+          "view": 24.2735,
+          "yawDegS": 1.8187
+        },
+        {
+          "time": 43.5,
+          "path": 25.4985,
+          "view": 24.7681,
+          "yawDegS": 0.1668
+        },
+        {
+          "time": 44,
+          "path": 25.4965,
+          "view": 24.3619,
+          "yawDegS": -1.775
+        },
+        {
+          "time": 44.5,
+          "path": 24.4599,
+          "view": 22.9116,
+          "yawDegS": -3.9963
+        },
+        {
+          "time": 45,
+          "path": 22.2328,
+          "view": 20.2888,
+          "yawDegS": -6.4419
+        },
+        {
+          "time": 45.5,
+          "path": 18.6872,
+          "view": 16.415,
+          "yawDegS": -8.9624
+        }
+      ]
+    },
+    {
+      "comfort": true,
+      "aspect": 2.164102564102564,
+      "samples": 27001,
+      "meanErrorDeg": 1.0811,
+      "peakErrorDeg": 5.7791,
+      "peakAxisM": 0.0834,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 19.0836,
+      "yawTravelDeg": 3610.1294,
+      "peakYawDegS": 17.7617,
+      "outside": 0,
+      "targets": 54012
+    },
+    {
+      "comfort": false,
+      "aspect": 0.46208530805687204,
+      "samples": 27001,
+      "meanErrorDeg": 0.6495,
+      "peakErrorDeg": 3.1464,
+      "peakAxisM": 0.1844,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 21.9684,
+      "yawTravelDeg": 3707.1266,
+      "peakYawDegS": 22.8436,
+      "outside": 0,
+      "targets": 54012
+    },
+    {
+      "comfort": false,
+      "aspect": 2.164102564102564,
+      "samples": 27001,
+      "meanErrorDeg": 0.6495,
+      "peakErrorDeg": 3.1464,
+      "peakAxisM": 0.1545,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 22.1169,
+      "yawTravelDeg": 3707.1266,
+      "peakYawDegS": 22.8436,
+      "outside": 0,
+      "targets": 54012
+    }
+  ],
+  "steadycam": [
+    {
+      "comfort": true,
+      "aspect": 0.46208530805687204,
+      "samples": 27001,
+      "meanErrorDeg": 3.789,
+      "peakErrorDeg": 8.495,
+      "peakAxisM": 0.15,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 15.6253,
+      "yawTravelDeg": 2883.85,
+      "peakYawDegS": 16.4664,
+      "outside": 0,
+      "targets": 54012,
+      "turns": [
+        {
+          "time": 38.5,
+          "path": -2.5809,
+          "view": -1.5263,
+          "yawDegS": 7.4592
+        },
+        {
+          "time": 39,
+          "path": 1.4023,
+          "view": 2.1979,
+          "yawDegS": 7.3986
+        },
+        {
+          "time": 39.5,
+          "path": 5.1992,
+          "view": 5.8305,
+          "yawDegS": 7.1051
+        },
+        {
+          "time": 40,
+          "path": 8.7924,
+          "view": 9.2624,
+          "yawDegS": 6.6074
+        },
+        {
+          "time": 40.5,
+          "path": 12.1813,
+          "view": 12.3987,
+          "yawDegS": 5.9327
+        },
+        {
+          "time": 41,
+          "path": 15.3562,
+          "view": 15.1565,
+          "yawDegS": 5.1018
+        },
+        {
+          "time": 41.5,
+          "path": 18.2789,
+          "view": 17.4617,
+          "yawDegS": 4.1284
+        },
+        {
+          "time": 42,
+          "path": 20.8748,
+          "view": 19.2449,
+          "yawDegS": 3.0191
+        },
+        {
+          "time": 42.5,
+          "path": 23.0351,
+          "view": 20.4389,
+          "yawDegS": 1.7762
+        },
+        {
+          "time": 43,
+          "path": 24.6259,
+          "view": 20.977,
+          "yawDegS": 0.3999
+        },
+        {
+          "time": 43.5,
+          "path": 25.4985,
+          "view": 20.793,
+          "yawDegS": -1.107
+        },
+        {
+          "time": 44,
+          "path": 25.4965,
+          "view": 19.8241,
+          "yawDegS": -2.7317
+        },
+        {
+          "time": 44.5,
+          "path": 24.4599,
+          "view": 18.0196,
+          "yawDegS": -4.4386
+        },
+        {
+          "time": 45,
+          "path": 22.2328,
+          "view": 15.3554,
+          "yawDegS": -6.1529
+        },
+        {
+          "time": 45.5,
+          "path": 18.6872,
+          "view": 11.8595,
+          "yawDegS": -7.743
+        }
+      ]
+    },
+    {
+      "comfort": true,
+      "aspect": 2.164102564102564,
+      "samples": 27001,
+      "meanErrorDeg": 3.789,
+      "peakErrorDeg": 8.495,
+      "peakAxisM": 0.1489,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 15.7454,
+      "yawTravelDeg": 2883.85,
+      "peakYawDegS": 16.4664,
+      "outside": 0,
+      "targets": 54012
+    },
+    {
+      "comfort": false,
+      "aspect": 0.46208530805687204,
+      "samples": 27001,
+      "meanErrorDeg": 2.989,
+      "peakErrorDeg": 6.9473,
+      "peakAxisM": 0.2474,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 17.5985,
+      "yawTravelDeg": 3155.1451,
+      "peakYawDegS": 18.5779,
+      "outside": 0,
+      "targets": 54012
+    },
+    {
+      "comfort": false,
+      "aspect": 2.164102564102564,
+      "samples": 27001,
+      "meanErrorDeg": 2.989,
+      "peakErrorDeg": 6.9473,
+      "peakAxisM": 0.2246,
+      "peakAnchorErrorM": 9.6789,
+      "peakDistantSweepDegS": 17.7329,
+      "yawTravelDeg": 3155.1451,
+      "peakYawDegS": 18.5779,
+      "outside": 0,
+      "targets": 54012
+    }
+  ],
+  "north": [
+    {
+      "comfort": true,
+      "aspect": 0.46208530805687204,
+      "samples": 27001,
+      "meanErrorDeg": 0.1473,
+      "peakErrorDeg": 0.3947,
+      "peakAxisM": 0,
+      "peakAnchorErrorM": 0,
+      "peakDistantSweepDegS": 5.6367,
+      "yawTravelDeg": 931.2408,
+      "peakYawDegS": 6.2857,
+      "outside": 0,
+      "targets": 54012,
+      "turns": [
+        {
+          "time": 38.5,
+          "path": -0.7926,
+          "view": -0.8254,
+          "yawDegS": -0.2707
+        },
+        {
+          "time": 39,
+          "path": -0.9424,
+          "view": -0.9799,
+          "yawDegS": -0.3413
+        },
+        {
+          "time": 39.5,
+          "path": -1.124,
+          "view": -1.1637,
+          "yawDegS": -0.3879
+        },
+        {
+          "time": 40,
+          "path": -1.3247,
+          "view": -1.3638,
+          "yawDegS": -0.4072
+        },
+        {
+          "time": 40.5,
+          "path": -1.5306,
+          "view": -1.5661,
+          "yawDegS": -0.3975
+        },
+        {
+          "time": 41,
+          "path": -1.7265,
+          "view": -1.7558,
+          "yawDegS": -0.3575
+        },
+        {
+          "time": 41.5,
+          "path": -1.8975,
+          "view": -1.9177,
+          "yawDegS": -0.2876
+        },
+        {
+          "time": 42,
+          "path": -2.0285,
+          "view": -2.0372,
+          "yawDegS": -0.1891
+        },
+        {
+          "time": 42.5,
+          "path": -2.1055,
+          "view": -2.1006,
+          "yawDegS": -0.0643
+        },
+        {
+          "time": 43,
+          "path": -2.1158,
+          "view": -2.0955,
+          "yawDegS": 0.0831
+        },
+        {
+          "time": 43.5,
+          "path": -2.0486,
+          "view": -2.0118,
+          "yawDegS": 0.2487
+        },
+        {
+          "time": 44,
+          "path": -1.8958,
+          "view": -1.8418,
+          "yawDegS": 0.4269
+        },
+        {
+          "time": 44.5,
+          "path": -1.652,
+          "view": -1.5808,
+          "yawDegS": 0.6116
+        },
+        {
+          "time": 45,
+          "path": -1.3149,
+          "view": -1.2271,
+          "yawDegS": 0.796
+        },
+        {
+          "time": 45.5,
+          "path": -0.8859,
+          "view": -0.783,
+          "yawDegS": 0.9727
+        }
+      ]
+    },
+    {
+      "comfort": true,
+      "aspect": 2.164102564102564,
+      "samples": 27001,
+      "meanErrorDeg": 0.1473,
+      "peakErrorDeg": 0.3947,
+      "peakAxisM": 0,
+      "peakAnchorErrorM": 0,
+      "peakDistantSweepDegS": 5.6814,
+      "yawTravelDeg": 931.2408,
+      "peakYawDegS": 6.2857,
+      "outside": 0,
+      "targets": 54012
+    },
+    {
+      "comfort": false,
+      "aspect": 0.46208530805687204,
+      "samples": 27001,
+      "meanErrorDeg": 0.1951,
+      "peakErrorDeg": 0.5236,
+      "peakAxisM": 0,
+      "peakAnchorErrorM": 0,
+      "peakDistantSweepDegS": 5.6369,
+      "yawTravelDeg": 932.4651,
+      "peakYawDegS": 6.2936,
+      "outside": 0,
+      "targets": 54012
+    },
+    {
+      "comfort": false,
+      "aspect": 2.164102564102564,
+      "samples": 27001,
+      "meanErrorDeg": 0.1951,
+      "peakErrorDeg": 0.5236,
+      "peakAxisM": 0,
+      "peakAnchorErrorM": 0,
+      "peakDistantSweepDegS": 5.6816,
+      "yawTravelDeg": 932.4651,
+      "peakYawDegS": 6.2936,
+      "outside": 0,
+      "targets": 54012
+    }
+  ]
+}

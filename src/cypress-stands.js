@@ -13,7 +13,7 @@ export function cypressStand(index, seed, earth, landmark, sign) {
       const near = i < 5
       const row = near ? i : (i - 5) % 4
       const at = start + 2.1 + row * (near ? 5.55 : 7.07) + random() * 3.7
-      const edge = near ? 5.85 + random() * (openBay ? 5.9 : 2.75) : i < 9 ? 12.3 + random() * 9.3 : 23.9 + random() * 15
+      const edge = near ? 6.15 + random() * (openBay ? 5.9 : 2.75) : i < 9 ? 12.3 + random() * 9.3 : 23.9 + random() * 15
       const lateral = side * edge
       const ground = earth(at, lateral)
       const height = (near ? 14.7 : 9.2) + random() * (near ? 7.4 : 10.5)

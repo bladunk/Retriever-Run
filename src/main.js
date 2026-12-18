@@ -12,6 +12,7 @@ import { pawSurface } from './field-foley.js'
 import { hapticFeedback, rewardGroups } from './hunt-presentation.js'
 import * as T from 'three'
 import { createHazard, createPickup, prepareWashout } from './art.js'
+import { shallowRut } from './trail-water.js'
 import { preparePuddle } from './puddle-art.js'
 import { createAtmosphere } from './atmosphere.js'
 import { discoveryStrength, planDiscoveries, skyDiscovery } from './environment-discoveries.js'
@@ -927,7 +928,7 @@ function acquire(entity) {
   }
   if (entity.type === 'rock') rockResidency.acquire(object.children[0].geometry)
   if (entity.span) prepareWashout(object, entity)
-  if (entity.type === 'puddle') preparePuddle(object.children[0], entity)
+  if (entity.type === 'puddle' || entity.type === 'stream') preparePuddle(object.children[0], entity)
   return object
 }
 
@@ -939,10 +940,10 @@ function release(entity) {
   if (!entity.hazard) entity.model.scale.setScalar(1)
   if (!pool.has(key)) pool.set(key, [])
   const available = pool.get(key)
-  const limit = entity.type === 'treat' ? 32 : entity.span ? 2 : 6
+  const limit = entity.type === 'treat' ? 32 : entity.span || entity.type === 'stream' ? 2 : 6
   if (available.length < limit) available.push(entity.model)
   // Ground-conforming water belongs to its pooled object.
-  else if (entity.span || entity.type === 'puddle') entity.model.children[0]?.geometry.dispose()
+  else if (entity.span || entity.type === 'puddle' || entity.type === 'stream') entity.model.children[0]?.geometry.dispose()
 }
 
 function populate() {
@@ -980,8 +981,8 @@ function positionEntities(time, distance, visibleEntities) {
 }
 
 function runningSurface() {
-  if (splashUntil > run.distance) return 'splash'
-  const { kind, snow } = regionAt(run.elapsed)
+  const { kind, snow, index } = regionAt(run.elapsed)
+  if (splashUntil > run.distance || shallowRut(run.x, run.distance, index)) return 'splash'
   if (snow > .32) return 'snow'
   return ['field', 'pothole', 'dunes', 'parkland'].includes(kind) ? 'grass' : ['braids', 'limestone', 'foothills', 'alpine'].includes(kind) ? 'dirt' : 'mud'
 }

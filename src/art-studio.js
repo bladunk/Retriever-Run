@@ -105,7 +105,7 @@ export function openArtStudio(game, flags, api) {
   select('Graphics', presets.map((key, i) => [key, ['Battery Saver','Balanced','High'][i]]), graphics, api.graphics)
   if (graphics !== api.quality) api.graphics(graphics)
   select('View', [['Trail','Territory'], ['Wildlife','Wildlife'], ['Dog','Dog']], state.take, value => { state.take = value; api.reset() })
-  select('Trail hazard', [['','Course as played'],['puddle','Isolated puddle']],state.hazard,
+  select('Trail hazard', [['','Course as played'],['puddle','Deep wash']],state.hazard,
     value => { state.hazard = value; api.reset() })
   select('Hazard lane', [[-1,'Left'],[0,'Middle'],[1,'Right']],String(state.hazardLane),
     value => { state.hazardLane = Number(value); api.reset() })

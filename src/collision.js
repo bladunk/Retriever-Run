@@ -1,4 +1,4 @@
-import { laneWidth, placeOnTrail, sampleTrailBasis, trailHeight } from './trail.js'
+import { laneWidth, placeInView, placeOnTrail, sampleCourseBasis, trailHeight } from './trail.js'
 import { diveFrame, diveScale } from './dive.js'
 import { lowTimber } from './low-timber.js'
 import { snowmobileVolumes } from './snowmobile.js'
@@ -91,9 +91,10 @@ export function playerFrame(frame, run, origin = 0, local, reference) {
 }
 
 export function hazardFrame(frame, entity, distance, origin = 0, local, reference) {
-  if (entity.type === 'goose') return diveFrame(frame, entity, distance, origin)
+  if (entity.type === 'goose') return diveFrame(frame, entity, distance, origin, 0, Boolean(reference))
   const offset = obstacleOffset(entity)
-  frame.angle = placeOnTrail(frame, entity.distance, offset, origin, local, reference)
+  frame.angle = local ? placeOnTrail(frame, entity.distance, offset, origin, local, reference)
+    : placeInView(frame, entity.distance, offset, origin)
   frame.y = trailHeight(entity.distance, offset, local)
   return frame
 }
@@ -214,15 +215,15 @@ export function traceContact(previous, current, entity, witness) {
   if (!entity.hazard || entity.distance < previous.distance - 3 || entity.distance > current.distance + 3) return false
   const bounds = obstacleVolumes(entity)
   if (!bounds) return false
-  const origin = sampleTrailBasis(trailStart, previous.distance)
-  const destination = sampleTrailBasis(trailEnd, current.distance)
-  const hazard = entity.type === 'goose' ? undefined : sampleTrailBasis(hazardTrail, entity.distance)
+  const origin = sampleCourseBasis(trailStart, previous.distance)
+  const destination = sampleCourseBasis(trailEnd, current.distance)
+  const hazard = entity.type === 'goose' ? undefined : sampleCourseBasis(hazardTrail, entity.distance)
   playerFrame(dogStart, previous, previous.distance, origin, origin)
   playerFrame(dogEnd, current, previous.distance, destination, origin)
   hazardFrame(hazardStart, entity, previous.distance, previous.distance, hazard, origin)
   // Only a goose moves between the endpoints. The local trail origin is
   // identical at both endpoints for every static hazard.
-  const end = entity.type === 'goose' ? hazardFrame(hazardEnd, entity, current.distance, previous.distance) : hazardStart
+  const end = entity.type === 'goose' ? hazardFrame(hazardEnd, entity, current.distance, previous.distance, undefined, origin) : hazardStart
   relativeBasis(basisStart, dogStart, hazardStart)
   relativeBasis(basisEnd, dogEnd, end)
 

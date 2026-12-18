@@ -11,7 +11,7 @@ export function createCameraMotion() {
   let stats, last, elapsed, yaw, rate, direction, start, next
   function reset() {
     stats = { frames:0, gaps:0, peakYawDegS:0, peakAccelDegS2:0,
-      peakLateralM:0, bends:0, bendSeconds:0, peakDegPerM:0,
+      peakAlignmentDeg:0, peakLateralM:0, bends:0, bendSeconds:0, peakDegPerM:0,
       turnTargetSamples:0, outsideFrame:0, recent:[] }
     last = rate = undefined
     direction = next = 0
@@ -26,7 +26,7 @@ export function createCameraMotion() {
     const accel = speed !== undefined && rate !== undefined ? (speed-rate)/dt : undefined
     const lateral = rig.x*Math.cos(rig.heading)-rig.z*Math.sin(rig.heading)
     const curve = delta(headingAt(distance+4), headingAt(distance-4))*degrees/8
-    const sign = Math.abs(curve) > (direction ? .12 : .2) ? Math.sign(curve) : 0
+    const sign = Math.abs(curve) > (direction ? .052 : .09) ? Math.sign(curve) : 0
     if (direction && continuous) stats.bendSeconds += time-elapsed
     if (sign && sign !== direction) {
       stats.bends++
@@ -39,6 +39,8 @@ export function createCameraMotion() {
       stats.peakAccelDegS2 = Math.abs(accel)
       stats.peakAccelAt = time
     }
+    const alignmentDeg = delta(rig.heading,headingAt(distance))*degrees
+    stats.peakAlignmentDeg = Math.max(stats.peakAlignmentDeg, Math.abs(alignmentDeg))
     stats.peakLateralM = Math.max(stats.peakLateralM, Math.abs(lateral))
     stats.peakDegPerM = Math.max(stats.peakDegPerM, Math.abs(curve))
     stats.bendsPerMinute = time > 0 ? stats.bends*60/time : 0
@@ -62,7 +64,7 @@ export function createCameraMotion() {
     stats.turnTargetSamples += targets
     stats.outsideFrame += outside
     if (stats.recent.length >= 60) stats.recent.shift()
-    stats.recent.push({ time, distance, comfort, pathDeg:headingAt(distance)*degrees,
+    stats.recent.push({ time, distance, comfort, alignmentDeg, pathDeg:headingAt(distance)*degrees,
       yawDeg:yaw*degrees, yawDegS:speed, accelDegS2:accel, lateralM:lateral,
       curveDegM:curve, bendSeconds:direction ? time-start : 0, targets, outside })
   }

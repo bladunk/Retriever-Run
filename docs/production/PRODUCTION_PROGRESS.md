@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Assignment 03 · [True North & High Water](TRUE_NORTH.md)** is on [draft #68](https://github.com/bladunk/Retriever-Run/pull/68), branch `codex/true-north-high-water`. Wildcard #67 merged at `3c6f2ff`. Live manifest `a76405b89b12ab92953d` remains unchanged. Review camera `f347f8d` and water `4b8dd49` independently. Both comparisons, 32-seed parity and the physical checklist are in the report. Next obtain owner feedback on camera comfort and deep versus shallow water on an approved candidate. Preserve Wildcard's remaining human difficulty checks and all earlier launch, backup and acceptance gates. No external preview, release or backend operation.
+
+### Historical Wildcard checkpoint
+
 **Assignment 02 · [Operation Wildcard](WILDCARD.md)** is on [draft #67](https://github.com/bladunk/Retriever-Run/pull/67), branch codex/operation-wildcard. Steadycam #66 merged at a11d7b9. At start, live RC.14.0 reported build a0f2c5f, manifest 69e774dfb18e985a2222. No deployment or competitive activation. Ordinary solo selects a separately versioned course, while tickets keep their original generator. Reuse the linked measurements, paired clips and ten-hunt diagnostic history. Next check human fork readability, late difficulty and Steadycam on an approved iPhone candidate. Keep puddles, new obstacle art, environment, navigation, archives and film in separate assignments. All launch, recovery and owner approvals remain open.
 
 ### Historical Steadycam checkpoint
