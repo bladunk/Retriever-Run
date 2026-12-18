@@ -5,7 +5,7 @@ import { regionAt } from './expedition.js'
 // Visual identities use the actual solid in the second column. Never add
 // them to the weighted gameplay registry or advance its random stream.
 const beds = [
-  ['wrack', 'drift', 'Tidal wrack', 'gulf flyway platte prairie dakota manitoba'],
+  ['wrack', 'drift', 'Reed wrack', 'gulf flyway platte prairie dakota manitoba'],
   ['knees', 'root', 'Cypress knees', 'cypress timber flyway'],
   ['shelf', 'log', 'Fractured rock shelf', 'ozark boreal foothills mountain'],
   ['planks', 'log', 'Buckled boardwalk', 'gulf cypress timber manitoba'],

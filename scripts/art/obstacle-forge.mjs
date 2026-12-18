@@ -222,11 +222,15 @@ function fence(snowy) {
   }
   if(snowy) for(let i=-4;i<=4;i++) {
     const x=i*.17
-    board(x,.585,.092,.102,.79+jitter(.11),.05,pick([0x963b25,0xab5132,0x983727]),jitter(.055))
+    const broken=style===2&&i>0&&i<3
+    board(x,.585-(broken?.075:0),.092,.102,(broken?.58:.79)+jitter(.11),.05,
+      pick([0x963b25,0xab5132,0x983727]),jitter(.055)+(style===1?.092:0))
   } else {
     board(0,.59,.083,1.69,.118,.069,0x79563b,(style===1?1:-1)*.26)
     for (const x of [-.58,.58]) board(x,.58,.115,.117,.73,.046,0xa77a55,jitter(.1))
     board(-.76,.82,.142,.26,.07,.027,iron,0,5)
+    if(style===0)board(0,.59,-.089,1.69,.083,.058,0x9a7643,.26)
+    if(style===1)board(.69,.66,.108,.097,.34,.043,iron,0,5)
   }
 }
 
@@ -249,15 +253,32 @@ function stump(id) {
     for (const side of [-1,1]) stave([[0,.46,0,.16],[side*.18,.12,.11,.12],[side*.38,.01,.22,.036]],0x433627)
   } else if(id==='pile') {
     stave([[0,-.03,0,.313],[-.018,.57,0,.256],[.044,1.15,0,.22]],0x72533b,4,11,.06,cut)
-    for (let i=0;i<4;i++) {
+    if(style===2) {
+      // Iron-bound piling with a rusted tie ring.
+      for(const y of [.53,.99]) {
+        const hoop=new T.CylinderGeometry(y>.9?.241:.274,y>.9?.247:.278,.101,14)
+        hoop.translate(.022,y,0)
+        append(hoop,0x563c2d,5)
+      }
+      const ring=new T.TorusGeometry(.101,.026,5,14)
+      ring.translate(.013,.857,.272)
+      append(ring,0x945735,5)
+    } else for (let i=0;i<4;i++) {
       const rope=new T.TorusGeometry(.253-i*.005,.031,5,18)
       rope.rotateX(Math.PI/2).rotateZ(.05*(style-1)).translate(.02,.73+i*.063,0)
       append(rope,i===2?0x806543:0xc3a46b,2)
     }
-    stave([[.17,.78,.16,.036],[.31,.64,.23,.032],[.25,.39,.29,.029]],0xb58e54,2)
+    if(style!==2)stave([[.17,.78,.16,.036],[.31,.64,.23,.032],[.25,.39,.29,.029]],0xb58e54,2)
   } else {
-    board(0,.56,0,.39,1.17,.397,0x806345,-.076)
-    board(.031,.86,.212,.33,.2,.034,style===1?0xa3502c:0xd7ae53,-.083,5)
+    const lean=[-.076,.092,-.054][style]
+    board(0,.56,0,.39,1.17,.397,0x806345,lean)
+    if(style===1) {
+      board(-.049,.94,.218,.687,.163,.07,0x976735,.093)
+      for(const x of [-.15,.04])board(x,.94,.26,.057,.062,.018,iron,0,5)
+    } else if(style===2) {
+      for(const sign of [-1,1])stave([[0,.68,.13,.068],[sign*.162,.843,.154,.077],
+        [sign*.312,1.003,.149,.039]],0x82522f,4,6,.073,cut)
+    } else board(.031,.86,.212,.33,.2,.034,0xd7ae53,-.083,5)
     for(let i=0;i<4;i++) board(0,.49+i*.061,.005,.421,.031,.42,iron,jitter(.13),5)
     slab(-.094,.086,.109,.44,.204,.35,clay)
   }
@@ -282,6 +303,23 @@ function wagon() {
     board(x,y,z,.554,.383,j===0?1.81:1.12,pick(straw),jitter(.05))
     for(const dx of [-.147,.147]) board(x+dx,y,.901,.022,.397,.026,0x796140,0)
     for(let k=0;k<5;k++) spray(x+jitter(.386),y-.157,.907,.117,.129,straw,10,.016)
+  }
+  // Distinguish a slatted rack, open bales and a canvas rain cover.
+  if(style===0) {
+    for(const x of [-.574,.574])board(x,1.332,.951,.087,1.315,.085,bark)
+    for(let j=0;j<3;j++)board(0,.92+j*.31,.963,1.27,.128,.061,0x78512c)
+  }
+  if(style===2) {
+    board(0,2.365,.315,1.18,.068,1.168,0x586142,.011,0)
+    for(let j=-5;j<=5;j++){
+      const x=j*.105
+      const drop=.31+.12*Math.cos(j*.81)
+      board(x,2.38-drop*.5,.921,.114,drop,.039,j%2?0x536044:0x445339,jitter(.028),0)
+    }
+    for(const sign of [-1,1]) {
+      board(.576*sign,2.17,.31,.038,.41,1.18,0x4f5945,jitter(.06),0)
+      board(.405*sign,1.592,.963,.058,1.62,.021,0x9a5035,sign*.064,0)
+    }
   }
   board(0,.66,.997,1.32,.19,.085,0xab4927)
   for (const x of [-.52,.52]) board(x,.66,1.054,.129,.074,.036,0xeddcb7,0,5)
