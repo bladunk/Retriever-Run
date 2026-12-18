@@ -8,6 +8,7 @@ import { lowTimber } from '../../src/low-timber.js'
 import { fallenTimberModel, fallenTimbers } from '../../src/fallen-timber.js'
 import { timberProfile } from '../../src/trail-timber.js'
 
+const banks=process.argv.includes('--banks')
 const positions=[], normals=[], uvs=[], colors=[], layers=[], indices=[], counts=[]
 const color=new T.Color(), rotation=new T.Euler(), vertex=new T.Vector3(), normal=new T.Vector3()
 const tau=2*Math.PI
@@ -32,7 +33,7 @@ function append(g,tint,layer=0) {
     const light=.66+.34*Math.min(1,Math.max(0,vertex.y)*3.5)+normal.y*.095+jitter(.126)
     color.multiplyScalar(light)
     const finish=g.attributes.fieldLayer?.getX(i)??layer
-    positions.push(vertex.x,Math.max(-.028,vertex.y),vertex.z)
+    positions.push(banks?Math.max(-.38,vertex.x):vertex.x,banks?vertex.y:Math.max(-.028,vertex.y),vertex.z)
     normals.push(...normal.toArray().map(v=>Math.round(v*127)))
     colors.push(...color.toArray().map(v=>Math.min(255,Math.round(v*255))))
     uvs.push(Math.round(2048*(uv.getX(i)+(finish===3?0:phase))),Math.round(2048*uv.getY(i)))
@@ -384,10 +385,13 @@ const recipes={
   willow:()=>overhead('willow'), fir:()=>overhead('fir'), crown:()=>fan(false), ice:()=>fan(true),
 }
 
-for(const form of forms) for(style=0;style<form.variants;style++) {
+const registry=banks ? (await import('../../src/encounter-banks.js')).sections : forms
+const design=banks ? (await import('./wilderness-banks.mjs')).buildSection : null
+for(const form of registry) for(style=0;style<form.variants;style++) {
   random=seededRandom(0x6f47ab ^ Math.imul(counts.length+1,45763))
   const start=indices.length
-  recipes[form.id]()
+  if (banks) design(form.id,style,{T,append,board,stave,spray,slab,random,pick,jitter,straw,sage,needles,snow,iron,cut,bark})
+  else recipes[form.id]()
   counts.push(indices.length-start)
 }
 const n=layers.length
@@ -395,5 +399,5 @@ const buffers=[new Uint32Array([0x31465252,n,indices.length,counts.length,...cou
   new Float32Array(positions),new Int16Array(uvs),new Int8Array(normals),new Uint8Array(colors),
   new Uint8Array(layers),new Uint8Array(n),new Uint32Array(indices)]
 const binary=Buffer.concat(buffers.map(a=>Buffer.from(a.buffer)))
-writeFileSync(new URL('../../src/assets/obstacle-forge.bin',import.meta.url),binary)
+writeFileSync(new URL(banks?'../../src/assets/encounter-banks.bin':'../../src/assets/obstacle-forge.bin',import.meta.url),binary)
 console.log({bytes:binary.length,entries:counts.length,vertices:n,maxTriangles:Math.max(...counts)/3})

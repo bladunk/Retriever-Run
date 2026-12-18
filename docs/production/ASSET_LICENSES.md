@@ -13,6 +13,12 @@ Each manifest group points to a license record in this register. Existing licens
 
 The existing Settings credits link to model and recording credits. Asset inventory decisions in 5.3 stay part of the intake history. The supplied scans whose web redistribution rights remain unconfirmed stay outside the runtime. [5.3 asset inventory](../../ASSET-INVENTORY-5.3.md)
 
+## Assignment 05 · Wilderness Encounters
+
+`src/assets/encounter-banks.bin` is original project artwork generated with Three.js (MIT) and the existing Forge bench. Its 44 sections use the existing field texture layers and material credits. The bank shapes, brush, timber, planking, stone faces and farm structures are authored in `scripts/art/wilderness-banks.mjs`. Rebuild on Node 24 using `node scripts/art/obstacle-forge.mjs --banks`. The reviewed pack is 4,103,112 bytes with SHA-256 `cfcae5ca38bd6e89fe4064be7a5cc386e4a02257bc55f1d5c1243aab220424dd`. The offline manifest records it as original core content.
+
+The field sheet and reel use local gameplay captures. DejaVu labels are baked into the review media. No font files, third-party models, new photographic sources or music were added.
+
 ## Assignment 04 · Obstacle Forge
 
 `src/assets/obstacle-forge.bin` is original project geometry. The deterministic Node authoring script `scripts/art/obstacle-forge.mjs` uses Three.js (MIT), project timber profiles, fallen trees and low limbs. It builds the remaining pieces from splines, rings, cut faces, planks, leaf clusters, stone strata and steel fittings. The runtime reuses the field material and its existing texture credits below. No third-party meshes, new scans, generated pictures or reference photos were imported. Studio plates and the labeled field reel are review evidence only. The typeface in those baked labels is DejaVu, with no font files distributed.

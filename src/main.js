@@ -18,6 +18,9 @@ import { unpackObstacles, obstacleMesh } from './obstacle-pack.js'
 import { fieldMaterials } from './materials.js'
 import { contactShadow } from './contact-shadow.js'
 import obstaclePackUrl from './assets/obstacle-forge.bin?url'
+import bankUrl from './assets/encounter-banks.bin?url'
+import { wildernessCourse } from './wilderness-encounters.js'
+import { makeEncounterBanks, sections } from './encounter-banks.js'
 import { preparePuddle } from './puddle-art.js'
 import { createAtmosphere } from './atmosphere.js'
 import { discoveryStrength, planDiscoveries, skyDiscovery } from './environment-discoveries.js'
@@ -179,7 +182,7 @@ if (performanceProbe) {
     activeHunt: mode === 'running' || mode === 'paused' ? huntDiagnostics() : null,
     lastCompletedHunt: lastCompletedHunt ?? null,
     idlePreviewRuleset: mode === 'title' ? runCourse : null,
-    fairness: { ...huntDiagnostics(), ruleset:mode === 'title' ? null : runCourse, lane:run.lane,
+    fairness: { ...huntDiagnostics(), wilderness:banks?.read(), ruleset:mode === 'title' ? null : runCourse, lane:run.lane,
       movement: { x:run.x, jump:run.jump, slide:run.slide },
       recentInputs: acceptedInputs.map(input => ({ ...input })),
       fatal: mode === 'over' && ticks ? { ...contact } : null,
@@ -379,6 +382,16 @@ fetch(obstaclePackUrl).then(response => {
   return response.arrayBuffer()
 }).then(bytes => { obstaclePack = unpackObstacles(bytes) })
   .catch(() => { /* The original models remain available offline. */ })
+
+let banks
+fetch(bankUrl).then(response=>{
+  if(!response.ok)throw new Error('Encounter scenery unavailable')
+  return response.arrayBuffer()
+}).then(data=>{
+  const pack=unpackObstacles(data,sections)
+  pack.geometry.name='Wilderness banks'
+  banks=makeEncounterBanks(scenery,pack,fieldMaterials.material)
+}).catch(()=>{ /* Preserve the ordinary Forge course on a failed fetch. */ })
 
 const renderer = makeRenderer()
 if (renderer) initialize()
@@ -972,6 +985,7 @@ function release(entity) {
 
 function populate() {
   while (row.at < run.distance + 102) {
+    if(row.encounter)banks.queue(row.encounter)
     huntPatterns?.queue(row)
     for (const entity of row.entities) {
       if (entity.type !== 'goose' && (entity.type !== 'washout' || entity.span)) entity.model = acquire(entity)
@@ -983,6 +997,7 @@ function populate() {
 }
 
 function positionEntities(time, distance, visibleEntities) {
+  banks?.update(distance)
   for (const entity of visibleEntities) {
     if (!entity.model) continue
     entity.model.visible = entity.distance <= distance + 80
@@ -1473,7 +1488,11 @@ function resetTrail(seed) {
     : runCourse === untamedCourseRuleset ? createUntamedCourse(seed)
     : runCourse === gauntletCourseRuleset ? createGauntletCourse(seed)
     : run.challenge ? createChallengeCourse(seed) : run.mastery ? createMasteryCourse(seed) : createCourse(seed, runRules)
-  if (runCourse === wildcardCourseRuleset && obstaclePack) nextRow = dressWildcard(nextRow,seed)
+  banks?.reset()
+  if (runCourse === wildcardCourseRuleset && obstaclePack) {
+    nextRow = dressWildcard(nextRow,seed)
+    if (banks) nextRow = wildernessCourse(nextRow,seed)
+  }
   row = nextRow()
   if (previewRegion) {
     run.elapsed = previewElapsed
