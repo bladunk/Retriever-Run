@@ -978,7 +978,8 @@ try {
         window.retrieverDebug.mode === 'over',stop,{timeout:180000})
       const data = await page.evaluate(() => {
         const { build, hunt, cameraMotion, fairness } = window.retrieverPerformance()
-        return { build, hunt, cameraMotion, appearances:fairness?.encounteredPatterns?.appearances, executed:window.phaseThreeQA.soak.next,
+        return { build, hunt, cameraMotion, appearances:fairness?.encounteredPatterns?.appearances,
+          wilderness:fairness?.wilderness, executed:window.phaseThreeQA.soak.next,
           state:window.retrieverSimulationState() }
       })
       assert.equal(data.state.ticks,stop)
