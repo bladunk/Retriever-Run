@@ -144,21 +144,51 @@ export function buildSection(id,style,tools) {
     const palette=granite?stone:sand
     const dip=(style?1:-1)*(granite ? .31:.15)
     const height=high?(granite?10.4:8.9):3.25
-    for(let i=-1;i<=1;i++){
-      const z=i*4.41+jitter(.78)
-      const h=height*(.66+random()*.35)
-      const courses=granite?3:high?7:4
-      const thick=(h+1.5)/courses
-      for(let j=0;j<courses;j++){
-        const w=4.6+random()*2.2
-        const x=1.03+w*.5+jitter(.54)+j*(granite ? .88:.23)
-        const y=-1.4+(j+.5)*thick
-        slab(x,y,z,w,thick*1.31,6.52,pick(palette),6,dip)
-        if((j===courses-1&&granite)||(!granite&&j%2)){
-          slab(x,y+thick*.497,z,w+.4,granite ? .42:.214,6.67,granite?snow:0xc0a889,granite?0:6,dip)
+    // One joined face. Successive cross sections share every crack edge.
+    const positions=[],colors=[],uvs=[],indices=[]
+    const profile=Array.from({length:19},(_,i)=>{
+      const z=-5.64+i*.623+jitter(.153)
+      const gully=.31+random()*.61+.93*Math.max(0,Math.cos(i*1.55+style))**4
+      return {x:gully+Math.max(0,Math.abs(z)-4.2)*1.56,z,
+        cap:height*(.68+random()*.24+.21*Math.cos(z*.52+style*.81))}
+    })
+    profile.push({x:7.9,z:4.9,cap:height*.63},{x:8.4,z:-4.86,cap:height*.61})
+    const count=profile.length
+    const bands=granite?7:11
+    for(let j=0;j<=bands;j++) {
+      const rise=j/bands
+      const tint=new T.Color(pick(palette))
+      if(j%3===1)tint.multiplyScalar(.61)
+      if(j===bands)tint.setHex(granite?snow:0x676744)
+      const inset=j%3===0 ? .43 : -.13
+      for(const [i,p] of profile.entries()) {
+        const level=rise*rise
+        const x=p.x+(granite ? 2.7 : .64)*level+inset+jitter(granite ? .96 : .41)
+        const y=-1.47+(1.47+height*.61)*rise+(p.cap-height*.61)*level+dip*p.z*.59+jitter(.099)
+        positions.push(x,y,p.z)
+        colors.push(...tint.clone().multiplyScalar(.84+random()*.32).toArray())
+        uvs.push(p.z*.4,y*.46)
+        if(j) {
+          const a=(j-1)*count+i,b=(j-1)*count+(i+1)%count
+          indices.push(a,b,a+count,a+count,b,b+count)
         }
-        if(!granite&&j>0&&random()<.51)spray(x-w*.45,y+thick*.49,z,.684,-1.14,moss,18,.094)
       }
+    }
+    const lid=bands*count
+    for(let i=0;i<count-3;i++)indices.push(lid+i,lid+i+1,lid+count-1)
+    indices.push(lid+count-3,lid+count-2,lid+count-1)
+    const face=new T.BufferGeometry()
+    face.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+    face.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+    face.setAttribute('uv',new T.Float32BufferAttribute(uvs,2))
+    face.setIndex(indices)
+    const fracture=face.toNonIndexed()
+    fracture.setIndex(Array.from({length:indices.length},(_,i)=>i))
+    fracture.computeVertexNormals()
+    append(fracture,undefined,6)
+    if(!granite)for(let i=1;i<17;i+=3){
+      const p=profile[i]
+      spray(p.x,.17,p.z,.62,.92,moss,19,.088)
     }
     for(let i=0;i<17;i++){
       const s=.3+random()**2*1.38

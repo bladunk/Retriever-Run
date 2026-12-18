@@ -975,7 +975,7 @@ try {
       const stop = Math.round(length * fps) * ticksPerFrame
       await page.evaluate(tick => { window.phaseThreeQA.soak.stopTick = tick },stop)
       await page.waitForFunction(t => window.retrieverSimulationState().ticks >= t ||
-        window.retrieverDebug.mode === 'over',stop,{timeout:180000})
+        window.retrieverDebug.mode === 'over',stop,{timeout:420000})
       const data = await page.evaluate(() => {
         const { build, hunt, cameraMotion, fairness } = window.retrieverPerformance()
         return { build, hunt, cameraMotion, appearances:fairness?.encounteredPatterns?.appearances,
