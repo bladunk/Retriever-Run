@@ -8,7 +8,9 @@ import { dressMigrationLandmark } from './migration-landmarks.js'
 import { gulfGeometry } from './gulf-models.js'
 import { cypressStand } from './cypress-stands.js'
 import { dressNorthernBank } from './expedition-props.js'
-import { centerAt, headingAt, seededRandom, segmentLength, trailHeight } from './trail.js'
+import { centerAt, headingAt, seededRandom, segmentLength } from './trail.js'
+import { innerOffset, joinNormals, offsets, tileFloor } from './terrain-grid.js'
+import { drainage, shoulder } from './trail-margin.js'
 import { signAnchor } from './sign-placement.js'
 import { dressFieldEdge } from './field-edge-art.js'
 import { dressWildBanks } from './wilderness-banks.js'
@@ -83,7 +85,7 @@ export function buildTile(index, seed = 0) {
         cos = Math.cos(heading)
       }
       const x = array[i]
-      const lateral = Math.max(-5.5, Math.min(5.5, x))
+      const lateral = innerOffset(x)
       array[i] = offset + lateral * cos + (x - lateral)
       array[i + 2] = z - lateral * sin
     }
@@ -108,7 +110,8 @@ export function buildTile(index, seed = 0) {
       const at = start - z
       const angle = headingAt(at)
       geometry.rotateY(angle)
-      geometry.translate(centerAt(at) - base + Math.cos(angle) * x, y, z - Math.sin(angle) * x)
+      const inner = innerOffset(x)
+      geometry.translate(centerAt(at) - base + x + (Math.cos(angle)-1)*inner, y, z - Math.sin(angle)*inner)
     }
     const count = geometry.attributes.position.count
     if (color !== null) {
@@ -138,15 +141,8 @@ export function buildTile(index, seed = 0) {
       thickness, length, thickness * .94, 0, 0, 0, false, 2, branchRotation)
   }
 
-  function trailEdge(distance, x, zone) {
-    const ordinary = 3.19 + .31 * Math.sin(distance * .12 + (x < 0 ? .4 : 2.9)) + .09 * Math.sin(distance * .36 + x * .81)
-    const amount = T.MathUtils.lerp(Number(zone.from.index < 5), Number(zone.to.index < 5), zone.blend)
-    if (!amount) return ordinary
-    const ragged = 2.97 + .28*Math.sin(distance*.091 + (x < 0 ? 1.3 : 4.7)) + .14*Math.sin(distance*.51 + x*.83)
-    return T.MathUtils.lerp(ordinary, ragged, amount)
-  }
-  const earth = terrainElevation
-  const sign = signAnchor(index, earth)
+  const sign = signAnchor(index, terrainElevation)
+  const sediment = new T.Color()
   const soil = new T.Color()
   const olive = new T.Color()
   const alpineTint = new T.Color()
@@ -159,8 +155,6 @@ export function buildTile(index, seed = 0) {
   const indices = []
   const terrainStyle = []
   const surfaceStyle = []
-  const offsets = [-78, -62, -48, -35, -23, -15, -10, -8, -6, -5.2, -4.3, -3.6, -3.2, -2.45, -1.6, -.8, 0,
-    .8, 1.6, 2.45, 3.2, 3.6, 4.3, 5.2, 6, 8, 10, 15, 23, 35, 48, 62, 78]
   for (let row = 0; row <= segmentLength * 2; row++) {
     const z = -row / 2
     const distance = start - z
@@ -172,20 +166,31 @@ export function buildTile(index, seed = 0) {
     const bankMix = T.MathUtils.lerp(from.bankMix,to.bankMix,blend)
     const thaw = T.MathUtils.lerp(from.thaw,to.thaw,blend)
     if (bankMix) alpineTint.setHex(from.bank).lerp(otherTint.setHex(to.bank),blend)
+    const left = shoulder(distance,-1,zone), right = shoulder(distance,1,zone)
+    sediment.setHex(left.nearColor).lerp(otherTint.setHex(left.farColor),zone.blend)
     for (let col = 0; col < offsets.length; col++) {
       const x = offsets[col]
       const edge = Math.abs(x)
-      const y = earth(distance, x, zone)
+      const margin = x < 0 ? left : right
+      const y = terrainElevation(distance, x, zone, margin)
+      const cut = edge < 10 ? drainage(distance,x) : 0
       const verge = Math.sin(distance*.58 + x*1.12)*.17 + Math.cos(distance*.21 - x*3.6)*.12
-      const edgeFade = T.MathUtils.smoothstep(edge - trailEdge(distance,x,zone) + verge,-.53,.56)
+      const edgeFade = T.MathUtils.smoothstep(edge - margin.edge + verge - .92*cut,-.89,.92)
       uvs.push(x / 2.5, -distance / 2.5)
       terrainStyle.push(T.MathUtils.lerp(bedStyles[zone.from.kind] ?? 0, bedStyles[zone.to.kind] ?? 0, zone.blend))
       const surface = T.MathUtils.lerp(surfaceOrder[zone.from.key], surfaceOrder[zone.to.key], zone.blend)
       surfaceStyle.push(surface, edgeFade)
       positions.push(x, y, z)
-      const rut = Math.sin(x * 5.5 + Math.sin(distance * .42) * .9) * .032
+      const fan = T.MathUtils.smoothstep(edge,.24,2.36) * (1-T.MathUtils.smoothstep(edge,5.2,9)) * cut
       const drift = Math.cos(distance * .18 + x * .63) * .044 + Math.sin(distance * .41 - x * 1.7) * .024
       tint.copy(soil).lerp(olive, edgeFade)
+      const rock = Math.max(0,1-Math.abs(surface-4))
+      const shoal = T.MathUtils.smoothstep(edge,1.2,3.9) * (1-T.MathUtils.smoothstep(edge,6,10))
+      const deposit = rock * shoal * T.MathUtils.smoothstep(margin.roll + cut,-.45,.54)
+      tint.lerp(sediment, Math.min(.94,.76*fan+.82*deposit))
+      // A dark head and a lighter splay give the wash direction across
+      // the path, without drawing another line along the run.
+      tint.multiplyScalar(1 + fan*(.37-.66*edgeFade) + deposit*.16)
       const bankBand = edgeFade * Math.max(0, 1 - Math.abs(y - waterline - .11) / .38)
       const shadowBand = bankBand * (.12 + .09 * Math.cos(distance * .24 - x * 1.9))
       const wetSoil = edgeFade * Math.max(0,1-Math.abs(y-waterline-.07)/.27) *
@@ -208,7 +213,7 @@ export function buildTile(index, seed = 0) {
         tint.lerp(alpineTint,bankMix*edgeFade*T.MathUtils.smoothstep(edge,5,14))
       // Exposed stone, drifts and timberline on the real relief. The
       // sediment beds continue across tile seams, independent of view.
-      const bluff = Math.max(0,1-Math.abs(surface-4))*T.MathUtils.smoothstep(y,.21,2.4)
+      const bluff = rock*T.MathUtils.smoothstep(y,.12,1.27)
       const crag = Math.max(bluff, T.MathUtils.smoothstep(surface,11.6,14) * T.MathUtils.smoothstep(edge,5,28))
       if (crag) {
         const wave = Math.sin(distance*.067+x*.21)*.55 + .44*Math.sin(x*.54-distance*.113)
@@ -220,7 +225,7 @@ export function buildTile(index, seed = 0) {
       const farmland = T.MathUtils.lerp(Number(zone.from.kind === 'field'), Number(zone.to.kind === 'field'), zone.blend)
       const tire = Math.max(0, 1 - Math.abs(Math.abs(x) - 1.56 - .13 * Math.sin(distance * .12)) / .57)
       const tread = Math.abs(Math.cos((distance + x * .48) * 3.81)) ** 5
-      tint.multiplyScalar(.91 + drift + rut - farmland * tire * (.076 + tread * .11)).toArray(values, values.length)
+      tint.multiplyScalar(.91 + drift - farmland * tire * (.076 + tread * .11)).toArray(values, values.length)
       if (row && col) {
         const a = row * offsets.length + col
         indices.push(a, a - 1, a - offsets.length, a - 1, a - offsets.length - 1, a - offsets.length)
@@ -237,6 +242,8 @@ export function buildTile(index, seed = 0) {
   land.setAttribute('regionalSurface', new T.Float32BufferAttribute(surfaceStyle, 2))
   land.setIndex(indices)
   land.computeVertexNormals()
+  joinNormals(land,start)
+  const earth = tileFloor(start,positions)
 
   let water = null
   if (colors.water < 0) {
@@ -277,20 +284,38 @@ export function buildTile(index, seed = 0) {
       add(stone, i % 2 ? colors.bank : 0x6d6454, x, y, z, between(.035, .24), between(.018, .19), between(.08, .32))
       if (i % 2 === 0) {
         for (let blade = 0; blade < 4; blade++) {
-          add(strip, colors.grass, x + between(-.17, .17), y + .11, z + between(-.18, .18),
-            .049, between(.19, .47), .04, .19, between(0, 6), between(-.55, .55))
+          const px = x + between(-.17, .17), pz = z + between(-.18, .18)
+          const h = between(.19, .47)
+          add(strip, colors.grass, px, earth(start-pz,px) + h*.33, pz,
+            .049, h, .04, .19, between(0, 6), between(-.55, .55))
         }
       }
     }
     for (let i = 0; i < 10; i++) {
-      const x = side * between(4.4, 12)
+      const ledge = i < 5 && key === 'ozark'
+      const root = i >= 5 && (bedStyles[colors.kind] === 3 || key === 'ozark')
+      const x = side * (ledge ? between(5.5,8.5) : root ? between(3.45,4.9) : between(4.4,12))
       const z = between(-29.6, -.4)
       const y = earth(start - z, x)
       if (i < 5) {
-        add(bankPatch, colors.bank, x, y - .06, z, between(.42, 1.62), between(.19, .33),
-          between(.67, 1.5), 0, between(0, 4), 0, false, 1)
+        const width = between(.42,1.62), height = between(.19,.33), length = between(.67,1.5)
+        const yaw = between(0,4)
+        if (ledge) {
+          // Horizontal bedding, darker at the waterline. Use the existing
+          // near batch and patch count, inset into the sloping shoulder.
+          add(bankPatch, y < -.22 ? 0x746956 : 0xb7a485, x, y - .09, z,
+            width, height*1.23, length*1.38, .06, yaw*.13, side*.08, false, 6)
+        } else add(bankPatch, colors.bank, x, y - .06, z, width, height, length, 0, yaw, 0, false, 1)
       } else {
         const width = between(.23, .68)
+        if (root) {
+          const tx = x - side*width, tz = z + .34
+          const bend = x - side*width*.51
+          const rise = earth(start-z-.12,bend)+.055
+          branch(0x624732,x,y-.04,z,bend,rise,z+.12,.076)
+          branch(0x76583b,bend,rise,z+.12,tx,earth(start-tz,tx)-.025,tz,.046)
+          continue
+        }
         branch(i % 2 ? 0x7b6550 : 0x63573f, x, y + .02, z, x + side * width, y + .12, z - width, .043)
         if (i % 3 === 0) branch(0x6b5d43, x + side * .19, y + .07, z - .20, x + side * width,
           y + .29, z - width * .36, .027)
@@ -300,8 +325,10 @@ export function buildTile(index, seed = 0) {
     for (let i = 0; i < 9; i++) {
       const x = side * between(.2, 3.03)
       const z = between(-29.6, -.4)
-      add(stone, i % 3 ? 0x655345 : 0x9a6638, x, trailHeight(start - z, x) - .013,
-        z, between(.035, .085), .014, between(.043, .10), 0, i)
+      const scree = bedStyles[colors.kind] === 2
+      const size = scree ? 1 + .91*Math.abs(x)/3 : 1
+      add(stone, scree ? (i % 3 ? 0x867e71 : 0xc0b295) : (i % 3 ? 0x655345 : 0x9a6638),
+        x, earth(start-z,x) - .005, z, between(.035, .085)*size, .014*size, between(.043, .10)*size, 0, i)
     }
     // Repeatable groves sample off-trail pockets. Cypress and flooded
     // hardwood take shallow water, while upland species need a dry root.
@@ -331,7 +358,7 @@ export function buildTile(index, seed = 0) {
         : (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
       // Roots follow the same limited lateral warp as the ground grid.
       // Far trees used to rotate their full offset around a trail bend.
-      const inner = Math.max(-5.5,Math.min(5.5,x))
+      const inner = innerOffset(x)
       trees.push(centerAt(at) - base + x + (Math.cos(heading)-1)*inner, ground, z - Math.sin(heading)*inner, height,
         between(0, Math.PI * 2), i % 3, kind)
       if (colors.kind === 'swamp' && i % 2 === 0 && Math.abs(x) < 12) {
@@ -360,8 +387,8 @@ export function buildTile(index, seed = 0) {
         const y = earth(at, x)
         if (y < waterline + .17) continue
         const heading = headingAt(at)
-        crops.push(centerAt(at) - base + Math.cos(heading) * x, y - .025,
-          start - at - Math.sin(heading) * x, between(.78, 1.28), between(0, Math.PI * 2), row % 3)
+        crops.push(centerAt(at) - base + x + (Math.cos(heading)-1)*innerOffset(x), y - .025,
+          start - at - Math.sin(heading)*innerOffset(x), between(.78, 1.28), between(0, Math.PI * 2), row % 3)
       }
     }
   }
@@ -463,9 +490,9 @@ export function buildTile(index, seed = 0) {
   if (chimney) {
     const at = start - chimney[2]
     const heading = headingAt(at)
-    const lateral = chimney[0]
-    chimney[0] = centerAt(at) - base + Math.cos(heading) * lateral
-    chimney[2] -= Math.sin(heading) * lateral
+    const lateral = chimney[0], inner = innerOffset(lateral)
+    chimney[0] = centerAt(at) - base + lateral + (Math.cos(heading)-1)*inner
+    chimney[2] -= Math.sin(heading) * inner
   }
 
   const landmarkZ = landmark ? start - landmark.distance : 0
@@ -515,7 +542,8 @@ export function buildTile(index, seed = 0) {
     }
     // Tree lists end at tile boundaries. Fade only that local term to
     // keep both copies of a seam vertex identical.
-    shade *= T.MathUtils.smoothstep(Math.min(-z, segmentLength + z),0,2.2)
+    const local = Math.floor(i / offsets.length) * .5
+    shade *= T.MathUtils.smoothstep(Math.min(local, segmentLength - local),0,2.2)
     landColors.setXYZ(i, landColors.getX(i) * (1 - shade), landColors.getY(i) * (1 - shade * .87),
       landColors.getZ(i) * (1 - shade * .70))
   }
@@ -550,7 +578,7 @@ export function buildTile(index, seed = 0) {
     const marsh = ['tidal', 'swamp', 'hardwood', 'lacustrine', 'slough', 'pothole'].includes(colors.kind)
     if (y < (marsh ? -1.06 : -.72) || marsh && y > .38 && i % 3) continue
     const heading = headingAt(at)
-    reeds.push(centerAt(at) - base + Math.cos(heading) * x, y - .020, start - at - Math.sin(heading) * x)
+    reeds.push(centerAt(at) - base + x + (Math.cos(heading)-1)*innerOffset(x), y - .020, start - at - Math.sin(heading)*innerOffset(x))
     tint.setHex(0xf4e6c3).lerp(vegetationTint, .42 + random() * .32).toArray(reeds, reeds.length)
     if (i % 7 === 0) habitats.push({ distance: at, side, lateral: x, depth: waterline - y,
       kind: y < waterline ? 'shallow-water' : colors.habitats[1] })
@@ -599,8 +627,8 @@ export function buildTile(index, seed = 0) {
           if (Math.abs(x) < 3.7 || y < waterline - .22 || y > .12 ||
             sign && Math.abs(at - sign.distance) < 3 && Math.sign(sign.width) === side ||
             landmark && Math.abs(at - landmark.distance) < 4 && Math.abs(x - landmark.x) < 3) continue
-          shoreGrass.push(centerAt(at) - base + Math.cos(heading) * x, y - .025,
-            start - at - Math.sin(heading) * x, .75 + shoreline() * .86)
+          shoreGrass.push(centerAt(at) - base + x + (Math.cos(heading)-1)*innerOffset(x), y - .025,
+            start - at - Math.sin(heading)*innerOffset(x), .75 + shoreline() * .86)
           planted++
         }
       }
@@ -616,8 +644,8 @@ export function buildTile(index, seed = 0) {
           const y = earth(at, x)
           if (y < waterline - .30 || y > .34 || sign && Math.abs(at - sign.distance) < 3.6 && Math.sign(sign.width) === side) continue
           const heading = headingAt(at)
-          shoreGrass.push(centerAt(at) - base + Math.cos(heading) * x, y - .025,
-            start - at - Math.sin(heading) * x, .94 + bank() * .38)
+          shoreGrass.push(centerAt(at) - base + x + (Math.cos(heading)-1)*innerOffset(x), y - .025,
+            start - at - Math.sin(heading)*innerOffset(x), .94 + bank() * .38)
         }
       }
     }
@@ -637,8 +665,8 @@ export function buildTile(index, seed = 0) {
             landmark && Math.abs(distance-landmark.distance) < 4 && Math.abs(x-landmark.x) < 3.6) continue
           const heading = headingAt(distance)
           const scale = (.66 + plants()*.81)*(key === 'sandhills' ? .78 : 1)
-          shoreGrass.push(centerAt(distance)-base+Math.cos(heading)*x,y-.025,
-            start-distance-Math.sin(heading)*x,scale)
+          shoreGrass.push(centerAt(distance)-base+x + (Math.cos(heading)-1)*innerOffset(x),y-.025,
+            start-distance-Math.sin(heading)*innerOffset(x),scale)
         }
       }
     }

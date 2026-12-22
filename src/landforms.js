@@ -1,5 +1,6 @@
 import { expeditionBlend } from './expedition.js'
 import { alpineView } from './alpine-landscape.js'
+import { drainage, shoulder } from './trail-margin.js'
 import { trailHeight } from './trail.js'
 
 const saturate = value => Math.min(1, Math.max(0, value))
@@ -49,10 +50,14 @@ export function shoreHeight(region, distance, x) {
       const spans = 10.2 + 4.1 * Math.cos(distance * .057 + side) + 2.2 * bend
       // The inside bend deposits a low bench. A wooded scarp backs the
       // opposite shore. Keep the channel below both shelves.
-      const bench = dome((edge - 7.6) / 3.6) * inside * 1.92
+      const bench = dome((edge - 7.6 - bend) / 3.6) * inside * 1.63
+      // A low gravel lip facing stepped, undercut limestone beds.
+      const gravel = dome((edge - 5.8 - 1.25*bend) / 2.4) * (1-inside) * .58
       const scarp = saturate((edge - 13 - inside * 5 - bend * 2) / 5)
       const bluff = scarp * (1 - inside) * (3.3 + .87 * Math.cos(distance * .18))
-      return [-.64 + ripple * .64 - bendWater + shelf + ridge * spans + bench + bluff, width * (1.07 + inside * .36)]
+      const ledge = saturate((edge - 4.4 + bend) / 1.6) * dome((edge - 7) / 2.9) * inside
+      return [-.64 + ripple * .64 - bendWater + shelf + ridge * spans + bench + gravel + bluff +
+        ledge * (.68 + .33*Math.sin(distance*.14 + bend)), width * (1.07 + inside * .36)]
     }
     case 'field': {
       const wide = saturate((edge-8)/23)
@@ -146,7 +151,7 @@ export function vegetationPocket(kind, distance, x) {
 }
 
 
-export function terrainElevation(distance, x, zone = expeditionBlend(distance)) {
+export function terrainElevation(distance, x, zone = expeditionBlend(distance), margin) {
   const edge = Math.abs(x)
   const floor = trailHeight(distance, x) - .008
   if (edge <= 3.08) return floor
@@ -156,9 +161,21 @@ export function terrainElevation(distance, x, zone = expeditionBlend(distance)) 
     basin += (to - basin) * zone.blend
     width += (toWidth - width) * zone.blend
   }
-  const t = saturate((edge - 3.08) / ((3.08 + width) - 3.08))
+  let shoulderHeight = 0
+  if (edge < 10) {
+    margin ??= shoulder(distance, Math.sign(x), zone)
+    const cut = drainage(distance, x)
+    const lip = saturate((edge - 3.08) / 1.65)
+    const taper = saturate((10 - edge) / 4.8)
+    // Slow rolls persist through the bank. A cut can carry the actual
+    // waterline closer, but never raises or lowers the collision floor.
+    width *= 1 + taper * (.26*margin.pocket - .25*cut)
+    shoulderHeight = lip*lip*(3-2*lip) * taper * margin.rise *
+      (.35 - .67*margin.roll + .31*margin.pocket - 1.22*cut)
+  }
+  const t = saturate((edge - 3.08) / width)
   const strand = 1-saturate(Math.abs(basin+.55)/.73)
   const inlet = .17*Math.sin(x*1.09+distance*.49+Math.sin(distance*.28)) +
     .082*Math.sin(distance*.94-x*.76) + .055*Math.cos(x*2.49+distance*1.67)
-  return floor + (basin + inlet*(.4+.83*strand) - floor) * t*t*(3 - 2*t)
+  return floor + shoulderHeight + (basin + inlet*(.4+.83*strand) - floor) * t*t*(3 - 2*t)
 }
