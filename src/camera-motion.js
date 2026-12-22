@@ -17,7 +17,7 @@ export function createCameraMotion() {
     direction = next = 0
   }
   reset()
-  function sample(ms, time, distance, rig, camera, entities, comfort) {
+  function sample(ms, time, distance, rig, camera, entities, comfort, diagnostics) {
     const dt = (ms-last)/1000
     if (dt === 0) return
     const continuous = dt > 0 && dt <= .25 && time >= elapsed
@@ -52,14 +52,19 @@ export function createCameraMotion() {
     next = time + .1
     let targets = 0, outside = 0
     // Frustum proxy for fixed hazard centers, not an occlusion or hit test.
-    if (direction) for (const item of entities) {
+    if (direction || diagnostics) for (const item of entities) {
       const ahead = item.distance-distance
-      if (!item.hazard || item.wide || item.type === 'goose' || ahead < 6 || ahead > 37) continue
+      if (!item.hazard || item.type === 'goose' || ahead < 6 || ahead > 37) continue
+      if(item.wide && !diagnostics)continue
       placeOnTrail(point,item.distance,item.lane*laneWidth,distance)
       point.y = item.type === 'branch' ? 1.48 : item.type === 'puddle' ? .07 : .58
       point.project(camera)
-      targets++
-      if (Math.max(Math.abs(point.x), Math.abs(point.y), Math.abs(point.z)) > 1) outside++
+      const offscreen=Math.max(Math.abs(point.x),Math.abs(point.y),Math.abs(point.z))>1
+      if(!offscreen)diagnostics?.inFrame(item,time)
+      if(direction&&!item.wide) {
+        targets++
+        if(offscreen)outside++
+      }
     }
     stats.turnTargetSamples += targets
     stats.outsideFrame += outside
