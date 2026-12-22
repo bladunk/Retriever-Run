@@ -2,6 +2,23 @@
 
 [Fair Chase #71](https://github.com/bladunk/Retriever-Run/pull/71) landed at `5b1ed73` during a workspace interruption. [Follow-up draft #74](https://github.com/bladunk/Retriever-Run/pull/74) carries verification and the handoff only. Runtime ownership stays with #71. The independent baseline is merged Wilderness Encounters #70 at `be917d8`.
 
+## Watch the comparison
+
+[Play the 24-second side-by-side MP4](evidence/fair-chase/fair-chase.mp4) · [Inputs, poses and renderer counters](evidence/fair-chase/takes.json) · [Encoding](evidence/fair-chase/film.json)
+
+Each six-second pair uses the same seed, time and initial center pose. Left is Assignment 05, right is Fair Chase. The arrow strip shows the guide's commands in order. Gold marks a recent command. Each course gets its own solution because the hazards change.
+
+| Reel time | Location | Seed and seek in seconds | Swipes before / after |
+|---|---|---:|---:|
+| 0–6 s | Gulf Coast | 27 at 18.5 | 5 / 4 |
+| 6–12 s | Flooded Timber into Ozarks | 24 at 116.5 | 6 / 5 |
+| 12–18 s | Boreal Forest | 36 at 376 | 6 / 5 |
+| 18–24 s | Early Endless | 2530698129 at 457.5 | 9 / 5 |
+
+The Gulf still asks for a timed jump. The timber clip retains a double swipe. In the Boreal shot a snowy limb briefly overlaps the dog during a slide. Check its clearance on a small display. The final pair shows the largest burst reduction, with a slide, change of lane, jump and two swipes left on the revised route. All eight clips ended running with zero sampled turn targets outside the frame. An in-frame center can still be obscured.
+
+These are selected, guided gameplay excerpts with the HUD hidden. The local production renderer ran in software WebKit, Balanced, 320 × 568 per side. Each 120 Hz simulation supplied one image every eight ticks. The silent 660 × 736 H.264 edit has 360 frames at 15 fps. It does not measure real-time phone performance. Use the survey for the distribution of difficulty.
+
 ## What changed in ordinary Hunt
 
 Wildcard used a chance of relief without a hard limit on continuous timed moves. A relief row could still close the lane a player had chosen. The old timing model could overlap the swipe setup with the preparation for the jump or slide. A solver can schedule that precisely. A thumb has to complete one gesture before starting the next. Some jump lines also kept treats near the ground as the dog passed overhead.
@@ -147,5 +164,7 @@ node scripts/verify-production.mjs dist
 FILM_ENGINE=webkit WILDCARD_CHECK=1 node scripts/directors-cut/browser.mjs dist ./field-check 320x568
 FIELD_BUILD="$PWD/dist" FIELD_QA_OUTPUT="$PWD/field-run" LP_NUM_THREADS=2 node scripts/phase-three-browser.mjs wildcard webkit low small soak precise offline fast fast-long seconds=635 seed=7 return-check
 ~~~
+
+To regenerate the reel, use sibling source checkouts `base06` and `fair06` under a scratch directory. Put their production builds in `baseBuild06` and `fairBuild06`. Run `node scripts/fair-takes.mjs > "$SCRATCH/takes06.json"` followed by `python3 scripts/fair-film.py "$SCRATCH"` from the evidence branch. The script reuses completed takes. It requires Playwright WebKit, Pillow, DejaVu fonts and FFmpeg with libx264.
 
 The disk was full. Isolated RAM worktrees preserved the workspace and all previous evidence. After a restart, the matched builds were reconstructed from Git. For the evidence draft, rollback means leaving main unchanged. If the owner later requests a gameplay rollback, prepare a reviewed revert of merge `5b1ed73` relative to parent 1 and verify against `be917d8` before any separate deployment decision. Preserve existing saves and newer independent changes.

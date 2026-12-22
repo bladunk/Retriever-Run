@@ -1,0 +1,478 @@
+[
+  {
+    "phase": "opening",
+    "seed": 27,
+    "start": 18.5,
+    "before": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "ef55467"
+      },
+      "inputs": [
+        {
+          "at": 18.741666666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 19.725,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 21.325,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 23.5,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 24.45,
+          "key": "ArrowLeft"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 24.50000113846547,
+        "distance": 337.73743516034284
+      },
+      "peakGeometry": 61,
+      "peakTextures": 20,
+      "turnSamples": 88,
+      "outsideFrame": 0,
+      "encounters": {
+        "maxSections": 0,
+        "visible": 0,
+        "slots": 0
+      },
+      "appearances": {
+        "stream": 1,
+        "puddle": 2,
+        "drift": 1,
+        "moss": 1,
+        "crown": 2
+      }
+    },
+    "after": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "2db89bd"
+      },
+      "inputs": [
+        {
+          "at": 18.858333333333334,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 19.841666666666665,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 21.5,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 23.675,
+          "key": "ArrowDown"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 24.50000113846547,
+        "distance": 337.73743516034284
+      },
+      "peakGeometry": 60,
+      "peakTextures": 18,
+      "turnSamples": 83,
+      "outsideFrame": 0,
+      "encounters": {
+        "maxSections": 0,
+        "tested": 0,
+        "culled": 0,
+        "visible": 0,
+        "slots": 0
+      },
+      "appearances": {
+        "stream": 1,
+        "puddle": 2,
+        "drift": 1,
+        "moss": 1,
+        "crown": 2
+      }
+    }
+  },
+  {
+    "phase": "middle",
+    "seed": 24,
+    "start": 116.5,
+    "before": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "ef55467"
+      },
+      "inputs": [
+        {
+          "at": 116.6,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 118.025,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 118.19166666666666,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 119.525,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 120.99166666666666,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 121.94166666666666,
+          "key": "ArrowLeft"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 122.50000129820825,
+        "distance": 2435.243667038369
+      },
+      "peakGeometry": 79,
+      "peakTextures": 18,
+      "turnSamples": 38,
+      "outsideFrame": 0,
+      "encounters": {
+        "maxSections": 0,
+        "visible": 0,
+        "slots": 0
+      },
+      "appearances": {
+        "puddle": 1,
+        "rock": 1,
+        "goose": 2,
+        "branch": 1,
+        "tree": 1,
+        "crown": 1,
+        "stream": 1
+      }
+    },
+    "after": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "2db89bd"
+      },
+      "inputs": [
+        {
+          "at": 117.51666666666667,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 118.63333333333334,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 118.8,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 120.08333333333333,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 121.69166666666666,
+          "key": "ArrowDown"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 122.50000129820825,
+        "distance": 2435.243667038369
+      },
+      "peakGeometry": 75,
+      "peakTextures": 22,
+      "turnSamples": 62,
+      "outsideFrame": 0,
+      "encounters": {
+        "maxSections": 0,
+        "tested": 0,
+        "culled": 0,
+        "visible": 0,
+        "slots": 0
+      },
+      "appearances": {
+        "planks": 1,
+        "puddle": 1,
+        "drift": 1,
+        "knees": 1,
+        "crown": 2,
+        "stream": 1,
+        "willow": 1,
+        "fallen": 1
+      }
+    }
+  },
+  {
+    "phase": "advanced",
+    "seed": 36,
+    "start": 376,
+    "before": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "ef55467"
+      },
+      "inputs": [
+        {
+          "at": 377.48333333333335,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 378.4,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 379.675,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 379.84166666666664,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 380.81666666666666,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 381.3833333333333,
+          "key": "ArrowUp"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 382.00005504173816,
+        "distance": 9617.850563030383
+      },
+      "peakGeometry": 72,
+      "peakTextures": 22,
+      "turnSamples": 73,
+      "outsideFrame": 0,
+      "encounters": {
+        "lastPassage": "snowline",
+        "entrySeconds": 372.09277236506756,
+        "maxSections": 20,
+        "visible": 0,
+        "slots": 20
+      },
+      "appearances": {
+        "snag": 1,
+        "fir": 1,
+        "rock": 4,
+        "tree": 1,
+        "ice": 2,
+        "cairn": 1,
+        "spruce": 1
+      }
+    },
+    "after": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "2db89bd"
+      },
+      "inputs": [
+        {
+          "at": 376.94166666666666,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 377.525,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 378.46666666666664,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 379.2,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 380.69166666666666,
+          "key": "ArrowDown"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 382.00005504173816,
+        "distance": 9617.850563030383
+      },
+      "peakGeometry": 68,
+      "peakTextures": 20,
+      "turnSamples": 64,
+      "outsideFrame": 0,
+      "encounters": {
+        "maxSections": 0,
+        "tested": 0,
+        "culled": 0,
+        "visible": 0,
+        "slots": 0
+      },
+      "appearances": {
+        "ice": 2,
+        "stream": 1,
+        "rock": 2,
+        "cairn": 1,
+        "fir": 2,
+        "fallen": 1,
+        "tree": 1
+      }
+    }
+  },
+  {
+    "phase": "endless",
+    "seed": 2530698129,
+    "start": 457.5,
+    "before": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "ef55467"
+      },
+      "inputs": [
+        {
+          "at": 457.575,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 458.51666666666665,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 459.14166666666665,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 460.05,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 460.21666666666664,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 460.6333333333333,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 461.575,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 462.175,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 463.1166666666667,
+          "key": "ArrowRight"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 463.50001545488277,
+        "distance": 11980.441674908328
+      },
+      "peakGeometry": 74,
+      "peakTextures": 17,
+      "turnSamples": 72,
+      "outsideFrame": 0,
+      "encounters": {
+        "id": "windfall",
+        "entry": 459.56958227878994,
+        "serial": 12,
+        "lastPassage": "windfall",
+        "entrySeconds": 459.56958227878994,
+        "maxSections": 26,
+        "visible": 11,
+        "slots": 26
+      },
+      "appearances": {
+        "slats": 1,
+        "fallen": 2,
+        "rock": 1,
+        "branch": 1,
+        "tree": 1,
+        "ice": 1,
+        "spruce": 1,
+        "snag": 1,
+        "shelf": 1,
+        "fir": 1,
+        "snowmobile": 1
+      }
+    },
+    "after": {
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "2db89bd"
+      },
+      "inputs": [
+        {
+          "at": 457.95,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 458.8666666666667,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 459.6,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 462.19166666666666,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 463.2583333333333,
+          "key": "ArrowLeft"
+        }
+      ],
+      "state": {
+        "ticks": 720,
+        "mode": "running",
+        "elapsed": 463.50001545488277,
+        "distance": 11980.441674908328
+      },
+      "peakGeometry": 76,
+      "peakTextures": 18,
+      "turnSamples": 51,
+      "outsideFrame": 0,
+      "encounters": {
+        "id": "windfall",
+        "entry": 461.7091494084177,
+        "serial": 9,
+        "lastPassage": "windfall",
+        "entrySeconds": 461.7091494084177,
+        "maxSections": 23,
+        "tested": 668,
+        "culled": 52,
+        "visible": 13,
+        "slots": 23
+      },
+      "appearances": {
+        "branch": 1,
+        "ice": 1,
+        "rock": 3,
+        "stream": 1,
+        "tree": 1,
+        "snowmobile": 2
+      }
+    }
+  }
+]
