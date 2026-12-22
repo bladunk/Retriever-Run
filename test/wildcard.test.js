@@ -41,7 +41,14 @@ test('every directed exit clears from each prior route with bounded sweep revers
       if (row.id<=6) {
         const {laneReserve,...opening}=row
         assert.ok(laneReserve>=reactionWindow)
-        assert.deepEqual(opening,original())
+        // The teaching rows only gain lift for treats along the jump.
+        const expected=original()
+        if(opening.gate?.action==='jump')opening.entities=opening.entities.map(item=>{
+          if(item.type!=='treat')return item
+          const {pickupLift,...rest}=item
+          return rest
+        })
+        assert.deepEqual(opening,expected)
       }
       if (row.id>=7 && row.time<55) signature.push([row.pattern,row.lane])
       if (row.time>=210) {

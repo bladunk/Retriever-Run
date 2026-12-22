@@ -64,7 +64,7 @@ import { challengeCourseRuleset, challengeReplayVersion, gauntletCourseRuleset, 
 import { challengePressure, createChallengeCourse } from './challenge-course.js'
 import { createUntamedCourse } from './untamed-course.js'
 import { courseDiagnostics, courseHistory } from './course-diagnostics.js'
-import { createWildcardCourse, wildcardPressure } from './wildcard-course.js'
+import { createWildcardCourse, wildcardPressure, wildcardRevision } from './wildcard-course.js'
 import { wildcardCourseRuleset, untamedCourseRuleset } from './ruleset.js'
 import { createGauntletCourse, gauntletPressure, gauntletPreviewTimes } from './gauntlet-course.js'
 import { createMasteryCourse } from './mastery-course.js'
@@ -149,7 +149,7 @@ const performanceProbe = localPerformance ? createPerformanceProbe(undefined, fl
 const sound = createSound(background, performanceProbe)
 const acceptedInputs = []
 const courses = performanceProbe ? courseHistory() : null
-let huntPatterns
+let huntPatterns, fatalDetails
 let lastCompletedHunt
 function activeChallengePressure(seconds) {
   if (runCourse === wildcardCourseRuleset) return wildcardPressure(seconds)
@@ -164,7 +164,7 @@ function huntDiagnostics() {
   const challenge = wildcard || untamed || gauntlet || course === challengeCourseRuleset
   const stage = stageAt(run.elapsed)
   const endless = run.mastery && run.elapsed >= masteryStart
-  return { ruleset:course, course, difficultyVersion:course, replayVersion:wildcard || untamed ? null : gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion :
+  return { ruleset:course, course, difficultyVersion:wildcard ? 'wildcard-local-r'+wildcardRevision : course, replayVersion:wildcard || untamed ? null : gauntlet ? gauntletReplayVersion : challenge ? challengeReplayVersion :
     course === masteryCourseRuleset ? masteryReplayVersion : course === courseRuleset ? rankedVersion : null,
     rankedEligible:Boolean(runPermit), seed:signSeed, elapsed:run.elapsed, speed:run.speed, stage:stage.level,
     endlessElapsed:endless ? run.elapsed - masteryStart : null,
@@ -390,7 +390,7 @@ fetch(bankUrl).then(response=>{
 }).then(data=>{
   const pack=unpackObstacles(data,sections)
   pack.geometry.name='Wilderness banks'
-  banks=makeEncounterBanks(scenery,pack,fieldMaterials.material)
+  banks=makeEncounterBanks(scenery,pack,fieldMaterials.material,camera)
 }).catch(()=>{ /* Preserve the ordinary Forge course on a failed fetch. */ })
 
 const renderer = makeRenderer()
@@ -822,7 +822,7 @@ function initialize() {
       leaves(region.index, distance, visualTime, weather, preset.detail, reduceMotion())
       camera.updateMatrixWorld()
       if (cameraMotion && mode === 'running' && !inspecting && !replaying)
-        cameraMotion.sample(ms, display.elapsed, distance, follow, camera, entities, comfort)
+        cameraMotion.sample(ms, display.elapsed, distance, follow, camera, entities, comfort, huntPatterns)
       if (mode === 'running' && !diagnosticsRequested) {
         let visible = strength >= .66 ? skyEvent?.id : undefined
         const landmark = !visible && region.key === 'manitoba' && terrain.discovery(distance)
@@ -1030,7 +1030,7 @@ function onAction(move, origin) {
   if (!studioRequested) incidentCapture.input(ticks, move)
   if (performanceProbe) {
     if (acceptedInputs.length === 24) acceptedInputs.shift()
-    acceptedInputs.push({ move, tick:ticks, elapsed:run.elapsed,
+    acceptedInputs.push({ move, tick:ticks, elapsed:run.elapsed, lane:run.lane,x:run.x,jump:run.jump,slide:run.slide,
       ...origin, acceptedAt:performanceProbe.stamp() })
   }
   huntPatterns?.input(move)
@@ -1056,6 +1056,7 @@ function step(dt) {
   const impacted = firstContact(previous, run, entities, contact)
   huntPatterns?.advance(run.distance,impacted?.rowId)
   if (impacted) {
+    fatalDetails=huntPatterns?.impact(impacted,contact,ticks,run)
     if (!studioRequested) incidentCapture.fatal({ seed: signSeed, ruleset: runCourse, territory: regionAt(contact.elapsed).key,
       stage: stageAt(contact.elapsed).level, tick: ticks, before: previous, after: run, contact, entities,
       pressure: run.challenge ? activeChallengePressure(contact.elapsed) : run.mastery ? endlessPressure(contact.elapsed) : undefined })
@@ -1368,7 +1369,7 @@ function setMode(value, options = {}) {
     const runner = lodge.current()
     const previousBest = personalCourseScore(runner,runCourse)
     const completed = huntDiagnostics()
-    if (!diagnosticsRequested) courses?.finish(completed.encounteredPatterns,contact)
+    if (!diagnosticsRequested) courses?.finish(completed.encounteredPatterns,contact,fatalDetails,acceptedInputs)
     if (!diagnosticsRequested) lastCompletedHunt = { ...completed, score:score(run), distance:run.distance,
       retrieves:run.retrieves, combo:run.bestStreak, cause:contact.type }
     ui['report-course'].textContent = completed.course + (completed.rankedEligible ? ' · Ranked entry' : ' · Local hunt')
@@ -1477,6 +1478,7 @@ function resetTrail(seed) {
   recap.reset()
   incidentCapture.reset()
   acceptedInputs.length = 0
+  fatalDetails=undefined
   discoveriesPlan = planDiscoveries(seed)
   wildlifeDiscovery = planWildlifeDiscovery(seed)
   lastDiscovery = undefined

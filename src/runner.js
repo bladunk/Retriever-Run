@@ -449,6 +449,7 @@ export function createCourse(seed = 1, rules = director, variety) {
       // collecting the last reward, including two-lane recovery.
       gap = Math.max(gap, 1.24 + 4.5 / speedAtTime(time, rules))
     }
+    if (variety?.spacing) gap = variety.spacing(row, gap)
     if (row.gate) previousGateType = row.entities[0].type
     const rock = row.entities.find(item => item.type === 'rock')
     if (rock) {
