@@ -1,3 +1,4 @@
+import { Box3, Frustum, Matrix4, Vector3 } from 'three'
 import { placeOnTrail, seededRandom } from './trail.js'
 import { terrainElevation } from './landforms.js'
 import { obstacleMesh } from './obstacle-pack.js'
@@ -61,8 +62,26 @@ export function composeBanks(event) {
   return pieces
 }
 
-export function makeEncounterBanks(scene,pack,material) {
+// Three sees the bounding sphere of the whole shared buffer. Test each
+// section's own envelope before the per-draw index range is selected.
+function cutBounds({geometry,ranges}) {
+  const vertex=new Vector3(), boxes=new Map()
+  for(const cuts of Object.values(ranges))for(const range of cuts) {
+    const box=new Box3()
+    for(let i=range.start;i<range.start+range.count;i++) {
+      vertex.fromBufferAttribute(geometry.attributes.position,geometry.index.getX(i))
+      box.expandByPoint(vertex)
+    }
+    boxes.set(range,box.expandByScalar(.12))
+  }
+  return boxes
+}
+
+export function makeEncounterBanks(scene,pack,material,camera) {
   const pool=[]
+  const bounds=cutBounds(pack)
+  const frustum=new Frustum(), matrix=new Matrix4(), box=new Box3()
+  let tested=0,culled=0
   let event,shown=0,lastVisible,peak=0
   function clear() {
     for(const mesh of pool) mesh.visible=false
@@ -92,6 +111,7 @@ export function makeEncounterBanks(scene,pack,material) {
   }
   function update(origin) {
     if(!event)return
+    if(camera)frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
     for(let i=0;i<shown;i++) {
       const mesh=pool[i], p=mesh.section
       const dz=p.d-origin
@@ -99,6 +119,14 @@ export function makeEncounterBanks(scene,pack,material) {
       if(!mesh.visible)continue
       mesh.rotation.y=placeOnTrail(mesh.position,p.d,p.x,origin)
       mesh.position.y=p.y
+      if(camera) {
+        mesh.updateWorldMatrix(false,false)
+        tested++
+        if(!frustum.intersectsBox(box.copy(bounds.get(mesh.range)).applyMatrix4(mesh.matrixWorld))) {
+          mesh.visible=false
+          culled++
+        }
+      }
     }
     if(origin>=event.at && origin<=event.end){
       lastVisible=event
@@ -110,8 +138,9 @@ export function makeEncounterBanks(scene,pack,material) {
     clear()
     lastVisible=undefined
     peak=0
+    tested=culled=0
   }
   return {reset,queue,update,read:()=>({id:event?.id,entry:event?.entry,serial:event?.serial,
     lastPassage:lastVisible?.id,entrySeconds:lastVisible?.entry,maxSections:peak,
-    visible:pool.filter(m=>m.visible).length,slots:pool.length})}
+    tested,culled,visible:pool.filter(m=>m.visible).length,slots:pool.length})}
 }

@@ -390,7 +390,7 @@ fetch(bankUrl).then(response=>{
 }).then(data=>{
   const pack=unpackObstacles(data,sections)
   pack.geometry.name='Wilderness banks'
-  banks=makeEncounterBanks(scenery,pack,fieldMaterials.material)
+  banks=makeEncounterBanks(scenery,pack,fieldMaterials.material,camera)
 }).catch(()=>{ /* Preserve the ordinary Forge course on a failed fetch. */ })
 
 const renderer = makeRenderer()
