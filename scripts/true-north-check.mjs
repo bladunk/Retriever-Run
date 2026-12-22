@@ -17,7 +17,7 @@ const stages = ['opening','late','endless'].map(phase=>({phase,rows:0,water:0,pu
   washout:0,forks:0,fallbacks:0,minReserve:null,checkedExits:0}))
 const regions = Array.from({length:15},()=>({puddle:0,stream:0,washout:0}))
 for (const seed of seeds) {
-  const next = createWildcardCourse(seed), before = original(seed)
+  const next = createWildcardCourse(seed,1), before = original(seed)
   let prior
   for (let row=next();row.time<635;row=next()) {
     assert.deepEqual(row,before())
@@ -54,7 +54,7 @@ for (const [course,verify] of Object.entries({gauntlet:verifyGauntletReplay,chal
   mastery:verifyMasteryReplay,untamed:null,wildcard:null})) for (const seed of [7,2530698129]) {
   const options = {[course]:true,coastAt:522}
   const a = baseline(seed,550,options)
-  const b = simulateMastery(seed,550,options)
+  const b = simulateMastery(seed,550,{...options,revision:1})
   assert.deepEqual(b,a)
   assert.ok(b.contact)
   if (verify) assert.deepEqual(verify(seed,a.trace),a.metrics)
