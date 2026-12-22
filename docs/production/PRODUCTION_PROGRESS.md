@@ -6,7 +6,9 @@
 
 Runtime checkpoints are `1dd1d3a` (per-section culling), `d859df4` (local Wildcard revision 2), and `033b3b4` (bounded local death history). Preserve the nine encounter families, all historical signed rules and seamless 450-second transition. `8c01a6f` holds the [paired survey](evidence/fair-chase/balance.json) and [long hunts](evidence/fair-chase/guided.json). The original 313 tests passed on merged main and the added Ozark lane regression brought the evidence branch to 314 passing tests. Restart recovery used separate RAM worktrees because the workspace volume was full.
 
-**Next** run the [physical checklist](FAIR_CHASE.md#physical-iphone-acceptance) on the verified build. Check actual reaction time, small-screen visibility, gear and Lodge continuity, cold Ozark stalls and late challenge before any further tuning. Keep camera comfort, save backup, launch, privacy and competition approvals open. No backend, leaderboard or progression action belongs to this handoff.
+[Watch the paired clips](evidence/fair-chase/fair-chase.mp4) from `47e7097`. The [offline WebKit check](evidence/fair-chase/offline.json) passed through 10:35, title and another hunt. Hunt peak was 109 of 130 geometries and 18 textures. The clock is synthetic.
+
+**Next** run the [physical checklist](FAIR_CHASE.md#physical-iphone-acceptance) [on the live diagnostics page](https://bladunk.github.io/Retriever-Run/?perf=1) after confirming the build. Check actual reaction time, small-screen visibility, gear and Lodge continuity, cold Ozark stalls and late challenge before any further tuning. Keep camera comfort, save backup, launch, privacy and competition approvals open. No backend, leaderboard or progression action belongs to this handoff.
 
 ### Historical Wilderness Encounters checkpoint
 

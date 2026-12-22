@@ -125,7 +125,7 @@ The previous solo generator matched the baseline row by row across 32 seeds thro
 
 ## Local diagnostic export
 
-[WebKit result](evidence/fair-chase/browser.json) · The browser installed the production-format build, skipped the intro, went offline and exercised two hunts with Play Again at 320 × 568. Both recorded Gulf stream deaths at tick 379, with front paw contact, matching rows and accepted lateral input. Switching through Gauntlet and Untamed preserved both entries. This checks the collector with synthetic keyboard input. Touchscreen latency still needs a physical test.
+[WebKit result](evidence/fair-chase/browser.json) · The browser installed the production-format build, skipped the intro, went offline and exercised two hunts with Play Again at 320 × 568. Both recorded Gulf stream deaths at tick 379, with front paw contact, matching rows and accepted lateral input. Switching through Gauntlet and Untamed preserved both entries. This checks the collector with synthetic keyboard input. The closely spaced left and right key presses yielded one accepted left input per hunt. The export records accepted moves only. Touchscreen latency still needs a physical test.
 
 In `?perf=1`, inspect `courseHistory.completed` for the last ten finished hunts of that app session. The report keeps up to 24 accepted inputs, six recent rows, stage workload, alternate exits, pressure flags, fatal appearance and cut, movement, contact coordinates and encounter. Totals group deaths by territory, type, appearance and passage. A flag invites inspection. It does not establish an unfair death.
 
@@ -138,6 +138,24 @@ The encounter pack shares one geometry and a large bounding sphere. The renderer
 [Matched culling experiment](evidence/fair-chase/ozark.json) · Balanced software WebKit, seed 17, seconds 130–135, identical inputs, 75 capture frames per take. Culling skipped 132 of 1,245 section submissions. Mean CPU frame work moved from 218.80 to 210.12 ms, mean presentation from 282.30 to 279.63 ms, peak geometries from 66 to 70. Three frame pairs differed. One short run does not isolate timing noise, demonstrate pixel parity or resolve the entire Ozark cost increase. Check cold loading and later visits on device.
 
 The [merged CI run](https://github.com/bladunk/Retriever-Run/actions/runs/51194505308) passed 313 tests with zero skips. The evidence branch passed 314 with the Ozark regression and produced the same published manifest in CI. Live Pages reported RC.14.0 `e748b96`, manifest `fa0039df15daf14de6f4`, matching that job. The separate local builds used the default public configuration and passed manifest and asset verification. Baseline `ef55467` was 80,108,915 bytes and candidate `2db89bd` was 80,113,019 bytes. Required content rose 4,104 bytes to 30,719,149 bytes. No content pack change.
+
+### Offline renderer check
+
+[Resource samples and restart](evidence/fair-chase/offline.json) · [Endless frame at 10:35](evidence/fair-chase/soak-finish.png)
+
+The seed 7 Wildcard r2 run went offline before Hunt, passed 420 rows across all 30 stages, and was still running 185 seconds into Endless. It executed 550 guided inputs with zero discarded timing samples. All 2,090 sampled static turn targets stayed inside the frame. The test checks projections, not visibility through other art. The renderer skipped 508 of 3,893 bank section submissions. The active pool reached 32 sections.
+
+| Software WebKit, Low | [Previous encounter run](WILDERNESS_ENCOUNTERS.md) | Fair Chase |
+|---|---:|---:|
+| Periodic samples | 1,271 | 1,271 |
+| Hunt peak geometries / limit | 114 / 130 | 109 / 130 |
+| Hunt peak textures | 19 | 18 |
+| Sampled peak tiles / packs | 7 / 2 | 7 / 2 |
+| Draw calls, median / P95 / peak | 60 / 72 / 88 | 59 / 73 / 90 |
+| Triangles, median / P95 / peak | 139,711 / 181,135 / 218,522 | 139,076 / 179,632 / 215,020 |
+| Geometries at finish / title / next hunt | 100 / 100 / 103 | 98 / 98 / 93 |
+
+The historical run used the earlier bank bake and the route changed, so this is a budget comparison. Draw peaks increased slightly. The controlled Ozark pair above is the narrower comparison. The offline test used 27-tick batches, a 320 × 568 CSS viewport at 0.32 device scale and concurrent software capture. Mean presentation was 363.94 ms and mean CPU work 127.05 ms. These are harness timings. Physical frame pacing, touch latency and thermal headroom remain unmeasured. The intro and normal menu path were exercised separately in the offline browser test.
 
 ## Physical iPhone acceptance
 
