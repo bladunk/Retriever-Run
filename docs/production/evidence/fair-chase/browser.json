@@ -1,0 +1,351 @@
+{
+  "browser": "webkit",
+  "viewport": {
+    "width": 320,
+    "height": 568
+  },
+  "menuReturns": [],
+  "replays": [],
+  "waits": 0,
+  "courseHistory": {
+    "completed": [
+      {
+        "course": "migration-30-wildcard-solo-1",
+        "seed": 915465930,
+        "revision": 2,
+        "stages": {
+          "1": {
+            "rows": 2,
+            "vertical": 1,
+            "choices": 0,
+            "recovery": 0,
+            "minimumReserve": 1.3317744820764497
+          }
+        },
+        "recentRows": [
+          {
+            "id": 0,
+            "at": 18.336214613333333,
+            "time": 1.64,
+            "stage": 1,
+            "pattern": "opening",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "designs": [],
+            "gapSeconds": null,
+            "reserveSeconds": 1.3320313127276846,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 1,
+            "at": 37.147644719999995,
+            "time": 3.2699999999999996,
+            "stage": 1,
+            "pattern": "creek-crossing",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "gate": "jump",
+            "designs": [
+              "stream"
+            ],
+            "gapSeconds": 1.6299999999999997,
+            "reserveSeconds": 1.3317744820764497,
+            "reserveKind": "lateral",
+            "flags": []
+          }
+        ],
+        "watch": {},
+        "passageRows": {},
+        "rows": 2,
+        "obstacles": {
+          "stream": 1
+        },
+        "appearances": {
+          "stream": 1
+        },
+        "families": {
+          "opening": 1,
+          "creek-crossing": 1
+        },
+        "patterns": {
+          "opening": 1,
+          "creek-crossing": 1
+        },
+        "repeatedPatterns": 0,
+        "jumpOpportunities": 1,
+        "slideOpportunities": 0,
+        "gates": {
+          "jump": 1
+        },
+        "routeCounts": {
+          "1": 2
+        },
+        "choices": 0,
+        "mixedChoices": 0,
+        "recoveryRows": 0,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "primarySweeps": 0,
+        "consecutiveSweeps": 0,
+        "primarySteps": {
+          "stay": 2
+        },
+        "mandatory": {
+          "sequences": {},
+          "lateralRows": 0,
+          "maxLateralRows": 0,
+          "consecutiveSweeps": 0
+        },
+        "accepted": {
+          "moves": {
+            "left": 1
+          },
+          "maxConsecutiveLateral": 1,
+          "sweepReversals": 0
+        },
+        "openingLateral": {
+          "samples": 2,
+          "minimumSeconds": 1.3317744820764497,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0
+        },
+        "reaction": {
+          "samples": 0,
+          "minimumSeconds": null,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0,
+          "meanSeconds": null
+        },
+        "recentInputs": [
+          {
+            "move": "left",
+            "tick": 0,
+            "elapsed": 0,
+            "lane": -1,
+            "x": 0,
+            "jump": 0,
+            "slide": 0
+          }
+        ],
+        "death": {
+          "appearance": "stream",
+          "variant": null,
+          "design": "Creek crossing",
+          "encounter": null,
+          "rowId": 1,
+          "projectedSeconds": 2.9265427872034913,
+          "reserveSeconds": 1.3317744820764497,
+          "reserveKind": "lateral",
+          "collision": {
+            "tick": 379,
+            "fraction": 0.985134464418986,
+            "part": "front paws",
+            "solid": "wet channel",
+            "distance": 35.83880557449935,
+            "obstacleDistance": 37.147644719999995,
+            "obstacleLane": 0,
+            "contactX": -1.924159029627044,
+            "contactY": 0.08796106847927873,
+            "contactZ": -1.3925619860053755
+          },
+          "movement": {
+            "action": "run",
+            "jump": 0,
+            "slide": 0,
+            "x": -2.299999999999999,
+            "targetLane": -1,
+            "speed": 11.695675555555555,
+            "lateralSpeed": -1.1304058484217236e-14
+          },
+          "obstacle": "stream",
+          "territory": "gulf",
+          "elapsed": 3.1582094538701577,
+          "stage": 1
+        }
+      },
+      {
+        "course": "migration-30-wildcard-solo-1",
+        "seed": 2045508600,
+        "revision": 2,
+        "stages": {
+          "1": {
+            "rows": 2,
+            "vertical": 1,
+            "choices": 0,
+            "recovery": 0,
+            "minimumReserve": 1.3317744820764497
+          }
+        },
+        "recentRows": [
+          {
+            "id": 0,
+            "at": 18.336214613333333,
+            "time": 1.64,
+            "stage": 1,
+            "pattern": "opening",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "designs": [],
+            "gapSeconds": null,
+            "reserveSeconds": 1.3320313127276846,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 1,
+            "at": 37.147644719999995,
+            "time": 3.2699999999999996,
+            "stage": 1,
+            "pattern": "creek-crossing",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "gate": "jump",
+            "designs": [
+              "stream"
+            ],
+            "gapSeconds": 1.6299999999999997,
+            "reserveSeconds": 1.3317744820764497,
+            "reserveKind": "lateral",
+            "flags": []
+          }
+        ],
+        "watch": {},
+        "passageRows": {},
+        "rows": 2,
+        "obstacles": {
+          "stream": 1
+        },
+        "appearances": {
+          "stream": 1
+        },
+        "families": {
+          "opening": 1,
+          "creek-crossing": 1
+        },
+        "patterns": {
+          "opening": 1,
+          "creek-crossing": 1
+        },
+        "repeatedPatterns": 0,
+        "jumpOpportunities": 1,
+        "slideOpportunities": 0,
+        "gates": {
+          "jump": 1
+        },
+        "routeCounts": {
+          "1": 2
+        },
+        "choices": 0,
+        "mixedChoices": 0,
+        "recoveryRows": 0,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "primarySweeps": 0,
+        "consecutiveSweeps": 0,
+        "primarySteps": {
+          "stay": 2
+        },
+        "mandatory": {
+          "sequences": {},
+          "lateralRows": 0,
+          "maxLateralRows": 0,
+          "consecutiveSweeps": 0
+        },
+        "accepted": {
+          "moves": {
+            "left": 1
+          },
+          "maxConsecutiveLateral": 1,
+          "sweepReversals": 0
+        },
+        "openingLateral": {
+          "samples": 2,
+          "minimumSeconds": 1.3317744820764497,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0
+        },
+        "reaction": {
+          "samples": 0,
+          "minimumSeconds": null,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0,
+          "meanSeconds": null
+        },
+        "recentInputs": [
+          {
+            "move": "left",
+            "tick": 0,
+            "elapsed": 0,
+            "lane": -1,
+            "x": 0,
+            "jump": 0,
+            "slide": 0
+          }
+        ],
+        "death": {
+          "appearance": "stream",
+          "variant": null,
+          "design": "Creek crossing",
+          "encounter": null,
+          "rowId": 1,
+          "projectedSeconds": 2.9265427872034913,
+          "reserveSeconds": 1.3317744820764497,
+          "reserveKind": "lateral",
+          "collision": {
+            "tick": 379,
+            "fraction": 0.985134464418986,
+            "part": "front paws",
+            "solid": "wet channel",
+            "distance": 35.83880557449935,
+            "obstacleDistance": 37.147644719999995,
+            "obstacleLane": 0,
+            "contactX": -1.924159029627044,
+            "contactY": 0.08796106847927873,
+            "contactZ": -1.3925619860053755
+          },
+          "movement": {
+            "action": "run",
+            "jump": 0,
+            "slide": 0,
+            "x": -2.299999999999999,
+            "targetLane": -1,
+            "speed": 11.695675555555555,
+            "lateralSpeed": -1.1304058484217236e-14
+          },
+          "obstacle": "stream",
+          "territory": "gulf",
+          "elapsed": 3.1582094538701577,
+          "stage": 1
+        }
+      }
+    ],
+    "deaths": {
+      "gulf": {
+        "stream": 2
+      }
+    },
+    "byAppearance": {
+      "stream": 2
+    },
+    "byType": {
+      "stream": 2
+    },
+    "byEncounter": {
+      "open-trail": 2
+    }
+  },
+  "courses": [
+    "migration-30-gauntlet-1",
+    "migration-30-untamed-solo-1"
+  ],
+  "offline": true
+}
