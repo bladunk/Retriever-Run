@@ -1,0 +1,434 @@
+{
+  "ozark": {
+    "production": {
+      "territory": "ozark",
+      "preset": "high",
+      "residentTiles": 7,
+      "triangles": 224990,
+      "draws": 71,
+      "textures": 27,
+      "geometries": 59,
+      "programs": 27,
+      "seed": 7,
+      "elapsed": 128,
+      "viewport": [
+        960,
+        540
+      ]
+    },
+    "experimental": {
+      "scene": "ozark",
+      "tier": "experimental",
+      "seed": 7,
+      "distance": 2569.3143066666667,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 20,
+      "textures": 15,
+      "programs": 22,
+      "bakeTriangles": 967206,
+      "draws": 32,
+      "triangles": 1964207,
+      "error": 0,
+      "samples": [
+        4058.4,
+        4283.4,
+        4974,
+        5062.7,
+        4484.9,
+        3768.8,
+        3867.6,
+        3556.6
+      ]
+    },
+    "ultra": {
+      "scene": "ozark",
+      "tier": "ultra",
+      "seed": 7,
+      "distance": 2569.3143066666667,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 20,
+      "textures": 15,
+      "programs": 22,
+      "bakeTriangles": 502890,
+      "draws": 32,
+      "triangles": 1035575,
+      "error": 0,
+      "samples": [
+        651,
+        623.6,
+        575,
+        522.3,
+        589.3,
+        587.2,
+        521.3,
+        595.5
+      ]
+    },
+    "mobile": {
+      "scene": "ozark",
+      "tier": "mobile",
+      "seed": 7,
+      "distance": 2569.3143066666667,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 18,
+      "textures": 14,
+      "programs": 14,
+      "bakeTriangles": 178200,
+      "draws": 18,
+      "triangles": 206523,
+      "error": 0,
+      "samples": [
+        186.7,
+        162.2,
+        285.5,
+        179.3,
+        131.5,
+        156.4,
+        128.9,
+        161.1
+      ]
+    }
+  },
+  "cypress": {
+    "production": {
+      "territory": "cypress",
+      "preset": "high",
+      "residentTiles": 7,
+      "triangles": 188634,
+      "draws": 69,
+      "textures": 27,
+      "geometries": 56,
+      "programs": 27,
+      "seed": 7,
+      "elapsed": 38,
+      "viewport": [
+        960,
+        540
+      ]
+    },
+    "experimental": {
+      "scene": "cypress",
+      "tier": "experimental",
+      "seed": 7,
+      "distance": 583.6767199999999,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 17,
+      "textures": 15,
+      "programs": 16,
+      "bakeTriangles": 477418,
+      "draws": 26,
+      "triangles": 984631,
+      "error": 0,
+      "samples": [
+        3317.9,
+        3197.6,
+        3295.4,
+        3063.9,
+        3159.5,
+        3984.9,
+        3729.8,
+        3693.1
+      ]
+    },
+    "ultra": {
+      "scene": "cypress",
+      "tier": "ultra",
+      "seed": 7,
+      "distance": 583.6767199999999,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 17,
+      "textures": 15,
+      "programs": 16,
+      "bakeTriangles": 225884,
+      "draws": 26,
+      "triangles": 481563,
+      "error": 0,
+      "samples": [
+        437.1,
+        458.5,
+        441.8,
+        465,
+        417,
+        413.6,
+        471.2,
+        403.8
+      ]
+    },
+    "mobile": {
+      "scene": "cypress",
+      "tier": "mobile",
+      "seed": 7,
+      "distance": 583.6767199999999,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 14,
+      "textures": 14,
+      "programs": 11,
+      "bakeTriangles": 103958,
+      "draws": 14,
+      "triangles": 132281,
+      "error": 0,
+      "samples": [
+        235.5,
+        339.3,
+        202.3,
+        215.8,
+        199.2,
+        229.1,
+        208.6,
+        241.9
+      ]
+    }
+  },
+  "rockies": {
+    "production": {
+      "territory": "mountain",
+      "preset": "high",
+      "residentTiles": 7,
+      "triangles": 235548,
+      "draws": 78,
+      "textures": 27,
+      "geometries": 71,
+      "programs": 28,
+      "seed": 7,
+      "elapsed": 428,
+      "viewport": [
+        960,
+        540
+      ]
+    },
+    "experimental": {
+      "scene": "rockies",
+      "tier": "experimental",
+      "seed": 7,
+      "distance": 10951.051409333333,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 19,
+      "textures": 15,
+      "programs": 20,
+      "bakeTriangles": 890164,
+      "draws": 30,
+      "triangles": 1810123,
+      "error": 0,
+      "samples": [
+        3868.6,
+        3073,
+        3418.6,
+        3003.2,
+        3165.4,
+        2908.4,
+        2964.7,
+        2951.6
+      ]
+    },
+    "ultra": {
+      "scene": "rockies",
+      "tier": "ultra",
+      "seed": 7,
+      "distance": 10951.051409333333,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 19,
+      "textures": 15,
+      "programs": 20,
+      "bakeTriangles": 416974,
+      "draws": 30,
+      "triangles": 863743,
+      "error": 0,
+      "samples": [
+        631.7,
+        507.2,
+        601.6,
+        517.1,
+        598.6,
+        541.9,
+        537.1,
+        547
+      ]
+    },
+    "mobile": {
+      "scene": "rockies",
+      "tier": "mobile",
+      "seed": 7,
+      "distance": 10951.051409333333,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 17,
+      "textures": 14,
+      "programs": 13,
+      "bakeTriangles": 151986,
+      "draws": 17,
+      "triangles": 180309,
+      "error": 0,
+      "samples": [
+        189.5,
+        211.9,
+        215.1,
+        246.4,
+        223.8,
+        215.9,
+        206.5,
+        250.4
+      ]
+    }
+  },
+  "prairie": {
+    "production": {
+      "territory": "farm",
+      "preset": "high",
+      "residentTiles": 7,
+      "triangles": 286671,
+      "draws": 103,
+      "textures": 25,
+      "geometries": 65,
+      "programs": 29,
+      "seed": 7,
+      "elapsed": 158,
+      "viewport": [
+        960,
+        540
+      ]
+    },
+    "experimental": {
+      "scene": "prairie",
+      "tier": "experimental",
+      "seed": 7,
+      "distance": 3322.7683199999997,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 21,
+      "textures": 14,
+      "programs": 15,
+      "bakeTriangles": 912894,
+      "draws": 21,
+      "triangles": 941215,
+      "error": 0,
+      "samples": [
+        2120.3,
+        2112.6,
+        2099.4,
+        2095.3,
+        2057.1,
+        1969.5,
+        2064.7,
+        2024.2
+      ]
+    },
+    "ultra": {
+      "scene": "prairie",
+      "tier": "ultra",
+      "seed": 7,
+      "distance": 3322.7683199999997,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 21,
+      "textures": 14,
+      "programs": 15,
+      "bakeTriangles": 425082,
+      "draws": 21,
+      "triangles": 453403,
+      "error": 0,
+      "samples": [
+        587.6,
+        548.8,
+        532.1,
+        501.4,
+        515.5,
+        409.6,
+        494.1,
+        492.5
+      ]
+    },
+    "mobile": {
+      "scene": "prairie",
+      "tier": "mobile",
+      "seed": 7,
+      "distance": 3322.7683199999997,
+      "viewport": [
+        640,
+        360
+      ],
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+      "webgpu": true,
+      "geometries": 19,
+      "textures": 14,
+      "programs": 15,
+      "bakeTriangles": 167504,
+      "draws": 19,
+      "triangles": 195825,
+      "error": 0,
+      "samples": [
+        293.1,
+        257.4,
+        280.3,
+        270.8,
+        245.4,
+        268.4,
+        316.8,
+        275.6
+      ]
+    }
+  }
+}
