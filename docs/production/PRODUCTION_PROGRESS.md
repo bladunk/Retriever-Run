@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Assignment 08 · [Operation Terra Nova](TERRA_NOVA.md)** is isolated on `codex/08-terra-nova` from merged Wilderness Encounters #70 `be917d8`, RC.14.0. Codex owns the terrain grid, bank profiles, material blending, cypress ground alignment, survey and [comparison reel](evidence/terra-nova/matched.mp4). Runtime checkpoint `4d3aefe`. Preserve the High Water, Obstacle Forge and Wilderness Encounters contracts. Review the Ozark ford, the two expensive Balanced views and physical Safari pacing before acceptance. Compare with Horizon when available. Reconcile this entry after 06 and 07 land independently. No integration, deployment, backend or release action.
+
+### Historical Wilderness Encounters checkpoint
+
 **Assignment 05 · [Operation Wilderness Encounters](WILDERNESS_ENCOUNTERS.md)** is on [draft #70](https://github.com/bladunk/Retriever-Run/pull/70), branch `codex/wilderness-encounters`. The base and rollback point are merged #69 `774f6a0`. Codex owns the solo presentation wrapper, shared bank pack and Forge bake, offline manifest classification, renderer integration, tests, capture utilities and evidence. The workspace disk was full. Work used a separate RAM checkout and branch pushes. Existing evidence was preserved.
 
 Checkpoint `6ca0178` adds nine seeded passages over solved Wildcard rows. `b0d9a76` refines the stone faces and tests geometry, pool reuse and course parity. `1e14cc6` records the survey, replay checks and offline soak. Next review the [field reel](evidence/wilderness-encounters/highlights.mp4) and follow the report's iPhone checklist on an approved candidate. Check cold first use, landmarks, outer lanes and maximum speed. Preserve True North, High Water, Wildcard, Forge and all open owner, backup, launch and competition gates. No merge, deployment, external preview, player reset or backend change.

@@ -1,0 +1,154 @@
+[
+  {
+    "fps": 15,
+    "seconds": 3,
+    "from": 130,
+    "inputs": [
+      {
+        "at": 130.49166666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 131.44166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 132.74166666666667,
+        "key": "ArrowDown"
+      }
+    ],
+    "seed": 17,
+    "name": "Ozark River Country",
+    "state": {
+      "ticks": 360,
+      "mode": "running",
+      "elapsed": 133.00001463477338,
+      "distance": 2692.3531086007993
+    },
+    "outside": [
+      0,
+      0
+    ],
+    "hazards": {
+      "stream": 1,
+      "root": 1,
+      "tree": 1
+    }
+  },
+  {
+    "fps": 15,
+    "seconds": 3,
+    "from": 100,
+    "inputs": [
+      {
+        "at": 100.34166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 101.275,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 102.49166666666666,
+        "key": "ArrowRight"
+      }
+    ],
+    "seed": 12,
+    "name": "Arkansas Flooded Timber",
+    "state": {
+      "ticks": 360,
+      "mode": "running",
+      "elapsed": 103.00000779568592,
+      "distance": 1971.5559879177174
+    },
+    "outside": [
+      0,
+      0
+    ],
+    "hazards": {
+      "branch": 1,
+      "fallen": 1,
+      "snag": 1,
+      "rock": 1,
+      "planks": 1
+    }
+  },
+  {
+    "fps": 15,
+    "seconds": 3,
+    "from": 252,
+    "inputs": [
+      {
+        "at": 252.31666666666666,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 253.23333333333332,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 254.50833333333333,
+        "key": "ArrowRight"
+      }
+    ],
+    "seed": 1,
+    "name": "Dakota Prairie Potholes",
+    "state": {
+      "ticks": 360,
+      "mode": "running",
+      "elapsed": 255.00001535279858,
+      "distance": 5955.423000941949
+    },
+    "outside": [
+      0,
+      0
+    ],
+    "hazards": {
+      "branch": 1,
+      "rock": 2,
+      "tree": 1
+    }
+  },
+  {
+    "fps": 15,
+    "seconds": 3,
+    "from": 427,
+    "inputs": [
+      {
+        "at": 427.4,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 427.975,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 428.89166666666665,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 429.43333333333334,
+        "key": "ArrowUp"
+      }
+    ],
+    "seed": 22,
+    "name": "Canadian Mountain Wilderness",
+    "state": {
+      "ticks": 360,
+      "mode": "running",
+      "elapsed": 430.0000622577132,
+      "distance": 11009.037633392103
+    },
+    "outside": [
+      0,
+      0
+    ],
+    "hazards": {
+      "fir": 1,
+      "ice": 2,
+      "snowmobile": 1,
+      "stream": 1,
+      "fallen": 1
+    }
+  }
+]
