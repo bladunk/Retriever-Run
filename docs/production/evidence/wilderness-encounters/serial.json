@@ -1,0 +1,131 @@
+{
+  "baseline": {
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "4c05a7c"
+    },
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 134.00001463477247,
+      "distance": 2717.0930292455096
+    },
+    "inputs": [
+      {
+        "at": 130.49166666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 131.44166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 132.74166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 133.66666666666666,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 133.83333333333334,
+        "key": "ArrowLeft"
+      }
+    ],
+    "wilderness": null,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 21,
+      "peakGeometries": 69,
+      "presentation": {
+        "samples": 85,
+        "maxMs": 377,
+        "over20": 85,
+        "over33_3": 85,
+        "over50": 84,
+        "over100": 81,
+        "averageMs": 234.76
+      },
+      "cpu": {
+        "samples": 86,
+        "maxMs": 299,
+        "over20": 82,
+        "over33_3": 81,
+        "over50": 81,
+        "over100": 75,
+        "averageMs": 169.62
+      },
+      "averageFPS": 4.3
+    }
+  },
+  "candidate": {
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "ef55467"
+    },
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 134.00001463477247,
+      "distance": 2717.0930292455096
+    },
+    "inputs": [
+      {
+        "at": 130.49166666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 131.44166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 132.74166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 133.66666666666666,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 133.83333333333334,
+        "key": "ArrowLeft"
+      }
+    ],
+    "wilderness": {
+      "id": "narrows",
+      "entry": 130.94500452431825,
+      "serial": 3,
+      "lastPassage": "narrows",
+      "entrySeconds": 130.94500452431825,
+      "maxSections": 21,
+      "visible": 12,
+      "slots": 21
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 18,
+      "peakGeometries": 70,
+      "presentation": {
+        "samples": 82,
+        "maxMs": 556,
+        "over20": 82,
+        "over33_3": 82,
+        "over50": 82,
+        "over100": 80,
+        "averageMs": 279.06
+      },
+      "cpu": {
+        "samples": 83,
+        "maxMs": 413,
+        "over20": 81,
+        "over33_3": 80,
+        "over50": 80,
+        "over100": 79,
+        "averageMs": 209.72
+      },
+      "averageFPS": 3.6
+    }
+  }
+}

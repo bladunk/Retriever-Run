@@ -1,0 +1,626 @@
+[
+  {
+    "family": "boardwalk",
+    "offset": 0,
+    "region": "Gulf Coast Marsh",
+    "territory": "gulf",
+    "phase": "MIGRATION",
+    "stillTick": 176,
+    "fps": 15,
+    "seconds": 8,
+    "from": 11,
+    "inputs": 4,
+    "seed": 22,
+    "entry": 11.528747359039263,
+    "focus": 13.126383687094787,
+    "exit": 18.01515415678355,
+    "build": "371fc9e",
+    "prepared": 16,
+    "peaks": [
+      65,
+      23
+    ],
+    "appearances": {
+      "rock": 1,
+      "planks": 2,
+      "leaning-tree": 1,
+      "moss": 1,
+      "fallen": 1,
+      "pile": 1
+    },
+    "turns": 58,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 12.075,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 16.016666666666666,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 16.983333333333334,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 18.55,
+        "key": "ArrowLeft"
+      }
+    ]
+  },
+  {
+    "family": "floodplain",
+    "offset": 8,
+    "region": "Arkansas Flooded Timber",
+    "territory": "timber",
+    "phase": "MIGRATION",
+    "stillTick": 440,
+    "fps": 15,
+    "seconds": 8,
+    "from": 100,
+    "inputs": 8,
+    "seed": 12,
+    "entry": 100.77612982877656,
+    "focus": 103.23703311052383,
+    "exit": 105.61814237104988,
+    "build": "371fc9e",
+    "prepared": 18,
+    "peaks": [
+      75,
+      23
+    ],
+    "appearances": {
+      "branch": 1,
+      "fallen": 1,
+      "snag": 2,
+      "rock": 1,
+      "planks": 1,
+      "crown": 1,
+      "knees": 2,
+      "stream": 1,
+      "leaning-tree": 1
+    },
+    "turns": 33,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 100.34166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 101.275,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 102.49166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 103.94166666666666,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 104.89166666666667,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 106.11666666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 106.28333333333333,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 108.01666666666667,
+        "key": "ArrowDown"
+      }
+    ]
+  },
+  {
+    "family": "narrows",
+    "offset": 16,
+    "region": "Ozark River Country",
+    "territory": "ozark",
+    "phase": "MIGRATION",
+    "stillTick": 352,
+    "fps": 15,
+    "seconds": 8,
+    "from": 130,
+    "inputs": 9,
+    "seed": 17,
+    "entry": 130.94500452431825,
+    "focus": 134.3138590662314,
+    "exit": 136.57942371032271,
+    "build": "ef55467",
+    "prepared": 21,
+    "peaks": [
+      72,
+      22
+    ],
+    "appearances": {
+      "stream": 3,
+      "root": 2,
+      "tree": 1,
+      "branch": 1,
+      "fallen": 1,
+      "crown": 3,
+      "rock": 1
+    },
+    "turns": 78,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 130.49166666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 131.44166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 132.74166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 133.66666666666666,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 133.83333333333334,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 134.98333333333332,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 135.93333333333334,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 136.1,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 137.225,
+        "key": "ArrowUp"
+      }
+    ]
+  },
+  {
+    "family": "pasture",
+    "offset": 24,
+    "region": "Midwest Farm Country",
+    "territory": "farm",
+    "phase": "MIGRATION",
+    "stillTick": 176,
+    "fps": 15,
+    "seconds": 8,
+    "from": 161,
+    "inputs": 9,
+    "seed": 11,
+    "entry": 161.82856444973302,
+    "focus": 164.08053060254906,
+    "exit": 167.40459533622618,
+    "build": "371fc9e",
+    "prepared": 22,
+    "peaks": [
+      80,
+      20
+    ],
+    "appearances": {
+      "willow": 1,
+      "tree": 1,
+      "post": 1,
+      "fence": 2,
+      "log": 1,
+      "crown": 1,
+      "hay": 2,
+      "stream": 2,
+      "rock": 1,
+      "puddle": 1
+    },
+    "turns": 44,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 161.25,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 161.4,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 162.31666666666666,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 162.48333333333332,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 163.45833333333334,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 164.725,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 165.675,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 166.81666666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 168.35833333333332,
+        "key": "ArrowUp"
+      }
+    ]
+  },
+  {
+    "family": "ford",
+    "offset": 32,
+    "region": "Platte River Valley",
+    "territory": "platte",
+    "phase": "MIGRATION",
+    "stillTick": 352,
+    "fps": 15,
+    "seconds": 8,
+    "from": 188.5,
+    "inputs": 8,
+    "seed": 6,
+    "entry": 188.23714433288825,
+    "focus": 191.998767011498,
+    "exit": 195.29832728033978,
+    "build": "371fc9e",
+    "prepared": 28,
+    "peaks": [
+      75,
+      20
+    ],
+    "appearances": {
+      "tree": 1,
+      "rock": 2,
+      "willow": 1,
+      "snag": 1,
+      "pile": 1,
+      "stream": 2,
+      "crown": 1,
+      "washout": 1,
+      "puddle": 1
+    },
+    "turns": 0,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 188.725,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 190.2,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 191.54166666666666,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 192.48333333333332,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 192.65,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 194.84166666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 195.78333333333333,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 195.95,
+        "key": "ArrowLeft"
+      }
+    ]
+  },
+  {
+    "family": "breach",
+    "offset": 40,
+    "region": "Dakota Prairie Potholes",
+    "territory": "prairie",
+    "phase": "MIGRATION",
+    "stillTick": 440,
+    "fps": 15,
+    "seconds": 8,
+    "from": 252,
+    "inputs": 10,
+    "seed": 1,
+    "entry": 252.7504862472892,
+    "focus": 257.2144695586419,
+    "exit": 258.82871661298606,
+    "build": "371fc9e",
+    "prepared": 28,
+    "peaks": [
+      69,
+      21
+    ],
+    "appearances": {
+      "branch": 2,
+      "rock": 3,
+      "tree": 2,
+      "wrack": 1,
+      "post": 1,
+      "stream": 1,
+      "crown": 1,
+      "willow": 1,
+      "hay": 1
+    },
+    "turns": 83,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 252.31666666666666,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 253.23333333333332,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 254.50833333333333,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 255.175,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 256.7583333333333,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 257.7,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 258.4,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 259.31666666666666,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 259.48333333333335,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 260.025,
+        "key": "ArrowDown"
+      }
+    ]
+  },
+  {
+    "family": "windfall",
+    "offset": 48,
+    "region": "Canadian Boreal Forest",
+    "territory": "boreal",
+    "phase": "MIGRATION",
+    "stillTick": 528,
+    "fps": 15,
+    "seconds": 8,
+    "from": 364,
+    "inputs": 9,
+    "seed": 27,
+    "entry": 365.9618241587168,
+    "focus": 368.60673663333927,
+    "exit": 370.17370532595163,
+    "build": "371fc9e",
+    "prepared": 19,
+    "peaks": [
+      71,
+      18
+    ],
+    "appearances": {
+      "stream": 1,
+      "snag": 2,
+      "rock": 5,
+      "fallen": 2,
+      "cairn": 1,
+      "root": 1,
+      "ice": 2,
+      "shelf": 1,
+      "fir": 1
+    },
+    "turns": 9,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 364.19166666666666,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 365.1333333333333,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 366.44166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 366.60833333333335,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 367.575,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 368.15,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 369.71666666666664,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 370.65833333333336,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 371.26666666666665,
+        "key": "ArrowDown"
+      }
+    ]
+  },
+  {
+    "family": "snowline",
+    "offset": 56,
+    "region": "Canadian Mountain Wilderness",
+    "territory": "mountain",
+    "phase": "MIGRATION",
+    "stillTick": 264,
+    "fps": 15,
+    "seconds": 8,
+    "from": 427,
+    "inputs": 9,
+    "seed": 22,
+    "entry": 428.4089389567803,
+    "focus": 432.8884622414197,
+    "exit": 434.43965627912905,
+    "build": "371fc9e",
+    "prepared": 32,
+    "peaks": [
+      71,
+      17
+    ],
+    "appearances": {
+      "fir": 2,
+      "ice": 4,
+      "snowmobile": 1,
+      "stream": 1,
+      "fallen": 1,
+      "cairn": 1,
+      "rock": 1,
+      "root": 1,
+      "snag": 1
+    },
+    "turns": 72,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 427.4,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 427.975,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 428.89166666666665,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 429.43333333333334,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 430.375,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 431.9,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 432.4583333333333,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 433.375,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 433.98333333333335,
+        "key": "ArrowUp"
+      }
+    ]
+  },
+  {
+    "family": "rockslide",
+    "offset": 64,
+    "region": "Canadian Mountain Wilderness",
+    "territory": "mountain",
+    "phase": "ENDLESS",
+    "stillTick": 352,
+    "fps": 15,
+    "seconds": 8,
+    "from": 461,
+    "inputs": 8,
+    "seed": 9,
+    "entry": 461.44736509783735,
+    "focus": 464.50188475831067,
+    "exit": 467.4311744696017,
+    "build": "ef55467",
+    "prepared": 27,
+    "peaks": [
+      71,
+      16
+    ],
+    "appearances": {
+      "fir": 4,
+      "rock": 3,
+      "snowmobile": 2,
+      "root": 1,
+      "cairn": 1,
+      "ice": 3,
+      "fallen": 1,
+      "tree": 1
+    },
+    "turns": 77,
+    "outsideFrame": 0,
+    "controls": [
+      {
+        "at": 461.01666666666665,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 461.93333333333334,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 462.4916666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 464.075,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 465.55,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 466.46666666666664,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 467.9166666666667,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 468.5083333333333,
+        "key": "ArrowDown"
+      }
+    ]
+  }
+]

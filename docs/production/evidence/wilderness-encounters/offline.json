@@ -1,0 +1,233 @@
+{
+  "baseline": {
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "4c05a7c"
+    },
+    "manifest": "3dd9872edcf2875a5745",
+    "engine": "webkit",
+    "quality": "low",
+    "viewport": [
+      320,
+      568
+    ],
+    "offline": true,
+    "seed": 7,
+    "seconds": 635.1666666666666,
+    "wallSeconds": 758.721138139,
+    "inputs": 651,
+    "samples": {
+      "draws": {
+        "median": 59.0,
+        "p95": 69,
+        "max": 77
+      },
+      "triangles": {
+        "median": 138203.5,
+        "p95": 174697,
+        "max": 211502
+      },
+      "textures": {
+        "median": 16.0,
+        "p95": 18,
+        "max": 19
+      },
+      "geometries": {
+        "median": 97.0,
+        "p95": 104,
+        "max": 109
+      },
+      "tiles": {
+        "median": 6.0,
+        "p95": 7,
+        "max": 7
+      },
+      "packs": {
+        "median": 0.0,
+        "p95": 2,
+        "max": 2
+      },
+      "tileSliceMs": {
+        "median": 3.0,
+        "p95": 35,
+        "max": 52
+      },
+      "count": 1270
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 2748,
+        "over20": 2823,
+        "over33_3": 2823,
+        "over50": 2823,
+        "over100": 2782,
+        "averageMs": 266.09
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 1642,
+        "over20": 2824,
+        "over33_3": 2824,
+        "over50": 2799,
+        "over100": 2560,
+        "averageMs": 178
+      },
+      "averageFPS": 3.8
+    },
+    "wilderness": null,
+    "after": {
+      "finish": {
+        "mode": "running",
+        "elapsed": 635.1666666666666,
+        "geometries": 99,
+        "textures": 16,
+        "programs": 30,
+        "tiles": 6,
+        "wildlife": 0
+      },
+      "title": {
+        "mode": "title",
+        "elapsed": 0,
+        "geometries": 99,
+        "textures": 16,
+        "programs": 30,
+        "tiles": 5,
+        "wildlife": 0
+      },
+      "next": {
+        "mode": "running",
+        "elapsed": 2.016666666666667,
+        "geometries": 98,
+        "textures": 19,
+        "programs": 31,
+        "tiles": 6,
+        "wildlife": 0
+      }
+    }
+  },
+  "candidate": {
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "371fc9e"
+    },
+    "manifest": "0660b84f2869715446ae",
+    "engine": "webkit",
+    "quality": "low",
+    "viewport": [
+      320,
+      568
+    ],
+    "offline": true,
+    "seed": 7,
+    "seconds": 635.1666666666666,
+    "wallSeconds": 815.9942681209999,
+    "inputs": 651,
+    "samples": {
+      "draws": {
+        "median": 60,
+        "p95": 72,
+        "max": 88
+      },
+      "triangles": {
+        "median": 139711,
+        "p95": 181135,
+        "max": 218522
+      },
+      "textures": {
+        "median": 16,
+        "p95": 18,
+        "max": 19
+      },
+      "geometries": {
+        "median": 98,
+        "p95": 105,
+        "max": 110
+      },
+      "tiles": {
+        "median": 6,
+        "p95": 7,
+        "max": 7
+      },
+      "packs": {
+        "median": 0,
+        "p95": 2,
+        "max": 2
+      },
+      "tileSliceMs": {
+        "median": 3,
+        "p95": 39,
+        "max": 86
+      },
+      "count": 1271
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 114,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 1076,
+        "over20": 2823,
+        "over33_3": 2823,
+        "over50": 2823,
+        "over100": 2816,
+        "averageMs": 285.65
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 863,
+        "over20": 2823,
+        "over33_3": 2823,
+        "over50": 2822,
+        "over100": 2686,
+        "averageMs": 191.38
+      },
+      "averageFPS": 3.5
+    },
+    "wilderness": {
+      "id": "ford",
+      "entry": 635.2718849551097,
+      "serial": 10,
+      "lastPassage": "snowline",
+      "entrySeconds": 606.6999606794182,
+      "maxSections": 30,
+      "visible": 13,
+      "slots": 30
+    },
+    "after": {
+      "finish": {
+        "mode": "running",
+        "elapsed": 635.1666666666666,
+        "geometries": 100,
+        "textures": 16,
+        "programs": 30,
+        "tiles": 6,
+        "wildlife": 0
+      },
+      "title": {
+        "mode": "title",
+        "elapsed": 0,
+        "geometries": 100,
+        "textures": 16,
+        "programs": 30,
+        "tiles": 5,
+        "wildlife": 0
+      },
+      "next": {
+        "mode": "running",
+        "elapsed": 2.016666666666667,
+        "geometries": 103,
+        "textures": 19,
+        "programs": 31,
+        "tiles": 7,
+        "wildlife": 0
+      }
+    }
+  }
+}

@@ -3,8 +3,8 @@ import { forms } from './obstacle-forms.js'
 
 // Index ranges live in registry order, three cuts per form. All meshes
 // share one vertex/index allocation and the existing field shader.
-export function unpackObstacles(buffer) {
-  const count = forms.reduce((sum,f)=>sum+f.variants,0)
+export function unpackObstacles(buffer, registry=forms) {
+  const count = registry.reduce((sum,f)=>sum+f.variants,0)
   const table = new Uint32Array(buffer,0,4+count)
   const [magic,vertices,indices,entries] = table
   if (magic!==0x31465252 || entries!==count || !vertices ||
@@ -31,7 +31,7 @@ export function unpackObstacles(buffer) {
   geometry.name='Regional obstacle library'
   const ranges = {}
   let start=0, n=4
-  for (const form of forms) {
+  for (const form of registry) {
     ranges[form.id] = Array.from({length:form.variants},()=>{
       const size=table[n++]
       if (!size || size%3) throw new Error('Obstacle range')
