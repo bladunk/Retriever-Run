@@ -53,7 +53,7 @@ try {
       for(const m of meshes)scene.remove(m)
       meshes.length=0
       for(const {mod,swamp,mat} of pairs) {
-        const g=kind==='cypress'?swamp.cypressModel(0):mod.forestModel(kind,false,1)
+        const g=kind==='cypress'?swamp.cypressModel(0):mod.forestModel(kind,false,1,false,true)
         meshes.push(new T.Mesh(g,mat))
       }
       return meshes.map(m=>m.geometry.index.count/3)

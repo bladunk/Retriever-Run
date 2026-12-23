@@ -1,3 +1,4 @@
+import { growTree } from './living-tree.js'
 import { landscapeProfiles } from './migration-landscapes.js'
 import * as T from 'three'
 import { seededRandom } from './trail.js'
@@ -67,13 +68,13 @@ export function forestSurface() {
 
 // Stable outer-slope tier. Retain all trunk rings, root flares and
 // structural forks, with one leaf volume and one spray per bough.
-export function forestModel(kind, compact = false, form = 0, slope = false) {
+export function forestModel(kind, compact = false, form = 0, slope = false, pilot = false) {
   const [baseSpread, trunkRatio, top, bark, foliage] = shapes[kind]
   const conifer = conifers.has(kind)
   const drooping = kind === 'willow' || kind === 'tamarack'
   const spread = baseSpread * (form ? 1.21 : .94) * (kind === 'cottonwood' ? 1.13 : 1)
   const mobile = compact
-  const cacheKey = kind + ':' + Number(mobile) + ':' + form + (slope ? ':slope' : '')
+  const cacheKey = (pilot ? 'pilot:' : '') + kind + ':' + Number(mobile) + ':' + form + (slope ? ':slope' : '')
   if (cache.has(cacheKey)) return cache.get(cacheKey)
   const random = seededRandom([...kind].reduce((key, char) => key * 31 + char.charCodeAt(0), 917 + form * 671))
   const positions = [], colors = [], indices = [], uv = []
@@ -162,6 +163,9 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
     }
   }
 
+  if (pilot && !slope) {
+    growTree({kind, form, compact, conifer, spread, top, bark, foliage, random, vertex, indices, spray, crownCluster})
+  } else {
   const foot = [0, -.025, 0]
   const crotch = [trunkRatio * (form ? .22 : .10), .48, -.025]
   const crown = [trunkRatio * .16, .79, -.019]
@@ -277,6 +281,7 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
     }
   }
 
+  }
   const geometry = new T.BufferGeometry()
   geometry.name = kind + (slope ? ' / wooded slope' : compact ? ' / compact' : ' / detailed')
   geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3))

@@ -39,12 +39,15 @@ jobs:
             public
             scripts
       - run: ln -s "$PWD/node_modules" previous/node_modules
-      - run: python3 scripts/forest-basics.py
       - run: node scripts/forest-lab.mjs previous qa-output/trees
-      - run: python3 scripts/forest_review.py oak cypress blackSpruce
+      - run: python3 scripts/forest_review.py oak
+      - run: |
+          npm run build
+          FIELD_QA_OUTPUT=qa-output/ozark node scripts/phase-three-browser.mjs wildcard balanced small film-capture frontier-pairs only=ozark
+          python3 -c "from PIL import Image; import sys; sys.path.append('scripts'); from forest_review import show; show(Image.open('qa-output/ozark/ozark-clean.jpg'),'FIELD')"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tree-study
+          name: ozark-prototype
           path: qa-output/
           retention-days: 60
