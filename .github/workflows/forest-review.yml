@@ -5,30 +5,46 @@ on:
 permissions:
   contents: read
 jobs:
-  views:
+  research:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 29
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-      - run: df -h . && google-chrome --version && npm ci
-      - run: npm run build
       - run: |
-          export FIELD_CHROMIUM="$(command -v google-chrome)"
-          export FIELD_QA_OUTPUT=qa-output/pairs
-          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frontier-pairs
-      - if: always()
-        run: |
-          python3 -m pip install Pillow
-          python3 scripts/forest-sheet.py qa-output/pairs
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - uses: actions/checkout@v6
+        with:
+          ref: 9a716e5470ee345fe9e8e9e0a9cb94d38fa06a11
+          path: previous
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+      - run: ln -s "$PWD/node_modules" previous/node_modules
+      - run: python3 scripts/forest-basics.py
+      - run: node scripts/forest-lab.mjs previous qa-output/trees
+      - run: python3 scripts/forest_review.py oak cypress blackSpruce
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gameplay-baseline
+          name: tree-study
           path: qa-output/
-          retention-days: 10
+          retention-days: 60
