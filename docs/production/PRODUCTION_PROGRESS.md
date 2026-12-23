@@ -2,6 +2,16 @@
 
 ## Resume here
 
+**Assignment 06 · [Operation Fair Chase](FAIR_CHASE.md)** follows merged [Wilderness Encounters #70](https://github.com/bladunk/Retriever-Run/pull/70) at `be917d8`. [#71](https://github.com/bladunk/Retriever-Run/pull/71) was already merged at `5b1ed73` when work resumed. Public RC.14.0 build `e748b96` and manifest `fa0039df15daf14de6f4` match the completed Pages workflow. Codex owns only the verification, field report and ledger on [draft #74](https://github.com/bladunk/Retriever-Run/pull/74), `codex/fair-chase-evidence`. Keep the live release unchanged.
+
+Runtime checkpoints are `1dd1d3a` (per-section culling), `d859df4` (local Wildcard revision 2), and `033b3b4` (bounded local death history). Preserve the nine encounter families, all historical signed rules and seamless 450-second transition. `8c01a6f` holds the [paired survey](evidence/fair-chase/balance.json) and [long hunts](evidence/fair-chase/guided.json). The original 313 tests passed on merged main and the added Ozark lane regression brought the evidence branch to 314 passing tests. Restart recovery used separate RAM worktrees because the workspace volume was full.
+
+[Watch the paired clips](evidence/fair-chase/fair-chase.mp4) from `47e7097`. The [offline WebKit check](evidence/fair-chase/offline.json) passed through 10:35, title and another hunt. Hunt peak was 109 of 130 geometries and 18 textures. The clock is synthetic.
+
+**Next** run the [physical checklist](FAIR_CHASE.md#physical-iphone-acceptance) [on the live diagnostics page](https://bladunk.github.io/Retriever-Run/?perf=1) after confirming the build. Check actual reaction time, small-screen visibility, gear and Lodge continuity, cold Ozark stalls and late challenge before any further tuning. Keep camera comfort, save backup, launch, privacy and competition approvals open. No backend, leaderboard or progression action belongs to this handoff.
+
+### Historical Wilderness Encounters checkpoint
+
 **Assignment 05 · [Operation Wilderness Encounters](WILDERNESS_ENCOUNTERS.md)** is on [draft #70](https://github.com/bladunk/Retriever-Run/pull/70), branch `codex/wilderness-encounters`. The base and rollback point are merged #69 `774f6a0`. Codex owns the solo presentation wrapper, shared bank pack and Forge bake, offline manifest classification, renderer integration, tests, capture utilities and evidence. The workspace disk was full. Work used a separate RAM checkout and branch pushes. Existing evidence was preserved.
 
 Checkpoint `6ca0178` adds nine seeded passages over solved Wildcard rows. `b0d9a76` refines the stone faces and tests geometry, pool reuse and course parity. `1e14cc6` records the survey, replay checks and offline soak. Next review the [field reel](evidence/wilderness-encounters/highlights.mp4) and follow the report's iPhone checklist on an approved candidate. Check cold first use, landmarks, outer lanes and maximum speed. Preserve True North, High Water, Wildcard, Forge and all open owner, backup, launch and competition gates. No merge, deployment, external preview, player reset or backend change.

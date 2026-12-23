@@ -1,0 +1,545 @@
+{
+  "engine": "webkit",
+  "seed": 7,
+  "quality": "low",
+  "offline": true,
+  "from": 0,
+  "duration": 635,
+  "elapsed": 635.1666666666666,
+  "executed": 550,
+  "wallSeconds": 1062.836633554,
+  "introPlays": 0,
+  "sameDocument": false,
+  "note": "Linux software WebKit, accelerated clock with batches of 27 fixed ticks. Concurrent rendering. Frame and CPU times are unsuitable for phone FPS estimates.",
+  "samples": 1271,
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "2db89bd"
+  },
+  "hunt": {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 18,
+    "peakGeometries": 109,
+    "presentation": {
+      "samples": 2823,
+      "maxMs": 3587,
+      "over20": 2823,
+      "over33_3": 2823,
+      "over50": 2820,
+      "over100": 2750,
+      "averageMs": 363.94
+    },
+    "cpu": {
+      "samples": 2824,
+      "maxMs": 5389,
+      "over20": 2819,
+      "over33_3": 2497,
+      "over50": 2059,
+      "over100": 890,
+      "averageMs": 127.05
+    }
+  },
+  "passages": {
+    "lastPassage": "ford",
+    "entrySeconds": 610.0510858079847,
+    "maxSections": 32,
+    "tested": 3893,
+    "culled": 508,
+    "visible": 0,
+    "slots": 32
+  },
+  "summary": {
+    "draws": {
+      "median": 59,
+      "p95": 73,
+      "peak": 90
+    },
+    "triangles": {
+      "median": 139076,
+      "p95": 179632,
+      "peak": 215020
+    },
+    "tiles": {
+      "median": 6,
+      "p95": 7,
+      "peak": 7
+    },
+    "packs": {
+      "median": 0,
+      "p95": 2,
+      "peak": 2
+    },
+    "geometries": {
+      "median": 97,
+      "p95": 104,
+      "peak": 108
+    },
+    "textures": {
+      "median": 16,
+      "p95": 18,
+      "peak": 18
+    },
+    "tileSliceMs": {
+      "median": 4,
+      "p95": 39,
+      "peak": 48
+    }
+  },
+  "stages": [
+    {
+      "start": 0,
+      "samples": 30,
+      "peak": {
+        "geometries": 60,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 67,
+        "triangles": 138187
+      }
+    },
+    {
+      "start": 15,
+      "samples": 30,
+      "peak": {
+        "geometries": 72,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 63,
+        "triangles": 145934
+      }
+    },
+    {
+      "start": 30,
+      "samples": 30,
+      "peak": {
+        "geometries": 71,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 69,
+        "triangles": 165259
+      }
+    },
+    {
+      "start": 45,
+      "samples": 30,
+      "peak": {
+        "geometries": 83,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 72,
+        "triangles": 159234
+      }
+    },
+    {
+      "start": 60,
+      "samples": 30,
+      "peak": {
+        "geometries": 86,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 78,
+        "triangles": 174213
+      }
+    },
+    {
+      "start": 75,
+      "samples": 30,
+      "peak": {
+        "geometries": 92,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 68,
+        "triangles": 155236
+      }
+    },
+    {
+      "start": 90,
+      "samples": 30,
+      "peak": {
+        "geometries": 97,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 75,
+        "triangles": 171367
+      }
+    },
+    {
+      "start": 105,
+      "samples": 30,
+      "peak": {
+        "geometries": 94,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 77,
+        "triangles": 173296
+      }
+    },
+    {
+      "start": 120,
+      "samples": 30,
+      "peak": {
+        "geometries": 95,
+        "textures": 18,
+        "tiles": 7,
+        "packs": 2,
+        "draws": 81,
+        "triangles": 165377
+      }
+    },
+    {
+      "start": 135,
+      "samples": 30,
+      "peak": {
+        "geometries": 95,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 69,
+        "triangles": 175952
+      }
+    },
+    {
+      "start": 150,
+      "samples": 30,
+      "peak": {
+        "geometries": 96,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 90,
+        "triangles": 215020
+      }
+    },
+    {
+      "start": 165,
+      "samples": 30,
+      "peak": {
+        "geometries": 99,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 79,
+        "triangles": 208753
+      }
+    },
+    {
+      "start": 180,
+      "samples": 30,
+      "peak": {
+        "geometries": 100,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 81,
+        "triangles": 150751
+      }
+    },
+    {
+      "start": 195,
+      "samples": 30,
+      "peak": {
+        "geometries": 100,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 81,
+        "triangles": 167373
+      }
+    },
+    {
+      "start": 210,
+      "samples": 30,
+      "peak": {
+        "geometries": 100,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 57,
+        "triangles": 125649
+      }
+    },
+    {
+      "start": 225,
+      "samples": 30,
+      "peak": {
+        "geometries": 101,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 60,
+        "triangles": 123854
+      }
+    },
+    {
+      "start": 240,
+      "samples": 30,
+      "peak": {
+        "geometries": 100,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 71,
+        "triangles": 137976
+      }
+    },
+    {
+      "start": 255,
+      "samples": 30,
+      "peak": {
+        "geometries": 99,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 63,
+        "triangles": 132791
+      }
+    },
+    {
+      "start": 270,
+      "samples": 30,
+      "peak": {
+        "geometries": 101,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 64,
+        "triangles": 135722
+      }
+    },
+    {
+      "start": 285,
+      "samples": 30,
+      "peak": {
+        "geometries": 103,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 65,
+        "triangles": 127394
+      }
+    },
+    {
+      "start": 300,
+      "samples": 30,
+      "peak": {
+        "geometries": 99,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 61,
+        "triangles": 133739
+      }
+    },
+    {
+      "start": 315,
+      "samples": 30,
+      "peak": {
+        "geometries": 99,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 62,
+        "triangles": 151868
+      }
+    },
+    {
+      "start": 330,
+      "samples": 30,
+      "peak": {
+        "geometries": 100,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 76,
+        "triangles": 194985
+      }
+    },
+    {
+      "start": 345,
+      "samples": 30,
+      "peak": {
+        "geometries": 102,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 68,
+        "triangles": 182484
+      }
+    },
+    {
+      "start": 360,
+      "samples": 30,
+      "peak": {
+        "geometries": 105,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 66,
+        "triangles": 194802
+      }
+    },
+    {
+      "start": 375,
+      "samples": 30,
+      "peak": {
+        "geometries": 104,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 68,
+        "triangles": 196623
+      }
+    },
+    {
+      "start": 390,
+      "samples": 30,
+      "peak": {
+        "geometries": 108,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 72,
+        "triangles": 178808
+      }
+    },
+    {
+      "start": 405,
+      "samples": 30,
+      "peak": {
+        "geometries": 106,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 65,
+        "triangles": 167651
+      }
+    },
+    {
+      "start": 420,
+      "samples": 30,
+      "peak": {
+        "geometries": 106,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 79,
+        "triangles": 179873
+      }
+    },
+    {
+      "start": 435,
+      "samples": 30,
+      "peak": {
+        "geometries": 106,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 65,
+        "triangles": 140019
+      }
+    },
+    {
+      "start": 450,
+      "samples": 371,
+      "peak": {
+        "geometries": 108,
+        "textures": 16,
+        "tiles": 7,
+        "packs": 0,
+        "draws": 76,
+        "triangles": 197245
+      }
+    }
+  ],
+  "returnCheck": {
+    "finish": {
+      "mode": "running",
+      "elapsed": 635.1666666666666,
+      "geometries": 98,
+      "textures": 16,
+      "programs": 30,
+      "tiles": 6,
+      "wildlife": 0
+    },
+    "title": {
+      "mode": "title",
+      "elapsed": 0,
+      "geometries": 98,
+      "textures": 16,
+      "programs": 30,
+      "tiles": 6,
+      "wildlife": 0
+    },
+    "next": {
+      "mode": "running",
+      "elapsed": 2.016666666666667,
+      "geometries": 93,
+      "textures": 16,
+      "programs": 30,
+      "tiles": 6,
+      "wildlife": 0
+    }
+  },
+  "course": {
+    "ruleset": "migration-30-wildcard-solo-1",
+    "difficultyVersion": "wildcard-local-r2",
+    "replayVersion": null,
+    "rankedEligible": false,
+    "elapsed": 635.1749999999998,
+    "stage": 30,
+    "endlessElapsed": 185.17499999999984
+  },
+  "rows": {
+    "rows": 420,
+    "choices": 88,
+    "mixedChoices": 24,
+    "recoveryRows": 33,
+    "rejectedCandidates": 0,
+    "fallbackRows": 0,
+    "obstacles": {
+      "stream": 67,
+      "log": 56,
+      "fence": 26,
+      "root": 39,
+      "rock": 174,
+      "drift": 21,
+      "leaning-tree": 4,
+      "branch": 150,
+      "tree": 131,
+      "fallen": 191,
+      "goose": 10,
+      "puddle": 14,
+      "tractor": 10,
+      "washout": 39,
+      "snowmobile": 48
+    },
+    "gates": {
+      "jump": 121,
+      "slide": 126
+    },
+    "passageRows": {
+      "floodplain": 5,
+      "narrows": 6,
+      "pasture": 10,
+      "breach": 5,
+      "windfall": 9,
+      "rockslide": 5,
+      "snowline": 5,
+      "ford": 5
+    }
+  },
+  "camera": {
+    "turnTargetSamples": 2090,
+    "outsideFrame": 0,
+    "bends": 57
+  }
+}
