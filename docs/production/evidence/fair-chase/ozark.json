@@ -1,0 +1,173 @@
+{
+  "seed": 17,
+  "fromSeconds": 130,
+  "frames": 75,
+  "different": {
+    "0000016.jpg": [
+      40,
+      207,
+      320,
+      257
+    ],
+    "0000048.jpg": [
+      176,
+      175,
+      225,
+      224
+    ],
+    "0000304.jpg": [
+      240,
+      408,
+      272,
+      432
+    ]
+  },
+  "before": {
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 15,
+      "peakGeometries": 66,
+      "presentation": {
+        "samples": 96,
+        "maxMs": 482,
+        "over20": 96,
+        "over33_3": 96,
+        "over50": 96,
+        "over100": 94,
+        "averageMs": 282.3
+      },
+      "cpu": {
+        "samples": 97,
+        "maxMs": 1007,
+        "over20": 95,
+        "over33_3": 94,
+        "over50": 94,
+        "over100": 94,
+        "averageMs": 218.8
+      },
+      "averageFPS": 3.5
+    },
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "ef55467"
+    },
+    "wilderness": {
+      "id": "narrows",
+      "entry": 130.94500452431825,
+      "serial": 3,
+      "lastPassage": "narrows",
+      "entrySeconds": 130.94500452431825,
+      "maxSections": 21,
+      "visible": 8,
+      "slots": 21
+    },
+    "state": {
+      "ticks": 600,
+      "mode": "running",
+      "elapsed": 135.00001463477156,
+      "distance": 2741.8770032232655
+    },
+    "inputs": [
+      {
+        "at": 130.49166666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 131.44166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 132.74166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 133.66666666666666,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 133.83333333333334,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 134.98333333333332,
+        "key": "ArrowUp"
+      }
+    ]
+  },
+  "cullOnly": {
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 21,
+      "peakGeometries": 70,
+      "presentation": {
+        "samples": 99,
+        "maxMs": 436,
+        "over20": 99,
+        "over33_3": 99,
+        "over50": 99,
+        "over100": 96,
+        "averageMs": 279.63
+      },
+      "cpu": {
+        "samples": 100,
+        "maxMs": 409,
+        "over20": 96,
+        "over33_3": 96,
+        "over50": 96,
+        "over100": 95,
+        "averageMs": 210.12
+      },
+      "averageFPS": 3.6
+    },
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "ccb1fd2"
+    },
+    "wilderness": {
+      "id": "narrows",
+      "entry": 130.94500452431825,
+      "serial": 3,
+      "lastPassage": "narrows",
+      "entrySeconds": 130.94500452431825,
+      "maxSections": 21,
+      "tested": 1245,
+      "culled": 132,
+      "visible": 6,
+      "slots": 21
+    },
+    "state": {
+      "ticks": 600,
+      "mode": "running",
+      "elapsed": 135.00001463477156,
+      "distance": 2741.8770032232655
+    },
+    "inputs": [
+      {
+        "at": 130.49166666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 131.44166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 132.74166666666667,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 133.66666666666666,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 133.83333333333334,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 134.98333333333332,
+        "key": "ArrowUp"
+      }
+    ]
+  }
+}

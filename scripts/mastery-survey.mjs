@@ -19,10 +19,11 @@ import { masteryReplayVersion, rankedMoves, verifyMasteryReplay } from '../src/r
 
 export const checkpoints = [600, 900, 1200, 1800, 3600]
 
-export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false, gauntlet = false, untamed = false, wildcard = false, delay = .42, alternative = false, observeRow } = {}) {
+export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0, challenge = false, gauntlet = false, untamed = false, wildcard = false, delay = .42, alternative = false, revision, observeRow, observeBoundary } = {}) {
   const rules = wildcard || untamed || challenge || gauntlet ? challengeDirector : masteryDirector
   const run = newRun(rules)
-  const next = (wildcard ? createWildcardCourse : untamed ? createUntamedCourse : gauntlet ? createGauntletCourse : challenge ? createChallengeCourse : createMasteryCourse)(seed)
+  const next = wildcard ? createWildcardCourse(seed,revision) :
+    (untamed ? createUntamedCourse : gauntlet ? createGauntletCourse : challenge ? createChallengeCourse : createMasteryCourse)(seed)
   const controls = createRunControls()
   const skills = createSkillTracker()
   const before = {}
@@ -95,6 +96,8 @@ export function simulateMastery(seed, duration, { coastAt = Infinity, timing = 0
       released = run.elapsed
       usedGate = false
     }
+    if (observeBoundary && ticks>=53999 && ticks<=54001)observeBoundary({ticks,elapsed:run.elapsed,
+      score:score(run),distance:run.distance,retrieves:run.retrieves,streak:run.streak})
     const threshold = checkpoints[results.length]
     if (run.elapsed >= threshold) results.push({ elapsed: run.elapsed, peak, spawns, score: score(run) })
   }

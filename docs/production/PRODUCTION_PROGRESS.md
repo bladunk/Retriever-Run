@@ -2,7 +2,21 @@
 
 ## Resume here
 
+**Reconciliation for Assignment 08** · [Terra Nova #73](https://github.com/bladunk/Retriever-Run/pull/73) synchronizes `cef76b7` with main `f1c2dca`, including Fair Chase #71, its evidence #74 and Horizon #72. The entries below retain their original handoff context. Preserve the [Horizon research](HORIZON.md) and both physical checklists. Review terrain independently before any later stacked work. No release action.
+
+### Original Terra Nova handoff
+
 **Assignment 08 · [Operation Terra Nova](TERRA_NOVA.md)** is isolated on `codex/08-terra-nova` from merged Wilderness Encounters #70 `be917d8`, RC.14.0. Codex owns the terrain grid, bank profiles, material blending, cypress ground alignment, survey and [comparison reel](evidence/terra-nova/matched.mp4). Runtime checkpoint `4d3aefe`. Preserve the High Water, Obstacle Forge and Wilderness Encounters contracts. Review the Ozark ford, the two expensive Balanced views and physical Safari pacing before acceptance. Compare with Horizon when available. Reconcile this entry after 06 and 07 land independently. No integration, deployment, backend or release action.
+
+### Fair Chase handoff
+
+**Assignment 06 · [Operation Fair Chase](FAIR_CHASE.md)** follows merged [Wilderness Encounters #70](https://github.com/bladunk/Retriever-Run/pull/70) at `be917d8`. [#71](https://github.com/bladunk/Retriever-Run/pull/71) was already merged at `5b1ed73` when work resumed. Public RC.14.0 build `e748b96` and manifest `fa0039df15daf14de6f4` match the completed Pages workflow. Codex owns only the verification, field report and ledger on [draft #74](https://github.com/bladunk/Retriever-Run/pull/74), `codex/fair-chase-evidence`. Keep the live release unchanged.
+
+Runtime checkpoints are `1dd1d3a` (per-section culling), `d859df4` (local Wildcard revision 2), and `033b3b4` (bounded local death history). Preserve the nine encounter families, all historical signed rules and seamless 450-second transition. `8c01a6f` holds the [paired survey](evidence/fair-chase/balance.json) and [long hunts](evidence/fair-chase/guided.json). The original 313 tests passed on merged main and the added Ozark lane regression brought the evidence branch to 314 passing tests. Restart recovery used separate RAM worktrees because the workspace volume was full.
+
+[Watch the paired clips](evidence/fair-chase/fair-chase.mp4) from `47e7097`. The [offline WebKit check](evidence/fair-chase/offline.json) passed through 10:35, title and another hunt. Hunt peak was 109 of 130 geometries and 18 textures. The clock is synthetic.
+
+**Next** run the [physical checklist](FAIR_CHASE.md#physical-iphone-acceptance) [on the live diagnostics page](https://bladunk.github.io/Retriever-Run/?perf=1) after confirming the build. Check actual reaction time, small-screen visibility, gear and Lodge continuity, cold Ozark stalls and late challenge before any further tuning. Keep camera comfort, save backup, launch, privacy and competition approvals open. No backend, leaderboard or progression action belongs to this handoff.
 
 ### Historical Wilderness Encounters checkpoint
 
@@ -104,3 +118,9 @@ The review build passed 134 Node tests, 10,000 seeded hunts, 100,020 difficulty 
 2. Finish owner review of Phase 04.1. Capture native `?perf=1` traces for the same route and for repeated hunts. Use the [Phase 04.1 report](PHASE_04_1_REPORT.md) to distinguish mobile browser checks from native timings. Keep active hazards separate from ambient wildlife and Journal encounters.
 3. Preserve the staged recovery checks, terrain slot limits, offline hydration, historic leaderboard restriction and local record compatibility. Run all thirty stage windows whenever gameplay changes.
 4. Record the approved Boyd portrait when available. Keep both rollback references and retain all saves. [Artwork pipeline](ASSET_LICENSES.md#application-icons) · [Release checklist](RELEASE_CHECKLIST.md)
+
+## Parallel research · Assignment 07 · Operation Horizon
+
+Codex opened an isolated graphics study on `codex/07-horizon` from merged #70 `be917d8`. [Report, comparisons and next assignments](HORIZON.md) · [Moving reel](evidence/horizon/horizon.mp4) · [Lab instructions](../../tools/horizon/README.md). Lab checkpoint `1941537` owns only `tools/horizon/`. This record and evidence live under `docs/production/`. No shared contracts changed. Assignment 06 and production development remain independent.
+
+Four habitats and three tiers completed the Cloud WebGL checks. The baseline passed 310 tests, build and offline manifest verification. Review bank blending, contact shade and prairie landmarks first. Physical iPhone, desktop GPU, playability and thermal review remain open. Rollback is to close the draft and retain main. No merge, deployment, backend change or release authorization.

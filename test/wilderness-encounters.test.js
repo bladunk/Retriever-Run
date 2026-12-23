@@ -1,7 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { Group, MeshStandardMaterial } from 'three'
+import { Group, MeshStandardMaterial, PerspectiveCamera, Vector3 } from 'three'
+import { cameraLayout, newCameraState, updateFollow } from '../src/camera.js'
+import { laneWidth } from '../src/runner.js'
 import { regionAt } from '../src/expedition.js'
 import { dressWildcard } from '../src/obstacle-forms.js'
 import { createWildcardCourse } from '../src/wildcard-course.js'
@@ -66,6 +68,51 @@ test('all bank cuts have a planted foot and a trail-facing clearance envelope',(
     }
     assert.ok(foot<=.1,section.id+' '+foot)
   }
+})
+
+test('Ozark cut culling keeps projected vertices through both outer lanes and the center',()=>{
+  const next=course(1)
+  let plan
+  for(let r=next();r.time<155;r=next())if(r.encounter?.id==='narrows'){
+    plan=r.encounter
+    break
+  }
+  assert.ok(plan)
+  const aspect=320/568,layout=cameraLayout(aspect)
+  const camera=new PerspectiveCamera(layout.fov,aspect,.1,190)
+  const scene=new Group(), banks=makeEncounterBanks(scene,pack,new MeshStandardMaterial(),camera)
+  const {index,attributes:{position}}=pack.geometry
+  const v=new Vector3()
+  banks.queue(plan)
+  for(const lane of [-1,0,1]){
+    const view=newCameraState()
+    let inView=0
+    for(let origin=plan.at-12;origin<plan.end;origin+=4){
+      updateFollow(view,layout,origin,lane*laneWidth,4/22,false)
+      camera.position.set(view.x,view.y,view.z)
+      camera.lookAt(view.tx,view.ty,view.tz)
+      camera.updateMatrixWorld()
+      banks.update(origin)
+      for(const mesh of scene.children){
+        const dz=mesh.section.d-origin
+        if(dz>=85 || dz<=-19)continue
+        const {start,count}=mesh.range
+        for(let i=start;i<start+count;i++){
+          v.fromBufferAttribute(position,index.getX(i)).applyMatrix4(mesh.matrixWorld).project(camera)
+          if(Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))<=1){
+            assert.ok(mesh.visible,mesh.section.id+' clipped in lane '+lane)
+            inView++
+            break
+          }
+        }
+      }
+    }
+    assert.ok(inView>0)
+  }
+  assert.ok(banks.read().culled>0)
+  banks.reset()
+  assert.equal(banks.read().tested,0)
+  assert.equal(banks.read().culled,0)
 })
 
 test('each passage follows the trail, reuses the same geometry and clears on exit and restart',()=>{

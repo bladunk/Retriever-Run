@@ -1,0 +1,108 @@
+{
+  "forest_ground_04": {
+    "source": "https://polyhaven.com/a/forest_ground_04",
+    "license": "CC0-1.0",
+    "authors": {
+      "Rob Tuytel": "Photography, Processing",
+      "Rico Cilliers": "Minor adjustment"
+    },
+    "widthMeters": 3.15,
+    "inputs": {
+      "Diffuse": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_diff_1k.jpg",
+        "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+      ],
+      "nor_gl": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_nor_gl_1k.jpg",
+        "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+      ],
+      "arm": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_arm_1k.jpg",
+        "1dea651a5626530a08544804a616847bfb47b97bb93ecb8c84f13c4f1d498d83"
+      ],
+      "Displacement": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_disp_1k.jpg",
+        "fe78a817ebc14f3b8fc58afa165661fcaa831a5141b85205cae797d955359979"
+      ]
+    }
+  },
+  "gravelly_sand": {
+    "source": "https://polyhaven.com/a/gravelly_sand",
+    "license": "CC0-1.0",
+    "authors": {
+      "Dario Barresi": "All"
+    },
+    "widthMeters": 2.48,
+    "inputs": {
+      "Diffuse": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_diff_1k.jpg",
+        "bc1624594ce807f04eaa023f6f9df93ffefd20904570cd46ca302b954ef80eec"
+      ],
+      "nor_gl": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_nor_gl_1k.jpg",
+        "7ccb08525d46520a6d00262f4f73483b3569cc6cbc2908da069f033290d1c2f8"
+      ],
+      "arm": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_arm_1k.jpg",
+        "24ae423af3a5ca6ba78fc02fc5257d0270888fb1e60996c761ee110994c6ed6b"
+      ],
+      "Displacement": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_disp_1k.jpg",
+        "46ee8adede9d04ae47fc797ec5fa3ce46ab734dcd01af4b48ba3afa8270ecd00"
+      ]
+    }
+  },
+  "bark_willow_02": {
+    "source": "https://polyhaven.com/a/bark_willow_02",
+    "license": "CC0-1.0",
+    "authors": {
+      "Charlotte Baglioni": "All"
+    },
+    "widthMeters": 2.15,
+    "inputs": {
+      "Diffuse": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow_02/bark_willow_02_diff_1k.jpg",
+        "95e1380566834aab220bd8ea9a5287f3bfff46910c18017fcb46ebbbe832024f"
+      ],
+      "nor_gl": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow_02/bark_willow_02_nor_gl_1k.jpg",
+        "7d6f905fe7225d96741d191f6ee61c0681603570d28f14e7678df6a3019bc48d"
+      ],
+      "arm": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow_02/bark_willow_02_arm_1k.jpg",
+        "bd11e0f6c91a8e39062f187a17441e1fc7c44997f1d34f3f5323d9e00ea152b5"
+      ],
+      "Displacement": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_willow_02/bark_willow_02_disp_1k.jpg",
+        "59723a918b8d3a2ee20e5f444e006edcd47263e12eb2cacf06f5439b04eba538"
+      ]
+    }
+  },
+  "rock_face_03": {
+    "source": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0-1.0",
+    "authors": {
+      "Dario Barresi": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "widthMeters": 2.7,
+    "inputs": {
+      "Diffuse": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+        "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+      ],
+      "nor_gl": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+        "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+      ],
+      "arm": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+        "a1f8e60eaf4f119071840e36e165d3a9185be62bd3ac7068ab6d886aa639d29f"
+      ],
+      "Displacement": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_disp_1k.jpg",
+        "fb053bfd46cef976da9cfee67f045367469cddd69469dcacd67d3fca4bd41545"
+      ]
+    }
+  }
+}
