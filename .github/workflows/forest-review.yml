@@ -1,0 +1,239 @@
+name: Living Forest review
+on:
+  push:
+    branches: [codex/09-living-forest]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - uses: actions/checkout@v6
+        with:
+          ref: 9a716e5470ee345fe9e8e9e0a9cb94d38fa06a11
+          path: previous
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+      - run: ln -s "$PWD/node_modules" previous/node_modules
+
+      - run: |
+          mkdir -p qa-output
+          node --test test/living-forest.test.js
+          node scripts/terra-survey.mjs > qa-output/banks.json
+          cat qa-output/banks.json
+          node scripts/frontier-parity.mjs previous > qa-output/runs.jsonl
+          cut -c 1-125 qa-output/runs.jsonl
+          node scripts/forest-rays.mjs previous 7 > qa-output/seven.json
+          node scripts/forest-rays.mjs previous 2530698129 > qa-output/owner-seed.json
+          python3 - <<'PY'
+          import json
+          for path in ['seven','owner-seed']:
+              rows=json.load(open('qa-output/'+path+'.json'))
+              for after in [False,True]:
+                  for lane in [-1,0,1]:
+                      pick=[r for r in rows if r['after']==after and r['lane']==lane]
+                      print("RAYS",path,after,lane,*[sum(r[x] for r in pick) for x in ['rays','tree','neverClear','clipped']],min(r['minMargin'] for r in pick))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-surveys
+          path: qa-output/
+          retention-days: 60
+
+  gallery:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {level: balanced, areas: ''}
+          - {level: low, areas: 'only=cypress only=boreal only=ozark'}
+          - {level: high, areas: 'only=cypress only=boreal only=ozark'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          FIELD_QA_OUTPUT=qa-output/${{ matrix.level }} node scripts/phase-three-browser.mjs wildcard ${{ matrix.level }} small film-capture frontier-pairs ${{ matrix.areas }}
+          python3 scripts/forest-sheet.py qa-output/${{ matrix.level }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: groves-${{ matrix.level }}
+          path: qa-output/
+          retention-days: 60
+
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - uses: actions/checkout@v6
+        with:
+          ref: 9a716e5470ee345fe9e8e9e0a9cb94d38fa06a11
+          path: previous
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+      - run: ln -s "$PWD/node_modules" previous/node_modules
+
+      - run: |
+          node scripts/forest-lab.mjs previous qa-output/trees reel
+          python3 scripts/forest_review.py oak cypress blackSpruce
+          python3 -m pip install imageio-ffmpeg
+          python3 - <<'PY'
+          import imageio_ffmpeg,subprocess
+          from pathlib import Path
+          for kind in ('oak','bottomlandOak','blackSpruce','willow','aspen','cypress'):
+              root=Path('qa-output/trees')
+              subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-framerate','18','-i',str(root/(kind+'-%03d.jpg')),'-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-movflags','faststart',str(root/(kind+'.mp4'))],check=True)
+              for f in root.glob(kind+'-[0-9]*jpg'):
+                  if f.stem[-3:] not in ('000','024','048'):f.unlink()
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-turntables
+          path: qa-output/
+          retention-days: 60
+
+  residency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          FIELD_QA_OUTPUT=qa-output/endurance node scripts/phase-three-browser.mjs wildcard low small soak offline precise fast fast-long seconds=635 seed=7 return-check
+      - if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open('qa-output/endurance/soak.json'))
+          print('ENDURANCE',d['elapsed'],d['executed'],d['wallSeconds'])
+          print('HUNT',str(d['renderedEnd']['hunt'])[:1500])
+          print('PEAKS', {k:max(r.get(k,0) for r in d['samples']) for k in ['geometries','draws','triangles','textures','packs','tiles']})
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-endurance
+          path: qa-output/
+          retention-days: 60
+
+  restarts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          FIELD_QA_OUTPUT=qa-output/restarts node scripts/phase-three-browser.mjs wildcard low small restart-cycle offline cycles=10
+          head -c 1200 qa-output/restarts/restart-cycles.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-restarts
+          path: qa-output/
+          retention-days: 60
+

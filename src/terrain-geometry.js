@@ -1,3 +1,4 @@
+import { dressColonies } from './forest-floor.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { createLeafSpray } from './marsh-plants.js'
@@ -354,7 +355,7 @@ export function buildTile(index, seed = 0) {
       const height = colors.treeScale * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
       // Fixed two-batch partition, independent of camera and graphics level.
-      const kind = key === 'ozark' ? Number(Math.abs(x) > 15)
+      const kind = key === 'ozark' || key === 'parklands' || key === 'timber' ? Number(Math.abs(x) > 15)
         : (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
       // Roots follow the same limited lateral warp as the ground grid.
       // Far trees used to rotate their full offset around a trail bend.
@@ -497,6 +498,34 @@ export function buildTile(index, seed = 0) {
 
   const landmarkZ = landmark ? start - landmark.distance : 0
   const landmarkX = landmark ? centerAt(landmark.distance) - base + landmark.x : 0
+  // Seedlings root in the lee of an established tree. Leave regular
+  // breaks along the river and keep the opposite bank open for views.
+  if (key==='ozark' || key==='boreal' || key==='timber') {
+    const recruit = seededRandom(Math.imul(index+17,19237)^seed)
+    const count = trees.length
+    let remaining = recruit()<.25 ? 0 : 2
+    for (let i=0;i<count && remaining && trees.length<treeCount*7;i+=7) {
+      if (trees[i+6]!==0 || trees[i+3]<7 || recruit()<.32) continue
+      const at = start-trees[i+2]
+      const side = trees[i]+base-centerAt(at)
+      if (Math.abs(side)>13) continue
+      const x = side+Math.sign(side)*(1.1+recruit()*1.45)
+      const d = at+(recruit()<.5 ? -1 : 1)*(1.42+recruit()*2.19)
+      if (Math.abs(x)<7.1 || d<start+1 || d>start+segmentLength-1 ||
+          landmark && Math.abs(d-landmark.distance)<6 && Math.abs(x-landmark.x)<4 ||
+          sign && Math.abs(d-sign.distance)<4 && Math.sign(x)===Math.sign(sign.width)) continue
+      const floor=earth(d,x)
+      if (floor<waterline-.04 || floor>2.6) continue
+      const inner=innerOffset(x), angle=headingAt(d)
+      const px=centerAt(d)-base+x+(Math.cos(angle)-1)*inner
+      const pz=start-d-Math.sin(angle)*inner
+      let open=true
+      for (let j=0;j<trees.length;j+=7) if ((trees[j]-px)**2+(trees[j+2]-pz)**2<2.25) open=false
+      if (!open) continue
+      trees.push(px,floor,pz,3.5+recruit()*2.3,recruit()*2*Math.PI,1,0)
+      remaining--
+    }
+  }
   const scenicTrees = key === 'cypress' ? cypressStand(index, seed, earth, landmark, sign) : trees
   if (water) {
     const positions = water.attributes.position
@@ -561,6 +590,7 @@ export function buildTile(index, seed = 0) {
     const bank = riverMargin(index,seed,key,earth,landmark,sign,distant)
     if (bank) (distant ? solids : details).push(bank)
   }
+  dressColonies({key,index,seed,earth,waterline,sign,landmark,add})
   const detail = mergedPacket(details)
   const solid = mergedPacket(solids)
   const reeds = []

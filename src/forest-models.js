@@ -1,3 +1,4 @@
+import { growTree } from './living-tree.js'
 import { landscapeProfiles } from './migration-landscapes.js'
 import * as T from 'three'
 import { seededRandom } from './trail.js'
@@ -41,7 +42,6 @@ const shapes = {
 const cache = new Map()
 const residents = new Map()
 const conifers = new Set(['spruce', 'blackSpruce', 'fir', 'jackPine', 'snowPine', 'tamarack'])
-const up = new T.Vector3(0, 1, 0)
 
 export function assignForestGeometry(mesh, geometry) {
   const previous = mesh.geometry
@@ -66,21 +66,17 @@ export function forestSurface() {
 }
 
 // Stable outer-slope tier. Retain all trunk rings, root flares and
-// structural forks, with one leaf volume and one spray per bough.
+// structural forks, with one leaf volume and three sprays per bough.
 export function forestModel(kind, compact = false, form = 0, slope = false) {
-  const [baseSpread, trunkRatio, top, bark, foliage] = shapes[kind]
+  const [baseSpread, , top, bark, foliage] = shapes[kind]
   const conifer = conifers.has(kind)
-  const drooping = kind === 'willow' || kind === 'tamarack'
   const spread = baseSpread * (form ? 1.21 : .94) * (kind === 'cottonwood' ? 1.13 : 1)
-  const mobile = compact
+  const mobile = compact || slope
   const cacheKey = kind + ':' + Number(mobile) + ':' + form + (slope ? ':slope' : '')
   if (cache.has(cacheKey)) return cache.get(cacheKey)
-  const random = seededRandom([...kind].reduce((key, char) => key * 31 + char.charCodeAt(0), 917 + form * 671))
+  const random = seededRandom([...kind].reduce((key, char) => Math.imul(key,31) + char.charCodeAt(0), 917 + form * 671))
   const positions = [], colors = [], indices = [], uv = []
   const color = new T.Color()
-  const rotate = new T.Quaternion()
-  const stem = new T.Vector3(), point = new T.Vector3()
-
   function vertex(x, y, z, tint, value, u = .022, v = .978) {
     const index = positions.length / 3
     // Each template grows towards a different gap in the canopy. Bend the
@@ -97,25 +93,6 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
     const light = .67 + .47*Math.max(0,y) + Math.min(.25,reach*.67)
     color.setHex(tint).multiplyScalar(value * light).toArray(colors, colors.length)
     return index
-  }
-
-  function wood(a, b, base, tip, tint = bark, sides = 6) {
-    stem.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize()
-    rotate.setFromUnitVectors(up, stem)
-    const first = positions.length / 3
-    for (const [at, radius] of [[a, base], [b, tip]]) {
-      for (let n = 0; n < sides; n++) {
-        const angle = n * Math.PI * 2 / sides
-        point.set(radius * Math.sin(angle), 0, radius * Math.cos(angle)).applyQuaternion(rotate)
-        vertex(at[0] + point.x, at[1] + point.y, at[2] + point.z,
-          (kind === 'birch' || kind === 'aspen') && n % 5 === 0 ? 0x796e60 : tint,
-          conifer ? .71 + .29 * ((n * 5) % sides) / sides + random() * .17 : .83 + random() * .27)
-      }
-    }
-    for (let n = 0; n < sides; n++) {
-      const i = first + n, next = first + (n + 1) % sides
-      indices.push(i, next, i + sides, next, next + sides, i + sides)
-    }
   }
 
   // Irregular foliage sprays fan from the ends of branches, with staggered margins.
@@ -147,10 +124,10 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
       // Map the flanks to an annulus. Equal UV radii sample almost
       // the same perimeter twice, stretching leaf edges into vertical bars.
       const uvRadius = ring ? .219 : .112
-      const contour = .76 + random()*.44
+      const contour = .69 + random()*.52
       const u = Math.cos(phase)*length*contour*(ring ? .82 : 1)
       const v = Math.sin(phase)*width*contour
-      vertex(x+cos*u-sin*v, y+height*((ring ? .47 : -.30)+(random()-.5)*.27), z+sin*u+cos*v,
+      vertex(x+cos*u-sin*v, y+height*((ring ? .47 : -.30)+(random()-.5)*.51), z+sin*u+cos*v,
         tint, (ring ? .96 : .73)+random()*.31,
         -axis - Math.cos(phase)*uvRadius, .492 + Math.sin(phase)*uvRadius)
     }
@@ -162,120 +139,8 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
     }
   }
 
-  const foot = [0, -.025, 0]
-  const crotch = [trunkRatio * (form ? .22 : .10), .48, -.025]
-  const crown = [trunkRatio * .16, .79, -.019]
-  const tip = [trunkRatio * .20, top, .006]
-  const oak = ['oak','bottomlandOak','willowOak'].includes(kind)
-  const pale = kind === 'birch' || kind === 'aspen'
-  const diameter = kind === 'bottomlandOak' ? .061 : oak || kind === 'cypress' ? .044 : pale ? .021 : .033
-  const root = [0, .125, 0]
-  wood(foot, root, kind === 'cypress' ? diameter * 2.49 : kind === 'tupelo' ? diameter * 1.92 : diameter * (pale ? 1.61 : 1.86), diameter)
-  wood(root, crotch, diameter, diameter * .69)
-  wood(crotch, crown, diameter * .69, diameter * .41)
-  wood(crown, tip, diameter * .41, .005)
-
-  if (kind === 'cypress' || oak || kind === 'tupelo') {
-    for (let n = 0; n < 5; n++) {
-      const angle = n * 2.4 + form * .67
-      const reach = .069 + random() * (kind === 'cypress' ? .131 : .077)
-      const x = Math.cos(angle) * reach, z = Math.sin(angle) * reach
-      wood(root, [x, .006, z], diameter * .37, .008, bark, 5)
-      if (kind === 'cypress' && n % 2 === 0) wood([x * 1.14, -.023, z * 1.14],
-        [x * 1.14, .025 + random() * .045, z * 1.14], .017, .006, bark, 5)
-    }
-  }
-  const stemLine = [root,crotch,crown,tip]
-  function branchBase(y) {
-    const upper = stemLine.findIndex(at => at[1]>=y)
-    if (upper < 1) return upper < 0 ? tip : [0,y,0]
-    const a=stemLine[upper-1], b=stemLine[upper]
-    const t=(y-a[1])/(b[1]-a[1])
-    return [a[0]+(b[0]-a[0])*t,y,a[2]+(b[2]-a[2])*t]
-  }
-  const branches = slope ? 8 : conifer ? (mobile ? 15 : 21) : kind === 'snag' ? 8 : mobile ? 10 : 11
-  for (let n = 0; n < branches; n++) {
-    const t = n / branches
-    const angle = n * 2.39996 + random() * (conifer ? .63 : .45)
-    const x = Math.cos(angle), z = Math.sin(angle)
-    const willow = kind === 'willow'
-    const roundCrown = !conifer && !['cypress', 'snag'].includes(kind)
-    const y = conifer ? trunkRatio + t * (.935 - trunkRatio) + Math.sin(n * 2.7) * .025 : roundCrown
-      ? (oak ? .43 : kind === 'willow' ? .38 : .48) + t*.34 + Math.sin(n*1.69+form)*.104
-      : trunkRatio + t * (.89 - trunkRatio)
-    const h = willow ? -.052 + t * .142 : conifer ? (kind === 'blackSpruce' ? -.084 : kind === 'spruce' ? -.063 : kind === 'jackPine' ? .018 : -.029) * (1 - t)
-      + .067 * t : .069 + random() * .122
-    const radius = spread * (conifer ? (1 - t) ** (kind === 'fir' ? 1.05 : .78) + .10 : roundCrown
-      ? Math.sqrt(Math.max(.14, 1 - ((y + h - .73) / .36) ** 2)) : .71 + Math.sin(t * Math.PI) * .29) *
-      (.71 + random() * .35)
-    const sweep = (.035 + .041 * Math.sin(n * 5.1)) * (conifer ? .35 : 1)
-    const fork = [x * radius * .63 + z*sweep, y + h * .55 + (willow ? .071 : conifer ? -.043 * (1 - t) : .013),
-      z * radius * .63 - x*sweep]
-    const twig = [x * radius, y + h, z * radius]
-    wood(branchBase(y),fork,(oak ? .027 : .014)*(1-t)+.004,oak ? .009 : .006,bark,5)
-    wood(fork, twig, .008, .0022, bark, 4)
-    if (!foliage.length) {
-      wood(fork, [twig[0] * .87 - z * .055, twig[1] + .067, twig[2] * .87 + x * .055], .006, .0018, bark, 4)
-      continue
-    }
-    const tint = foliage[n % foliage.length]
-    const width = conifer ? radius * .56 + .026 : spread * .46 * (1 - t * .28)
-    if (slope) {
-      crownCluster(twig[0]*.76,y+h,twig[2]*.76,width*1.36,width*1.12,width*1.1,angle,tint)
-      spray(...twig,width*1.1,width*.92,angle+.38,.38,tint,7,n%2?.57:-.45)
-      continue
-    }
-    if (roundCrown) {
-      // Interleaved sprigs trace real forks. Their ragged cutout edges and
-      // differing planes supply the canopy shape at running-camera height.
-      if (n%2===0) crownCluster(twig[0]*.77,y+h,twig[2]*.77,width*1.29,width*1.04,width*.94,angle,tint)
-      const clusters = mobile ? 3 : 4
-      for (let j = 0; j < clusters; j++) {
-        const along = .52 + j * .18
-        const offset = (j % 2 ? 1 : -1)*width*(.24 + random()*.52)
-        const end = [twig[0]*along+z*offset, y+h*(.69+j*.18)+(willow ? -.059*j : .036*j), twig[2]*along-x*offset]
-        wood(fork,end,(oak ? .0068 : .0048),.0017,bark,4)
-        const w=width*(.78+random()*.35)
-        const leaf=foliage[(n+j)%foliage.length]
-        const yaw=angle+(j%2 ? .70 : -.57)
-        spray(...end,w*1.12,w*.93,yaw,willow ? -.60 : .23,leaf,8,j%2 ? .41 : -.38)
-        spray(end[0],end[1]-.012,end[2],w*.91,w*.83,yaw+1.2,j%2 ? .43 : -.34,
-          foliage[(n+j+1)%foliage.length],7,j%2 ? -.40 : .58)
-      }
-      continue
-    }
-    if (conifer) {
-      // Overlapping inner boughs sheath the leader. Outer sprays break up the
-      // outline and hang differently on spruce, fir and the higher-crowned pine.
-      spray(x * radius * .31, y + h * .33 + .019, z * radius * .31, width * 1.02, width * .71,
-        angle + .46, .43, foliage[(n + 1) % foliage.length], 7, -.28)
-      if (n % 3 === 0) crownCluster(fork[0],fork[1]+.009,fork[2],width*.83,width*.56,width*.28,
-        angle,foliage[(n+1)%foliage.length])
-    }
-    for (let j = 0; j < (mobile ? 4 : 5); j++) {
-      const along = .52 + j * (conifer ? .175 : .111)
-      const bend = (j % 2 ? 1 : -1) * width * (conifer ? .46 + random() * .31 : .56 + random() * .34)
-      const lift = drooping ? -.018 * j : conifer ? -.047 + j * .02 + random() * .027 : .017 + j * .018 + random() * .018
-      const stem = conifer ? Math.min(1.02, along) : along
-      spray(twig[0] * stem + z * bend, twig[1] + lift, twig[2] * stem - x * bend,
-        width * (conifer ? 1.43 : 1.19), width * (.53 + random() * .31), angle + (conifer ? (j % 2 ? .8 : -.5) + j * .16 : j * 1.05),
-        conifer ? .32 - .18 * j : .26 - .14 * j, tint, conifer ? 6 : mobile ? 7 : 9,
-        conifer ? (j % 2 ? .56 : -.46) : roundCrown ? (j % 2 ? .87 : -.65) : .25)
-      if ((kind === 'snowPine' || kind === 'fir' && t > .62) && j === 1 && n % 3 !== 0) {
-        spray(twig[0] * along + z * bend, twig[1] + lift + .03, twig[2] * along - x * bend,
-          width * 1.10, width * .47, angle + .9, .22, kind === 'snowPine' ? 0xc3d0cb : 0x9cae9c, 7)
-      }
-    }
-    if (kind === 'cypress' && n % 3 === 0) {
-      for (let tuft = 0; tuft < 5; tuft++) {
-        const mx = twig[0] + (random() - .5) * .1, mz = twig[2] + (random() - .5) * .06
-        const a = vertex(mx, twig[1] + .02, mz, 0x939787, .80)
-        const b = vertex(mx + .009, twig[1], mz + .008, 0x939787, .91)
-        const c = vertex(mx + .026, twig[1] - .14 - random() * .077, mz + .02, 0x7d8877, .72)
-        indices.push(a, b, c)
-      }
-    }
-  }
+  growTree({kind, form, compact, slope, conifer, spread, top, bark, foliage,
+    random, vertex, indices, spray, crownCluster})
 
   const geometry = new T.BufferGeometry()
   geometry.name = kind + (slope ? ' / wooded slope' : compact ? ' / compact' : ' / detailed')
