@@ -11,7 +11,7 @@ if __name__=='__main__':
     p=root/'trees'
     for species in sys.argv[1:]:
         sheet=Image.new('RGB',(912,810))
-        for j,pose in enumerate(['000','001','002','fork','stem','000']):
+        for j,pose in enumerate(['000','024','048','fork','stem','000']):
             file=p/f'{species}-{pose}.jpg'
             if not file.exists():break
             sheet.paste(Image.open(file).resize((456,270)),(456*(j%2),270*(j//2)))

@@ -1,6 +1,6 @@
 // QA only. Geometry turntables under constant studio illumination, separate from the Hunt captures.
 import { chromium } from 'playwright'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 const [base,out,mode='stills']=process.argv.slice(2)
 const browser=await chromium.launch({executablePath:process.env.FIELD_CHROMIUM,
@@ -53,7 +53,7 @@ try {
       for(const m of meshes)scene.remove(m)
       meshes.length=0
       for(const {mod,swamp,mat} of pairs) {
-        const g=kind==='cypress'?(meshes.length?mod.forestModel('cypress',true,0,false,true):swamp.cypressModel(0)):mod.forestModel(kind,false,1,false,true)
+        const g=kind==='cypress'?swamp.cypressModel(0):mod.forestModel(kind,false,1)
         meshes.push(new T.Mesh(g,mat))
       }
       return meshes.map(m=>m.geometry.index.count/3)
