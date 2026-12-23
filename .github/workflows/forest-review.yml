@@ -1,0 +1,34 @@
+name: Living Forest review
+on:
+  push:
+    branches: [codex/09-living-forest]
+permissions:
+  contents: read
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: df -h . && google-chrome --version && npm ci
+      - run: npm run build
+      - run: |
+          export FIELD_CHROMIUM="$(command -v google-chrome)"
+          export FIELD_QA_OUTPUT=qa-output/pairs
+          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frontier-pairs
+      - if: always()
+        run: |
+          python3 -m pip install Pillow
+          python3 scripts/forest-sheet.py qa-output/pairs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-baseline
+          path: qa-output/
+          retention-days: 10
