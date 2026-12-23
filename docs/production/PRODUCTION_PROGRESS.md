@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**Reconciliation for Assignment 08** · [Terra Nova #73](https://github.com/bladunk/Retriever-Run/pull/73) synchronizes `cef76b7` with main `f1c2dca`, including Fair Chase #71, its evidence #74 and Horizon #72. The entries below retain their original handoff context. Preserve the [Horizon research](HORIZON.md) and both physical checklists. Review terrain independently before any later stacked work. No release action.
+
+### Original Terra Nova handoff
+
+**Assignment 08 · [Operation Terra Nova](TERRA_NOVA.md)** is isolated on `codex/08-terra-nova` from merged Wilderness Encounters #70 `be917d8`, RC.14.0. Codex owns the terrain grid, bank profiles, material blending, cypress ground alignment, survey and [comparison reel](evidence/terra-nova/matched.mp4). Runtime checkpoint `4d3aefe`. Preserve the High Water, Obstacle Forge and Wilderness Encounters contracts. Review the Ozark ford, the two expensive Balanced views and physical Safari pacing before acceptance. Compare with Horizon when available. Reconcile this entry after 06 and 07 land independently. No integration, deployment, backend or release action.
+
+### Fair Chase handoff
+
 **Assignment 06 · [Operation Fair Chase](FAIR_CHASE.md)** follows merged [Wilderness Encounters #70](https://github.com/bladunk/Retriever-Run/pull/70) at `be917d8`. [#71](https://github.com/bladunk/Retriever-Run/pull/71) was already merged at `5b1ed73` when work resumed. Public RC.14.0 build `e748b96` and manifest `fa0039df15daf14de6f4` match the completed Pages workflow. Codex owns only the verification, field report and ledger on [draft #74](https://github.com/bladunk/Retriever-Run/pull/74), `codex/fair-chase-evidence`. Keep the live release unchanged.
 
 Runtime checkpoints are `1dd1d3a` (per-section culling), `d859df4` (local Wildcard revision 2), and `033b3b4` (bounded local death history). Preserve the nine encounter families, all historical signed rules and seamless 450-second transition. `8c01a6f` holds the [paired survey](evidence/fair-chase/balance.json) and [long hunts](evidence/fair-chase/guided.json). The original 313 tests passed on merged main and the added Ozark lane regression brought the evidence branch to 314 passing tests. Restart recovery used separate RAM worktrees because the workspace volume was full.
