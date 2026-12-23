@@ -110,3 +110,9 @@ The review build passed 134 Node tests, 10,000 seeded hunts, 100,020 difficulty 
 2. Finish owner review of Phase 04.1. Capture native `?perf=1` traces for the same route and for repeated hunts. Use the [Phase 04.1 report](PHASE_04_1_REPORT.md) to distinguish mobile browser checks from native timings. Keep active hazards separate from ambient wildlife and Journal encounters.
 3. Preserve the staged recovery checks, terrain slot limits, offline hydration, historic leaderboard restriction and local record compatibility. Run all thirty stage windows whenever gameplay changes.
 4. Record the approved Boyd portrait when available. Keep both rollback references and retain all saves. [Artwork pipeline](ASSET_LICENSES.md#application-icons) · [Release checklist](RELEASE_CHECKLIST.md)
+
+## Parallel research · Assignment 07 · Operation Horizon
+
+Codex opened an isolated graphics study on `codex/07-horizon` from merged #70 `be917d8`. [Report, comparisons and next assignments](HORIZON.md) · [Moving reel](evidence/horizon/horizon.mp4) · [Lab instructions](../../tools/horizon/README.md). Lab checkpoint `1941537` owns only `tools/horizon/`. This record and evidence live under `docs/production/`. No shared contracts changed. Assignment 06 and production development remain independent.
+
+Four habitats and three tiers completed the Cloud WebGL checks. The baseline passed 310 tests, build and offline manifest verification. Review bank blending, contact shade and prairie landmarks first. Physical iPhone, desktop GPU, playability and thermal review remain open. Rollback is to close the draft and retain main. No merge, deployment, backend change or release authorization.

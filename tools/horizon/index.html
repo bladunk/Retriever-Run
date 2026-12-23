@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Horizon · Retriever Run</title>
+<style>
+*{box-sizing:border-box}body{background:#152526;color:ivory;margin:0;font:14px system-ui}
+canvas{display:block;width:100%;height:100dvh;touch-action:none}header,footer{position:fixed;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:2;width:100%;padding:20px;background:linear-gradient(#081919a8,transparent)}
+strong{letter-spacing:4px;font-size:12px;margin-right:auto}footer{bottom:0;background:linear-gradient(transparent,#081919a8)}
+button,select{background:#142624db;border:1px solid #ffffff42;border-radius:6px;color:#fff;padding:9px;font:inherit}
+input{flex:1;min-width:55px;accent-color:#f1bc58}output{font-variant-numeric:tabular-nums}#load{position:absolute;top:44%;width:100%;text-align:center}
+small{text-shadow:0 1px 4px black}body.clean header,body.clean footer{display:none}
+@media(max-width:680px){strong{width:100%}header,footer{padding:10px}small{display:none}}
+</style>
+<header><strong>07　HORIZON</strong>
+<select id="scene" aria-label="Habitat"><option value="ozark">Ozark River</option><option value="cypress">Southern Cypress</option><option value="rockies">Canadian Rockies</option><option value="prairie">Prairie Farm</option></select>
+<select id="tier" aria-label="Render quality"><option value="experimental">Experimental</option><option value="ultra">Ultra</option><option value="mobile">Mobile</option></select></header>
+<div id="load">Preparing the valley…</div>
+<canvas></canvas>
+<footer><button id="toggle">Pause</button><input aria-label="Distance" type="range" id="seek" min="0" max="60" step="0.01"><output></output>
+<small>Drag to look around · H hides controls</small></footer>
+<script type="module" src="./run.js"></script>
+</html>
