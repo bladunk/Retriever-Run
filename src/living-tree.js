@@ -77,28 +77,106 @@ export function growTree({kind, form, compact, conifer, spread, top, bark, folia
     limb(p,q,offset(q,a+.35,.043,random()*.056-.023),a,radius*.34)
   }
 
-  const count = compact ? 7 : 8
+  if (swamp) {
+    // Flood knees emerge around a fluted bole. Fans form open tiers on the
+    // spire, a higher broken crown in the floodplain. Grey-green moss
+    // follows the tips in narrow, bowed tassels of different lengths.
+    for (let n=0;n<4;n++) {
+      const a = phase+n*1.67
+      const knee = offset([0,-.054,0],a,.142+random()*.085,0)
+      limb(knee,offset(knee,a,.007,.06),offset(knee,a,.002,.094+random()*.053),a,.016,4)
+    }
+    for (let i=0;i<10;i++) {
+      const a = phase+i*2.41+random()*.48
+      const t = i/10
+      const y = (form ? .405 : .28)+t*(form ? .48 : .64)
+      const attach = axis(y)
+      const reach = spread*(form ? .91-.21*t : 1.06-.77*t)*(.76+random()*.31)
+      const fork = offset(attach,a+.24,reach*.54,.047)
+      const tip = offset(fork,a-.18,reach*.46,.065+random()*.065)
+      limb(attach,fork,tip,a,.015-.009*t,4)
+      const w = .058+reach*.36
+      const tint = foliage[i%3]
+      if (i%2===0) crownCluster(...fork,w*1.22,w*.97,w*.48,a,tint)
+      for (const side of [-1,1]) {
+        const yaw = a+side*.8
+        const sprig = offset(fork,yaw,w*.85,.068)
+        limb(fork,offset(fork,yaw,w*.46,.044),sprig,yaw,.006)
+        spray(...sprig,w*1.25,w*.78,yaw,.48,tint,6,.52*side)
+        spray(...tip,w*1.13,w*.92,yaw-.45,.34,tint,6,-.67*side)
+      }
+      if (i%3===0) for (let j=0;j<4;j++) {
+        const root = offset(tip,a+.41,.009*j,0)
+        const h = -.045-random()*.13
+        const p = vertex(...root,0xaaa991,.96)
+        vertex(...offset(root,a,.003,.004),0xaaaa90,.9)
+        vertex(...offset(root,a-.56,.009,h*.53),0x989a83,.83)
+        vertex(...offset(root,a-.56,.012,h*.53),0x989a83,.82)
+        vertex(...offset(root,a,.007,h),0x87937a,.81)
+        indices.push(p,p+1,p+2,p+1,p+3,p+2,p+2,p+3,p+4)
+      }
+    }
+    return
+  }
+
+  if (conifer) {
+    // Stagger the boughs vertically instead of stacking horizontal skirts.
+    // Spruce hangs from long leaders, jack pine forks upwards into tufts.
+    const pine = kind === 'jackPine'
+    const low = pine ? .37 : kind === 'fir' ? .15 : .21
+    const count = compact ? 13 : 19
+    for (let i=0;i<count;i++) {
+      const t = (i+random()*.65)/count
+      const a = phase+i*2.4+random()*.61
+      const base = axis(low+t*(.94-low))
+      const reach = spread*(pine ? .81 : .96)*(.78+random()*.34)*(1-t)**(pine ? .46 : .78)
+      const drape = (pine ? .023 : kind === 'blackSpruce' ? -.072 : -.047)*(1-t)
+      const mid = offset(base,a+.22,reach*.52,drape)
+      const end = offset(mid,a-.23,reach*.48,.022+random()*.054)
+      const w = reach*.53+.024
+      const tint = foliage[i%3]
+      limb(base,mid,end,a,.011*(1-t)+.002)
+      if (!(i%2) || i===count-1) crownCluster(...mid,w*1.14,w*.78,w*.42,a,tint)
+      for (let j=-1;j<=1;j++) {
+        const yaw = a+j*(.55+random()*.34)
+        const tip = j ? offset(mid,yaw,w*.68,drape*.53) : end
+        spray(...tip,w*1.33,w*(j ? .71 : .97),yaw,j ? -.39+random()*.32 : .69,
+          foliage[(i+j+3)%3],6,j*(.57+random()*.59))
+      }
+      if (!compact || i%2===1) {
+        spray(...mid,w*1.22,w*.74,a+.54,.72,kind==='snowPine' ? 0xbccbc8 : tint,7,-.52)
+      }
+    }
+    return
+  }
+
+  const count = compact ? 7 : 9
   for (let n=0;n<count;n++) {
     const t = n/count
-    const a = phase+n*2.39996+random()*.43
-    const y = (pale ? .46 : willow ? .32 : .30) + t*(pale ? .38 : .52)+random()*.035
+    const a = phase+n*2.39996+random()*.61
+    const low = pale ? .44 : swamp ? .38 : willow ? .34 : .29
+    const y = low+t*(.78-low)+random()*.048
     const attach = axis(y)
-    const reach = spread*(.57+random()*.29)*(1-.49*t*t)
-    const rise = .15+.092*random()-.075*t
-    const fork = offset(attach,a-.28+random()*.56,reach*.48,rise*(.29+random()*.27))
-    const end = offset(fork,a+.29,reach*.52,rise*.56)
+    const reach = spread*(.51+random()*.34)*(1-.51*t*t)
+    const rise = .16+.13*random()-.09*t
+    const fork = offset(attach,a-.33+random()*.66,reach*.52,rise*(.32+random()*.28))
+    const end = offset(fork,a+.34,reach*.48,rise*.46)
     limb(attach,fork,end,a,radius*(.71-.43*t),compact ? 4 : 5)
-    const w = (.085+.15*spread)*(.9+random()*.24)*(1-t*.19)
-    for (let j=0;j<(compact ? 2 : 3);j++) {
-      const yaw = a+(j===0 ? -.81 : j===1 ? .63 : .06)
-      const origin = j===0 ? fork : end
-      const turn = offset(origin,yaw,w*(j===0 ? .62 : .37),.023)
-      const tip = offset(turn,yaw+.44,w*.30,willow ? -.073 : random()*.061)
-      limb(origin,turn,tip,yaw,radius*.19)
-      const tint = foliage[(n+j)%foliage.length]
-      if (j<2) crownCluster(...turn,w*1.06,w*.81,w*(willow ? 1.34 : .92),yaw,tint)
-      spray(...tip,w*.84,w*.72,yaw,willow ? -1.1 : .56,tint,7,j===1 ? -.69 : .56)
-      if (j===0 || !compact) spray(...origin,w,w*.69,yaw+1.32,-.58,tint,7,-.25)
+    const w = (.092+.189*spread)*(.92+random()*.24)*(1-t*.18)
+    // Keep the dense core well behind the silhouetted leaf tips. Fork the
+    // outline into sprays that roll in different directions in depth.
+    crownCluster(...end,w*1.07,w*.89,w*.44,a,foliage[n%3])
+    for (let j=0;j<(compact ? 3 : 4);j++) {
+      const yaw = a+[-.94,.60,-.18,1.26][j]+random()*.32
+      const origin = j%3===0 ? fork : end
+      const turn = offset(origin,yaw,w*(j===0 ? .66 : .34),j%2 ? .008 : .043)
+      const tip = offset(turn,yaw+.47,w*.37,willow ? -.086 : random()*.087-.02)
+      limb(origin,turn,tip,yaw,radius*.206)
+      const leaf = foliage[(n+(j===1 ? 1 : 0))%3]
+      const pitch = willow ? -1.31 : .14+random()*.73
+      const bank = (j%2 ? -.64 : .45)+random()*.27
+      spray(...tip,w*1.09,w*.84,yaw,pitch,leaf,7,bank)
+      spray(...turn,w*.96,w*.76,yaw+1.08,willow ? -.85 : -.53,leaf,7,-bank)
     }
   }
 }

@@ -1,3 +1,4 @@
+import { dressColonies } from './forest-floor.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { createLeafSpray } from './marsh-plants.js'
@@ -561,6 +562,7 @@ export function buildTile(index, seed = 0) {
     const bank = riverMargin(index,seed,key,earth,landmark,sign,distant)
     if (bank) (distant ? solids : details).push(bank)
   }
+  if (key==='ozark') dressColonies({key,index,seed,earth,waterline,sign,landmark,add})
   const detail = mergedPacket(details)
   const solid = mergedPacket(solids)
   const reeds = []
