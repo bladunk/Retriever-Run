@@ -102,7 +102,8 @@ export function createFieldMaterial() {
               sin(vFieldUv.x * 4.71 + vFieldUv.y * .38);
             float tracks = abs(abs(vFieldUv.x + .037 * sin(vFieldUv.y * .78)) - .42);
             float rut = (1. - smoothstep(.09,.21,tracks)) * (.28 + .30*smoothstep(-.5,.58,silt));
-            float bank = smoothstep(1.23,1.83,abs(vFieldUv.x) + silt*.20 + (grain.g-.5)*.31 + pockets*.13);
+            float fringe = vRegionalSurface.y + silt*.18 + (grain.g-.5)*.36 + pockets*.14;
+            float bank = smoothstep(.17,.91,fringe);
             float delta = max(0., 1.-abs(vRegionalSurface.x-2.));
             float fieldRows = .5 + .5 * sin(vFieldUv.x*6.6 + sin(vFieldUv.y*.21)*1.6 + vFieldUv.y*.30);
             float seedBed = smoothstep(2.35,3.76,abs(vFieldUv.x))* (1.-smoothstep(.28,.70,length(fwidth(surfaceUV))));
@@ -120,13 +121,12 @@ export function createFieldMaterial() {
               sandhills*smoothstep(1.07,4.7,abs(vFieldUv.x)));
             // Interrupted margins and windrows, independent of safe lane centres.
             float forestFloor = max(litter, 1.-smoothstep(.0,1.15,abs(vRegionalSurface.x-12.)));
-            float margin = smoothstep(.83,1.93,abs(vFieldUv.x)+pockets*.29+grain.r*.26);
+            float margin = smoothstep(.02,.81,fringe+grain.r*.21);
             float duff = smoothstep(.33,.77,grain.g+.23*bankDrift+.18*pockets);
             diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.69,.74,.52),vec3(1.22,1.06,.74),duff),margin*forestFloor);
             // Broken compacted centre, dark wet shoulder and islands of
             // returning sod. Physical lane edges remain fixed.
-            float edgeWander = .109*bankDrift + .192*pockets + .19*silt;
-            float verge = smoothstep(.86,1.48,abs(vFieldUv.x)+edgeWander+.36*(grain.g-.47));
+            float verge = smoothstep(.08,.76,fringe+.17*bankDrift);
             float wash = smoothstep(.35,.94,grain.g+.28*bankDrift+.17*pockets);
             float north = smoothstep(10.8,14.,vRegionalSurface.x);
             vec3 sod = mix(vec3(.51,.64,.34),vec3(.46,.61,.57),north);
@@ -139,7 +139,7 @@ export function createFieldMaterial() {
             float frost = smoothstep(13.,14.,vRegionalSurface.x);
             diffuseColor.rgb *= mix(vec3(1.),mix(vec3(.68,.78,.87),vec3(1.08,1.11,1.1),duff),
               frost * (.35+.65*margin));
-            float damp = max(rut * (.46 + tracksCountry * .59), bank * (.30 + .22 * silt));
+            float damp = max(rut * (.07 + tracksCountry * .98), bank * (.30 + .22 * silt));
             damp = min(.82, damp + fieldWet * .15 * smoothstep(.10,.74,silt) * smoothstep(.62,1.54,abs(vFieldUv.x)));
             diffuseColor.rgb *= mix(vec3(1.15,1.13,1.10), vec3(.56,.66,.67), damp);
             fieldPbr.b -= .34 * damp;
@@ -182,7 +182,13 @@ export function createFieldMaterial() {
                 if (regionalBlend > .004 && slot < 14.)
                   broad = mix(broad,scannedSurface(slot+1.,bankUV,vec2(dx.y,-dx.x)*.39,
                     vec2(dy.y,-dy.x)*.39),regionalBlend);
-                float shoulder = smoothstep(.55,1.24,abs(vFieldUv.x)+broad.g*.46-.18);
+                float shoulder = smoothstep(.02,.79,vRegionalSurface.y+broad.g*.57-.19);
+                // Interleave gravel bars and smaller fragments. Reuse both
+                // existing scan footprints and their distance fade.
+                float limestone = max(0.,1.-abs(vRegionalSurface.x-4.));
+                float bar = smoothstep(.32,.64,broad.g+.22*shoulder+.17*(grain.r-.4));
+                float gravel = limestone * bar * (.31+.69*shoulder);
+                reliefTone = mix(reliefTone,vec3(1.72,1.63,1.47)*(.56+1.04*detailShade),gravel);
                 float cover = smoothstep(.36,.63,broad.g+.34*(grain.g-.5));
                 float bed = smoothstep(.23,.77,detailShade+.31*(cover-.5));
                 vec3 mineral = mix(vec3(.61,.53,.45),vec3(1.42,1.36,1.23),bed);
@@ -232,14 +238,14 @@ export function createFieldMaterial() {
           float center = abs(vFieldUv.x + .051*sin(vFieldUv.y*.40));
           float rutBreak = sin(vFieldUv.y*.71 + grain*.38) * sin(vFieldUv.y*1.71 + vFieldUv.x*.7);
           float wheel = (1. - smoothstep(.085,.26,abs(center-.58+rutBreak*.08))) * (.22 + .37*smoothstep(-.55,.67,rutBreak));
-          float moisture = max(wheel, smoothstep(.15,.92,edge)*.74);
+          float moisture = max(wheel*.32, smoothstep(.15,.92,edge)*.74);
           vec3 legacy = diffuseColor.rgb;
           vec3 grit = gulfScan(0.,0.,bedUV,bx,by);
           vec3 clay = gulfScan(1.,0.,trackUV,dx,dy);
           vec3 sand = gulfScan(2.,0.,bedUV,bx,by);
           vec3 settled = mix(grit * vec3(1.22,1.10,.94),clay * vec3(.93,.91,.85),moisture);
           settled = mix(settled,sand * vec3(1.04,.96,.81),edge*.84);
-          float sod = smoothstep(1.86,2.61,center + grain*.18);
+          float sod = smoothstep(.30,.98,edge + sand.g*.38 - .15);
           settled *= mix(vec3(1.),vec3(.60,.72,.49),sod*.77);
           settled *= (1. - .16*fieldWet) * (1. - .13*wheel);
           diffuseColor.rgb = mix(diffuseColor.rgb,settled * clamp(.69 + dot(legacy, vec3(.22,.60,.18)) * 2.4, .79, 1.12), coastal);

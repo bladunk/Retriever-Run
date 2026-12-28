@@ -1,0 +1,240 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    7,
+    2530698129,
+    2654435761,
+    1013904226,
+    3668339987,
+    2027808452,
+    387276917,
+    3041712678,
+    1401181143,
+    4055616904,
+    2415085369,
+    774553834,
+    3428989595,
+    1788458060,
+    147926525,
+    2802362286,
+    1161830751,
+    3816266512,
+    2175734977,
+    535203442,
+    3189639203,
+    1549107668,
+    4203543429,
+    2563011894,
+    922480359,
+    3576916120,
+    1936384585,
+    295853050,
+    2950288811
+  ],
+  "seconds": 635,
+  "stages": [
+    {
+      "phase": "opening",
+      "rows": 5229,
+      "passages": 98,
+      "inside": 508,
+      "choiceRows": 23,
+      "recoveryRows": 0,
+      "checkedTransitions": 5229,
+      "optionalClearances": 387,
+      "minReserve": 0.46830493182522764,
+      "fallbacks": 7,
+      "actions": {
+        "lateral": 258,
+        "run": 73,
+        "jump": 104,
+        "slide": 73
+      }
+    },
+    {
+      "phase": "late",
+      "rows": 5019,
+      "passages": 134,
+      "inside": 633,
+      "choiceRows": 150,
+      "recoveryRows": 46,
+      "checkedTransitions": 7830,
+      "optionalClearances": 0,
+      "minReserve": 0.485429064278025,
+      "fallbacks": 0,
+      "actions": {
+        "slide": 228,
+        "jump": 266,
+        "lateral": 122,
+        "run": 17
+      }
+    },
+    {
+      "phase": "endless",
+      "rows": 3923,
+      "passages": 87,
+      "inside": 399,
+      "choiceRows": 85,
+      "recoveryRows": 23,
+      "checkedTransitions": 5665,
+      "optionalClearances": 0,
+      "minReserve": 0.4850208233795128,
+      "fallbacks": 0,
+      "actions": {
+        "slide": 177,
+        "lateral": 31,
+        "jump": 184,
+        "run": 7
+      }
+    }
+  ],
+  "families": {
+    "ford": 34,
+    "breach": 38,
+    "pasture": 50,
+    "snowline": 51,
+    "rockslide": 32,
+    "boardwalk": 21,
+    "floodplain": 28,
+    "windfall": 52,
+    "narrows": 13
+  },
+  "regions": {
+    "gulf": 13,
+    "sandhills": 20,
+    "prairie": 14,
+    "boreal": 20,
+    "foothills": 18,
+    "endless": 87,
+    "cypress": 13,
+    "platte": 17,
+    "dakota": 17,
+    "parklands": 18,
+    "flyway": 14,
+    "ozark": 15,
+    "farm": 17,
+    "manitoba": 11,
+    "mountain": 16,
+    "timber": 9
+  },
+  "perSeed": [
+    7,
+    14,
+    13,
+    9,
+    14,
+    10,
+    11,
+    8,
+    13,
+    9,
+    4,
+    9,
+    8,
+    12,
+    9,
+    9,
+    15,
+    9,
+    10,
+    11,
+    9,
+    7,
+    10,
+    7,
+    13,
+    7,
+    13,
+    9,
+    8,
+    10,
+    12,
+    10
+  ],
+  "lengths": {
+    "4": 89,
+    "5": 196,
+    "6": 34
+  },
+  "choiceOrRecoveryExits": 77,
+  "minRest": 24.014367863592042,
+  "repeated": 0,
+  "maxSections": 33,
+  "cuts": 44,
+  "vision": {
+    "rows": 1540,
+    "lines": 110880,
+    "leads": [
+      0.6,
+      0.9,
+      1.1,
+      1.35
+    ],
+    "minHorizontalGap": 1.7047955447679013,
+    "byFamily": {
+      "ford": 1.9794392932621179,
+      "breach": 1.7047955447679013,
+      "pasture": 2.02434333907257,
+      "snowline": 1.867486583254186,
+      "rockslide": 2.042516567313231,
+      "boardwalk": 1.8653045500994918,
+      "floodplain": 2.0875714122007993,
+      "windfall": 1.9005920516390815,
+      "narrows": 1.8939167513952464
+    },
+    "tightest": {
+      "id": "breach",
+      "time": 290.91806662448266,
+      "lead": 1.35,
+      "start": -1,
+      "lane": -1,
+      "comfort": false
+    }
+  },
+  "guided": [
+    {
+      "seed": 1,
+      "duration": 635,
+      "alternative": false,
+      "count": 14,
+      "inputs": 643
+    },
+    {
+      "seed": 1,
+      "duration": 635,
+      "alternative": true,
+      "count": 14,
+      "inputs": 667
+    },
+    {
+      "seed": 8,
+      "duration": 1800,
+      "alternative": false,
+      "count": 35,
+      "inputs": 2105
+    },
+    {
+      "seed": 8,
+      "duration": 1800,
+      "alternative": true,
+      "count": 35,
+      "inputs": 2177
+    },
+    {
+      "seed": 9,
+      "duration": 3600,
+      "alternative": false,
+      "count": 55,
+      "inputs": 4333
+    },
+    {
+      "seed": 9,
+      "duration": 3600,
+      "alternative": true,
+      "count": 55,
+      "inputs": 4480
+    }
+  ]
+}

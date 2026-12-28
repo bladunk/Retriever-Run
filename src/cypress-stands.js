@@ -1,5 +1,7 @@
 import { centerAt, headingAt, seededRandom, segmentLength } from './trail.js'
 
+import { innerOffset } from './terrain-grid.js'
+
 export function cypressStand(index, seed, earth, landmark, sign) {
   const start = index * segmentLength
   const origin = centerAt(start)
@@ -22,7 +24,8 @@ export function cypressStand(index, seed, earth, landmark, sign) {
       if (sign && Math.abs(at - sign.distance) < 3.9 && Math.sign(sign.width) === side && edge < 9.1) continue
       if (near && (openBay ? i === 1 || i === 2 : (index + i + Number(side === 1) * 3) % 8 === 1)) continue
       const heading = headingAt(at)
-      trees.push(centerAt(at) - origin + Math.cos(heading) * lateral, ground, start - at - Math.sin(heading) * lateral,
+      const inner = innerOffset(lateral)
+      trees.push(centerAt(at) - origin + lateral + (Math.cos(heading)-1)*inner, ground, start - at - Math.sin(heading)*inner,
         height, rotate, i % 3, near ? 0 : 1)
     }
   }
