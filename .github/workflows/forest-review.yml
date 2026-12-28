@@ -4,22 +4,15 @@ on:
     branches: [codex/09-living-forest]
 permissions:
   contents: read
+  actions: read
 jobs:
   chase:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {shot: cypress, at: 37, dir: '.'}
-          - {shot: timber, at: 100, dir: '.'}
-          - {shot: ozark, at: 130, dir: '.'}
-          - {shot: crossing, at: 120, dir: '.'}
-          - {shot: park, at: 334, dir: '.'}
-          - {shot: boreal, at: 368, dir: '.'}
-          - {shot: alpine, at: 427, dir: '.'}
-          - {shot: base-cypress, at: 37, dir: previous}
-          - {shot: base-ozark, at: 130, dir: previous}
-          - {shot: base-boreal, at: 368, dir: previous}
+          - {shot: boreal, at: 360, dir: '.'}
+          - {shot: base-boreal, at: 360, dir: previous}
     runs-on: ubuntu-latest
     timeout-minutes: 52
     steps:
@@ -56,9 +49,13 @@ jobs:
 
       - run: |
           export FIELD_QA_OUTPUT="$PWD/qa-output/${{ matrix.shot }}"
+          node scripts/forest-metrics.mjs previous > qa-output-trees.jsonl
+          cat qa-output-trees.jsonl
+          shot=$(node scripts/forest-shot.mjs ${{ matrix.at }})
+          echo "$shot"
           cd ${{ matrix.dir }}
           npm run build
-          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frames cinematic-motion seed=17 from-seconds=${{ matrix.at }} seconds=10 film-fps=15
+          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frames cinematic-motion $shot seconds=10 film-fps=15
       - uses: actions/upload-artifact@v4
         with:
           name: sequence-${{ matrix.shot }}
@@ -92,6 +89,13 @@ jobs:
           python3 -m pip install Pillow numpy
       - uses: actions/download-artifact@v4
         with:
+          run-id: 52371455457
+          github-token: ${{ github.token }}
+          pattern: sequence-*
+          path: qa-output
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
           pattern: sequence-*
           path: qa-output
           merge-multiple: true
@@ -104,37 +108,4 @@ jobs:
         with:
           name: Living-Forest-films
           path: qa-output/films/
-          retention-days: 90
-  compact:
-    runs-on: ubuntu-latest
-    timeout-minutes: 52
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            src
-            build
-            public
-            scripts
-            test
-            tools/forge
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: npm
-      - run: |
-          df -h .
-          npm ci
-          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
-          python3 -m pip install Pillow numpy
-      - run: |
-          npm run build
-          FIELD_QA_OUTPUT=qa-output/low node scripts/phase-three-browser.mjs wildcard low small film-capture frontier-pairs only=cypress only=boreal only=ozark
-          python3 scripts/forest-sheet.py qa-output/low
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: groves-low
-          path: qa-output/
           retention-days: 90
