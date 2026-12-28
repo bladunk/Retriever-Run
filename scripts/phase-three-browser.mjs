@@ -251,7 +251,7 @@ try {
           stamp += replay.fast && toNext > 0 ? Math.max(16, Math.min(124, toNext)) : replay.fast ? 124 : 1000 / 30
         }
       } else if (state.distance < qa.limit) stamp += qa.advanceBy ?? 25
-      else if (qa.limit < 0 && quality === 'low') stamp += .10
+      else if (qa.limit < 0 && quality === 'low' && !initial.freezePairs) stamp += .10
       const start = performance.now()
       callback(stamp)
       const frame = window.retrieverDebug
@@ -285,7 +285,7 @@ try {
         qa.rendered++
       }
     })
-  }, { quality, mastery, untamed, vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
+  }, { quality, mastery, untamed, freezePairs:args.includes('frontier-pairs'), vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
