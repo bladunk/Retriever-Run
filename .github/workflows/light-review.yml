@@ -1,0 +1,87 @@
+name: Natural Light review
+on:
+  push:
+    branches: [codex/10-natural-light]
+permissions:
+  contents: read
+jobs:
+  take:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {shot: base-cypress, at: 37.5}
+          - {shot: base-ozark, at: 131}
+          - {shot: base-boreal, at: 366.5}
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          export FIELD_QA_OUTPUT="$PWD/qa-output/${{ matrix.shot }}"
+          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frames cinematic-motion seed=17 from-seconds=${{ matrix.at }} seconds=10 film-fps=15
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: take-${{ matrix.shot }}
+          path: qa-output/
+          retention-days: 90
+  poses:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {level: low, regions: 'only=cypress only=ozark only=prairie only=mountain'}
+          - {level: high, regions: 'only=cypress only=ozark only=prairie only=mountain'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          export FIELD_QA_OUTPUT="$PWD/qa-output/${{ matrix.level }}"
+          node scripts/phase-three-browser.mjs wildcard ${{ matrix.level }} small film-capture frontier-pairs ${{ matrix.regions }}
+          python3 scripts/light-sheet.py "$FIELD_QA_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reference-${{ matrix.level }}
+          path: qa-output/
+          retention-days: 90
