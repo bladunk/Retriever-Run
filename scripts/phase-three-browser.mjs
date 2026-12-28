@@ -251,7 +251,7 @@ try {
           stamp += replay.fast && toNext > 0 ? Math.max(16, Math.min(124, toNext)) : replay.fast ? 124 : 1000 / 30
         }
       } else if (state.distance < qa.limit) stamp += qa.advanceBy ?? 25
-      else if (qa.limit < 0 && quality === 'low') stamp += .10
+      else if (qa.limit < 0 && quality === 'low' && !initial.freezePairs) stamp += .10
       const start = performance.now()
       callback(stamp)
       const frame = window.retrieverDebug
@@ -285,7 +285,7 @@ try {
         qa.rendered++
       }
     })
-  }, { quality, mastery, untamed, vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
+  }, { quality, mastery, untamed, freezePairs:args.includes('frontier-pairs'), vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
@@ -478,7 +478,13 @@ try {
       if (wanted.length && !wanted.includes(label)) continue
       const distance = distanceAtTime(seconds, gauntlet && seconds > 482 ? challengeDirector : undefined)
       await runAt(distance, 7)
-      await page.waitForFunction(() => window.retrieverDebug.tiles === 7, null, { timeout: 60000 })
+      // The fixed Low clock cannot consume another simulation tick here.
+      // Keep the staged tile queue drawing through the final three tiles.
+      await page.waitForFunction(low => {
+        if (window.retrieverDebug.tiles === 7) return true
+        if (low) window.dispatchEvent(new Event('resize'))
+        return false
+      }, quality==='low', { polling:300, timeout: 60000 })
       const measured = await page.evaluate(() => window.retrieverDebug.distance)
       assert.ok(Math.abs(measured-distance)<.1, 'review portal was clamped')
       await capture(label, { seed:7, seconds, distance })

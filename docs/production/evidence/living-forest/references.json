@@ -1,0 +1,77 @@
+[
+  {
+    "taxon": "Sporobolus alterniflorus",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/742810213/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Taxodium distichum",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/776435445/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Nyssa aquatica",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/456711440/medium.jpeg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Quercus alba",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/774908524/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Carya ovata",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/777154088/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Platanus occidentalis",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/776607604/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Populus deltoides",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/776702702/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Salix nigra",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/776606517/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Andropogon gerardi",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/775156843/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Typha latifolia",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/774542295/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Populus tremuloides",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/775419292/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Picea mariana",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/774625796/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Pinus banksiana",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/774624928/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Abies lasiocarpa",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/772003993/medium.jpg",
+    "license": "CC0"
+  },
+  {
+    "taxon": "Picea engelmannii",
+    "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/772012529/medium.jpg",
+    "license": "CC0"
+  }
+]
