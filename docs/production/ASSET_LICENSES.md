@@ -252,3 +252,10 @@ The optional file `public/cinematic/wilderness-awaits.mp4` and its verified post
 ## RC.14.0 · Operation Photoreal
 
 The shared botanical texture `src/assets/environment/untamed-botany.webp` was regenerated from the project's original drawing commands in `scripts/untamed-nursery.mjs` using local Chromium. The new sheet keeps the 2048 × 2048 layout, with revised stand silhouettes and boundaries. SHA-256 `6596e7d0f7cd31ef3e0d20984e56d5a8c6fa1ceb312fceb9f3aa246f5030b62c`, 831,934 bytes. The previous sheet is in ef99da4. Tree, bank, terrain and shader changes are original project code. Existing scan, mountain, wildlife, canine, fitted equipment and film terms remain unchanged. No raw private reference material or study GLB is included. External field and game references in the [audit](PHOTOREAL_AUDIT.md) are for observation only. Evidence in [the gallery](evidence/photoreal/README.md) derives from the game, its existing distribution and local inspection tools. [Per-file inventory](evidence/photoreal/inventory.md).
+
+
+## Assignment 09 · Living Forest
+
+The new indexed wood, crown, root and understory geometry in `src/living-tree.js`, `src/forest-models.js` and `src/forest-floor.js` is original project work. Redistribute on the same terms as the game. The near cypress uses this generator. The existing Blender distance and palmetto meshes, original forest-needles atlas and scanned surface materials retain the licenses above. No new imagery, scan, commercial model, font or other runtime dependency ships with this change.
+
+The [botanical study list](evidence/living-forest/references.json) records the 15 iNaturalist Open Data photos marked CC0 in the reference pass. Photos informed silhouette, branching, bark and habit. No pixels from them enter the game or the checked-in renders. QA model and gameplay sheets are derived from the project. The film captions are rasterized DejaVu Sans using the runner's installed font.

@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Assignment 09 · [Living Forest](LIVING_FOREST.md)** is [draft #75](https://github.com/bladunk/Retriever-Run/pull/75), stacked on repaired #73 at `9a716e5`. Runtime `5e8b3fa`, review fixtures `32ea800`, `868fb6a` and `900823c`. Codex owns the procedural trees, regional stand composition, understory, inspection and QA. [70 s reel and paired passages](https://github.com/bladunk/Retriever-Run/actions/runs/52371826455/artifacts/18082816119). All 319 tests passed. Offline 635 s through Endless reached 109/130 geometries. Hardware review is open for Cypress overdraw, Boreal High and the eight Balanced triangle flags. Owner reviews #73 first. Keep its branch until #75 is retargeted to main, then review the 09-only diff and rerun checks. Close #75 to retain Terra Nova unchanged. No deployment, service, data or competition changes.
+
+### Assignment 08 baseline
+
 **Reconciliation for Assignment 08** · [Terra Nova #73](https://github.com/bladunk/Retriever-Run/pull/73) synchronizes `cef76b7` with main `f1c2dca`, including Fair Chase #71, its evidence #74 and Horizon #72. The entries below retain their original handoff context. Preserve the [Horizon research](HORIZON.md) and both physical checklists. Review terrain independently before any later stacked work. No release action.
 
 ### Original Terra Nova handoff

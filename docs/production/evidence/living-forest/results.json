@@ -1,0 +1,1029 @@
+{
+  "base": "9a716e5470ee345fe9e8e9e0a9cb94d38fa06a11",
+  "candidate": "5e8b3fa80eac39348af292ca4738d77246763f75",
+  "tests": {
+    "before": 317,
+    "after": 319
+  },
+  "platform": "GitHub Actions Linux Chromium software WebGL. Programmed clocks, not physical-device performance.",
+  "builds": [
+    {
+      "version": "ed2b2ffb41cf4082994d",
+      "files": 326,
+      "buildBytes": 80119192,
+      "requiredFiles": 321,
+      "requiredBytes": 30725322,
+      "uniqueRequiredBytes": 30725322,
+      "shellBytes": 146809,
+      "uniqueShellBytes": 146809
+    },
+    {
+      "version": "5b04b2d2acade01f84a1",
+      "files": 326,
+      "buildBytes": 80126606,
+      "requiredFiles": 321,
+      "requiredBytes": 30732736,
+      "uniqueRequiredBytes": 30732736,
+      "shellBytes": 146809,
+      "uniqueShellBytes": 146809
+    }
+  ],
+  "poses": {
+    "seed": 7,
+    "width": 320,
+    "height": 568,
+    "offsetSeconds": 13,
+    "beforeBalanced": {
+      "mountain": {
+        "geometries": 59,
+        "triangles": 187230,
+        "textures": 20,
+        "draws": 75
+      },
+      "foothills": {
+        "geometries": 58,
+        "triangles": 192167,
+        "textures": 17,
+        "draws": 64
+      },
+      "boreal": {
+        "geometries": 59,
+        "triangles": 201885,
+        "textures": 20,
+        "draws": 63
+      },
+      "parklands": {
+        "geometries": 61,
+        "triangles": 220208,
+        "textures": 20,
+        "draws": 68
+      },
+      "manitoba": {
+        "geometries": 54,
+        "triangles": 157556,
+        "textures": 20,
+        "draws": 62
+      },
+      "dakota": {
+        "geometries": 59,
+        "triangles": 155689,
+        "textures": 20,
+        "draws": 67
+      },
+      "prairie": {
+        "geometries": 57,
+        "triangles": 153268,
+        "textures": 17,
+        "draws": 71
+      },
+      "sandhills": {
+        "geometries": 48,
+        "triangles": 133696,
+        "textures": 17,
+        "draws": 52
+      },
+      "platte": {
+        "geometries": 55,
+        "triangles": 164379,
+        "textures": 17,
+        "draws": 71
+      },
+      "farm": {
+        "geometries": 61,
+        "triangles": 240857,
+        "textures": 17,
+        "draws": 93
+      },
+      "ozark": {
+        "geometries": 57,
+        "triangles": 184692,
+        "textures": 17,
+        "draws": 73
+      },
+      "timber": {
+        "geometries": 59,
+        "triangles": 195641,
+        "textures": 19,
+        "draws": 73
+      },
+      "flyway": {
+        "geometries": 56,
+        "triangles": 188622,
+        "textures": 18,
+        "draws": 74
+      },
+      "cypress": {
+        "geometries": 53,
+        "triangles": 170166,
+        "textures": 18,
+        "draws": 64
+      },
+      "gulf": {
+        "geometries": 54,
+        "triangles": 164647,
+        "textures": 19,
+        "draws": 73
+      },
+      "alpine-0": {
+        "geometries": 57,
+        "triangles": 170898,
+        "textures": 19,
+        "draws": 61
+      },
+      "alpine-1": {
+        "geometries": 64,
+        "triangles": 170336,
+        "textures": 17,
+        "draws": 60
+      }
+    },
+    "afterBalanced": {
+      "mountain": {
+        "geometries": 59,
+        "triangles": 185252,
+        "textures": 17,
+        "draws": 75
+      },
+      "foothills": {
+        "geometries": 58,
+        "triangles": 188875,
+        "textures": 22,
+        "draws": 64
+      },
+      "boreal": {
+        "geometries": 59,
+        "triangles": 203036,
+        "textures": 18,
+        "draws": 63
+      },
+      "parklands": {
+        "geometries": 62,
+        "triangles": 205531,
+        "textures": 20,
+        "draws": 68
+      },
+      "manitoba": {
+        "geometries": 54,
+        "triangles": 157316,
+        "textures": 17,
+        "draws": 62
+      },
+      "dakota": {
+        "geometries": 59,
+        "triangles": 154504,
+        "textures": 16,
+        "draws": 67
+      },
+      "prairie": {
+        "geometries": 57,
+        "triangles": 153625,
+        "textures": 23,
+        "draws": 71
+      },
+      "sandhills": {
+        "geometries": 48,
+        "triangles": 134938,
+        "textures": 20,
+        "draws": 52
+      },
+      "platte": {
+        "geometries": 55,
+        "triangles": 164529,
+        "textures": 17,
+        "draws": 71
+      },
+      "farm": {
+        "geometries": 61,
+        "triangles": 239848,
+        "textures": 23,
+        "draws": 93
+      },
+      "ozark": {
+        "geometries": 57,
+        "triangles": 190118,
+        "textures": 20,
+        "draws": 73
+      },
+      "timber": {
+        "geometries": 62,
+        "triangles": 187826,
+        "textures": 24,
+        "draws": 74
+      },
+      "flyway": {
+        "geometries": 56,
+        "triangles": 187212,
+        "textures": 18,
+        "draws": 74
+      },
+      "cypress": {
+        "geometries": 52,
+        "triangles": 177915,
+        "textures": 18,
+        "draws": 64
+      },
+      "gulf": {
+        "geometries": 54,
+        "triangles": 165499,
+        "textures": 19,
+        "draws": 73
+      },
+      "alpine-0": {
+        "geometries": 57,
+        "triangles": 169552,
+        "textures": 17,
+        "draws": 61
+      },
+      "alpine-1": {
+        "geometries": 64,
+        "triangles": 168377,
+        "textures": 17,
+        "draws": 60
+      }
+    },
+    "afterLow": {
+      "boreal": {
+        "geometries": 59,
+        "triangles": 173169,
+        "textures": 16,
+        "draws": 57
+      },
+      "ozark": {
+        "geometries": 52,
+        "triangles": 160010,
+        "textures": 16,
+        "draws": 66
+      },
+      "cypress": {
+        "geometries": 52,
+        "triangles": 144559,
+        "textures": 17,
+        "draws": 58
+      }
+    },
+    "afterHigh": {
+      "boreal": {
+        "geometries": 63,
+        "triangles": 266391,
+        "textures": 17,
+        "draws": 65
+      },
+      "ozark": {
+        "geometries": 60,
+        "triangles": 228109,
+        "textures": 17,
+        "draws": 78
+      },
+      "cypress": {
+        "geometries": 52,
+        "triangles": 185665,
+        "textures": 23,
+        "draws": 64
+      }
+    }
+  },
+  "terrain": [
+    {
+      "key": "gulf",
+      "widthP10": 5.319,
+      "widthP90": 6.966,
+      "trees": 2,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 15337.75
+    },
+    {
+      "key": "cypress",
+      "widthP10": 4.001,
+      "widthP90": 6.057,
+      "trees": 94,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 9984
+    },
+    {
+      "key": "flyway",
+      "widthP10": 6.319,
+      "widthP90": 8.265,
+      "trees": 25,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 16389.75
+    },
+    {
+      "key": "timber",
+      "widthP10": 4.302,
+      "widthP90": 6.429,
+      "trees": 90,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 10590.25
+    },
+    {
+      "key": "ozark",
+      "widthP10": 5.155,
+      "widthP90": 7.194,
+      "trees": 59,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 13444.75
+    },
+    {
+      "key": "farm",
+      "widthP10": 5.779,
+      "widthP90": 7.997,
+      "trees": 21,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11262.25
+    },
+    {
+      "key": "platte",
+      "widthP10": 5.664,
+      "widthP90": 8.063,
+      "trees": 31,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11060.25
+    },
+    {
+      "key": "sandhills",
+      "widthP10": 4.222,
+      "widthP90": 6.353,
+      "trees": 8,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11778.5
+    },
+    {
+      "key": "prairie",
+      "widthP10": 3.5,
+      "widthP90": 5.711,
+      "trees": 12,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11805.75
+    },
+    {
+      "key": "dakota",
+      "widthP10": 5.074,
+      "widthP90": 7.291,
+      "trees": 14,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 10729.5
+    },
+    {
+      "key": "manitoba",
+      "widthP10": 4.533,
+      "widthP90": 7.067,
+      "trees": 15,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11342.75
+    },
+    {
+      "key": "parklands",
+      "widthP10": 3.814,
+      "widthP90": 6.384,
+      "trees": 65,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11938.75
+    },
+    {
+      "key": "boreal",
+      "widthP10": 3.437,
+      "widthP90": 6.283,
+      "trees": 77,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 12217
+    },
+    {
+      "key": "foothills",
+      "widthP10": 4.95,
+      "widthP90": 7.687,
+      "trees": 53,
+      "above10cm": 0,
+      "maxGap": 0.001,
+      "trianglesPerTile": 11675.25
+    },
+    {
+      "key": "mountain",
+      "widthP10": 4.714,
+      "widthP90": 7.669,
+      "trees": 31,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 12161.5
+    }
+  ],
+  "templates": [
+    {
+      "root": "previous",
+      "kind": "oak",
+      "compact": true,
+      "tri": 1068,
+      "leaves": 550,
+      "area": 9.302,
+      "bytes": 54280
+    },
+    {
+      "root": "previous",
+      "kind": "oak",
+      "compact": false,
+      "tri": 1476,
+      "leaves": 828,
+      "area": 12.215,
+      "bytes": 74504
+    },
+    {
+      "root": "previous",
+      "kind": "blackSpruce",
+      "compact": true,
+      "tri": 883,
+      "leaves": 565,
+      "area": 2.978,
+      "bytes": 45690
+    },
+    {
+      "root": "previous",
+      "kind": "blackSpruce",
+      "compact": false,
+      "tri": 1399,
+      "leaves": 973,
+      "area": 4.705,
+      "bytes": 71798
+    },
+    {
+      "root": "previous",
+      "kind": "cypress",
+      "compact": true,
+      "tri": 895,
+      "leaves": 342,
+      "area": 0.626,
+      "bytes": 47302
+    },
+    {
+      "root": "previous",
+      "kind": "aspen",
+      "compact": true,
+      "tri": 1018,
+      "leaves": 550,
+      "area": 2.469,
+      "bytes": 51780
+    },
+    {
+      "root": "previous",
+      "kind": "aspen",
+      "compact": false,
+      "tri": 1426,
+      "leaves": 828,
+      "area": 3.591,
+      "bytes": 72004
+    },
+    {
+      "root": "previous",
+      "kind": "willow",
+      "compact": true,
+      "tri": 1018,
+      "leaves": 550,
+      "area": 7.187,
+      "bytes": 51780
+    },
+    {
+      "root": "previous",
+      "kind": "willow",
+      "compact": false,
+      "tri": 1426,
+      "leaves": 828,
+      "area": 9.693,
+      "bytes": 72004
+    },
+    {
+      "root": "previous",
+      "kind": "fir",
+      "compact": true,
+      "tri": 911,
+      "leaves": 593,
+      "area": 3.207,
+      "bytes": 47266
+    },
+    {
+      "root": "previous",
+      "kind": "fir",
+      "compact": false,
+      "tri": 1434,
+      "leaves": 1008,
+      "area": 5.295,
+      "bytes": 73768
+    },
+    {
+      "root": ".",
+      "kind": "oak",
+      "compact": true,
+      "tri": 898,
+      "leaves": 434,
+      "area": 4.404,
+      "bytes": 38432
+    },
+    {
+      "root": ".",
+      "kind": "oak",
+      "compact": false,
+      "tri": 1470,
+      "leaves": 756,
+      "area": 7.381,
+      "bytes": 62852
+    },
+    {
+      "root": ".",
+      "kind": "blackSpruce",
+      "compact": true,
+      "tri": 820,
+      "leaves": 494,
+      "area": 2.286,
+      "bytes": 36688
+    },
+    {
+      "root": ".",
+      "kind": "blackSpruce",
+      "compact": false,
+      "tri": 1313,
+      "leaves": 869,
+      "area": 3.379,
+      "bytes": 58390
+    },
+    {
+      "root": ".",
+      "kind": "cypress",
+      "compact": true,
+      "tri": 945,
+      "leaves": 340,
+      "area": 2.063,
+      "bytes": 41794
+    },
+    {
+      "root": ".",
+      "kind": "aspen",
+      "compact": true,
+      "tri": 898,
+      "leaves": 434,
+      "area": 2.415,
+      "bytes": 38432
+    },
+    {
+      "root": ".",
+      "kind": "aspen",
+      "compact": false,
+      "tri": 1470,
+      "leaves": 756,
+      "area": 4.571,
+      "bytes": 62852
+    },
+    {
+      "root": ".",
+      "kind": "willow",
+      "compact": true,
+      "tri": 898,
+      "leaves": 434,
+      "area": 5.053,
+      "bytes": 38432
+    },
+    {
+      "root": ".",
+      "kind": "willow",
+      "compact": false,
+      "tri": 1470,
+      "leaves": 756,
+      "area": 7.625,
+      "bytes": 62852
+    },
+    {
+      "root": ".",
+      "kind": "fir",
+      "compact": true,
+      "tri": 820,
+      "leaves": 494,
+      "area": 2.601,
+      "bytes": 36688
+    },
+    {
+      "root": ".",
+      "kind": "fir",
+      "compact": false,
+      "tri": 1313,
+      "leaves": 869,
+      "area": 4.307,
+      "bytes": 58390
+    }
+  ],
+  "sightlines": [
+    {
+      "seed": 7,
+      "after": false,
+      "lane": -1,
+      "rays": 19300,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8040054478917569
+    },
+    {
+      "seed": 7,
+      "after": false,
+      "lane": 0,
+      "rays": 19300,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8040054478917569
+    },
+    {
+      "seed": 7,
+      "after": false,
+      "lane": 1,
+      "rays": 19300,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8040054478917569
+    },
+    {
+      "seed": 7,
+      "after": true,
+      "lane": -1,
+      "rays": 19300,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8040054478917569
+    },
+    {
+      "seed": 7,
+      "after": true,
+      "lane": 0,
+      "rays": 19300,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8040054478917569
+    },
+    {
+      "seed": 7,
+      "after": true,
+      "lane": 1,
+      "rays": 19300,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8040054478917569
+    },
+    {
+      "seed": 2530698129,
+      "after": false,
+      "lane": -1,
+      "rays": 17848,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8044858680791436
+    },
+    {
+      "seed": 2530698129,
+      "after": false,
+      "lane": 0,
+      "rays": 17848,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8044858680791436
+    },
+    {
+      "seed": 2530698129,
+      "after": false,
+      "lane": 1,
+      "rays": 17848,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8044858680791436
+    },
+    {
+      "seed": 2530698129,
+      "after": true,
+      "lane": -1,
+      "rays": 17848,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8044858680791436
+    },
+    {
+      "seed": 2530698129,
+      "after": true,
+      "lane": 0,
+      "rays": 17848,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8044858680791436
+    },
+    {
+      "seed": 2530698129,
+      "after": true,
+      "lane": 1,
+      "rays": 17848,
+      "blocked": 0,
+      "neverClear": 0,
+      "clipped": 0,
+      "margin": 0.8044858680791436
+    }
+  ],
+  "parity": [
+    {
+      "seed": 2530698129,
+      "seconds": 635,
+      "coastAt": 425,
+      "equal": true
+    },
+    {
+      "seed": 11,
+      "seconds": 635,
+      "coastAt": 451,
+      "equal": true
+    },
+    {
+      "seed": 7,
+      "seconds": 1800,
+      "equal": true
+    },
+    {
+      "seed": 13,
+      "seconds": 3600,
+      "equal": true
+    },
+    {
+      "seed": 7,
+      "seconds": 7200,
+      "equal": true
+    }
+  ],
+  "endurance": {
+    "offline": true,
+    "seconds": 635.1666666666667,
+    "inputs": 550,
+    "wall": 401.875441902,
+    "cycles": 10,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 18,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 719.8999999999942,
+        "over20": 2410,
+        "over33_3": 2377,
+        "over50": 2357,
+        "over100": 2328,
+        "averageMs": 140.42
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 717.8999999999942,
+        "over20": 12,
+        "over33_3": 12,
+        "over50": 12,
+        "over100": 12,
+        "averageMs": 5.15
+      },
+      "averageFPS": 7.1
+    },
+    "peaks": {
+      "geometries": 108,
+      "draws": 90,
+      "triangles": 215372,
+      "textures": 18,
+      "packs": 2,
+      "tiles": 7
+    }
+  },
+  "shots": [
+    {
+      "label": "cypress",
+      "fps": 15,
+      "seconds": 10,
+      "from": 37.5,
+      "inputs": 5,
+      "seed": 17
+    },
+    {
+      "label": "timber",
+      "fps": 15,
+      "seconds": 10,
+      "from": 101.5,
+      "inputs": 8,
+      "seed": 17
+    },
+    {
+      "label": "ozark",
+      "fps": 15,
+      "seconds": 10,
+      "from": 131,
+      "inputs": 8,
+      "seed": 17
+    },
+    {
+      "label": "crossing",
+      "fps": 15,
+      "seconds": 10,
+      "from": 120,
+      "inputs": 8,
+      "seed": 17
+    },
+    {
+      "label": "park",
+      "fps": 15,
+      "seconds": 10,
+      "from": 338.5,
+      "inputs": 8,
+      "seed": 17
+    },
+    {
+      "label": "boreal",
+      "fps": 15,
+      "seconds": 10,
+      "from": 366.5,
+      "inputs": 8,
+      "seed": 17
+    },
+    {
+      "label": "alpine",
+      "fps": 15,
+      "seconds": 10,
+      "from": 429,
+      "inputs": 9,
+      "seed": 17
+    }
+  ],
+  "matched": {
+    "cypress": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 18,
+        "peakGeometries": 71,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 2008.8999999999942,
+          "over20": 166,
+          "over33_3": 166,
+          "over50": 166,
+          "over100": 165,
+          "averageMs": 628.64
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1102.699999999997,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 18
+        },
+        "averageFPS": 1.6
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 71,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1415.3999999999942,
+          "over20": 166,
+          "over33_3": 166,
+          "over50": 166,
+          "over100": 165,
+          "averageMs": 520.64
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 810,
+          "over20": 4,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 12.51
+        },
+        "averageFPS": 1.9
+      }
+    ],
+    "ozark": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 2465.399999999994,
+          "over20": 167,
+          "over33_3": 167,
+          "over50": 167,
+          "over100": 167,
+          "averageMs": 701.16
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1018.1000000000058,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 14.27
+        },
+        "averageFPS": 1.4
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1573.199999999997,
+          "over20": 168,
+          "over33_3": 167,
+          "over50": 167,
+          "over100": 167,
+          "averageMs": 543.03
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1052.5999999999985,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 13.07
+        },
+        "averageFPS": 1.8
+      }
+    ],
+    "boreal": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 17,
+        "peakGeometries": 73,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1881.5,
+          "over20": 166,
+          "over33_3": 166,
+          "over50": 165,
+          "over100": 164,
+          "averageMs": 572.13
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 986.3999999999942,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 15.41
+        },
+        "averageFPS": 1.7
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 17,
+        "peakGeometries": 73,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1531.2000000000116,
+          "over20": 165,
+          "over33_3": 165,
+          "over50": 165,
+          "over100": 164,
+          "averageMs": 457.1
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 871.6000000000058,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 15.16
+        },
+        "averageFPS": 2.2
+      }
+    ]
+  }
+}
