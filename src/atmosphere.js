@@ -1,3 +1,4 @@
+import { flywayLight, daylight } from './sunlight.js'
 import * as T from 'three'
 import { waterProfiles } from './landscape-surfaces.js'
 import { seededRandom } from './trail.js'
@@ -7,12 +8,6 @@ import { createSouthernHorizon } from './southern-horizon.js'
 
 export const dawnDirection = new T.Vector3(-.58, .22, -.82).normalize()
 
-// Sun azimuth and elevation, diffuse lift, then shade in the existing single
-// lighting pass. Values blend on the shared atmosphere transitions.
-const flywayLight = [[-.23,.115,1.06,.03],[-.43,.255,.84,.24],[-.30,.16,.94,.08],
-  [-.42,.20,.84,.19],[-.34,.246,.98,.14],[-.61,.36,1.04,.03],[-.26,.16,1.06,.10],
-  [-.59,.31,1.10,.09],[-.45,.26,1.03,.04],[-.31,.20,1.09,-.02],
-  [-.32,.18,1.18,.06],[-.61,.25,1.03,.25],[-.51,.30,1.15,.12],[-.59,.24,1.03,.20],[-.45,.28,1.09,.18]]
 const neutralLight = [-.58,.22,1,0]
 
 const states = [
@@ -122,6 +117,11 @@ const skyFragment = `${horizonShader}
       vec3 dawnCloud = mix(zenith*vec3(.78,.85,.91), horizon*vec3(1.18,.99,.85),underlit);
       color = mix(color,dawnCloud,cloudBank*southernSky*.58);
     }
+    // Warm translucent rim facing the key and cooler high cloud cores.
+    float edge = 4.*cover*(1.-cover);
+    cloudLight += sunColor * edge * (.12+.45*tint) * (1.-cloud);
+    cloudLight *= mix(vec3(1.),vec3(.79,.89,1.),cover*height);
+    color += sunColor * (1. - smoothstep(.02,.24,height)) * tint * .17;
     color = mix(color, cloudLight, cover*smoothstep(.025, .20, height) * .79);
     if (sunbreak > .001) {
       vec2 streak = vec2(direction.x + direction.y * .7, direction.y * 4.);
@@ -213,15 +213,15 @@ export function createAtmosphere(scene) {
   const southernHorizon = createSouthernHorizon(scene)
   const tone = new T.Color()
   const atmosphereWater = new T.Vector4()
-  const daylight = [.06, .16, -.10, -.33, .26, .42, .35, .52, .18, .04, -.12, .17, -.27, .36, .51]
   const accent = new T.Color()
   const nightSky = new T.Color(0x0b1b38)
   const nightHorizon = new T.Color(0x486077)
   const peach = new T.Color(0xffc084)
+  const bounce = new T.Color()
   const moon = new T.Color(0xdce6ff)
   const rain = precipitation(scene, false)
   const snow = precipitation(scene, true)
-  const result = { name: '', wind: 0, wet: 0, rain: 0, frost: 0, sky: new T.Color(), zenith: new T.Color(),
+  const result = { sun:dawnDirection, name: '', wind: 0, wet: 0, rain: 0, frost: 0, sky: new T.Color(), zenith: new T.Color(),
     light: new T.Color(), waterTint: new T.Color(), waterProfile: new T.Vector4() }
   return {
     update(elapsed, time, budget, distance = 0, lighting = 'route', effect, strength = 0) {
@@ -260,7 +260,11 @@ export function createAtmosphere(scene) {
       result.zenith.copy(uniforms.zenith.value)
       result.light.copy(uniforms.sunColor.value)
       result.waterTint.setHex(region.from.waterTint).lerp(tone.setHex(region.to.waterTint), region.blend)
-      fog.density = Math.min(.010, (.90 + .09*lerp('rain')) * T.MathUtils.lerp(lerp('fog'), blendProperty(region, 'fog'), .72) * (1-.46*night-.32*sunbreak)*(1.-.14*vista))
+      const humidity = T.MathUtils.clamp((lerp('fog')-.012)*54,0,1)
+      result.direct = (.22 + .78*(1-uniforms.cloud.value))*(1-.90*night)
+      result.mist = (.029+.15*humidity+.047*blendProperty(region,'conifers'))*(1-vista*.64)*(1-.8*night)
+      fog.density = T.MathUtils.clamp((.58+.13*humidity)*T.MathUtils.lerp(lerp('fog'),blendProperty(region,'fog'),.48)
+        *(1-.36*night-.26*sunbreak)*(1.-.20*vista),.0052,.0134)
       sun.color.copy(uniforms.sunColor.value)
       sun.intensity = (lerp('light') + .26 * vista) * 1.39 * (1 + lightness * .21)
       const lightFrom = flywayLight[region.from.index] ?? neutralLight
@@ -282,6 +286,12 @@ export function createAtmosphere(scene) {
       // Twilight affects distant visibility and sky color. Neutral fill and
       // a mild moon contribution preserve the trail and hazard silhouettes.
       fill.intensity *= 1 + .11*night
+      // The forward bounce follows the land and weather instead of a
+      // permanent neutral headlamp. Preserve fill in rain and twilight.
+      front.color.copy(uniforms.horizon.value).lerp(bounce.setHex(0xffeed4),.64).lerp(moon,night)
+      front.intensity = .90 - .30*result.direct + shade*.14
+      fill.color.lerp(bounce.setHex(0xa9cefa),.20*result.direct)
+      sun.intensity *= 1 + .30*result.direct
       sun.intensity = T.MathUtils.lerp(sun.intensity + .66*sunbreak,.82,night)
       result.rain = lerp('rain') * (1 - result.frost) * (1-Math.max(night,sunbreak))
       result.wind = lerp('wind')

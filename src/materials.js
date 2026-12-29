@@ -1,3 +1,4 @@
+import { receiveSunlight } from './field-light.js'
 import * as T from 'three'
 import { rainTracks } from './trail-water.js'
 import { fieldAtlasShader } from './field-atlas-shader.js'
@@ -281,6 +282,7 @@ export function createFieldMaterial() {
           vec2 xy = (fieldPbr.rg * 2. - 1.) * (fieldDetail > 1. ? .79 : .50);
           normal = normalize(normal + (t * xy.x + b * xy.y) * gain);
         }`)
+    receiveSunlight(shader)
   }
 
   // Keep the expensive coastal variant on the ground tiles that use it.
