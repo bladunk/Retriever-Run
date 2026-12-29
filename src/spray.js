@@ -7,6 +7,9 @@ export function createFootSpray(scene) {
     new T.MeshBasicMaterial({ transparent: true, opacity: .57, depthWrite: false }), particles.length)
   spots.instanceMatrix.setUsage(T.DynamicDrawUsage)
   spots.frustumCulled = false
+  // Three chooses USE_INSTANCING_COLOR from the buffer, even at count zero.
+  // Establish the real layout for the title draw, before the first pawfall.
+  spots.setColorAt(0, new T.Color())
   spots.count = 0
   scene.add(spots)
   const dummy = new T.Object3D()
