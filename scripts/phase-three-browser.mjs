@@ -71,7 +71,8 @@ await mkdir(output, { recursive: true })
 const origin = 'http://127.0.0.1:' + server.address().port
 const browser = await engine.launch(engine === chromium ? {
   executablePath: process.env.FIELD_CHROMIUM || undefined,
-  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  headless:!args.includes('mesa'),
+  args: args.includes('mesa') ? ['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist'] : ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 } : {})
 const quality = args.find(arg => ['low','high','balanced','auto'].includes(arg)) ?? 'balanced'
 const results = []
@@ -1035,6 +1036,7 @@ try {
         if (index%(fps*5)===0) console.log('Portrait frame',index)
       }
       const data = await page.evaluate(() => ({
+        driver:(gl => gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))(document.querySelector('#trail').getContext('webgl2')),
         state:window.retrieverSimulationState(), executed:window.phaseThreeQA.soak.next,
         hunt:window.retrieverPerformance().hunt, build:window.retrieverPerformance().build,
       }))
