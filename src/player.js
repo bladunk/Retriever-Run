@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { contactShadow } from './contact-shadow.js'
+import { contactShadow, projectDog } from './contact-shadow.js'
 import { createDog } from './dog.js'
 import { gearAppearance } from './kennel-material.js'
 import { boydAppearance } from './master-hunter.js'
@@ -72,13 +72,7 @@ export function createPlayer(scene, breed = 'lab', createPickup, kit, maySwap = 
     },
     pose(pose) {
       const height = pose.height
-      // Keep the soft projected body just behind the hips at extension.
-      // Its footprint tightens as the dog gathers and stretches on landing.
-      const drive = pose.idle || pose.airborne ? 0 : Math.sin(pose.stride - 1.1) * (1 - pose.sliding)
-      shadow.position.set(pose.x, pose.ground + .045, pose.z + .14)
-      shadow.rotation.set(-Math.PI / 2, pose.heading, 0)
-      shadow.scale.set(1.82 + height * .38 + pose.landing*.22, 3.54 + height * .36 - .36*drive, 1)
-      shadow.material.opacity = .86 / (1 + height * 1.21)
+      projectDog(shadow,pose)
       if (!rig) {
         fallback.pose(pose)
         return

@@ -1,0 +1,444 @@
+[
+  {
+    "label": "gulf",
+    "seed": 7,
+    "seconds": 13,
+    "weather": "Autumn sunrise",
+    "geometries": [
+      54,
+      53
+    ],
+    "draws": [
+      73,
+      73
+    ],
+    "triangles": [
+      165499,
+      165499
+    ],
+    "programs": [
+      20,
+      21
+    ],
+    "textures": [
+      22,
+      22
+    ]
+  },
+  {
+    "label": "cypress",
+    "seed": 7,
+    "seconds": 43,
+    "weather": "Overcast",
+    "geometries": [
+      53,
+      53
+    ],
+    "draws": [
+      65,
+      66
+    ],
+    "triangles": [
+      178315,
+      178317
+    ],
+    "programs": [
+      21,
+      22
+    ],
+    "textures": [
+      20,
+      21
+    ]
+  },
+  {
+    "label": "flyway",
+    "seed": 7,
+    "seconds": 73,
+    "weather": "Overcast",
+    "geometries": [
+      56,
+      56
+    ],
+    "draws": [
+      74,
+      75
+    ],
+    "triangles": [
+      187212,
+      187214
+    ],
+    "programs": [
+      23,
+      24
+    ],
+    "textures": [
+      22,
+      21
+    ]
+  },
+  {
+    "label": "timber",
+    "seed": 7,
+    "seconds": 103,
+    "weather": "Morning fog",
+    "geometries": [
+      62,
+      62
+    ],
+    "draws": [
+      74,
+      75
+    ],
+    "triangles": [
+      187826,
+      187828
+    ],
+    "programs": [
+      24,
+      25
+    ],
+    "textures": [
+      22,
+      20
+    ]
+  },
+  {
+    "label": "ozark",
+    "seed": 7,
+    "seconds": 133,
+    "weather": "Light rain",
+    "geometries": [
+      57,
+      57
+    ],
+    "draws": [
+      73,
+      74
+    ],
+    "triangles": [
+      190118,
+      190120
+    ],
+    "programs": [
+      22,
+      23
+    ],
+    "textures": [
+      24,
+      21
+    ]
+  },
+  {
+    "label": "farm",
+    "seed": 7,
+    "seconds": 163,
+    "weather": "Heavy rain",
+    "geometries": [
+      61,
+      58
+    ],
+    "draws": [
+      93,
+      94
+    ],
+    "triangles": [
+      239848,
+      239850
+    ],
+    "programs": [
+      25,
+      26
+    ],
+    "textures": [
+      21,
+      21
+    ]
+  },
+  {
+    "label": "platte",
+    "seed": 7,
+    "seconds": 193,
+    "weather": "Windy",
+    "geometries": [
+      55,
+      55
+    ],
+    "draws": [
+      71,
+      71
+    ],
+    "triangles": [
+      164529,
+      164529
+    ],
+    "programs": [
+      20,
+      22
+    ],
+    "textures": [
+      19,
+      24
+    ]
+  },
+  {
+    "label": "sandhills",
+    "seed": 7,
+    "seconds": 223,
+    "weather": "Snow",
+    "geometries": [
+      48,
+      48
+    ],
+    "draws": [
+      52,
+      53
+    ],
+    "triangles": [
+      134938,
+      134940
+    ],
+    "programs": [
+      22,
+      23
+    ],
+    "textures": [
+      23,
+      21
+    ]
+  },
+  {
+    "label": "prairie",
+    "seed": 7,
+    "seconds": 253,
+    "weather": "Sleet",
+    "geometries": [
+      57,
+      57
+    ],
+    "draws": [
+      71,
+      72
+    ],
+    "triangles": [
+      153625,
+      153627
+    ],
+    "programs": [
+      23,
+      24
+    ],
+    "textures": [
+      20,
+      21
+    ]
+  },
+  {
+    "label": "dakota",
+    "seed": 7,
+    "seconds": 283,
+    "weather": "Autumn sunrise",
+    "geometries": [
+      59,
+      59
+    ],
+    "draws": [
+      67,
+      68
+    ],
+    "triangles": [
+      154504,
+      154506
+    ],
+    "programs": [
+      24,
+      24
+    ],
+    "textures": [
+      21,
+      23
+    ]
+  },
+  {
+    "label": "manitoba",
+    "seed": 7,
+    "seconds": 313,
+    "weather": "Overcast",
+    "geometries": [
+      54,
+      54
+    ],
+    "draws": [
+      62,
+      62
+    ],
+    "triangles": [
+      157316,
+      157316
+    ],
+    "programs": [
+      20,
+      21
+    ],
+    "textures": [
+      20,
+      21
+    ]
+  },
+  {
+    "label": "parklands",
+    "seed": 7,
+    "seconds": 343,
+    "weather": "Overcast",
+    "geometries": [
+      62,
+      62
+    ],
+    "draws": [
+      68,
+      69
+    ],
+    "triangles": [
+      205531,
+      205533
+    ],
+    "programs": [
+      22,
+      23
+    ],
+    "textures": [
+      22,
+      18
+    ]
+  },
+  {
+    "label": "boreal",
+    "seed": 7,
+    "seconds": 373,
+    "weather": "Morning fog",
+    "geometries": [
+      59,
+      59
+    ],
+    "draws": [
+      63,
+      64
+    ],
+    "triangles": [
+      203036,
+      203038
+    ],
+    "programs": [
+      22,
+      23
+    ],
+    "textures": [
+      19,
+      24
+    ]
+  },
+  {
+    "label": "foothills",
+    "seed": 7,
+    "seconds": 403,
+    "weather": "Light rain",
+    "geometries": [
+      58,
+      58
+    ],
+    "draws": [
+      64,
+      64
+    ],
+    "triangles": [
+      188875,
+      188875
+    ],
+    "programs": [
+      22,
+      23
+    ],
+    "textures": [
+      22,
+      21
+    ]
+  },
+  {
+    "label": "mountain",
+    "seed": 7,
+    "seconds": 433,
+    "weather": "High-country snow",
+    "geometries": [
+      59,
+      59
+    ],
+    "draws": [
+      75,
+      76
+    ],
+    "triangles": [
+      185252,
+      185254
+    ],
+    "programs": [
+      23,
+      24
+    ],
+    "textures": [
+      22,
+      23
+    ]
+  },
+  {
+    "label": "alpine-0",
+    "seed": 7,
+    "seconds": 461,
+    "weather": "High-country snow",
+    "geometries": [
+      57,
+      57
+    ],
+    "draws": [
+      61,
+      62
+    ],
+    "triangles": [
+      169552,
+      169554
+    ],
+    "programs": [
+      21,
+      22
+    ],
+    "textures": [
+      20,
+      21
+    ]
+  },
+  {
+    "label": "alpine-1",
+    "seed": 7,
+    "seconds": 480,
+    "weather": "Alpine sunbreak",
+    "geometries": [
+      64,
+      64
+    ],
+    "draws": [
+      60,
+      60
+    ],
+    "triangles": [
+      168377,
+      168377
+    ],
+    "programs": [
+      22,
+      22
+    ],
+    "textures": [
+      17,
+      20
+    ]
+  }
+]

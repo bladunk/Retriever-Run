@@ -1,3 +1,4 @@
+import { projectTrees } from './sunlight.js'
 import { dressColonies } from './forest-floor.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -546,30 +547,15 @@ export function buildTile(index, seed = 0) {
 
   const landPoints = land.attributes.position
   const landColors = land.attributes.color
-  const floodplain = key === 'cypress' || key === 'timber'
+  const sunMask = projectTrees(index, scenicTrees, colors.conifers > .48)
   for (let i = 0; i < landPoints.count; i++) {
     const x = landPoints.getX(i), z = landPoints.getZ(i)
     let shade = 0
-    for (let at = 0; at < scenicTrees.length; at += 7) {
-      const dx = x - scenicTrees[at], dz = z - scenicTrees[at + 2]
-      const length = scenicTrees[at + 3] * 1.22
-      const along = dx * .57 + dz * .82
-      const across = dx * .82 - dz * .57
-      const root = Math.max(0, 1 - Math.hypot(dx, dz) / (floodplain ? 2.6 : 1.45))
-      // A widening trunk shadow and a separate crown. Sample in metres,
-      // baking into the existing colour buffer rather than a shadow map.
-      const span = length * (northern ? .23 : .32)
-      const band = Math.max(0,1 - Math.abs(across) / (.29 + .021 * length))
-      const stem = band * Math.max(0,1 - Math.abs(along - length*.25) / (length*.36))
-      const centre = (along - length*.61) / (length*.48)
-      const crown = Math.max(0,1 - centre*centre - (across/span)**2)
-      shade = Math.max(shade, root*.56, stem*.48, crown*(floodplain ? .62 : .51))
-    }
     if (landmark && Math.abs(z - landmarkZ) < 5.4) {
       const contact = Math.max(0, 1 - Math.hypot((x - landmarkX) / 4.5, (z - landmarkZ) / 4.1))
       shade = Math.max(shade, contact * .46)
     }
-    // Tree lists end at tile boundaries. Fade only that local term to
+    // Landmarks end at tile boundaries. Fade only that local term to
     // keep both copies of a seam vertex identical.
     const local = Math.floor(i / offsets.length) * .5
     shade *= T.MathUtils.smoothstep(Math.min(local, segmentLength - local),0,2.2)
@@ -704,7 +690,7 @@ export function buildTile(index, seed = 0) {
   const ground = pack(land)
   const waterPacket = water ? pack(water) : null
   return { index, seed, ground, detail, solid, water: waterPacket, reeds: new Float32Array(reeds), habitats, anchors, landmark: landmark ? { id: key + ':' + index + ':' + seed, ...landmark } : null,
-    shoreGrass: new Float32Array(shoreGrass), plantType, trees: new Float32Array(scenicTrees), crops: new Float32Array(crops), harvested, northern, treeStyle: winter ? 3 : colors.conifers > .48 ? 2
+    shoreGrass: new Float32Array(shoreGrass), plantType, sunMask, trees: new Float32Array(scenicTrees), crops: new Float32Array(crops), harvested, northern, treeStyle: winter ? 3 : colors.conifers > .48 ? 2
       : key === 'cypress' ? 4 : key === 'timber' ? 1 : 0, territory: key, chimney, sign }
 }
 
