@@ -14,6 +14,7 @@ export function createFootSpray(scene) {
     mud:0x7d6b53, splash:0xa0bcc1, gravel:0xb0a084, sand:0xc2a77a,
     dirt:0x95755a, grass:0x88794b, snow:0xc8d6d8, frost:0xb5bfb5, pickup:0xf4c77c,
   }).map(([name, color]) => [name, new T.Color(color)]))
+  const reflected = new T.Color()
   let head = 0
 
   return {
@@ -41,7 +42,10 @@ export function createFootSpray(scene) {
         particle.surface = wet ? 'splash' : surface
       }
     },
-    update(distance, time) {
+    update(distance, time, weather) {
+      if (weather?.sky) reflected.copy(colors.splash).lerp(weather.sky,.45)
+        .multiplyScalar(.86+weather.direct*.48)
+      else reflected.copy(colors.splash)
       let count = 0
       for (const particle of particles) {
         if (particle.start < 0) continue
@@ -51,16 +55,20 @@ export function createFootSpray(scene) {
           particle.start = -1
           continue
         }
-        const spread = age * .98 * Math.sin(particle.phase)
+        const wet = particle.surface === 'splash'
+        const speed = wet ? 1.18+.47*Math.cos(particle.phase*3) : .98
+        const spread = age * speed * Math.sin(particle.phase)
         const at = particle.distance - age * 1.4
         const lateral = particle.lane + spread
         placeOnTrail(dummy.position, at, lateral, distance)
-        const h = (.20 + .09 * Math.cos(particle.phase)) * Math.sin(Math.PI * age / .40)
+        const h = wet ? Math.max(0,age*(2.05+.49*Math.cos(particle.phase)-4.9*age)) : (.20 + .09 * Math.cos(particle.phase)) * Math.sin(Math.PI * age / .40)
         dummy.position.y = trailHeight(at, lateral) + .024 + h + (particle.surface === 'pickup' ? .55 : 0)
-        dummy.scale.setScalar((particle.surface === 'splash' ? .047 : .032) * (1 - age / .44))
+        const size = (wet ? .037 : .032) * (1 - age / .44)
+        dummy.scale.set(size,wet ? size*(1+Math.abs(2.05-9.8*age)*.64) : size,size)
+        dummy.rotation.z = wet ? -.4*Math.sin(particle.phase) : 0
         dummy.updateMatrix()
         spots.setMatrixAt(count, dummy.matrix)
-        spots.setColorAt(count, colors[particle.surface] ?? colors.mud)
+        spots.setColorAt(count, wet ? reflected : colors[particle.surface] ?? colors.mud)
         count++
       }
       spots.count = count

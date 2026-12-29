@@ -850,7 +850,7 @@ function initialize() {
         updateConditions(weather.name)
         sound.ambience(weather, visualTime, runningSurface() === 'mud', !display.jump && !display.slide)
       }
-      spray.update(distance, visualTime)
+      spray.update(distance, visualTime, weather)
       const visibleEntities = playback?.hazards ?? entities
       positionEntities(visualTime, distance, visibleEntities)
       diving(visibleEntities, distance, visualTime, preset.detail === 0)

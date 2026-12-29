@@ -1,3 +1,4 @@
+import { bankSurface, installBank } from './bank-water.js'
 import { installSunlight, moveSunlight } from './field-light.js'
 import * as T from 'three'
 import { fitGrove } from './canopy.js'
@@ -27,6 +28,7 @@ import { packedGeometry } from './packed-geometry.js'
 const vegetation = Array.from({ length: 3 }, (_, type) => [createBankPlant(type, true), createBankPlant(type)])
 const distantTrees = Array.from({ length: 5 }, (_, style) => createDistantTree(style))
 const leafSun = { value:0 }
+const bankWater = bankSurface(marshWater)
 const treeMaterial = new T.MeshLambertMaterial({ vertexColors: true })
 const forestMaterial = forestSurface()
 const cropMaterial = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })
@@ -215,7 +217,7 @@ export function createTerrain(scene, showSign, probe) {
   const tiles = Array.from({ length: 7 }, () => {
     const root = new T.Group()
     const ground = new T.Mesh(new T.BufferGeometry(), terrainMaterial)
-    const water = new T.Mesh(new T.BufferGeometry(), marshWater)
+    const water = new T.Mesh(new T.BufferGeometry(), bankWater)
     const detail = new T.Mesh(new T.BufferGeometry(), detailMaterial)
     const solid = new T.Mesh(new T.BufferGeometry(), landmarkMaterial)
     solid.name = 'Solid scenery'
@@ -443,6 +445,7 @@ export function createTerrain(scene, showSign, probe) {
     tile.seed = packet.seed ?? 0
     tile.sunMask = packet.sunMask
     installSunlight(packet.index,slot,seedAt)
+    installBank(packet.index,packet.bankRoots)
     tile.landmark = packet.landmark
     tile.habitats = packet.habitats
     tile.fauna = { index: packet.index, territory: packet.territory, anchors: packet.anchors }

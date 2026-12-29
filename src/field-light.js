@@ -14,6 +14,8 @@ const uniforms = {
   airLight: { value:new T.Color() },
 }
 
+export const canopyUniforms = { canopyMap:uniforms.canopyMap, fieldOrigin:uniforms.fieldOrigin, openLight:uniforms.openLight }
+
 export function installSunlight(index, slot, seedAt) {
   receiveTrees(bytes,index,slot,seedAt)
   texture.needsUpdate = true

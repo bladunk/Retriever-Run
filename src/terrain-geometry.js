@@ -1,3 +1,4 @@
+import { bankRoots, bedSample } from './bank-field.js'
 import { projectTrees } from './sunlight.js'
 import { dressColonies } from './forest-floor.js'
 import * as T from 'three'
@@ -254,6 +255,8 @@ export function buildTile(index, seed = 0) {
     plane.translate(0, -.55, -segmentLength / 2)
     const points = plane.attributes.position
     const depth = new Float32Array(points.count)
+    const bed = new Uint8Array(points.count*3)
+    const velocity = plane.attributes.uv.array
     const canopy = new Float32Array(points.count)
     for (let row = 0; row <= segmentLength; row++) {
       // Water samples every second row of the ground lattice at the same
@@ -269,10 +272,15 @@ export function buildTile(index, seed = 0) {
         const x = offsets[col]
         points.setX(i, x)
         depth[i] = Math.min(.98, waterline - positions[(groundRow + col) * 3 + 1])
-        canopy[i] = density * (.5 + vegetationPocket(colors.kind, at, x) * .43)
+        const plants = T.MathUtils.lerp(vegetationPocket(zone.from.kind, at, x),
+          vegetationPocket(zone.to.kind, at, x), zone.blend)
+        canopy[i] = Math.sign(x)*(.01+density*(.5+plants*.43))
+        bedSample(at,col,groundRow,positions,values,velocity,bed,i,zone)
       }
     }
     warp(points.array)
+    plane.deleteAttribute('normal')
+    plane.setAttribute('bankSoil', new T.BufferAttribute(bed, 3, true))
     plane.setAttribute('marshDepth', new T.BufferAttribute(depth, 1))
     plane.setAttribute('marshCanopy', new T.BufferAttribute(canopy, 1))
     water = plane
@@ -528,23 +536,6 @@ export function buildTile(index, seed = 0) {
     }
   }
   const scenicTrees = key === 'cypress' ? cypressStand(index, seed, earth, landmark, sign) : trees
-  if (water) {
-    const positions = water.attributes.position
-    const canopy = water.attributes.marshCanopy
-    for (let i = 0; i < positions.count; i++) {
-      const x = positions.getX(i), z = positions.getZ(i)
-      let reflection = 0
-      for (let n = 0; n < scenicTrees.length; n += 7) {
-        const height = scenicTrees[n + 3]
-        const dx = (x - scenicTrees[n]) / (height * .41 + .25)
-        const dz = (z - scenicTrees[n + 2] - height * .17) / (height * .61 + .35)
-        const patch = .90 - dx * dx * (key === 'cypress' ? 2.5 : 1) - dz * dz
-        if (patch > reflection) reflection = patch
-      }
-      canopy.setX(i, Math.min(1, canopy.getX(i) * .40 + reflection))
-    }
-  }
-
   const landPoints = land.attributes.position
   const landColors = land.attributes.color
   const sunMask = projectTrees(index, scenicTrees, colors.conifers > .48)
@@ -689,7 +680,7 @@ export function buildTile(index, seed = 0) {
   }
   const ground = pack(land)
   const waterPacket = water ? pack(water) : null
-  return { index, seed, ground, detail, solid, water: waterPacket, reeds: new Float32Array(reeds), habitats, anchors, landmark: landmark ? { id: key + ':' + index + ':' + seed, ...landmark } : null,
+  return { index, seed, bankRoots: bankRoots(index,scenicTrees), ground, detail, solid, water: waterPacket, reeds: new Float32Array(reeds), habitats, anchors, landmark: landmark ? { id: key + ':' + index + ':' + seed, ...landmark } : null,
     shoreGrass: new Float32Array(shoreGrass), plantType, sunMask, trees: new Float32Array(scenicTrees), crops: new Float32Array(crops), harvested, northern, treeStyle: winter ? 3 : colors.conifers > .48 ? 2
       : key === 'cypress' ? 4 : key === 'timber' ? 1 : 0, territory: key, chimney, sign }
 }
@@ -699,7 +690,7 @@ function pack(geometry) {
   for (const [name, attr] of Object.entries(geometry.attributes)) {
     const count = attr.array.length
     let values = attr.array
-    let normalized = false
+    let normalized = attr.normalized
     if (name === 'normal') {
       normalized = true
       values = new Int16Array(count)
