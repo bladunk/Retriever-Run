@@ -57,7 +57,7 @@ export function receiveSunlight(shader) {
     if (openLight.z > .5 && onGround && !onWood) {
       // Feather the ground sample. Distant detail fades before the ring wraps.
       vec2 texel = vec2(${1/width},${1/(rows*pages)});
-      vec2 pen = texel * vec2(.88,.69);
+      vec2 pen = texel * vec2(.66,.5175);
       float blur = texture2D(canopyMap,fieldUV+pen).r + texture2D(canopyMap,fieldUV-pen).r;
       shadow = mix(shadow,blur*.5,openLight.z>1.5 ? .32 : .48);
     }

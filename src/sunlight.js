@@ -4,7 +4,7 @@
 import { centerAt, seededRandom, segmentLength } from './trail.js'
 import { expeditionBlend } from './expedition.js'
 
-export const density = 4, width = 288, pages = 7
+export const density = 3, width = 216, pages = 7
 export const rows = segmentLength * density, stride = width * rows
 export const period = segmentLength * pages
 export const wrap = (x, n) => ((x % n) + n) % n
@@ -82,13 +82,19 @@ export function receiveTrees(atlas, index, slot, seedAt) {
   for (let j=index-1; j<=index+1; j++) {
     if (slot(j).wanted !== j) continue
     const base = wrap(j,pages)*stride
-    atlas.fill(0,base,base+stride)
+    let initialized = false
     for (let i=j-1; i<=j+1; i++) {
       const source = slot(i)
       if (source.index !== i || source.seed !== seedAt(i) || !source.sunMask) continue
       const offset = (1+j-i)*stride
-      for (let k=0; k<stride; k++) atlas[base+k] = Math.max(atlas[base+k],source.sunMask[offset+k])
+      if (!initialized) {
+        atlas.set(source.sunMask.subarray(offset,offset+stride),base)
+        initialized = true
+      } else {
+        for (let k=0; k<stride; k++) atlas[base+k] = Math.max(atlas[base+k],source.sunMask[offset+k])
+      }
     }
+    if (!initialized) atlas.fill(0,base,base+stride)
   }
 }
 
@@ -100,9 +106,10 @@ export function coatCover(atlas, worldX, distance) {
   const x = Math.floor(u), y = Math.floor(v)
   if (x<0 || x>=width-1) return 0
   let sum = 0
-  for (let i=-5; i<=6; i++) {
+  const radius = Math.round(density*1.5)
+  for (let i=1-radius; i<=radius; i++) {
     const k = wrap(i+y,rows*pages)*width+x
-    sum += (atlas[k]+(atlas[k+1]-atlas[k])*(u-x)) * Math.max(0,6-Math.abs(i-(v-y)))
+    sum += (atlas[k]+(atlas[k+1]-atlas[k])*(u-x)) * Math.max(0,radius-Math.abs(i-(v-y)))
   }
-  return sum/(36*255)
+  return sum/(radius*radius*255)
 }

@@ -305,7 +305,7 @@ export function createTerrain(scene, showSign, probe) {
     }
     tile.ground.material = packet.index * segmentLength < expeditionRegions[1].fadeTo ? gulfTerrain : terrainMaterial
     tile.solid.visible = Boolean(packet.solid)
-    tile.hasWater = Boolean(packet.water)
+    tile.hasWater = Boolean(packet.water?.index.length)
     yield
     const variants = forestProfileAt(packet.territory, packet.index)
     const cards = coverTypes.has(packet.territory) ? environmentAssets.get('trees') : null

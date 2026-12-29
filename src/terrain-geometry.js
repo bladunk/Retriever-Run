@@ -283,6 +283,18 @@ export function buildTile(index, seed = 0) {
     plane.setAttribute('bankSoil', new T.BufferAttribute(bed, 3, true))
     plane.setAttribute('marshDepth', new T.BufferAttribute(depth, 1))
     plane.setAttribute('marshCanopy', new T.BufferAttribute(canopy, 1))
+    // A linearly interpolated depth cannot become positive inside a
+    // triangle with three dry vertices. Keep all mixed shoreline faces.
+    const indices = plane.index.array
+    let cursor = 0
+    for (let n=0; n<indices.length; n+=3) {
+      const a=indices[n], b=indices[n+1], c=indices[n+2]
+      if (depth[a]<=0 && depth[b]<=0 && depth[c]<=0) continue
+      indices[cursor++] = a
+      indices[cursor++] = b
+      indices[cursor++] = c
+    }
+    plane.setIndex(new T.BufferAttribute(indices.slice(0,cursor),1))
     water = plane
   }
 
