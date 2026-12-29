@@ -1,8 +1,12 @@
 """Edit genuine fixed-tick Hunt captures. PIL is used only for the presentation border."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-import subprocess, json, imageio_ffmpeg, sys
+import subprocess, json, shutil, sys
 from forest_review import show
+encoder_path = shutil.which("ffmpeg")
+if not encoder_path:
+    import imageio_ffmpeg
+    encoder_path = imageio_ffmpeg.get_ffmpeg_exe()
 root=Path(sys.argv[1])
 dest=root/'films'
 dest.mkdir(exist_ok=True)
@@ -17,9 +21,9 @@ def read(folder,name):
 def edit(paired):
     pad=324 if paired else 0
     name='comparisons' if paired else 'natural-light'
-    encoder=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24',
+    encoder=subprocess.Popen([encoder_path,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24',
         '-video_size',str(320+pad)+'x626','-framerate','15','-i','-','-c:v','libx264','-threads','2',
-        '-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',str(dest/(name+'.mp4'))],stdin=subprocess.PIPE)
+        '-crf','22','-pix_fmt','yuv420p','-movflags','+faststart',str(dest/(name+'.mp4'))],stdin=subprocess.PIPE)
     shots=[]
     for key,label in takes.items():
         folder=root/key

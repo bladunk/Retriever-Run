@@ -1,0 +1,65 @@
+[
+  {
+    "label": "Gulf Coast Marsh",
+    "key": "gulf",
+    "fps": 15,
+    "seconds": 10,
+    "from": 6,
+    "inputs": 6,
+    "seed": 17
+  },
+  {
+    "label": "Southern Cypress Swamp",
+    "key": "cypress",
+    "fps": 15,
+    "seconds": 10,
+    "from": 37.5,
+    "inputs": 5,
+    "seed": 17
+  },
+  {
+    "label": "Arkansas Flooded Timber",
+    "key": "timber",
+    "fps": 15,
+    "seconds": 10,
+    "from": 101.5,
+    "inputs": 8,
+    "seed": 17
+  },
+  {
+    "label": "Ozark River Country",
+    "key": "ozark",
+    "fps": 15,
+    "seconds": 10,
+    "from": 131,
+    "inputs": 8,
+    "seed": 17
+  },
+  {
+    "label": "Saskatchewan Parklands",
+    "key": "park",
+    "fps": 15,
+    "seconds": 10,
+    "from": 338.5,
+    "inputs": 8,
+    "seed": 17
+  },
+  {
+    "label": "Canadian Boreal Forest",
+    "key": "boreal",
+    "fps": 15,
+    "seconds": 10,
+    "from": 366.5,
+    "inputs": 8,
+    "seed": 17
+  },
+  {
+    "label": "Canadian Mountain Wilderness",
+    "key": "alpine",
+    "fps": 15,
+    "seconds": 10,
+    "from": 429,
+    "inputs": 9,
+    "seed": 17
+  }
+]

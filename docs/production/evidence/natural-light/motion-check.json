@@ -1,0 +1,122 @@
+[
+  {
+    "video": "natural-light",
+    "shot": 1,
+    "maxWholeFrameMeanDelta": [
+      1.22,
+      1.22
+    ],
+    "frameOfPeak": [
+      109,
+      109
+    ]
+  },
+  {
+    "video": "natural-light",
+    "shot": 2,
+    "maxWholeFrameMeanDelta": [
+      2.99,
+      2.99
+    ],
+    "frameOfPeak": [
+      57,
+      57
+    ]
+  },
+  {
+    "video": "natural-light",
+    "shot": 3,
+    "maxWholeFrameMeanDelta": [
+      4.18,
+      4.18
+    ],
+    "frameOfPeak": [
+      145,
+      145
+    ]
+  },
+  {
+    "video": "natural-light",
+    "shot": 4,
+    "maxWholeFrameMeanDelta": [
+      2.98,
+      2.98
+    ],
+    "frameOfPeak": [
+      25,
+      25
+    ]
+  },
+  {
+    "video": "natural-light",
+    "shot": 5,
+    "maxWholeFrameMeanDelta": [
+      4.19,
+      4.19
+    ],
+    "frameOfPeak": [
+      135,
+      135
+    ]
+  },
+  {
+    "video": "natural-light",
+    "shot": 6,
+    "maxWholeFrameMeanDelta": [
+      4.06,
+      4.06
+    ],
+    "frameOfPeak": [
+      140,
+      140
+    ]
+  },
+  {
+    "video": "natural-light",
+    "shot": 7,
+    "maxWholeFrameMeanDelta": [
+      9.02,
+      9.02
+    ],
+    "frameOfPeak": [
+      63,
+      63
+    ]
+  },
+  {
+    "video": "comparisons",
+    "shot": 1,
+    "maxWholeFrameMeanDelta": [
+      3.89,
+      2.99
+    ],
+    "frameOfPeak": [
+      57,
+      57
+    ]
+  },
+  {
+    "video": "comparisons",
+    "shot": 2,
+    "maxWholeFrameMeanDelta": [
+      2.86,
+      3.0
+    ],
+    "frameOfPeak": [
+      31,
+      25
+    ]
+  },
+  {
+    "video": "comparisons",
+    "shot": 3,
+    "maxWholeFrameMeanDelta": [
+      4.05,
+      4.01
+    ],
+    "frameOfPeak": [
+      140,
+      140
+    ]
+  }
+]
