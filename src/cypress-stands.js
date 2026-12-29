@@ -26,7 +26,7 @@ export function cypressStand(index, seed, earth, landmark, sign) {
       const heading = headingAt(at)
       const inner = innerOffset(lateral)
       trees.push(centerAt(at) - origin + lateral + (Math.cos(heading)-1)*inner, ground, start - at - Math.sin(heading)*inner,
-        height, rotate, i % 3, near ? 0 : 1)
+        height, rotate, i % 3, near && edge < 8.35 ? 0 : 1)
     }
   }
   return trees

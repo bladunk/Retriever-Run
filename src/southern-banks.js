@@ -27,10 +27,10 @@ export function dressSouthernBank({ key, index, seed, earth, landmark, sign, add
     if (key === 'gulf') {
       // Long grass shelves grow along the dispersed mid-water islands. Keep
       // the nearest creek open so incoming wildlife and pickups have space.
-      for (let bed = 0; bed < 4; bed++) {
+      for (let bed = 0; bed < 3; bed++) {
         const at = 4.4 + bed*6.25 + range(-1.4,1.4)
-        const edge = bed === 3 ? 37 : 16.7 + 3.4*Math.sin((start + at)*.061 + side)
-        for (let clump = 0; clump < 3; clump++) {
+        const edge = bed === 2 ? 37 : 16.7 + 3.4*Math.sin((start + at)*.061 + side)
+        for (let clump = 0; clump < 2; clump++) {
           const x = side*(edge + range(-2.57,2.34))
           const depth = earth(start + at, x)
           if (depth > -.74) shore('SaltFlatGrass',x,at+range(-1.4,1.4),range(1.49,2.47),range(0,6.28),
@@ -43,8 +43,8 @@ export function dressSouthernBank({ key, index, seed, earth, landmark, sign, add
       // Harvest rows are broken by flooded corners and low levees.
       const heading = .20 + Math.sin(start*.020)*.24
       for (let row = 0; row < 5; row++) {
-        for (let stem = 0; stem < 6; stem++) {
-          const at = 4 + stem*4.0 + range(-.61,.67)
+        for (let stem = 0; stem < 4; stem++) {
+          const at = 4 + stem*6.2 + range(-.61,.67)
           const x = side*(6.54 + row*2.24 + (at-15)*Math.sin(heading)*.64 + range(-.32,.31))
           if (earth(start + at, x) < -.66 || (row + index)%4 === 2 && stem < 3) continue
           shore('RiceStubble',x,at,range(.82,1.33),heading,{width:1.2,height:.84})

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { expeditionRegions } from './expedition.js'
 import { waves } from './wave-stamp.js'
 import { strips, stripLength } from './bank-field.js'
 import { horizonShader } from './frontier-sky.js'
@@ -87,6 +88,9 @@ export function bankSurface(base) {
         float d=-p.y;
         float gulf=1.-smoothstep(gulfEnd-11.,gulfEnd+16.,d);
         float swamp=smoothstep(swampRange.x-18.,swampRange.x+29.,d)*(1.-smoothstep(swampRange.y-29.,swampRange.y+18.,d));
+        float timber=smoothstep(${expeditionRegions[3].fadeFrom},${expeditionRegions[3].fadeTo},d)*
+          (1.-smoothstep(${expeditionRegions[4].fadeFrom},${expeditionRegions[4].fadeTo},d));
+        float bottomland=timber+swamp;
         float braid=smoothstep(platteRange.x-36.,platteRange.x+36.,d)*(1.-smoothstep(platteRange.y-36.,platteRange.y+36.,d));
         float alpine=smoothstep(alpineStart-35.,alpineStart+42.,d);
         float current=channel.y, silt=waterProfile.x;
@@ -148,11 +152,23 @@ export function bankSurface(base) {
           veil=woodland(p,ray,abs(w.z))*(1.-smoothstep(18.,36.,dist));
         vec3 branch=vec3(.027,.034,.018)*(.75+.58*sun);
         mirror=mix(mirror,branch,clamp(.31*trees+.84*veil.y+.91*veil.x,0.,.96));
+        // Horizon art is an open sky. Under a forest the reflected ray
+        // mostly sees wooded banks. Leave long, broken pools of skylight.
+        if (bottomland>.001) {
+          float aperture=smoothstep(.35,.92,bar+.19*ray.y-.34*cover-.29*trees);
+          float canopy=clamp(.92-.49*aperture+.11*cover+.16*veil.x,0.,.985);
+          vec3 pool=mix(vec3(.043,.058,.032),vec3(.011,.026,.018),swamp);
+          float breakUp=smoothstep(.38,.57,bar+.19*w.y);
+          vec3 bankLight=pool*(.62+.67*breakUp)*(1.-.72*veil.x);
+          mirror=mix(mirror,bankLight,bottomland*canopy);
+          below=mix(below,below*vec3(.44,.61,.49),bottomland);
+          sun*=1.-bottomland*(.63+.32*cover);
+        }
         float strand=smoothstep(.014,.10+.05*bar,depth);
         float amount=(.065+.78*grazing+.12*waterProfile.z+.14*swamp)*strand;
         vec3 color=mix(below,mirror,min(.86,amount));
         float glint=clamp(dot(ray,waterSun),0.,1.);
-        color+=waterLight*sun*strand*(pow(glint,65.)*.08+pow(glint,390.)*(.14+.79*focus));
+        color+=waterLight*sun*strand*(pow(glint,65.)*(.08+.27*gulf)+pow(glint,390.)*(.14+.79*focus+gulf*.71));
         float lace=smoothstep(.025,.11,depth)*(1.-smoothstep(.11,.25,depth));
         color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.y*.27)*.34;
         color*=mix(.72,1.,strand);

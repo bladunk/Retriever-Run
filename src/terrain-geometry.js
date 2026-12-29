@@ -1,3 +1,4 @@
+import { southernReach } from './southern-reaches.js'
 import { bankRoots, bedSample } from './bank-field.js'
 import { projectTrees } from './sunlight.js'
 import { dressColonies } from './forest-floor.js'
@@ -5,7 +6,7 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { createLeafSpray } from './marsh-plants.js'
 import { surfaceOrder } from './landscape-surfaces.js'
-import { expeditionBlend, regionAtDistance, snowLevel } from './expedition.js'
+import { expeditionRegions, expeditionBlend, regionAtDistance, snowLevel } from './expedition.js'
 import { terrainElevation, vegetationPocket } from './landforms.js'
 import { dressMigrationLandmark } from './migration-landmarks.js'
 import { gulfGeometry } from './gulf-models.js'
@@ -178,7 +179,9 @@ export function buildTile(index, seed = 0) {
       const y = terrainElevation(distance, x, zone, margin)
       const cut = edge < 10 ? drainage(distance,x) : 0
       const verge = Math.sin(distance*.58 + x*1.12)*.17 + Math.cos(distance*.21 - x*3.6)*.12
-      const edgeFade = T.MathUtils.smoothstep(edge - margin.edge + verge - .92*cut,-.89,.92)
+      const southern = 1-T.MathUtils.smoothstep(distance,expeditionRegions[4].fadeFrom,expeditionRegions[4].fadeTo)
+      const incursion = southern*(.37*Math.sin(x*1.71+distance*.39)+.24*Math.cos(x*2.91-distance*.54)+.25)
+      const edgeFade = T.MathUtils.smoothstep(edge - margin.edge + incursion + verge - .92*cut,-.89,.92)
       uvs.push(x / 2.5, -distance / 2.5)
       terrainStyle.push(T.MathUtils.lerp(bedStyles[zone.from.kind] ?? 0, bedStyles[zone.to.kind] ?? 0, zone.blend))
       const surface = T.MathUtils.lerp(surfaceOrder[zone.from.key], surfaceOrder[zone.to.key], zone.blend)
@@ -361,7 +364,7 @@ export function buildTile(index, seed = 0) {
         : key === 'farm' ? between(17, 48) : key === 'platte' ? nearBank ? between(14, 23) : between(29, 43)
         : key === 'manitoba' ? between(8.8, 43)
         : key === 'ozark' ? i < 3 ? between(7.3, 9.4) : nearBank ? between(16, 21) : between(21, 39)
-        : key === 'flyway' ? nearBank ? between(7.8, 13.6) : between(17, 38)
+        : key === 'flyway' ? nearBank && side*Math.cos((start-z)*.021)>.26 ? between(10, 16) : between(21, 43)
         : key === 'boreal' ? nearBank ? between(7.6, 15.5) : between(16, 51)
         : key === 'mountain' ? nearBank ? between(7.8,19) : between(27,58)
         : nearBank ? between(5.7, 14.0) : between(16, 51))
@@ -376,7 +379,7 @@ export function buildTile(index, seed = 0) {
       const height = colors.treeScale * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
       // Fixed two-batch partition, independent of camera and graphics level.
-      const kind = key === 'ozark' || key === 'parklands' || key === 'timber' ? Number(Math.abs(x) > 15)
+      const kind = key === 'ozark' || key === 'parklands' || key === 'timber' ? Number(Math.abs(x) > (key === 'timber' ? 10.4 : 15))
         : (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
       // Roots follow the same limited lateral warp as the ground grid.
       // Far trees used to rotate their full offset around a trail bend.
@@ -580,6 +583,7 @@ export function buildTile(index, seed = 0) {
     if (bank) (distant ? solids : details).push(bank)
   }
   dressColonies({key,index,seed,earth,waterline,sign,landmark,add})
+  southernReach({key,index,seed,earth,landmark,sign,trees:scenicTrees,details,solids})
   const detail = mergedPacket(details)
   const solid = mergedPacket(solids)
   const reeds = []

@@ -135,6 +135,17 @@ function softenLOD(material, distant, baseShader) {
   material.onBeforeCompile = shader => {
     baseShader?.(shader)
     shader.uniforms.lodRange = lodRange
+    if (!distant) {
+      shader.uniforms.windClock = windClock
+      shader.uniforms.windStrength = windStrength
+      shader.vertexShader = 'uniform float windClock, windStrength;\n'+shader.vertexShader.replace('#include <begin_vertex>', `
+        #include <begin_vertex>
+        if (fieldLayer==0. && uv.x<0.) {
+          float gust = sin(windClock*1.73+position.z*.64+position.x*.32);
+          transformed.x -= uv.x*(.041+.084*windStrength)*gust;
+        }
+      `)
+    }
     shader.vertexShader = 'varying float vTrailDepth;\n' + shader.vertexShader.replace('#include <fog_vertex>', `
       #include <fog_vertex>
       vec4 lodPosition = vec4(transformed, 1.);
