@@ -135,7 +135,7 @@ function softenLOD(material, distant, baseShader) {
   material.onBeforeCompile = shader => {
     baseShader?.(shader)
     shader.uniforms.lodRange = lodRange
-    if (!distant) {
+    if (material === detailMaterial) {
       shader.uniforms.windClock = windClock
       shader.uniforms.windStrength = windStrength
       shader.vertexShader = 'uniform float windClock, windStrength;\n'+shader.vertexShader.replace('#include <begin_vertex>', `

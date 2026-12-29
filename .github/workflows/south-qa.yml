@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  controlled:
+  residency:
     runs-on: ubuntu-latest
     timeout-minutes: 52
     steps:
@@ -28,10 +28,37 @@ jobs:
           npm ci
           echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
           python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          FIELD_QA_OUTPUT=qa-output/endurance node scripts/phase-three-browser.mjs wildcard low small soak offline precise fast fast-long seconds=635 seed=7 return-check
+      - if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open('qa-output/endurance/soak.json'))
+          print('ENDURANCE',d['elapsed'],d['executed'],d['wallSeconds'])
+          print('HUNT',str(d['renderedEnd']['hunt'])[:1500])
+          print('PEAKS', {k:max(r.get(k,0) for r in d['samples']) for k in ['geometries','draws','triangles','textures','packs','tiles']})
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: corrected-endurance
+          path: qa-output/
+          retention-days: 60
+
+  motion:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {shot: corrected-timber, at: 101.5}
+          - {shot: corrected-oaks, at: 93}
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
       - uses: actions/checkout@v6
         with:
-          ref: 2111dd9fa7223e5531d8749a731ff1c2d0fd5589
-          path: before
           persist-credentials: false
           sparse-checkout: |
             src
@@ -40,20 +67,54 @@ jobs:
             scripts
             test
             tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
       - run: |
-          cp scripts/phase-three-browser.mjs before/scripts/
-          ln -s "$PWD/node_modules" before/node_modules
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
           npm run build
-          (cd before && npm run build)
-          for slot in before after after2 before2; do
-            dir="."
-            if [[ "$slot" == before* ]];then dir=before; fi
-            export FIELD_QA_OUTPUT="$PWD/qa-output/$slot"
-            (cd "$dir" && node scripts/phase-three-browser.mjs wildcard low small soak offline precise fast fast-long seconds=15 seed=7 gl-trace)
-          done
+          export FIELD_QA_OUTPUT="$PWD/qa-output/${{ matrix.shot }}"
+          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frames cinematic-motion seed=17 from-seconds=${{ matrix.at }} seconds=10 film-fps=15
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cold
+          name: ${{ matrix.shot }}
+          path: qa-output/
+          retention-days: 90
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          FIELD_QA_OUTPUT=qa-output/restore node scripts/phase-three-browser.mjs wildcard balanced small context-check
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: restore
           path: qa-output/
           retention-days: 90
