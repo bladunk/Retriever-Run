@@ -5,19 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  motion:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {shot: motion-gulf, at: 6}
-          - {shot: motion-cypress, at: 37.5}
-          - {shot: motion-flyway, at: 67}
-          - {shot: motion-timber, at: 101.5}
-          - {shot: motion-pier, at: 14}
-          - {shot: motion-knees, at: 49.5}
-          - {shot: motion-farmedge, at: 61}
-          - {shot: motion-oaks, at: 93}
+  controlled:
     runs-on: ubuntu-latest
     timeout-minutes: 52
     steps:
@@ -40,13 +28,32 @@ jobs:
           npm ci
           echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
           python3 -m pip install Pillow numpy
+      - uses: actions/checkout@v6
+        with:
+          ref: 2111dd9fa7223e5531d8749a731ff1c2d0fd5589
+          path: before
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
       - run: |
+          cp scripts/phase-three-browser.mjs before/scripts/
+          ln -s "$PWD/node_modules" before/node_modules
           npm run build
-          export FIELD_QA_OUTPUT="$PWD/qa-output/${{ matrix.shot }}"
-          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frames cinematic-motion seed=17 from-seconds=${{ matrix.at }} seconds=10 film-fps=15
+          (cd before && npm run build)
+          for slot in before after after2 before2; do
+            dir="."
+            if [[ "$slot" == before* ]];then dir=before; fi
+            export FIELD_QA_OUTPUT="$PWD/qa-output/$slot"
+            (cd "$dir" && node scripts/phase-three-browser.mjs wildcard low small soak offline precise fast fast-long seconds=15 seed=7 gl-trace)
+          done
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.shot }}
+          name: cold
           path: qa-output/
           retention-days: 90

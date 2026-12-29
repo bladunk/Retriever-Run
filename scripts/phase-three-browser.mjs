@@ -330,7 +330,7 @@ try {
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
-    return origin + prefix + (args.includes('check-shaders') ? '?check-shaders&' : '?')+'perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (wildcard ? 'wildcard' : untamed ? 'untamed' : gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
+    return origin + prefix + '?perf=1&debug=collision&volumes=' + (args.includes('colliders') ? 'on' : 'off') + '&scenery=on&seed=' + seed + '&at=' + distance + '&qaview=' + sceneQuality + '&course=' + (wildcard ? 'wildcard' : untamed ? 'untamed' : gauntlet ? 'gauntlet' : challenge ? 'challenge' : mastery ? 'mastery' : args.includes('raptor') ? 'raptor' : 'phase05') + '&breed=' + breed + (args.includes('sight') ? '&sight=1' : '') + (args.includes('resources') ? '&resources=1' : '')
   }
 
   async function openAt(distance, seed, sceneQuality = quality) {
@@ -1019,6 +1019,7 @@ try {
     await settle(distance,quality)
     if (!args.includes('hud')) await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
     if (args.includes('hud')) {
+      assert.ok(engine === chromium && !args.includes('frames'), 'HUD mode uses Chromium DOM capture instead of canvas frames')
       const session = await context.newCDPSession(page)
       const count = Math.round(length*fps)
       for (let index=0; index<count; index++) {
@@ -1036,7 +1037,7 @@ try {
         if (index%(fps*5)===0) console.log('Portrait frame',index)
       }
       const data = await page.evaluate(() => ({
-        driver:(gl => gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))(document.querySelector('#trail').getContext('webgl2')),
+        driver:(gl => gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER))(document.querySelector('#trail').getContext('webgl2')),
         state:window.retrieverSimulationState(), executed:window.phaseThreeQA.soak.next,
         hunt:window.retrieverPerformance().hunt, build:window.retrieverPerformance().build,
       }))
