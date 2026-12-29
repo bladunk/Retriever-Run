@@ -8,7 +8,13 @@ import { createSouthernHorizon } from './southern-horizon.js'
 
 export const dawnDirection = new T.Vector3(-.58, .22, -.82).normalize()
 
-const neutralLight = [-.58,.22,1,0]
+// Warm ground bounce and suspended moisture. Interpolate like the
+// expedition palette so neither the sky nor the running lanes step at signs.
+const air = {
+  gulf:[.93,.70], cypress:[.55,1], flyway:[.74,.66], timber:[.65,.89], ozark:[.80,.48],
+  farm:[.88,.33], platte:[.67,.44], sandhills:[.86,.25], prairie:[.79,.43], dakota:[.36,.54],
+  manitoba:[.42,.68], parklands:[.65,.31], boreal:[.29,.48], foothills:[.33,.22], mountain:[.16,.09],
+}
 
 const states = [
   ['Autumn sunrise', 0x49728a, 0xcdb69c, 0xffd69e, .0124, .14, 0, 0, .11, 2.05],
@@ -131,6 +137,11 @@ const skyFragment = `${horizonShader}
         slit * rays * (1.-cover*.53) * sunbreak * .29;
     }
     color = distantLight(direction,color,cloud);
+    // Broad forward scattering lives in the sky, behind the terrain. Keep
+    // the outline of the mountain plate and the existing Gulf sun disc.
+    float halo = pow(toward,18.) * (1.-cloud*.76) * (1.-night);
+    color += sunColor * halo * (.22-.12*southernSky) * smoothstep(.0,.09,height);
+    color *= mix(vec3(1.),vec3(.80,.92,1.04),smoothstep(.08,.55,height)*(1.-tint));
     if (night > .001) {
       float azimuth = atan(direction.x,-direction.z);
       vec3 twilight = mix(horizon,zenith,smoothstep(.01,.44,height));
@@ -262,13 +273,16 @@ export function createAtmosphere(scene) {
       result.waterTint.setHex(region.from.waterTint).lerp(tone.setHex(region.to.waterTint), region.blend)
       const humidity = T.MathUtils.clamp((lerp('fog')-.012)*54,0,1)
       result.direct = (.22 + .78*(1-uniforms.cloud.value))*(1-.90*night)
-      result.mist = (.029+.15*humidity+.047*blendProperty(region,'conifers'))*(1-vista*.64)*(1-.8*night)
+      const begin = air[region.from.key], end = air[region.to.key]
+      result.warmth = T.MathUtils.lerp(begin[0],end[0],region.blend)
+      const damp = T.MathUtils.lerp(begin[1],end[1],region.blend)
+      result.mist = (.015+.095*damp+.105*humidity)*(1-vista*.64)*(1-.8*night)
       fog.density = T.MathUtils.clamp((.58+.13*humidity)*T.MathUtils.lerp(lerp('fog'),blendProperty(region,'fog'),.48)
         *(1-.36*night-.26*sunbreak)*(1.-.20*vista),.0052,.0134)
       sun.color.copy(uniforms.sunColor.value)
       sun.intensity = (lerp('light') + .26 * vista) * 1.39 * (1 + lightness * .21)
-      const lightFrom = flywayLight[region.from.index] ?? neutralLight
-      const lightTo = flywayLight[region.to.index] ?? neutralLight
+      const lightFrom = flywayLight[region.from.index]
+      const lightTo = flywayLight[region.to.index]
       const azimuth = T.MathUtils.lerp(lightFrom[0], lightTo[0], region.blend)
       const elevation = T.MathUtils.lerp(lightFrom[1], lightTo[1], region.blend) + lightness * .23
       dawnDirection.set(azimuth, elevation, -.82 - (azimuth + .58) * .29).normalize()
@@ -289,7 +303,7 @@ export function createAtmosphere(scene) {
       // The forward bounce follows the land and weather instead of a
       // permanent neutral headlamp. Preserve fill in rain and twilight.
       front.color.copy(uniforms.horizon.value).lerp(bounce.setHex(0xffeed4),.64).lerp(moon,night)
-      front.intensity = .90 - .30*result.direct + shade*.14
+      front.intensity = .90 - .30*result.direct + shade*.16
       fill.color.lerp(bounce.setHex(0xa9cefa),.20*result.direct)
       sun.intensity *= 1 + .30*result.direct
       sun.intensity = T.MathUtils.lerp(sun.intensity + .66*sunbreak,.82,night)

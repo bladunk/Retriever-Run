@@ -71,12 +71,13 @@ function dogMaterial() {
       } else {
         vec2 p = (vMapUv-.5)*vec2(4.,-5.);
         vec2 q = (p-dogCast.xy)/(1.+dogCast.z*.15);
-        float torso = softPatch(q,vec2(.56,1.19-gait.x*.14));
+        float torso = softPatch(q,vec2(.48,1.22-gait.x*.14));
         float muzzle = softPatch(q-dogCast.xy*.16+vec2(0.,.75),vec2(.39,.48));
         vec2 feet = vec2(abs(p.x)-.16,abs(p.y)-.52+gait.x*.16);
         float pawContact = softPatch(feet,vec2(.235,.42))*.43
           + softPatch(p,vec2(.62+gait.y*.16,1.13))*.40;
-        float body = max(torso,muzzle)*(.25+.36*dogCast.w)/(1.+.72*dogCast.z);
+        float hips = softPatch(q-vec2(0.,.46),vec2(.45,.55));
+        float body = max(hips,max(torso,muzzle))*(.21+.31*dogCast.w)/(1.+.72*dogCast.z);
         diffuseColor = vec4(.012,.018,.025,max(body,pawContact*(1.-smoothstep(0.,.46,dogCast.z))));
       }
     `)
@@ -98,7 +99,7 @@ export function projectDog(shadow,pose) {
     return
   }
   const dx = -pose.sun.x, dz = -pose.sun.z
-  const length = Math.min(1.04,.44-.21*sliding+.63*height) * (.64+.36*pose.direct)
+  const length = Math.min(1.01,.61-.29*sliding+.53*height) * (.64+.36*pose.direct)
   const c = Math.cos(heading), s = Math.sin(heading)
   dogCast.set((c*dx-s*dz)*length,(s*dx+c*dz)*length,height,pose.direct*(1-pose.cover))
   shadow.scale.set(4,5,1)
