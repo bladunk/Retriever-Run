@@ -1,5 +1,6 @@
 import * as T from 'three'
-import { waveSpectrum, strips, stripLength } from './bank-field.js'
+import { waves } from './wave-stamp.js'
+import { strips, stripLength } from './bank-field.js'
 import { horizonShader } from './frontier-sky.js'
 import { fieldAtlasShader } from './field-atlas-shader.js'
 import { pages, wrap, period, density, width } from './sunlight.js'
@@ -7,20 +8,14 @@ import { canopyUniforms } from './field-light.js'
 
 // Only the off-trail surface receives these optics. High Water, washouts
 // and fords keep their original shader and signed depth codes.
-const waves = new T.DataTexture(waveSpectrum(),64,64)
-waves.wrapS = waves.wrapT = T.RepeatWrapping
-waves.magFilter = T.LinearFilter
-waves.minFilter = T.LinearMipmapLinearFilter
-waves.generateMipmaps = waves.needsUpdate = true
-const roots = new T.DataTexture(new Float32Array(pages*strips*8),2,pages*strips,T.RGBAFormat,T.FloatType)
-roots.wrapT = T.RepeatWrapping
-roots.needsUpdate = true
+// 84 vec4s on WebGL 2 (minimum 224 fragment vectors). Indexed only
+// for nearby banks. The frame shares this table across all tile draws.
+const roots = new Float32Array(pages*strips*8)
 
 export function installBank(index, packet) {
   const offset = wrap(index,pages)*strips*8
-  if (packet) roots.image.data.set(packet,offset)
-  else roots.image.data.fill(0,offset,offset+strips*8)
-  roots.needsUpdate = true
+  if (packet) roots.set(packet,offset)
+  else roots.fill(0,offset,offset+strips*8)
 }
 
 export function bankSurface(base) {
@@ -44,7 +39,8 @@ export function bankSurface(base) {
     fragmentShader:`${horizonShader}
       ${fieldAtlasShader}
       #include <fog_pars_fragment>
-      uniform sampler2D waves, bankRoots, canopyMap;
+      uniform sampler2D waves, canopyMap;
+      uniform vec4 bankRoots[${strips*pages*2}];
       uniform vec2 worldOrigin, fieldOrigin;
       uniform vec3 waterSky, waterHorizon, waterSun, waterLight, waterTint;
       uniform vec4 waterProfile, openLight;
@@ -64,7 +60,7 @@ export function bankSurface(base) {
         vec2 veil=vec2(0.);
         for (int i=0;i<4;i++) {
           float row=first+float(i);
-          vec4 tree=texture2D(bankRoots,vec2(.25+.5*side,(row+.5)/${strips*pages}.));
+          vec4 tree=bankRoots[int(2.*mod(row,${strips*pages}.)+side)];
           vec2 offset=vec2(tree.x-p.x,metres-row*${stripLength}.-tree.y);
           float run=dot(offset,dir);
           float high=run*ray.y/max(.13,length(ray.xz))-tree.z;
@@ -158,7 +154,7 @@ export function bankSurface(base) {
         float glint=clamp(dot(ray,waterSun),0.,1.);
         color+=waterLight*sun*strand*(pow(glint,65.)*.08+pow(glint,390.)*(.14+.79*focus));
         float lace=smoothstep(.025,.11,depth)*(1.-smoothstep(.11,.25,depth));
-        color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.w*.27)*.34;
+        color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.y*.27)*.34;
         color*=mix(.72,1.,strand);
       if (waterDetail > .5 && waterWeather > .40) {
         vec2 grid = p * 1.8;

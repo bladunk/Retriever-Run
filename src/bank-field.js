@@ -1,31 +1,6 @@
-import { centerAt, seededRandom, segmentLength, slopeAt } from './trail.js'
+import { centerAt, segmentLength, slopeAt } from './trail.js'
 import { waterProfiles } from './landscape-surfaces.js'
 import { offsets } from './terrain-grid.js'
-
-// Wave slopes from the Waterworks spectrum. Integer harmonics close on the
-// repeat boundary. The third channel carries crest height, the fourth grit.
-export function waveSpectrum(size = 64) {
-  const random = seededRandom(47)
-  const waves = new Float32Array(size*size*3)
-  const bytes = new Uint8ClampedArray(size*size*4)
-  for (let k=0; k<28; k++) {
-    const angle = random()*Math.PI, radius = 2+random()**2*size*.18
-    const a = Math.round(Math.sin(angle)*radius), b = Math.round(Math.cos(angle)*radius)
-    const phase = random()*Math.PI*2
-    for (let j=0; j<size; j++) for (let i=0; i<size; i++) {
-      const f = (i*a+j*b)*Math.PI*2/size+phase, p = 3*(j*size+i)
-      const slope = Math.cos(f)/radius
-      waves[p] += a*slope
-      waves[p+1] += b*slope
-      waves[p+2] += Math.sin(f)
-    }
-  }
-  for (let i=0; i<size*size; i++) {
-    for (let c=0;c<3;c++) bytes[i*4+c]=128+waves[3*i+c]*(c===2 ? 14 : 20)
-    bytes[i*4+3]=255*random()
-  }
-  return new Uint8Array(bytes.buffer)
-}
 
 // Reuse the water grid's UV and normal slots for velocity and actual bed
 // colour. Sample at the same warped positions as Terra Nova's ground mesh.

@@ -1,26 +1,17 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { waves } from './wave-stamp.js'
 
-const size = 64
-const opacity = new Uint8Array(size * size * 4)
-for (let y = 0; y < size; y++) {
-  for (let x = 0; x < size; x++) {
-    const dx = (x + .5) * 2 / size - 1
-    const dy = (y + .5) * 2 / size - 1
-    const contact = Math.max(0, 1 - (dx * 1.12) ** 2 - (dy * .96) ** 2) ** 3.2
-    const penumbra = Math.max(0, 1 - ((dx - .20) * 1.35) ** 2 - (dy * 1.13) ** 2) ** 2.5
-    const i = (y * size + x) * 4
-    opacity.set([16, 20, 14, Math.round(contact * 172 + penumbra * 61)], i)
-  }
-}
-const shadowMap = new T.DataTexture(opacity, size, size)
-shadowMap.magFilter = T.LinearFilter
-shadowMap.minFilter = T.LinearFilter
-shadowMap.needsUpdate = true
+// The alpha byte still contains the original contact texture. Keep its
+// constant tint in the shader so RGB can carry the bank spectrum.
+const staticStamp = 'diffuseColor *= vec4(vec3(16.,20.,14.)/255., texture2D(map,vMapUv).a);'
 
 const plane = new T.PlaneGeometry(1, 1)
-const timberMaterial = new T.MeshBasicMaterial({ map: shadowMap, transparent: true,
+const timberMaterial = new T.MeshBasicMaterial({ map: waves, transparent: true,
   opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })
+timberMaterial.onBeforeCompile = shader => {
+  shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', staticStamp)
+}
 let leaningStamp
 
 export function contactShadow(kind = 'dog') {
@@ -67,7 +58,7 @@ function dogMaterial() {
       }
     ` + shader.fragmentShader.replace('#include <map_fragment>', `
       if (gait.z < .5) {
-        #include <map_fragment>
+        ${staticStamp}
       } else {
         vec2 p = (vMapUv-.5)*vec2(4.,-5.);
         vec2 q = (p-dogCast.xy)/(1.+dogCast.z*.15);
