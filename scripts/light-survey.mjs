@@ -49,7 +49,19 @@ for (const region of expeditionRegions) {
     for (const channel of ['trees','reeds','shoreGrass','crops']) assert.deepEqual(a[channel],b[channel])
     for (const g of ['ground','water','detail','solid']) {
       assert.deepEqual(a[g]?.buffers.position.values,b[g]?.buffers.position.values)
-      assert.deepEqual(a[g]?.index,b[g]?.index)
+      if (g!=='water' || !a.water) {
+        assert.deepEqual(a[g]?.index,b[g]?.index)
+        continue
+      }
+      // Confluence rejects only entirely dry triangles in the worker.
+      const depth=a.water.buffers.marshDepth.values
+      assert.deepEqual(depth,b.water.buffers.marshDepth.values)
+      const retained=[]
+      for (let n=0; n<a.water.index.length; n+=3) {
+        const face=a.water.index.subarray(n,n+3)
+        if (face.some(k=>depth[k]>0)) retained.push(...face)
+      }
+      assert.deepEqual(retained,[...b.water.index])
     }
     slots[wrap(i,pages)]={index:i,wanted:i,seed,sunMask:b.sunMask}
   }
