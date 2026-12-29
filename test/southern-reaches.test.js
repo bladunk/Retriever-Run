@@ -64,3 +64,9 @@ test('southern scenery stays outside the lane envelope with bounded indexed batc
   southernReach({key:'ozark',index:83,details,solids})
   assert.deepEqual([details,solids],[[],[]])
 })
+
+test('new dry pockets do not let flooded-oak recruits exceed the mature stand allowance', () => {
+  const max = 2*expeditionRegions[3].treesPerSide
+  for (const seed of [0,17]) for (const index of [59,67,68,72])
+    assert.ok(buildTile(index,seed).trees.length/7<=max)
+})

@@ -528,7 +528,10 @@ export function buildTile(index, seed = 0) {
     const recruit = seededRandom(Math.imul(index+17,19237)^seed)
     const count = trees.length
     let remaining = recruit()<.25 ? 0 : 2
-    for (let i=0;i<count && remaining && trees.length<treeCount*7;i+=7) {
+    // A dry pocket in the new flooded-oak relief must not add seedlings
+    // above the regional stand limit, even when every mature tree fits.
+    const limit = key==='timber' ? Math.min(treeCount,colors.treesPerSide*2) : treeCount
+    for (let i=0;i<count && remaining && trees.length<limit*7;i+=7) {
       if (trees[i+6]!==0 || trees[i+3]<7 || recruit()<.32) continue
       const at = start-trees[i+2]
       const side = trees[i]+base-centerAt(at)
