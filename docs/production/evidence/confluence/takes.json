@@ -1,0 +1,699 @@
+{
+  "gulf": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 6,
+    "inputs": 6,
+    "seed": 17,
+    "builds": [
+      "5df4d02",
+      "88e4ed4",
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 65,
+        "presentation": {
+          "samples": 162,
+          "maxMs": 1703.199999999997,
+          "over20": 159,
+          "over33_3": 159,
+          "over50": 159,
+          "over100": 158,
+          "averageMs": 658.13
+        },
+        "cpu": {
+          "samples": 163,
+          "maxMs": 1333,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 17.77
+        },
+        "averageFPS": 1.5
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 23,
+        "peakGeometries": 65,
+        "presentation": {
+          "samples": 166,
+          "maxMs": 1572.8000000000466,
+          "over20": 163,
+          "over33_3": 163,
+          "over50": 163,
+          "over100": 161,
+          "averageMs": 494.72
+        },
+        "cpu": {
+          "samples": 167,
+          "maxMs": 991.7000000000698,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 12.25
+        },
+        "averageFPS": 2
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 22,
+        "peakGeometries": 65,
+        "presentation": {
+          "samples": 165,
+          "maxMs": 1095.8999999999942,
+          "over20": 161,
+          "over33_3": 161,
+          "over50": 161,
+          "over100": 160,
+          "averageMs": 433.6
+        },
+        "cpu": {
+          "samples": 166,
+          "maxMs": 835.5999999999985,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 11.42
+        },
+        "averageFPS": 2.3
+      }
+    ]
+  },
+  "cypress": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 37.5,
+    "inputs": 5,
+    "seed": 17,
+    "builds": [
+      "5df4d02",
+      "88e4ed4",
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 18,
+        "peakGeometries": 71,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1725.5999999999767,
+          "over20": 165,
+          "over33_3": 165,
+          "over50": 165,
+          "over100": 164,
+          "averageMs": 523.99
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1175.4000000000233,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 14.76
+        },
+        "averageFPS": 1.9
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 71,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 2154.699999999997,
+          "over20": 166,
+          "over33_3": 165,
+          "over50": 165,
+          "over100": 164,
+          "averageMs": 686.33
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1086.199999999997,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 16
+        },
+        "averageFPS": 1.5
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 22,
+        "peakGeometries": 71,
+        "presentation": {
+          "samples": 173,
+          "maxMs": 1999.6000000000058,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 166,
+          "averageMs": 642.73
+        },
+        "cpu": {
+          "samples": 174,
+          "maxMs": 1456.8999999999942,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 20.46
+        },
+        "averageFPS": 1.6
+      }
+    ]
+  },
+  "timber": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 101.5,
+    "inputs": 8,
+    "seed": 17,
+    "builds": [
+      "5df4d02",
+      "88e4ed4",
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 172,
+          "maxMs": 1867.699999999997,
+          "over20": 168,
+          "over33_3": 167,
+          "over50": 167,
+          "over100": 167,
+          "averageMs": 688.13
+        },
+        "cpu": {
+          "samples": 173,
+          "maxMs": 749.7999999999956,
+          "over20": 4,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 2,
+          "averageMs": 12.1
+        },
+        "averageFPS": 1.5
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 22,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1857.8999999999942,
+          "over20": 169,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 167,
+          "averageMs": 829.85
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 735.3999999999942,
+          "over20": 3,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 11.65
+        },
+        "averageFPS": 1.2
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 22,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 173,
+          "maxMs": 2562.100000000006,
+          "over20": 169,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 167,
+          "averageMs": 755.16
+        },
+        "cpu": {
+          "samples": 174,
+          "maxMs": 641.5,
+          "over20": 3,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 11.2
+        },
+        "averageFPS": 1.3
+      }
+    ]
+  },
+  "ozark": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 131,
+    "inputs": 8,
+    "seed": 17,
+    "builds": [
+      "5df4d02",
+      "88e4ed4",
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1990.1999999999534,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 168,
+          "averageMs": 673.77
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1350.6999999999534,
+          "over20": 3,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 15.6
+        },
+        "averageFPS": 1.5
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1747.7000000000116,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 167,
+          "averageMs": 564.7
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1014.1999999999971,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 12.89
+        },
+        "averageFPS": 1.8
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 76,
+        "presentation": {
+          "samples": 172,
+          "maxMs": 1476,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 167,
+          "over100": 166,
+          "averageMs": 420.14
+        },
+        "cpu": {
+          "samples": 173,
+          "maxMs": 925.4000000000015,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 12.58
+        },
+        "averageFPS": 2.4
+      }
+    ]
+  },
+  "farm": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 155,
+    "inputs": 8,
+    "seed": 17,
+    "builds": [
+      "5df4d02",
+      "88e4ed4",
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 17,
+        "peakGeometries": 69,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1415.6999999999825,
+          "over20": 166,
+          "over33_3": 166,
+          "over50": 166,
+          "over100": 164,
+          "averageMs": 507.72
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1075.7999999999884,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 14.37
+        },
+        "averageFPS": 2
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 69,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1158.2999999999884,
+          "over20": 166,
+          "over33_3": 165,
+          "over50": 165,
+          "over100": 164,
+          "averageMs": 415.88
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 851.7999999999884,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 13.15
+        },
+        "averageFPS": 2.4
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 22,
+        "peakGeometries": 69,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1650.8000000000466,
+          "over20": 164,
+          "over33_3": 164,
+          "over50": 164,
+          "over100": 163,
+          "averageMs": 499.26
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1081.4000000000233,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 17.86
+        },
+        "averageFPS": 2
+      }
+    ]
+  },
+  "platte": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 184,
+    "inputs": 8,
+    "seed": 17,
+    "builds": [
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 80,
+        "presentation": {
+          "samples": 173,
+          "maxMs": 1796.699999999997,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 167,
+          "averageMs": 452.2
+        },
+        "cpu": {
+          "samples": 174,
+          "maxMs": 1363.8999999999942,
+          "over20": 4,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 18.16
+        },
+        "averageFPS": 2.2
+      }
+    ]
+  },
+  "boreal": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 366.5,
+    "inputs": 8,
+    "seed": 17,
+    "builds": [
+      "5df4d02",
+      "88e4ed4",
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 73,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1887.800000000003,
+          "over20": 164,
+          "over33_3": 164,
+          "over50": 164,
+          "over100": 163,
+          "averageMs": 571.56
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1447,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 20.7
+        },
+        "averageFPS": 1.7
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 18,
+        "peakGeometries": 73,
+        "presentation": {
+          "samples": 173,
+          "maxMs": 1090.7999999999956,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 165,
+          "averageMs": 374.63
+        },
+        "cpu": {
+          "samples": 174,
+          "maxMs": 862.5,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 12.15
+        },
+        "averageFPS": 2.7
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 17,
+        "peakGeometries": 72,
+        "presentation": {
+          "samples": 172,
+          "maxMs": 951.8999999999651,
+          "over20": 166,
+          "over33_3": 166,
+          "over50": 165,
+          "over100": 164,
+          "averageMs": 332.37
+        },
+        "cpu": {
+          "samples": 173,
+          "maxMs": 657.7000000000116,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 10.15
+        },
+        "averageFPS": 3
+      }
+    ]
+  },
+  "alpine": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 429,
+    "inputs": 9,
+    "seed": 17,
+    "builds": [
+      "5df4d02",
+      "88e4ed4",
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 17,
+        "peakGeometries": 78,
+        "presentation": {
+          "samples": 172,
+          "maxMs": 2111.8000000000175,
+          "over20": 169,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 167,
+          "averageMs": 616.17
+        },
+        "cpu": {
+          "samples": 173,
+          "maxMs": 723.1000000000058,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 11.68
+        },
+        "averageFPS": 1.6
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 78,
+        "presentation": {
+          "samples": 174,
+          "maxMs": 1536.2000000000116,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 167,
+          "averageMs": 629.25
+        },
+        "cpu": {
+          "samples": 175,
+          "maxMs": 1409.399999999965,
+          "over20": 3,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 15.61
+        },
+        "averageFPS": 1.6
+      },
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 18,
+        "peakGeometries": 78,
+        "presentation": {
+          "samples": 171,
+          "maxMs": 1968.800000000003,
+          "over20": 168,
+          "over33_3": 168,
+          "over50": 168,
+          "over100": 167,
+          "averageMs": 577.05
+        },
+        "cpu": {
+          "samples": 172,
+          "maxMs": 1180.300000000003,
+          "over20": 4,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 14.43
+        },
+        "averageFPS": 1.7
+      }
+    ]
+  },
+  "lake": {
+    "fps": 15,
+    "seconds": 10,
+    "from": 453,
+    "inputs": 10,
+    "seed": 17,
+    "builds": [
+      "0643014"
+    ],
+    "counters": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 77,
+        "presentation": {
+          "samples": 173,
+          "maxMs": 844,
+          "over20": 168,
+          "over33_3": 167,
+          "over50": 167,
+          "over100": 165,
+          "averageMs": 351.13
+        },
+        "cpu": {
+          "samples": 174,
+          "maxMs": 661.0999999999767,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 3,
+          "averageMs": 9.72
+        },
+        "averageFPS": 2.8
+      }
+    ]
+  }
+}

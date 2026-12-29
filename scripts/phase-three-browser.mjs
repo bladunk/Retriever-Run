@@ -221,9 +221,12 @@ try {
         }
         stamp = ms
       } else if (state?.mode !== 'running') stamp += 40
-      else if (qa.soak && state.elapsed < qa.soak.duration) {
+      // The interpolated pose can trail the fixed clock by one tick. The
+      // Auto exercise waits on that visible pose, even on a tick-exact finish.
+      else if (qa.soak && (qa.soak.autoTest ? window.retrieverDebug?.elapsed : state.elapsed) < qa.soak.duration) {
         const replay = qa.soak
-        if (initial.mastery) {
+        // The Auto pressure/recovery schedule below also applies to Wildcard.
+        if (initial.mastery && !replay.autoTest) {
           const shot = initial.frontierFilm && (state.elapsed % 30 < 3 || state.elapsed >= 449 && state.elapsed < (initial.untamed ? 494 : 466))
           const cadence = shot ? 10 : replay.ticksPerCallback ?? 15
           stamp += Math.max(0,Math.min(cadence,(replay.stopTick ?? Infinity)-state.ticks)) * (1000/120)

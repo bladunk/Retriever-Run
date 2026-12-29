@@ -1,0 +1,1772 @@
+[
+  {
+    "key": "gulf",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 0,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 1,
+        "mean": 0,
+        "peak": 0
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9398
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9682,
+          "direct": 0.902
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9398
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9682,
+          "direct": 0.902
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9225
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9467,
+          "direct": 0.4574
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8736,
+          "direct": 0.6602
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.8996,
+          "direct": 0.278
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.915,
+          "direct": 0.4652
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9717
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.976,
+          "direct": 0.961
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.982
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.976,
+          "direct": 0.0902
+        }
+      ]
+    ]
+  },
+  {
+    "key": "cypress",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.7052,
+        "peak": 0.9429
+      },
+      {
+        "lane": 0,
+        "mean": 0.7141,
+        "peak": 0.9521
+      },
+      {
+        "lane": 1,
+        "mean": 0.6683,
+        "peak": 0.8809
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9301,
+          "direct": 0.5456
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.952,
+          "direct": 0.9208
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9255,
+          "direct": 0.4762
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8508,
+          "direct": 0.679
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.8701,
+          "direct": 0.2968
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.8879,
+          "direct": 0.484
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9368
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9611,
+          "direct": 0.9278
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9597
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9708,
+          "direct": 0.0546
+        }
+      ]
+    ]
+  },
+  {
+    "key": "flyway",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.0539,
+        "peak": 0.639
+      },
+      {
+        "lane": 0,
+        "mean": 0,
+        "peak": 0.0024
+      },
+      {
+        "lane": 1,
+        "mean": 0.0001,
+        "peak": 0.0128
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9279
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9331,
+          "direct": 0.5038
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9567
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9738,
+          "direct": 0.8721
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9417
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9543,
+          "direct": 0.4275
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.886,
+          "direct": 0.6303
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9106,
+          "direct": 0.2481
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9231
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9249,
+          "direct": 0.4353
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.966
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9628,
+          "direct": 0.886
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9784
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.972,
+          "direct": 0.0504
+        }
+      ]
+    ]
+  },
+  {
+    "key": "timber",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.691,
+        "peak": 0.9594
+      },
+      {
+        "lane": 0,
+        "mean": 0.5772,
+        "peak": 0.8777
+      },
+      {
+        "lane": 1,
+        "mean": 0.3151,
+        "peak": 0.8691
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8556,
+          "direct": 0.5815
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9588,
+          "direct": 0.829
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9344,
+          "direct": 0.3844
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.854,
+          "direct": 0.5872
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.8823,
+          "direct": 0.2278
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.8991,
+          "direct": 0.3922
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9227
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9182,
+          "direct": 0.961
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9505
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9381,
+          "direct": 0.0582
+        }
+      ]
+    ]
+  },
+  {
+    "key": "ozark",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.3133,
+        "peak": 0.9475
+      },
+      {
+        "lane": 0,
+        "mean": 0.2496,
+        "peak": 0.8942
+      },
+      {
+        "lane": 1,
+        "mean": 0.1612,
+        "peak": 0.8977
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Light rain",
+          "transmission30m": 0.929
+        },
+        {
+          "weather": "Light rain",
+          "transmission30m": 0.9436,
+          "direct": 0.4091
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9567
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9738,
+          "direct": 0.9395
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9417
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9543,
+          "direct": 0.4949
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.886,
+          "direct": 0.6977
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9106,
+          "direct": 0.3155
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9231
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9249,
+          "direct": 0.5027
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9665
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9687,
+          "direct": 0.7913
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9787
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.976,
+          "direct": 0.0409
+        }
+      ]
+    ]
+  },
+  {
+    "key": "farm",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 0,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 1,
+        "mean": 0,
+        "peak": 0
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9106,
+          "direct": 0.3454
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9567
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9738,
+          "direct": 0.961
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9417
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9543,
+          "direct": 0.5248
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.886,
+          "direct": 0.7276
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9106,
+          "direct": 0.3454
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9231
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9249,
+          "direct": 0.5326
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9515
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.95,
+          "direct": 0.7276
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9691
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9624,
+          "direct": 0.0345
+        }
+      ]
+    ]
+  },
+  {
+    "key": "platte",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 0,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 1,
+        "mean": 0,
+        "peak": 0
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Windy",
+          "transmission30m": 0.9566
+        },
+        {
+          "weather": "Windy",
+          "transmission30m": 0.9667,
+          "direct": 0.7379
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9642
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.976,
+          "direct": 0.9563
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9503
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9579,
+          "direct": 0.5117
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.892,
+          "direct": 0.7145
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9158,
+          "direct": 0.3323
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9329
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9297,
+          "direct": 0.5195
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9797
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.976,
+          "direct": 0.961
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9872
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.976,
+          "direct": 0.0738
+        }
+      ]
+    ]
+  },
+  {
+    "key": "sandhills",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 0,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 1,
+        "mean": 0,
+        "peak": 0
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9348
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9306,
+          "direct": 0.5513
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9656
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.976,
+          "direct": 0.961
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.952
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9586,
+          "direct": 0.5435
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9153
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8932,
+          "direct": 0.7463
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9169,
+          "direct": 0.3641
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9348
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9306,
+          "direct": 0.5513
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9693
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9614,
+          "direct": 0.9335
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9805
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.971,
+          "direct": 0.0551
+        }
+      ]
+    ]
+  },
+  {
+    "key": "prairie",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.2819,
+        "peak": 0.8834
+      },
+      {
+        "lane": 0,
+        "mean": 0.2157,
+        "peak": 0.9306
+      },
+      {
+        "lane": 1,
+        "mean": 0.0995,
+        "peak": 0.7945
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Sleet",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Sleet",
+          "transmission30m": 0.92,
+          "direct": 0.3239
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9486
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.971,
+          "direct": 0.9245
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9324
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9506,
+          "direct": 0.4799
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8799,
+          "direct": 0.6827
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9052,
+          "direct": 0.3005
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.92,
+          "direct": 0.4877
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9538
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9554,
+          "direct": 0.7061
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9706
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9664,
+          "direct": 0.0324
+        }
+      ]
+    ]
+  },
+  {
+    "key": "dakota",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.1251,
+        "peak": 0.8389
+      },
+      {
+        "lane": 0,
+        "mean": 0.1527,
+        "peak": 0.874
+      },
+      {
+        "lane": 1,
+        "mean": 0.0956,
+        "peak": 0.8624
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9591
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9742,
+          "direct": 0.8865
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9598
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9748,
+          "direct": 0.8983
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9452
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9558,
+          "direct": 0.4537
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8885,
+          "direct": 0.6565
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9127,
+          "direct": 0.2743
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9271
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9269,
+          "direct": 0.4615
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9809
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.976,
+          "direct": 0.961
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9879
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.976,
+          "direct": 0.0886
+        }
+      ]
+    ]
+  },
+  {
+    "key": "manitoba",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 0,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 1,
+        "mean": 0,
+        "peak": 0
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9542
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.965,
+          "direct": 0.591
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9628
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9758,
+          "direct": 0.8683
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9486
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9572,
+          "direct": 0.4237
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8909,
+          "direct": 0.6265
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9148,
+          "direct": 0.2443
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.931
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9288,
+          "direct": 0.4315
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9786
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.976,
+          "direct": 0.961
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9864
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.976,
+          "direct": 0.0591
+        }
+      ]
+    ]
+  },
+  {
+    "key": "parklands",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.5739,
+        "peak": 0.9583
+      },
+      {
+        "lane": 0,
+        "mean": 0.537,
+        "peak": 0.9487
+      },
+      {
+        "lane": 1,
+        "mean": 0.4503,
+        "peak": 0.9266
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9416
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9485,
+          "direct": 0.5097
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9613
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9753,
+          "direct": 0.9226
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9469
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9565,
+          "direct": 0.478
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8897,
+          "direct": 0.6808
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9137,
+          "direct": 0.2986
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.929
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9278,
+          "direct": 0.4858
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9726
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9715,
+          "direct": 0.8919
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9826
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.976,
+          "direct": 0.051
+        }
+      ]
+    ]
+  },
+  {
+    "key": "boreal",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.1144,
+        "peak": 0.9604
+      },
+      {
+        "lane": 0,
+        "mean": 0.0673,
+        "peak": 0.8501
+      },
+      {
+        "lane": 1,
+        "mean": 0,
+        "peak": 0
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8805,
+          "direct": 0.5985
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9494
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9713,
+          "direct": 0.8403
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9333
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.951,
+          "direct": 0.3957
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8805,
+          "direct": 0.5985
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9057,
+          "direct": 0.2278
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9205,
+          "direct": 0.4035
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9485
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9327,
+          "direct": 0.961
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9672
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9492,
+          "direct": 0.0598
+        }
+      ]
+    ]
+  },
+  {
+    "key": "foothills",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0.2392,
+        "peak": 0.9621
+      },
+      {
+        "lane": 0,
+        "mean": 0.2134,
+        "peak": 0.9426
+      },
+      {
+        "lane": 1,
+        "mean": 0.1218,
+        "peak": 0.8751
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "Light rain",
+          "transmission30m": 0.9379
+        },
+        {
+          "weather": "Light rain",
+          "transmission30m": 0.9473,
+          "direct": 0.4278
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9635
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.976,
+          "direct": 0.9582
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9495
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9575,
+          "direct": 0.5136
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.8915,
+          "direct": 0.7164
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9139
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9153,
+          "direct": 0.3342
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.932
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9292,
+          "direct": 0.5214
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9708
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9708,
+          "direct": 0.81
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9815
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.976,
+          "direct": 0.0428
+        }
+      ]
+    ]
+  },
+  {
+    "key": "mountain",
+    "lanes": [
+      {
+        "lane": -1,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 0,
+        "mean": 0,
+        "peak": 0
+      },
+      {
+        "lane": 1,
+        "mean": 0,
+        "peak": 0
+      }
+    ],
+    "clear": [
+      [
+        "route",
+        {
+          "weather": "High-country snow",
+          "transmission30m": 0.9376
+        },
+        {
+          "weather": "High-country snow",
+          "transmission30m": 0.932,
+          "direct": 0.5495
+        }
+      ],
+      [
+        "dawn",
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.9677
+        },
+        {
+          "weather": "Autumn sunrise",
+          "transmission30m": 0.976,
+          "direct": 0.961
+        }
+      ],
+      [
+        "overcast",
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9544
+        },
+        {
+          "weather": "Overcast",
+          "transmission30m": 0.9596,
+          "direct": 0.5417
+        }
+      ],
+      [
+        "mist",
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.9185
+        },
+        {
+          "weather": "Morning fog",
+          "transmission30m": 0.895,
+          "direct": 0.7445
+        }
+      ],
+      [
+        "rain",
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9162
+        },
+        {
+          "weather": "Heavy rain",
+          "transmission30m": 0.9184,
+          "direct": 0.3623
+        }
+      ],
+      [
+        "snow",
+        {
+          "weather": "Snow",
+          "transmission30m": 0.9376
+        },
+        {
+          "weather": "Snow",
+          "transmission30m": 0.932,
+          "direct": 0.5495
+        }
+      ],
+      [
+        "sunbreak",
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9707
+        },
+        {
+          "weather": "Eastern slopes sunbreak",
+          "transmission30m": 0.9622,
+          "direct": 0.9317
+        }
+      ],
+      [
+        "aurora",
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9814
+        },
+        {
+          "weather": "Aurora twilight",
+          "transmission30m": 0.9716,
+          "direct": 0.0549
+        }
+      ]
+    ]
+  }
+]

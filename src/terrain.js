@@ -1,3 +1,5 @@
+import { bankSurface, installBank } from './bank-water.js'
+import { installSunlight, moveSunlight } from './field-light.js'
 import * as T from 'three'
 import { fitGrove } from './canopy.js'
 import { createChimneySmoke, updateChimneySmoke } from './chimney-smoke.js'
@@ -25,6 +27,8 @@ import { packedGeometry } from './packed-geometry.js'
 
 const vegetation = Array.from({ length: 3 }, (_, type) => [createBankPlant(type, true), createBankPlant(type)])
 const distantTrees = Array.from({ length: 5 }, (_, style) => createDistantTree(style))
+const leafSun = { value:0 }
+const bankWater = bankSurface(marshWater)
 const treeMaterial = new T.MeshLambertMaterial({ vertexColors: true })
 const forestMaterial = forestSurface()
 const cropMaterial = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })
@@ -76,8 +80,9 @@ function settleTreeHaze(material, wind = false) {
             transformed.z += crown * sin(windClock * .81 + instanceMatrix[3].x) * .007;
           #endif
         `)
+      shader.uniforms.leafSun = leafSun
       shader.fragmentShader = fieldAtlasShader + `
-        uniform float forestQuality;
+        uniform float forestQuality, leafSun;
         varying vec3 barkPoint;
         varying float solidWood, leafVolume;
       ` + shader.fragmentShader.replace('#include <map_fragment>', `
@@ -105,6 +110,15 @@ function settleTreeHaze(material, wind = false) {
           float near = 1. - smoothstep(.062, .22, max(length(dx), length(dy)));
           if (near > .005) diffuseColor.rgb *= mix(vec3(1.), .56 + 1.12 * scannedSurface(15.,barkUV,dx,dy), near);
         }
+      `)
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+        // Clear sky opens above a tree. The base receives cool occluded
+        // skylight, and sunward upper sprays transmit a warm fringe.
+        float highCrown = smoothstep(.22,.88,barkPoint.y);
+        float edgeGlow = smoothstep(-.22,.24,-barkPoint.x-barkPoint.z*.5);
+        outgoingLight *= mix(vec3(.72,.81,.90),vec3(1.07,1.08,1.),highCrown);
+        outgoingLight += diffuseColor.rgb * vec3(.46,.34,.13) * highCrown * edgeGlow * leafSun;
+        #include <opaque_fragment>
       `)
     }
     shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `
@@ -203,7 +217,7 @@ export function createTerrain(scene, showSign, probe) {
   const tiles = Array.from({ length: 7 }, () => {
     const root = new T.Group()
     const ground = new T.Mesh(new T.BufferGeometry(), terrainMaterial)
-    const water = new T.Mesh(new T.BufferGeometry(), marshWater)
+    const water = new T.Mesh(new T.BufferGeometry(), bankWater)
     const detail = new T.Mesh(new T.BufferGeometry(), detailMaterial)
     const solid = new T.Mesh(new T.BufferGeometry(), landmarkMaterial)
     solid.name = 'Solid scenery'
@@ -291,7 +305,7 @@ export function createTerrain(scene, showSign, probe) {
     }
     tile.ground.material = packet.index * segmentLength < expeditionRegions[1].fadeTo ? gulfTerrain : terrainMaterial
     tile.solid.visible = Boolean(packet.solid)
-    tile.hasWater = Boolean(packet.water)
+    tile.hasWater = Boolean(packet.water?.index.length)
     yield
     const variants = forestProfileAt(packet.territory, packet.index)
     const cards = coverTypes.has(packet.territory) ? environmentAssets.get('trees') : null
@@ -429,6 +443,9 @@ export function createTerrain(scene, showSign, probe) {
     tile.sign = packet.sign
     tile.index = packet.index
     tile.seed = packet.seed ?? 0
+    tile.sunMask = packet.sunMask
+    installSunlight(packet.index,slot,seedAt)
+    installBank(packet.index,packet.bankRoots)
     tile.landmark = packet.landmark
     tile.habitats = packet.habitats
     tile.fauna = { index: packet.index, territory: packet.territory, anchors: packet.anchors }
@@ -630,12 +647,14 @@ export function createTerrain(scene, showSign, probe) {
       }
       center = Math.floor(distance / segmentLength)
       const offset = centerAt(distance)
+      moveSunlight(distance,weather,detail)
       updateMarshWater(time, offset, distance, weather, detail)
       updateChimneySmoke(time, weather.wind)
       windClock.value = time
       windStrength.value = weather.wind
       field.fieldWet.value = weather.wet
       field.fieldFrost.value = weather.frost ?? 0
+      leafSun.value = weather.direct ?? 0
       field.fieldDetail.value = detail
       if (probe && compactAtlas !== (atlasDetail === 0)) {
         compactAtlas = atlasDetail === 0

@@ -259,3 +259,11 @@ The shared botanical texture `src/assets/environment/untamed-botany.webp` was re
 The new indexed wood, crown, root and understory geometry in `src/living-tree.js`, `src/forest-models.js` and `src/forest-floor.js` is original project work. Redistribute on the same terms as the game. The near cypress uses this generator. The existing Blender distance and palmetto meshes, original forest-needles atlas and scanned surface materials retain the licenses above. No new imagery, scan, commercial model, font or other runtime dependency ships with this change.
 
 The [botanical study list](evidence/living-forest/references.json) records the 15 iNaturalist Open Data photos marked CC0 in the reference pass. Photos informed silhouette, branching, bark and habit. No pixels from them enter the game or the checked-in renders. QA model and gameplay sheets are derived from the project. The film captions are rasterized DejaVu Sans using the runner's installed font.
+
+## Assignment 10 · Natural Light
+
+Original project shader code, worker-generated single-channel canopy data and analytic contact shading. No new source imagery, external model, font, sound, library or texture ships with this change. All comparison frames derive from the project's rendered Hunt on the Living Forest and Natural Light branches. DejaVu Sans labels are rasterized into review material only. [Review evidence](NATURAL_LIGHT.md) remains outside the game package. Existing asset licenses and restrictions still apply.
+
+## Assignment 11B · Confluence
+
+The bank field, wave texture, projected stands, shader, far crop LOD and splash treatment are project code and generated data. They adapt the [Waterworks study](../../tools/waterworks/REPORT.md) and reuse the existing horizon and ground atlases under their original terms above. No new downloaded textures, third-party code, models or redistribution rights are required. The two silent review edits and sheets in [Confluence](evidence/confluence/) are captures of the licensed game, with DejaVu Sans titles rasterized outside the gameplay frame. No fonts or review media enter the game package.

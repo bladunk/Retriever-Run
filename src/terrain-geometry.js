@@ -1,3 +1,5 @@
+import { bankRoots, bedSample } from './bank-field.js'
+import { projectTrees } from './sunlight.js'
 import { dressColonies } from './forest-floor.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -253,6 +255,8 @@ export function buildTile(index, seed = 0) {
     plane.translate(0, -.55, -segmentLength / 2)
     const points = plane.attributes.position
     const depth = new Float32Array(points.count)
+    const bed = new Uint8Array(points.count*3)
+    const velocity = plane.attributes.uv.array
     const canopy = new Float32Array(points.count)
     for (let row = 0; row <= segmentLength; row++) {
       // Water samples every second row of the ground lattice at the same
@@ -268,12 +272,29 @@ export function buildTile(index, seed = 0) {
         const x = offsets[col]
         points.setX(i, x)
         depth[i] = Math.min(.98, waterline - positions[(groundRow + col) * 3 + 1])
-        canopy[i] = density * (.5 + vegetationPocket(colors.kind, at, x) * .43)
+        const plants = T.MathUtils.lerp(vegetationPocket(zone.from.kind, at, x),
+          vegetationPocket(zone.to.kind, at, x), zone.blend)
+        canopy[i] = Math.sign(x)*(.01+density*(.5+plants*.43))
+        bedSample(at,col,groundRow,positions,values,velocity,bed,i,zone)
       }
     }
     warp(points.array)
+    plane.deleteAttribute('normal')
+    plane.setAttribute('bankSoil', new T.BufferAttribute(bed, 3, true))
     plane.setAttribute('marshDepth', new T.BufferAttribute(depth, 1))
     plane.setAttribute('marshCanopy', new T.BufferAttribute(canopy, 1))
+    // A linearly interpolated depth cannot become positive inside a
+    // triangle with three dry vertices. Keep all mixed shoreline faces.
+    const indices = plane.index.array
+    let cursor = 0
+    for (let n=0; n<indices.length; n+=3) {
+      const a=indices[n], b=indices[n+1], c=indices[n+2]
+      if (depth[a]<=0 && depth[b]<=0 && depth[c]<=0) continue
+      indices[cursor++] = a
+      indices[cursor++] = b
+      indices[cursor++] = c
+    }
+    plane.setIndex(new T.BufferAttribute(indices.slice(0,cursor),1))
     water = plane
   }
 
@@ -527,49 +548,17 @@ export function buildTile(index, seed = 0) {
     }
   }
   const scenicTrees = key === 'cypress' ? cypressStand(index, seed, earth, landmark, sign) : trees
-  if (water) {
-    const positions = water.attributes.position
-    const canopy = water.attributes.marshCanopy
-    for (let i = 0; i < positions.count; i++) {
-      const x = positions.getX(i), z = positions.getZ(i)
-      let reflection = 0
-      for (let n = 0; n < scenicTrees.length; n += 7) {
-        const height = scenicTrees[n + 3]
-        const dx = (x - scenicTrees[n]) / (height * .41 + .25)
-        const dz = (z - scenicTrees[n + 2] - height * .17) / (height * .61 + .35)
-        const patch = .90 - dx * dx * (key === 'cypress' ? 2.5 : 1) - dz * dz
-        if (patch > reflection) reflection = patch
-      }
-      canopy.setX(i, Math.min(1, canopy.getX(i) * .40 + reflection))
-    }
-  }
-
   const landPoints = land.attributes.position
   const landColors = land.attributes.color
-  const floodplain = key === 'cypress' || key === 'timber'
+  const sunMask = projectTrees(index, scenicTrees, colors.conifers > .48)
   for (let i = 0; i < landPoints.count; i++) {
     const x = landPoints.getX(i), z = landPoints.getZ(i)
     let shade = 0
-    for (let at = 0; at < scenicTrees.length; at += 7) {
-      const dx = x - scenicTrees[at], dz = z - scenicTrees[at + 2]
-      const length = scenicTrees[at + 3] * 1.22
-      const along = dx * .57 + dz * .82
-      const across = dx * .82 - dz * .57
-      const root = Math.max(0, 1 - Math.hypot(dx, dz) / (floodplain ? 2.6 : 1.45))
-      // A widening trunk shadow and a separate crown. Sample in metres,
-      // baking into the existing colour buffer rather than a shadow map.
-      const span = length * (northern ? .23 : .32)
-      const band = Math.max(0,1 - Math.abs(across) / (.29 + .021 * length))
-      const stem = band * Math.max(0,1 - Math.abs(along - length*.25) / (length*.36))
-      const centre = (along - length*.61) / (length*.48)
-      const crown = Math.max(0,1 - centre*centre - (across/span)**2)
-      shade = Math.max(shade, root*.56, stem*.48, crown*(floodplain ? .62 : .51))
-    }
     if (landmark && Math.abs(z - landmarkZ) < 5.4) {
       const contact = Math.max(0, 1 - Math.hypot((x - landmarkX) / 4.5, (z - landmarkZ) / 4.1))
       shade = Math.max(shade, contact * .46)
     }
-    // Tree lists end at tile boundaries. Fade only that local term to
+    // Landmarks end at tile boundaries. Fade only that local term to
     // keep both copies of a seam vertex identical.
     const local = Math.floor(i / offsets.length) * .5
     shade *= T.MathUtils.smoothstep(Math.min(local, segmentLength - local),0,2.2)
@@ -703,8 +692,8 @@ export function buildTile(index, seed = 0) {
   }
   const ground = pack(land)
   const waterPacket = water ? pack(water) : null
-  return { index, seed, ground, detail, solid, water: waterPacket, reeds: new Float32Array(reeds), habitats, anchors, landmark: landmark ? { id: key + ':' + index + ':' + seed, ...landmark } : null,
-    shoreGrass: new Float32Array(shoreGrass), plantType, trees: new Float32Array(scenicTrees), crops: new Float32Array(crops), harvested, northern, treeStyle: winter ? 3 : colors.conifers > .48 ? 2
+  return { index, seed, bankRoots: bankRoots(index,scenicTrees), ground, detail, solid, water: waterPacket, reeds: new Float32Array(reeds), habitats, anchors, landmark: landmark ? { id: key + ':' + index + ':' + seed, ...landmark } : null,
+    shoreGrass: new Float32Array(shoreGrass), plantType, sunMask, trees: new Float32Array(scenicTrees), crops: new Float32Array(crops), harvested, northern, treeStyle: winter ? 3 : colors.conifers > .48 ? 2
       : key === 'cypress' ? 4 : key === 'timber' ? 1 : 0, territory: key, chimney, sign }
 }
 
@@ -713,7 +702,7 @@ function pack(geometry) {
   for (const [name, attr] of Object.entries(geometry.attributes)) {
     const count = attr.array.length
     let values = attr.array
-    let normalized = false
+    let normalized = attr.normalized
     if (name === 'normal') {
       normalized = true
       values = new Int16Array(count)

@@ -1,0 +1,179 @@
+import * as T from 'three'
+import { waves } from './wave-stamp.js'
+import { strips, stripLength } from './bank-field.js'
+import { horizonShader } from './frontier-sky.js'
+import { fieldAtlasShader } from './field-atlas-shader.js'
+import { pages, wrap, period, density, width } from './sunlight.js'
+import { canopyUniforms } from './field-light.js'
+
+// Only the off-trail surface receives these optics. High Water, washouts
+// and fords keep their original shader and signed depth codes.
+// 84 vec4s on WebGL 2 (minimum 224 fragment vectors). Indexed only
+// for nearby banks. The frame shares this table across all tile draws.
+const roots = new Float32Array(pages*strips*8)
+
+export function installBank(index, packet) {
+  const offset = wrap(index,pages)*strips*8
+  if (packet) roots.set(packet,offset)
+  else roots.fill(0,offset,offset+strips*8)
+}
+
+export function bankSurface(base) {
+  return new T.ShaderMaterial({
+    name:'Waterworks banks', fog:true,
+    uniforms:{ ...base.uniforms, ...canopyUniforms, waves:{value:waves}, bankRoots:{value:roots} },
+    vertexShader:`
+      attribute float marshDepth, marshCanopy;
+      attribute vec3 bankSoil;
+      varying vec3 point, bed;
+      varying vec4 channel;
+      #include <fog_pars_vertex>
+      void main() {
+        point=(modelMatrix*vec4(position,1.)).xyz;
+        bed=bankSoil;
+        channel=vec4(uv,marshDepth,marshCanopy);
+        vec4 mvPosition=modelViewMatrix*vec4(position,1.);
+        gl_Position=projectionMatrix*mvPosition;
+        #include <fog_vertex>
+      }`,
+    fragmentShader:`${horizonShader}
+      ${fieldAtlasShader}
+      #include <fog_pars_fragment>
+      uniform sampler2D waves, canopyMap;
+      uniform vec4 bankRoots[${strips*pages*2}];
+      uniform vec2 worldOrigin, fieldOrigin;
+      uniform vec3 waterSky, waterHorizon, waterSun, waterLight, waterTint;
+      uniform vec4 waterProfile, openLight;
+      uniform float waterClock, waterDetail, waterWeather, waterWind, waterFrost, twilight;
+      uniform float gulfEnd, alpineStart;
+      uniform vec2 swampRange, platteRange;
+      varying vec3 point, bed;
+      varying vec4 channel;
+
+      // Trace the short reflected ray against real stems in four adjacent
+      // strips. Intersections fade before the strip leaves the search.
+      vec2 woodland(vec2 p, vec3 ray, float rough) {
+        vec2 dir=normalize(ray.xz+vec2(.00001,0.));
+        float side=step(0.,channel.w);
+        float metres=-p.y;
+        float first=floor(metres/${stripLength}.);
+        vec2 veil=vec2(0.);
+        for (int i=0;i<4;i++) {
+          float row=first+float(i);
+          vec4 tree=bankRoots[int(2.*mod(row,${strips*pages}.)+side)];
+          vec2 offset=vec2(tree.x-p.x,metres-row*${stripLength}.-tree.y);
+          float run=dot(offset,dir);
+          float high=run*ray.y/max(.13,length(ray.xz))-tree.z;
+          float lateral=abs(dot(offset,vec2(dir.y,-dir.x)));
+          float valid=step(.1,tree.w)*smoothstep(-.15,.22,run)*(1.-smoothstep(9.,14.,run));
+          valid*=smoothstep(-.45,.16,high)*(1.-smoothstep(.76,1.,high/max(.1,tree.w)));
+          float trunk=tree.w*(.024+.046*(1.-smoothstep(.0,1.6,high)));
+          float r=max(.001,tree.w)*(.10+.19*smoothstep(.22,.6,high/max(.1,tree.w)));
+          float feather=.09+max(run,0.)*.023+rough*.08;
+          veil=max(veil,valid*vec2(1.-smoothstep(trunk*.5,trunk+feather,lateral),
+            (1.-smoothstep(.44*r,r+feather,lateral))*smoothstep(.24,.56,high/max(.1,tree.w))));
+        }
+        return veil;
+      }
+
+      void main() {
+        float depth=channel.z;
+        if (depth<=0.) discard;
+        vec2 p=point.xz+worldOrigin;
+        vec3 eye=normalize(cameraPosition-point);
+        float dist=length(cameraPosition-point);
+        float nearWater=1.-smoothstep(17.,48.,dist);
+        float focus=nearWater*(1.-smoothstep(.12,.52,length(fwidth(p))));
+        float d=-p.y;
+        float gulf=1.-smoothstep(gulfEnd-11.,gulfEnd+16.,d);
+        float swamp=smoothstep(swampRange.x-18.,swampRange.x+29.,d)*(1.-smoothstep(swampRange.y-29.,swampRange.y+18.,d));
+        float braid=smoothstep(platteRange.x-36.,platteRange.x+36.,d)*(1.-smoothstep(platteRange.y-36.,platteRange.y+36.,d));
+        float alpine=smoothstep(alpineStart-35.,alpineStart+42.,d);
+        float current=channel.y, silt=waterProfile.x;
+        // Two phases conceal a flow-field reset. The low tier retains
+        // directional movement without advecting a second wave layer.
+        vec2 uv=p*vec2(.076,.142);
+        vec2 wind=vec2(.009,-.016-.024*waterWind)*waterClock;
+        vec4 w=texture2D(waves,uv+wind)-.5;
+        if(waterDetail>.5 && dist<48.) {
+          float phase=fract(waterClock*.42);
+          vec2 velocity=channel.xy*vec2(.26,.51);
+          vec2 fine=uv*1.83+wind*.7;
+          vec4 swells=texture2D(waves,fine-velocity*(phase-.5));
+          swells=mix(swells,texture2D(waves,fine-velocity*(fract(phase+.5)-.5)),abs(2.*phase-1.));
+          w+=(swells-.5)*focus*.78;
+          if(waterDetail>1.5)
+            w+=(texture2D(waves,uv.yx*4.31-wind*.91)-.5)*.40*focus;
+        }
+        float chop=(.043+.062*waterProfile.w+.04*waterWind+.025*waterWeather)*(1.-.44*swamp);
+        vec2 slope=w.xy*chop*(.42+.58*nearWater);
+        vec3 n=normalize(vec3(slope.x,1.,slope.y));
+        vec3 ray=reflect(-eye,n);
+        float mu=clamp(dot(eye,n),.0,1.);
+        float grazing=pow(1.-mu,4.);
+        vec2 field=fieldOrigin+vec2(point.x,-point.z);
+        vec2 shadowUV=field*vec2(${density/width},${1/period})+vec2(.5,0.);
+        float cover=texture2D(canopyMap,shadowUV).r*nearWater*(1.-smoothstep(29.,35.,abs(field.x)));
+        float sun=openLight.x*(1.-.85*cover);
+        vec3 through=refract(-eye,n,.752);
+        float path=depth/max(.46,-through.y);
+        // Soil sampled on the actual submerged mesh. Only the material
+        // detail moves with refraction, never the shoreline or lane lip.
+        vec2 bottom=p+through.xz*min(.64,path);
+        vec2 grain=bottom*.77;
+        vec2 dx=dFdx(grain),dy=dFdy(grain);
+        vec3 gravel=mix(bed,vec3(.28,.22,.14),.19+.33*braid);
+        gravel=mix(gravel,vec3(.14,.155,.145),alpine*.6);
+        if(waterDetail>.5 && landscapeReady>.5 && path<1.6 && focus>.01){
+          vec3 sand=scannedSurface(19.,grain,dx,dy);
+          gravel*=mix(vec3(1.),.5+1.43*sand,focus*(1.-smoothstep(.85,1.6,path)));
+        }
+        float bar=texture2D(waves,bottom*.036).b;
+        gravel*=.75+.45*bar;
+        float beam=pow(max(0.,1.-abs(w.z-.04)*5.),3.);
+        gravel*=.58+.54*sun+.40*beam*current*sun*focus;
+        vec3 extinction=mix(vec3(2.9,1.28,.91),vec3(3.2,4.5,6.6),silt)*(.69+bar*.58);
+        vec3 transmission=exp(-extinction*path);
+        vec3 basin=mix(waterTint,vec3(.014,.105,.114),alpine*.67);
+        basin=mix(basin,vec3(.047,.044,.023),swamp*.80);
+        basin=mix(basin,vec3(.080,.101,.069),gulf*.63);
+        vec3 below=mix(basin*(.55+sun*.55),gravel,transmission);
+        vec3 sky=mix(waterHorizon,waterSky,smoothstep(.01,.57,ray.y));
+        vec3 mirror=sky*(.45+.31*waterProfile.z);
+        if(waterDetail>.5 || alpine+gulf>.01)
+          mirror=mix(mirror,distantLight(ray,mirror,waterWeather),(.68+.3*alpine)*(1.-twilight));
+        float trees=min(1.,abs(channel.w));
+        vec2 veil=vec2(0.);
+        if(waterDetail>.5 && dist<36.)
+          veil=woodland(p,ray,abs(w.z))*(1.-smoothstep(18.,36.,dist));
+        vec3 branch=vec3(.027,.034,.018)*(.75+.58*sun);
+        mirror=mix(mirror,branch,clamp(.31*trees+.84*veil.y+.91*veil.x,0.,.96));
+        float strand=smoothstep(.014,.10+.05*bar,depth);
+        float amount=(.065+.78*grazing+.12*waterProfile.z+.14*swamp)*strand;
+        vec3 color=mix(below,mirror,min(.86,amount));
+        float glint=clamp(dot(ray,waterSun),0.,1.);
+        color+=waterLight*sun*strand*(pow(glint,65.)*.08+pow(glint,390.)*(.14+.79*focus));
+        float lace=smoothstep(.025,.11,depth)*(1.-smoothstep(.11,.25,depth));
+        color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.y*.27)*.34;
+        color*=mix(.72,1.,strand);
+      if (waterDetail > .5 && waterWeather > .40) {
+        vec2 grid = p * 1.8;
+        vec2 cell = floor(grid);
+        float seed = fract(dot(cell, vec2(.754877,.56984)));
+        vec2 center = .28 + .44 * vec2(seed, fract(seed * 3.73));
+        float age = fract(waterClock * 1.81 + seed);
+        float ring = 1. - smoothstep(.013, .041, abs(length(fract(grid) - center) - (.025 + age * .20)));
+        float rainFocus = focus;
+        color += ring * rainFocus * (1. - age) * waterWeather * vec3(.038,.048,.047);
+      }
+        if (waterFrost>.01) {
+          float frozen=(1.-smoothstep(.42,.65,depth+.15*(bar-.5)+.13*sin(p.y*.37+p.x*.22)))*waterFrost;
+          color=mix(color,mix(vec3(.27,.39,.44),vec3(.53,.62,.68),bar),frozen);
+        }
+        gl_FragColor=vec4(color,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        #include <fog_fragment>
+      }`
+  })
+}

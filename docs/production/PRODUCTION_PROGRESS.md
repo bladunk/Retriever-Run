@@ -2,6 +2,20 @@
 
 ## Resume here
 
+**Assignment 11B · [Confluence](CONFLUENCE.md)** is [draft #79](https://github.com/bladunk/Retriever-Run/pull/79), directly against main `61d5aad`. Living Forest #76 reached main. Natural Light #77 reached only the former integration branch. Waterworks #78 reached main as a lab. Review only #79 for the runtime combination. There is no prerequisite merge or retarget. Production remains on the earlier graphics.
+
+Codex recovered the entire #77 delta in `1936f59`, integrated bank optics and spray in `516d5b4`, then optimized dry faces, distant crops and canopy pages in `c4dc1c3`. The Auto budget follow-up `7e5a23a` shares wave and contact storage and replaces a root texture with uniforms. The final commit owns the tests, review tools, evidence and this ledger. The [90-second reel](evidence/confluence/confluence.mp4), [three-way comparison](evidence/confluence/compare.mp4) and [measurement record](evidence/confluence/performance.json) cover the integrated renderer. No gameplay or backend changes. The temporary capture branch is for QA only and must never be merged.
+
+Next checkpoint is physical Safari review of first-use stalls, forest overdraw, Farm geometry, shallow reflections and sustained heat. The offline 635-second software run peaked at 109 geometries. All 325 tests and 16 integrated browser jobs passed. Four Balanced samples remain over 180k triangles. The final Low run recorded a 994.5 ms worst presentation interval. Auto peaked at its limit of 34 textures. Native performance and artistic acceptance remain open. Keep launch, save, privacy and competition commitments below. No deployment or activation approval has been given.
+
+### Historical Natural Light handoff
+
+**Assignment 10 · [Natural Light](NATURAL_LIGHT.md)** is [draft #77](https://github.com/bladunk/Retriever-Run/pull/77). The owner reviews [Living Forest integration #76](https://github.com/bladunk/Retriever-Run/pull/76) first. Main `9019171` includes #73. #75 was merged into the old Terra Nova branch. #76 restores its exact tree on `eaf50d8` and passed [319 tests, build and verification](https://github.com/bladunk/Retriever-Run/actions/runs/52387022602). Keep the integration branch until #77 is retargeted to main and rechecked. Prefer a merge commit for #76. Drop #77 independently to keep 09.
+
+Codex owns 10's worker mask, field and atmosphere shaders, rock contact and Labrador shading, QA and this handoff. Runtime `f5e3361`, evidence `c2dd070`. [Reel](evidence/natural-light/natural-light.mp4) · [09/10 comparison](evidence/natural-light/comparisons.mp4) · [Reference checks](evidence/natural-light/poses.json). All 322 local tests passed with independent Gauntlet parity through two hours. Offline 635.17 s passed at 109/130 geometries and zero discarded samples. Mean software presentation interval rose from 140.42 to 190.98 ms. Cypress capture cost, eight scenes over the triangle review line, streamed mask uploads and physical iPhone acceptance remain open. No merge into main, deployment, backend, competition, progression, save or control change. Assignment 11 retains water reflections.
+
+### Original Assignment 09 handoff
+
 **Assignment 09 · [Living Forest](LIVING_FOREST.md)** is [draft #75](https://github.com/bladunk/Retriever-Run/pull/75), stacked on repaired #73 at `9a716e5`. Runtime `5e8b3fa`, review fixtures `32ea800`, `868fb6a` and `900823c`. Codex owns the procedural trees, regional stand composition, understory, inspection and QA. [70 s reel and paired passages](https://github.com/bladunk/Retriever-Run/actions/runs/52371826455/artifacts/18082816119). All 319 tests passed. Offline 635 s through Endless reached 109/130 geometries. Hardware review is open for Cypress overdraw, Boreal High and the eight Balanced triangle flags. Owner reviews #73 first. Keep its branch until #75 is retargeted to main, then review the 09-only diff and rerun checks. Close #75 to retain Terra Nova unchanged. No deployment, service, data or competition changes.
 
 ### Assignment 08 baseline

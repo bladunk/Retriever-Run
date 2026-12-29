@@ -1,0 +1,1858 @@
+{
+  "A": {
+    "elapsed": 635.1666666666667,
+    "seed": 7,
+    "quality": "low",
+    "executed": 550,
+    "offline": true,
+    "wallSeconds": 401.875441902,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 18,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 719.8999999999942,
+        "over20": 2410,
+        "over33_3": 2377,
+        "over50": 2357,
+        "over100": 2328,
+        "averageMs": 140.42
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 717.8999999999942,
+        "over20": 12,
+        "over33_3": 12,
+        "over50": 12,
+        "over100": 12,
+        "averageMs": 5.15
+      },
+      "averageFPS": 7.1
+    },
+    "programs": 30,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "5df4d02"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "longTasks": [
+      {
+        "at": 162.5,
+        "duration": 642
+      },
+      {
+        "at": 804.7000000000044,
+        "duration": 184
+      },
+      {
+        "at": 1038.800000000003,
+        "duration": 63
+      },
+      {
+        "at": 1666.800000000003,
+        "duration": 53
+      },
+      {
+        "at": 1790.7000000000044,
+        "duration": 474
+      },
+      {
+        "at": 2956.2000000000044,
+        "duration": 159
+      },
+      {
+        "at": 3599.800000000003,
+        "duration": 470
+      },
+      {
+        "at": 4120.4000000000015,
+        "duration": 342
+      },
+      {
+        "at": 4462.9000000000015,
+        "duration": 106
+      },
+      {
+        "at": 4574,
+        "duration": 117
+      },
+      {
+        "at": 4969.5,
+        "duration": 267
+      },
+      {
+        "at": 5236.800000000003,
+        "duration": 200
+      },
+      {
+        "at": 7523.300000000003,
+        "duration": 499
+      },
+      {
+        "at": 8882.900000000001,
+        "duration": 514
+      },
+      {
+        "at": 16219.199999999997,
+        "duration": 720
+      },
+      {
+        "at": 51699.3,
+        "duration": 504
+      },
+      {
+        "at": 81414.09999999999,
+        "duration": 299
+      },
+      {
+        "at": 111385.09999999999,
+        "duration": 364
+      },
+      {
+        "at": 112113.09999999999,
+        "duration": 450
+      },
+      {
+        "at": 148739.2,
+        "duration": 144
+      },
+      {
+        "at": 255626.3,
+        "duration": 305
+      }
+    ],
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 4564
+      },
+      {
+        "territory": "cypress",
+        "wall": 225,
+        "at": 31227.40000000001
+      },
+      {
+        "territory": "flyway",
+        "wall": 225,
+        "at": 51688.90000000001
+      },
+      {
+        "territory": "timber",
+        "wall": 225,
+        "at": 72381.3
+      },
+      {
+        "territory": "ozark",
+        "wall": 225,
+        "at": 93640.00000000001
+      },
+      {
+        "territory": "farm",
+        "wall": 225,
+        "at": 113937.00000000001
+      },
+      {
+        "territory": "platte",
+        "wall": 225,
+        "at": 134055.09999999998
+      },
+      {
+        "territory": "sandhills",
+        "wall": 225,
+        "at": 151646
+      },
+      {
+        "territory": "prairie",
+        "wall": 225,
+        "at": 167393.40000000002
+      },
+      {
+        "territory": "dakota",
+        "wall": 225,
+        "at": 185223.3
+      },
+      {
+        "territory": "manitoba",
+        "wall": 225,
+        "at": 201855.8
+      },
+      {
+        "territory": "parklands",
+        "wall": 225,
+        "at": 218326.7
+      },
+      {
+        "territory": "boreal",
+        "wall": 225,
+        "at": 237575.3
+      },
+      {
+        "territory": "foothills",
+        "wall": 225,
+        "at": 258056.8
+      },
+      {
+        "territory": "mountain",
+        "wall": 225,
+        "at": 276788.8
+      }
+    ],
+    "cpuMs": {
+      "samples": 720,
+      "median": 2.4,
+      "p95": 6,
+      "p99": 8.2,
+      "max": 9.8,
+      "over16_7": 0,
+      "over20": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "over100": 0,
+      "slow": 0,
+      "average": 3.09
+    },
+    "last720Presentation": {
+      "samples": 720,
+      "median": 126.1,
+      "p95": 260.7,
+      "p99": 295.2,
+      "max": 359.7,
+      "over16_7": 600,
+      "over20": 586,
+      "over33_3": 579,
+      "over50": 578,
+      "over100": 569,
+      "slow": 579,
+      "average": 129.96
+    },
+    "sampleCount": 1270,
+    "max": {
+      "draws": 90,
+      "triangles": 215372,
+      "geometries": 108,
+      "textures": 18,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 12.400000000001455
+    },
+    "median": {
+      "draws": 59.0,
+      "triangles": 139685.5,
+      "geometries": 97.0,
+      "textures": 16.0,
+      "tiles": 6.0,
+      "packs": 0.0,
+      "tileSliceMs": 0.3999999999650754
+    },
+    "return": {
+      "finish": {
+        "mode": "running",
+        "tiles": 6,
+        "textures": 16,
+        "programs": 30,
+        "geometries": 98
+      },
+      "title": {
+        "mode": "title",
+        "tiles": 6,
+        "textures": 16,
+        "programs": 30,
+        "geometries": 98
+      },
+      "next": {
+        "mode": "running",
+        "tiles": 7,
+        "textures": 16,
+        "programs": 30,
+        "geometries": 99
+      }
+    },
+    "auto": {
+      "qualityChanges": [
+        [
+          "balanced",
+          0
+        ],
+        [
+          "low",
+          4
+        ],
+        [
+          "balanced",
+          10
+        ],
+        [
+          "high",
+          15.008333333333333
+        ]
+      ],
+      "atlases": [
+        "full"
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 27,
+        "peakGeometries": 77,
+        "presentation": {
+          "samples": 1048,
+          "maxMs": 1445.0999999999767,
+          "over20": 876,
+          "over33_3": 863,
+          "over50": 859,
+          "over100": 849,
+          "averageMs": 328.44
+        },
+        "cpu": {
+          "samples": 1049,
+          "maxMs": 1040.300000000003,
+          "over20": 6,
+          "over33_3": 6,
+          "over50": 6,
+          "over100": 6,
+          "averageMs": 6.77
+        },
+        "averageFPS": 3
+      }
+    }
+  },
+  "B": {
+    "elapsed": 635.1666666666667,
+    "seed": 7,
+    "quality": "low",
+    "executed": 550,
+    "offline": true,
+    "wallSeconds": 547.263365163,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 1041.2000000000044,
+        "over20": 2509,
+        "over33_3": 2470,
+        "over50": 2446,
+        "over100": 2414,
+        "averageMs": 190.98
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 767.7999999999956,
+        "over20": 11,
+        "over33_3": 10,
+        "over50": 10,
+        "over100": 10,
+        "averageMs": 6.46
+      },
+      "averageFPS": 5.2
+    },
+    "programs": 31,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "88e4ed4"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "longTasks": [
+      {
+        "at": 1359.4000000000015,
+        "duration": 641
+      },
+      {
+        "at": 2001.199999999997,
+        "duration": 229
+      },
+      {
+        "at": 2302.300000000003,
+        "duration": 72
+      },
+      {
+        "at": 2491.5,
+        "duration": 75
+      },
+      {
+        "at": 2684,
+        "duration": 67
+      },
+      {
+        "at": 2843.300000000003,
+        "duration": 340
+      },
+      {
+        "at": 3589.5999999999985,
+        "duration": 746
+      },
+      {
+        "at": 5249.800000000003,
+        "duration": 833
+      },
+      {
+        "at": 6294.300000000003,
+        "duration": 246
+      },
+      {
+        "at": 6772.5,
+        "duration": 266
+      },
+      {
+        "at": 7039.199999999997,
+        "duration": 620
+      },
+      {
+        "at": 7662,
+        "duration": 688
+      },
+      {
+        "at": 11601.400000000001,
+        "duration": 741
+      },
+      {
+        "at": 13642.599999999999,
+        "duration": 769
+      },
+      {
+        "at": 23655.800000000003,
+        "duration": 739
+      },
+      {
+        "at": 70162.6,
+        "duration": 675
+      },
+      {
+        "at": 110396.9,
+        "duration": 398
+      },
+      {
+        "at": 150239.8,
+        "duration": 490
+      },
+      {
+        "at": 151390,
+        "duration": 355
+      }
+    ],
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 7032.199999999997
+      },
+      {
+        "territory": "cypress",
+        "wall": 225,
+        "at": 42608.600000000006
+      },
+      {
+        "territory": "flyway",
+        "wall": 225,
+        "at": 69935.3
+      },
+      {
+        "territory": "timber",
+        "wall": 225,
+        "at": 98162.79999999999
+      },
+      {
+        "territory": "ozark",
+        "wall": 225,
+        "at": 126315
+      },
+      {
+        "territory": "farm",
+        "wall": 225,
+        "at": 153297.3
+      },
+      {
+        "territory": "platte",
+        "wall": 225,
+        "at": 180756.3
+      },
+      {
+        "territory": "sandhills",
+        "wall": 225,
+        "at": 205158.5
+      },
+      {
+        "territory": "prairie",
+        "wall": 225,
+        "at": 226673.40000000002
+      },
+      {
+        "territory": "dakota",
+        "wall": 225,
+        "at": 251171.59999999998
+      },
+      {
+        "territory": "manitoba",
+        "wall": 225,
+        "at": 274278.6
+      },
+      {
+        "territory": "parklands",
+        "wall": 225,
+        "at": 296835.7
+      },
+      {
+        "territory": "boreal",
+        "wall": 225,
+        "at": 323662.7
+      },
+      {
+        "territory": "foothills",
+        "wall": 225,
+        "at": 351721.5
+      },
+      {
+        "territory": "mountain",
+        "wall": 225,
+        "at": 376734
+      }
+    ],
+    "cpuMs": {
+      "samples": 720,
+      "median": 3.3,
+      "p95": 8,
+      "p99": 10.5,
+      "max": 13.7,
+      "over16_7": 0,
+      "over20": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "over100": 0,
+      "slow": 0,
+      "average": 3.97
+    },
+    "last720Presentation": {
+      "samples": 720,
+      "median": 174.9,
+      "p95": 341.7,
+      "p99": 398.5,
+      "max": 459.2,
+      "over16_7": 641,
+      "over20": 629,
+      "over33_3": 623,
+      "over50": 617,
+      "over100": 611,
+      "slow": 623,
+      "average": 177.95
+    },
+    "sampleCount": 1270,
+    "max": {
+      "draws": 90,
+      "triangles": 215374,
+      "geometries": 108,
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 10
+    },
+    "median": {
+      "draws": 60.0,
+      "triangles": 139724.0,
+      "geometries": 97.0,
+      "textures": 17.0,
+      "tiles": 6.0,
+      "packs": 0.0,
+      "tileSliceMs": 1.3999999999650754
+    },
+    "return": {
+      "finish": {
+        "mode": "running",
+        "tiles": 6,
+        "textures": 17,
+        "programs": 31,
+        "geometries": 98
+      },
+      "title": {
+        "mode": "title",
+        "tiles": 6,
+        "textures": 17,
+        "programs": 31,
+        "geometries": 98
+      },
+      "next": {
+        "mode": "running",
+        "tiles": 7,
+        "textures": 17,
+        "programs": 31,
+        "geometries": 99
+      }
+    },
+    "auto": {
+      "qualityChanges": [
+        [
+          "balanced",
+          0
+        ],
+        [
+          "low",
+          4
+        ],
+        [
+          "balanced",
+          10
+        ],
+        [
+          "high",
+          15.008333333333333
+        ]
+      ],
+      "atlases": [
+        "full"
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 31,
+        "peakGeometries": 80,
+        "presentation": {
+          "samples": 1048,
+          "maxMs": 1364.9000000000233,
+          "over20": 879,
+          "over33_3": 864,
+          "over50": 862,
+          "over100": 853,
+          "averageMs": 338.48
+        },
+        "cpu": {
+          "samples": 1049,
+          "maxMs": 1018.7999999999884,
+          "over20": 6,
+          "over33_3": 6,
+          "over50": 6,
+          "over100": 6,
+          "averageMs": 6.77
+        },
+        "averageFPS": 3
+      }
+    }
+  },
+  "C": {
+    "elapsed": 635.1666666666667,
+    "seed": 7,
+    "quality": "low",
+    "executed": 550,
+    "offline": true,
+    "wallSeconds": 417.25133928099996,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 994.5,
+        "over20": 2452,
+        "over33_3": 2423,
+        "over50": 2405,
+        "over100": 2371,
+        "averageMs": 145.47
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 993.1000000000058,
+        "over20": 12,
+        "over33_3": 12,
+        "over50": 12,
+        "over100": 12,
+        "averageMs": 5.24
+      },
+      "averageFPS": 6.9
+    },
+    "programs": 32,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "0643014"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "longTasks": [
+      {
+        "at": 476.3000000000029,
+        "duration": 484
+      },
+      {
+        "at": 960.9000000000087,
+        "duration": 198
+      },
+      {
+        "at": 1802.2000000000116,
+        "duration": 71
+      },
+      {
+        "at": 1968.800000000003,
+        "duration": 56
+      },
+      {
+        "at": 2221.800000000003,
+        "duration": 133
+      },
+      {
+        "at": 2360.100000000006,
+        "duration": 837
+      },
+      {
+        "at": 4345.700000000012,
+        "duration": 501
+      },
+      {
+        "at": 5125.800000000003,
+        "duration": 110
+      },
+      {
+        "at": 5236.200000000012,
+        "duration": 226
+      },
+      {
+        "at": 5462.800000000003,
+        "duration": 189
+      },
+      {
+        "at": 5662.600000000006,
+        "duration": 994
+      },
+      {
+        "at": 6670.300000000003,
+        "duration": 318
+      },
+      {
+        "at": 8887,
+        "duration": 526
+      },
+      {
+        "at": 10477.200000000012,
+        "duration": 381
+      },
+      {
+        "at": 18313.100000000006,
+        "duration": 459
+      },
+      {
+        "at": 56626.100000000006,
+        "duration": 518
+      },
+      {
+        "at": 87157.20000000001,
+        "duration": 471
+      },
+      {
+        "at": 118205.1,
+        "duration": 372
+      },
+      {
+        "at": 118946.20000000001,
+        "duration": 390
+      },
+      {
+        "at": 156362.80000000002,
+        "duration": 426
+      },
+      {
+        "at": 265985,
+        "duration": 468
+      }
+    ],
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 5645.300000000003
+      },
+      {
+        "territory": "cypress",
+        "wall": 225,
+        "at": 34655.5
+      },
+      {
+        "territory": "flyway",
+        "wall": 225,
+        "at": 56455.5
+      },
+      {
+        "territory": "timber",
+        "wall": 225,
+        "at": 77787.30000000002
+      },
+      {
+        "territory": "ozark",
+        "wall": 225,
+        "at": 99936.4
+      },
+      {
+        "territory": "farm",
+        "wall": 225,
+        "at": 120513.70000000001
+      },
+      {
+        "territory": "platte",
+        "wall": 225,
+        "at": 141023.5
+      },
+      {
+        "territory": "sandhills",
+        "wall": 225,
+        "at": 159592.80000000002
+      },
+      {
+        "territory": "prairie",
+        "wall": 225,
+        "at": 175116.50000000003
+      },
+      {
+        "territory": "dakota",
+        "wall": 225,
+        "at": 193143.80000000002
+      },
+      {
+        "territory": "manitoba",
+        "wall": 225,
+        "at": 210540.6
+      },
+      {
+        "territory": "parklands",
+        "wall": 225,
+        "at": 227248.69999999998
+      },
+      {
+        "territory": "boreal",
+        "wall": 225,
+        "at": 247383.00000000003
+      },
+      {
+        "territory": "foothills",
+        "wall": 225,
+        "at": 268630.5
+      },
+      {
+        "territory": "mountain",
+        "wall": 225,
+        "at": 287802.19999999995
+      }
+    ],
+    "cpuMs": {
+      "samples": 720,
+      "median": 2.3,
+      "p95": 6.1,
+      "p99": 7.9,
+      "max": 11.7,
+      "over16_7": 0,
+      "over20": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "over100": 0,
+      "slow": 0,
+      "average": 2.98
+    },
+    "last720Presentation": {
+      "samples": 720,
+      "median": 132.3,
+      "p95": 259,
+      "p99": 311.8,
+      "max": 366.6,
+      "over16_7": 625,
+      "over20": 616,
+      "over33_3": 610,
+      "over50": 606,
+      "over100": 596,
+      "slow": 610,
+      "average": 134.98
+    },
+    "sampleCount": 1270,
+    "max": {
+      "draws": 90,
+      "triangles": 195772,
+      "geometries": 108,
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 7.900000000008731
+    },
+    "median": {
+      "draws": 60.0,
+      "triangles": 132580.0,
+      "geometries": 97.0,
+      "textures": 17.0,
+      "tiles": 6.0,
+      "packs": 0.0,
+      "tileSliceMs": 0.7000000000116415
+    },
+    "return": {
+      "finish": {
+        "mode": "running",
+        "tiles": 6,
+        "textures": 17,
+        "programs": 32,
+        "geometries": 98
+      },
+      "title": {
+        "mode": "title",
+        "tiles": 7,
+        "textures": 17,
+        "programs": 32,
+        "geometries": 98
+      },
+      "next": {
+        "mode": "running",
+        "tiles": 6,
+        "textures": 17,
+        "programs": 32,
+        "geometries": 93
+      }
+    },
+    "auto": {
+      "qualityChanges": [
+        [
+          "balanced",
+          0
+        ],
+        [
+          "low",
+          4
+        ],
+        [
+          "balanced",
+          10
+        ],
+        [
+          "high",
+          15.008333333333333
+        ]
+      ],
+      "atlases": [
+        "full"
+      ],
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 34,
+        "peakGeometries": 81,
+        "presentation": {
+          "samples": 1048,
+          "maxMs": 1027.9000000000015,
+          "over20": 900,
+          "over33_3": 888,
+          "over50": 884,
+          "over100": 870,
+          "averageMs": 243.11
+        },
+        "cpu": {
+          "samples": 1049,
+          "maxMs": 813.6999999999971,
+          "over20": 6,
+          "over33_3": 6,
+          "over50": 6,
+          "over100": 6,
+          "averageMs": 5.04
+        },
+        "averageFPS": 4.1
+      }
+    }
+  },
+  "restarts": [
+    {
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 53,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 1656.4000000000087,
+          "over20": 22,
+          "over33_3": 20,
+          "over50": 20,
+          "over100": 20,
+          "averageMs": 353.39
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 1010.8000000000029,
+          "over20": 2,
+          "over33_3": 2,
+          "over50": 2,
+          "over100": 2,
+          "averageMs": 67.95
+        },
+        "averageFPS": 2.8
+      },
+      "final": {
+        "geometries": 49,
+        "textures": 19,
+        "programs": 24,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 6,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 2,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 53,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 1103.7000000000116,
+          "over20": 21,
+          "over33_3": 21,
+          "over50": 21,
+          "over100": 21,
+          "averageMs": 399.54
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 10.599999999976717,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 3.23
+        },
+        "averageFPS": 2.5
+      },
+      "final": {
+        "geometries": 50,
+        "textures": 20,
+        "programs": 24,
+        "tiles": 6,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 3,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 701,
+          "over20": 20,
+          "over33_3": 20,
+          "over50": 20,
+          "over100": 20,
+          "averageMs": 309.36
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 5.600000000005821,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 2.88
+        },
+        "averageFPS": 3.2
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 4,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 691.8000000000175,
+          "over20": 17,
+          "over33_3": 17,
+          "over50": 17,
+          "over100": 17,
+          "averageMs": 319.4
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 9.10000000000582,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 3.15
+        },
+        "averageFPS": 3.1
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 5,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 451.19999999998254,
+          "over20": 23,
+          "over33_3": 23,
+          "over50": 23,
+          "over100": 23,
+          "averageMs": 309.58
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 8.699999999982538,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 3.25
+        },
+        "averageFPS": 3.2
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 6,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 998.7999999999884,
+          "over20": 22,
+          "over33_3": 21,
+          "over50": 21,
+          "over100": 21,
+          "averageMs": 321.87
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 9.60000000000582,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 2.82
+        },
+        "averageFPS": 3.1
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 7,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 643.8999999999942,
+          "over20": 22,
+          "over33_3": 22,
+          "over50": 22,
+          "over100": 22,
+          "averageMs": 308.97
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 7.099999999976717,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 2.9
+        },
+        "averageFPS": 3.2
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 8,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 363.8999999999942,
+          "over20": 24,
+          "over33_3": 24,
+          "over50": 24,
+          "over100": 24,
+          "averageMs": 321.25
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 9.5,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 2.52
+        },
+        "averageFPS": 3.1
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 9,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 550.5,
+          "over20": 24,
+          "over33_3": 24,
+          "over50": 24,
+          "over100": 24,
+          "averageMs": 321.6
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 7.399999999994179,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 2.7
+        },
+        "averageFPS": 3.1
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 10,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 54,
+        "presentation": {
+          "samples": 25,
+          "maxMs": 700.2999999999884,
+          "over20": 19,
+          "over33_3": 19,
+          "over50": 19,
+          "over100": 19,
+          "averageMs": 324.58
+        },
+        "cpu": {
+          "samples": 26,
+          "maxMs": 7.7999999999883585,
+          "over20": 0,
+          "over33_3": 0,
+          "over50": 0,
+          "over100": 0,
+          "averageMs": 3.02
+        },
+        "averageFPS": 3.1
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 25,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    }
+  ],
+  "installation": {
+    "engine": "chromium",
+    "disclosure": "30.66 MB to download \u00b7 30.75 MB total",
+    "interruption": "The download stopped. Retry to resume from your verified files.",
+    "interruptedAsset": "labrador.glb",
+    "offlineBuild": {
+      "version": "1.0.0-rc.14.0",
+      "id": "0643014"
+    }
+  },
+  "verification": {
+    "version": "bcdc3d32e57acdaf97bf",
+    "files": 326,
+    "buildBytes": 80146719,
+    "requiredFiles": 321,
+    "requiredBytes": 30752849,
+    "uniqueRequiredBytes": 30752849,
+    "shellBytes": 146809,
+    "uniqueShellBytes": 146809
+  },
+  "sightlines": [
+    {
+      "after": false,
+      "high": false,
+      "lane": -1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": false,
+      "high": false,
+      "lane": 0,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": false,
+      "high": false,
+      "lane": 1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": false,
+      "high": true,
+      "lane": -1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": false,
+      "high": true,
+      "lane": 0,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": false,
+      "high": true,
+      "lane": 1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": true,
+      "high": false,
+      "lane": -1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": true,
+      "high": false,
+      "lane": 0,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": true,
+      "high": false,
+      "lane": 1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": true,
+      "high": true,
+      "lane": -1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": true,
+      "high": true,
+      "lane": 0,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    },
+    {
+      "after": true,
+      "high": true,
+      "lane": 1,
+      "minMargin": 0.8040054478917569,
+      "rays": 9650,
+      "tree": 0,
+      "neverClear": 0,
+      "clipped": 0
+    }
+  ],
+  "air": [
+    {
+      "region": "gulf",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 1,
+          "mean": 0,
+          "peak": 0
+        }
+      ],
+      "transmission30m": [
+        0.8736,
+        0.976
+      ]
+    },
+    {
+      "region": "cypress",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.7061,
+          "peak": 0.9366
+        },
+        {
+          "lane": 0,
+          "mean": 0.717,
+          "peak": 0.9554
+        },
+        {
+          "lane": 1,
+          "mean": 0.6737,
+          "peak": 0.8967
+        }
+      ],
+      "transmission30m": [
+        0.8508,
+        0.9708
+      ]
+    },
+    {
+      "region": "flyway",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.0538,
+          "peak": 0.6387
+        },
+        {
+          "lane": 0,
+          "mean": 0,
+          "peak": 0.0053
+        },
+        {
+          "lane": 1,
+          "mean": 0.0003,
+          "peak": 0.0321
+        }
+      ],
+      "transmission30m": [
+        0.886,
+        0.9738
+      ]
+    },
+    {
+      "region": "timber",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.6923,
+          "peak": 0.9433
+        },
+        {
+          "lane": 0,
+          "mean": 0.5774,
+          "peak": 0.8635
+        },
+        {
+          "lane": 1,
+          "mean": 0.3193,
+          "peak": 0.8548
+        }
+      ],
+      "transmission30m": [
+        0.854,
+        0.9588
+      ]
+    },
+    {
+      "region": "ozark",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.3105,
+          "peak": 0.9479
+        },
+        {
+          "lane": 0,
+          "mean": 0.2518,
+          "peak": 0.8975
+        },
+        {
+          "lane": 1,
+          "mean": 0.1616,
+          "peak": 0.8774
+        }
+      ],
+      "transmission30m": [
+        0.886,
+        0.976
+      ]
+    },
+    {
+      "region": "farm",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 1,
+          "mean": 0,
+          "peak": 0
+        }
+      ],
+      "transmission30m": [
+        0.886,
+        0.9738
+      ]
+    },
+    {
+      "region": "platte",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 1,
+          "mean": 0,
+          "peak": 0
+        }
+      ],
+      "transmission30m": [
+        0.892,
+        0.976
+      ]
+    },
+    {
+      "region": "sandhills",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 1,
+          "mean": 0,
+          "peak": 0
+        }
+      ],
+      "transmission30m": [
+        0.8932,
+        0.976
+      ]
+    },
+    {
+      "region": "prairie",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.2809,
+          "peak": 0.8786
+        },
+        {
+          "lane": 0,
+          "mean": 0.2165,
+          "peak": 0.9014
+        },
+        {
+          "lane": 1,
+          "mean": 0.0985,
+          "peak": 0.777
+        }
+      ],
+      "transmission30m": [
+        0.8799,
+        0.971
+      ]
+    },
+    {
+      "region": "dakota",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.125,
+          "peak": 0.84
+        },
+        {
+          "lane": 0,
+          "mean": 0.1498,
+          "peak": 0.8585
+        },
+        {
+          "lane": 1,
+          "mean": 0.0961,
+          "peak": 0.8554
+        }
+      ],
+      "transmission30m": [
+        0.8885,
+        0.976
+      ]
+    },
+    {
+      "region": "manitoba",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 1,
+          "mean": 0,
+          "peak": 0
+        }
+      ],
+      "transmission30m": [
+        0.8909,
+        0.976
+      ]
+    },
+    {
+      "region": "parklands",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.5741,
+          "peak": 0.963
+        },
+        {
+          "lane": 0,
+          "mean": 0.5387,
+          "peak": 0.943
+        },
+        {
+          "lane": 1,
+          "mean": 0.4514,
+          "peak": 0.9182
+        }
+      ],
+      "transmission30m": [
+        0.8897,
+        0.976
+      ]
+    },
+    {
+      "region": "boreal",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.114,
+          "peak": 0.9648
+        },
+        {
+          "lane": 0,
+          "mean": 0.0677,
+          "peak": 0.8201
+        },
+        {
+          "lane": 1,
+          "mean": 0,
+          "peak": 0
+        }
+      ],
+      "transmission30m": [
+        0.8805,
+        0.9713
+      ]
+    },
+    {
+      "region": "foothills",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0.2366,
+          "peak": 0.9579
+        },
+        {
+          "lane": 0,
+          "mean": 0.2133,
+          "peak": 0.9235
+        },
+        {
+          "lane": 1,
+          "mean": 0.1227,
+          "peak": 0.862
+        }
+      ],
+      "transmission30m": [
+        0.8915,
+        0.976
+      ]
+    },
+    {
+      "region": "mountain",
+      "lanes": [
+        {
+          "lane": -1,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 0,
+          "mean": 0,
+          "peak": 0
+        },
+        {
+          "lane": 1,
+          "mean": 0,
+          "peak": 0
+        }
+      ],
+      "transmission30m": [
+        0.895,
+        0.976
+      ]
+    }
+  ]
+}

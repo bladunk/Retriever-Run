@@ -29,19 +29,23 @@ export function cornModel(stubble = false, distant = false) {
       const length = (.60 - leaf * .052) * (.83 + random() * .36)
       const tint = [0xb69050, 0xc7a366, 0xaa8449, 0xbba677][leaf % 4]
       const first = positions.length / 3
-      for (let segment = 0; segment < 5; segment++) {
-        const t = segment * .25
+      // The far LOD keeps both curved blade edges, but no central
+      // vein or quarter nodes at subpixel widths.
+      const segments = distant ? 2 : 4
+      const columns = distant ? 2 : 3
+      for (let segment = 0; segment <= segments; segment++) {
+        const t = segment / segments
         const side = (Math.sin(t * Math.PI) * .062 + .005) * (1 - leaf * .043)
         const reach = t * length
         const y = base + Math.sin(t * 3.1) * .158 - .21 * t ** 2
-        for (const k of [-1, 0, 1]) {
+        for (let k=-1; k<=1; k+=distant ? 2 : 1) {
           vertex(Math.cos(angle) * reach - Math.sin(angle) * side * k + .054 * base,
             y - Math.abs(k) * .035 - k * t * .032,
-            Math.sin(angle) * reach + Math.cos(angle) * side * k, tint, k ? .84 : 1.06)
+            Math.sin(angle) * reach + Math.cos(angle) * side * k, tint, distant ? .95 : k ? .84 : 1.06)
         }
-        if (segment) for (let col = 0; col < 2; col++) {
-          const a = first + (segment - 1) * 3 + col
-          indices.push(a, a + 3, a + 1, a + 1, a + 3, a + 4)
+        if (segment) for (let col = 0; col < columns-1; col++) {
+          const a = first + (segment - 1) * columns + col
+          indices.push(a, a + columns, a + 1, a + 1, a + columns, a + columns + 1)
         }
       }
     }
