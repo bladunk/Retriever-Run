@@ -1,0 +1,1943 @@
+{
+  "cypress-ultra-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 49479680,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "cypress",
+    "tier": "ultra",
+    "mode": "probe",
+    "seed": 7,
+    "distance": 583.6767199999999,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 18286.20000000298,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 295548
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 5,
+        "triangles": 135880
+      },
+      "probe": {
+        "passes": 6,
+        "calls": 72,
+        "triangles": 1782120
+      }
+    },
+    "geometries": 20,
+    "textures": 18,
+    "programs": 22,
+    "draws": 20,
+    "triangles": 323871,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0,
+    "before": {
+      "geometries": 20,
+      "textures": 18,
+      "programs": 22
+    },
+    "samples": [
+      1030.8,
+      976.4,
+      1017.4,
+      1250.5,
+      1069.5,
+      1366.2,
+      1222,
+      995.5,
+      1166.5,
+      916.3,
+      854.8,
+      913.6
+    ]
+  },
+  "marsh-ultra-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 49479680,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 23,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "marsh",
+    "tier": "ultra",
+    "mode": "probe",
+    "seed": 7,
+    "distance": 95.04853333333334,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 10415.89999999851,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 3,
+        "triangles": 134811
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 1,
+        "triangles": 74970
+      },
+      "probe": {
+        "passes": 6,
+        "calls": 24,
+        "triangles": 817698
+      }
+    },
+    "geometries": 12,
+    "textures": 13,
+    "programs": 14,
+    "draws": 12,
+    "triangles": 163134,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0,
+    "before": {
+      "geometries": 12,
+      "textures": 13,
+      "programs": 14
+    },
+    "samples": [
+      346,
+      327.9,
+      404.9,
+      402.3,
+      477.1,
+      635.9,
+      503.7,
+      306.9,
+      394.4,
+      370.7,
+      310.3,
+      310.3
+    ]
+  },
+  "ozark-ultra-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 48244096,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "ozark",
+    "tier": "ultra",
+    "mode": "banks",
+    "seed": 7,
+    "distance": 2569.3143066666667,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 17809.10000000149,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 13,
+        "triangles": 446276
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 6,
+        "triangles": 372238
+      }
+    },
+    "geometries": 22,
+    "textures": 18,
+    "programs": 23,
+    "draws": 31,
+    "triangles": 647617,
+    "reflectionCalls": 9,
+    "reflectionTriangles": 173018,
+    "extraPasses": 1,
+    "error": 0,
+    "before": {
+      "geometries": 22,
+      "textures": 18,
+      "programs": 23
+    },
+    "samples": [
+      1625.8,
+      1733.5,
+      1645,
+      1725.8,
+      1370.6,
+      1904.6,
+      1855,
+      1280.5,
+      1287.3,
+      1514.1,
+      1356.8,
+      1382.6
+    ]
+  },
+  "rockies-ultra-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 48244096,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "rockies",
+    "tier": "ultra",
+    "mode": "banks",
+    "seed": 7,
+    "distance": 10951.051409333333,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 16211.099999997765,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 349464
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 5,
+        "triangles": 281894
+      }
+    },
+    "geometries": 20,
+    "textures": 18,
+    "programs": 21,
+    "draws": 28,
+    "triangles": 539441,
+    "reflectionCalls": 8,
+    "reflectionTriangles": 161654,
+    "extraPasses": 1,
+    "error": 0,
+    "before": {
+      "geometries": 20,
+      "textures": 18,
+      "programs": 21
+    },
+    "samples": [
+      1092.6,
+      1228.3,
+      1341,
+      1166.8,
+      1125.5,
+      1261.1,
+      1193.9,
+      1095.3,
+      1329.6,
+      1078,
+      1204.9,
+      1137
+    ]
+  },
+  "cypress-experimental-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 192463232,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "cypress",
+    "tier": "experimental",
+    "mode": "planar",
+    "seed": 7,
+    "distance": 583.6767199999999,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 49418.199999999255,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 448450
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 5,
+        "triangles": 275404
+      }
+    },
+    "geometries": 20,
+    "textures": 18,
+    "programs": 25,
+    "draws": 32,
+    "triangles": 926695,
+    "reflectionCalls": 12,
+    "reflectionTriangles": 449922,
+    "extraPasses": 1,
+    "error": 0,
+    "before": {
+      "geometries": 20,
+      "textures": 18,
+      "programs": 25
+    },
+    "samples": [
+      6693.4,
+      7526.5,
+      7902.2,
+      7118.5,
+      7085.5,
+      6075.6,
+      6330.6,
+      6372.8,
+      6230.3,
+      5787.6,
+      5855.6,
+      5076.3
+    ]
+  },
+  "cypress-mobile-auto": {
+    "mapBytes": 29623644,
+    "targetBytes": 12369920,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        413824
+      ],
+      [
+        "forest_ground_04.webp",
+        153348
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        699742
+      ],
+      [
+        "gravelly_sand.webp",
+        181188
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        682632
+      ],
+      [
+        "rock_face_03.webp",
+        147038
+      ],
+      [
+        "bark_willow_02.webp",
+        229004
+      ],
+      [
+        "rock_face_03-surface.webp",
+        636262
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        711832
+      ]
+    ],
+    "scene": "cypress",
+    "tier": "mobile",
+    "mode": "probe",
+    "seed": 7,
+    "distance": 583.6767199999999,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 16723.900000002235,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 8,
+        "triangles": 190406
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 3,
+        "triangles": 66624
+      },
+      "probe": {
+        "passes": 6,
+        "calls": 54,
+        "triangles": 1151268
+      }
+    },
+    "geometries": 17,
+    "textures": 18,
+    "programs": 22,
+    "draws": 17,
+    "triangles": 218729,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0,
+    "before": {
+      "geometries": 17,
+      "textures": 18,
+      "programs": 22
+    },
+    "samples": [
+      788.1,
+      816.8,
+      842.5,
+      968.3,
+      596.3,
+      907.2,
+      964.3,
+      830.5,
+      883.3,
+      890.9,
+      522.7,
+      594.1
+    ]
+  },
+  "cypress-ultra-main": {
+    "mapBytes": 117986660,
+    "targetBytes": 33554432,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 33,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ],
+      [
+        "frontier-horizons.webp",
+        405968
+      ],
+      [
+        "field-atlas-full.webp",
+        2573034
+      ]
+    ],
+    "scene": "cypress",
+    "tier": "ultra",
+    "mode": "main",
+    "seed": 7,
+    "distance": 583.6767199999999,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 23932.300000000745,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 295548
+      }
+    },
+    "geometries": 20,
+    "textures": 17,
+    "programs": 14,
+    "draws": 13,
+    "triangles": 665660,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0
+  },
+  "cypress-ultra-planar": {
+    "mapBytes": 80549212,
+    "targetBytes": 48244096,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "cypress",
+    "tier": "ultra",
+    "mode": "planar",
+    "seed": 7,
+    "distance": 583.6767199999999,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 17390.60000000149,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 295548
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 5,
+        "triangles": 135880
+      }
+    },
+    "geometries": 20,
+    "textures": 18,
+    "programs": 25,
+    "draws": 32,
+    "triangles": 620891,
+    "reflectionCalls": 12,
+    "reflectionTriangles": 297020,
+    "extraPasses": 1,
+    "error": 0,
+    "before": {
+      "geometries": 20,
+      "textures": 18,
+      "programs": 25
+    },
+    "samples": [
+      1817.2,
+      1685.8,
+      1900.7,
+      1521.2,
+      1409.6,
+      1690.1,
+      1420.2,
+      1999.9,
+      2114.4,
+      1594.4,
+      1290.6,
+      1283.7
+    ]
+  },
+  "marsh-experimental-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 192463232,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "marsh",
+    "tier": "experimental",
+    "mode": "planar",
+    "seed": 7,
+    "distance": 95.04853333333334,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 43164.10000000149,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 3,
+        "triangles": 258885
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 1,
+        "triangles": 199044
+      }
+    },
+    "geometries": 12,
+    "textures": 13,
+    "programs": 15,
+    "draws": 16,
+    "triangles": 547565,
+    "reflectionCalls": 4,
+    "reflectionTriangles": 260357,
+    "extraPasses": 1,
+    "error": 0,
+    "before": {
+      "geometries": 12,
+      "textures": 13,
+      "programs": 15
+    },
+    "samples": [
+      4298,
+      4255.5,
+      4265.8,
+      3719.6,
+      3682,
+      3681,
+      3256.4,
+      2805.5,
+      2538.4,
+      2657,
+      2216,
+      2427.9
+    ]
+  },
+  "marsh-mobile-auto": {
+    "mapBytes": 29623644,
+    "targetBytes": 12369920,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 23,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        413824
+      ],
+      [
+        "forest_ground_04.webp",
+        153348
+      ],
+      [
+        "gravelly_sand.webp",
+        181188
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        699742
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        682632
+      ],
+      [
+        "rock_face_03.webp",
+        147038
+      ],
+      [
+        "rock_face_03-surface.webp",
+        636262
+      ],
+      [
+        "bark_willow_02.webp",
+        229004
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        711832
+      ]
+    ],
+    "scene": "marsh",
+    "tier": "mobile",
+    "mode": "probe",
+    "seed": 7,
+    "distance": 95.04853333333334,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 11672.10000000149,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 3,
+        "triangles": 63282
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 1,
+        "triangles": 29376
+      },
+      "probe": {
+        "passes": 6,
+        "calls": 24,
+        "triangles": 388524
+      }
+    },
+    "geometries": 12,
+    "textures": 13,
+    "programs": 14,
+    "draws": 12,
+    "triangles": 91605,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0,
+    "before": {
+      "geometries": 12,
+      "textures": 13,
+      "programs": 14
+    },
+    "samples": [
+      325.1,
+      895.4,
+      816.4,
+      1006.3,
+      1048.3,
+      663.1,
+      746.5,
+      836.5,
+      450.6,
+      553,
+      489.5,
+      297.8
+    ]
+  },
+  "marsh-ultra-main": {
+    "mapBytes": 126375260,
+    "targetBytes": 33554432,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 33,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ],
+      [
+        "frontier-horizons.webp",
+        405968
+      ],
+      [
+        "field-atlas-full.webp",
+        2573034
+      ],
+      [
+        "gulf-field-color.webp",
+        313128
+      ],
+      [
+        "gulf-field-pbr.webp",
+        1396916
+      ]
+    ],
+    "scene": "marsh",
+    "tier": "ultra",
+    "mode": "main",
+    "seed": 7,
+    "distance": 95.04853333333334,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 18869.900000002235,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 3,
+        "triangles": 134811
+      }
+    },
+    "geometries": 12,
+    "textures": 13,
+    "programs": 10,
+    "draws": 5,
+    "triangles": 504923,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0
+  },
+  "ozark-experimental-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 192463232,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "ozark",
+    "tier": "experimental",
+    "mode": "planar",
+    "seed": 7,
+    "distance": 2569.3143066666667,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 45943.099999997765,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 13,
+        "triangles": 812608
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 6,
+        "triangles": 563866
+      }
+    },
+    "geometries": 22,
+    "textures": 18,
+    "programs": 25,
+    "draws": 36,
+    "triangles": 1655011,
+    "reflectionCalls": 14,
+    "reflectionTriangles": 814080,
+    "extraPasses": 1,
+    "error": 0,
+    "before": {
+      "geometries": 22,
+      "textures": 18,
+      "programs": 25
+    },
+    "samples": [
+      9452.3,
+      11146.3,
+      8953.1,
+      8061.1,
+      7671.8,
+      6886.5,
+      7439.3,
+      7393.1,
+      8292.9,
+      6663.2,
+      6311.1,
+      6380.4
+    ]
+  },
+  "ozark-mobile-auto": {
+    "mapBytes": 29623644,
+    "targetBytes": 12369920,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 23,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        413824
+      ],
+      [
+        "forest_ground_04.webp",
+        153348
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        699742
+      ],
+      [
+        "gravelly_sand.webp",
+        181188
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        682632
+      ],
+      [
+        "rock_face_03.webp",
+        147038
+      ],
+      [
+        "rock_face_03-surface.webp",
+        636262
+      ],
+      [
+        "bark_willow_02.webp",
+        229004
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        711832
+      ]
+    ],
+    "scene": "ozark",
+    "tier": "mobile",
+    "mode": "probe",
+    "seed": 7,
+    "distance": 2569.3143066666667,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 19695.60000000149,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 176198
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 5,
+        "triangles": 118380
+      },
+      "probe": {
+        "passes": 6,
+        "calls": 72,
+        "triangles": 1066020
+      }
+    },
+    "geometries": 20,
+    "textures": 18,
+    "programs": 22,
+    "draws": 20,
+    "triangles": 204521,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0,
+    "before": {
+      "geometries": 20,
+      "textures": 18,
+      "programs": 22
+    },
+    "samples": [
+      819.3,
+      615.1,
+      795.2,
+      632.4,
+      514.4,
+      753.1,
+      701.3,
+      541.2,
+      685.7,
+      584.4,
+      501.4,
+      596.9
+    ]
+  },
+  "ozark-ultra-main": {
+    "mapBytes": 117986660,
+    "targetBytes": 33554432,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 33,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ],
+      [
+        "frontier-horizons.webp",
+        405968
+      ],
+      [
+        "field-atlas-full.webp",
+        2573034
+      ]
+    ],
+    "scene": "ozark",
+    "tier": "ultra",
+    "mode": "main",
+    "seed": 7,
+    "distance": 2569.3143066666667,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 20816.300000000745,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 13,
+        "triangles": 446276
+      }
+    },
+    "geometries": 22,
+    "textures": 17,
+    "programs": 14,
+    "draws": 15,
+    "triangles": 816388,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0
+  },
+  "rockies-experimental-auto": {
+    "mapBytes": 80549212,
+    "targetBytes": 192463232,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 24,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "rockies",
+    "tier": "experimental",
+    "mode": "planar",
+    "seed": 7,
+    "distance": 10951.051409333333,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 33171.900000002235,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 629104
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 5,
+        "triangles": 469568
+      }
+    },
+    "geometries": 20,
+    "textures": 18,
+    "programs": 23,
+    "draws": 32,
+    "triangles": 1288003,
+    "reflectionCalls": 12,
+    "reflectionTriangles": 630576,
+    "extraPasses": 1,
+    "error": 0,
+    "before": {
+      "geometries": 20,
+      "textures": 18,
+      "programs": 23
+    },
+    "samples": [
+      7353.6,
+      7094.9,
+      7009.6,
+      7244.3,
+      6602.4,
+      6925.2,
+      7515.4,
+      7057.1,
+      6294.1,
+      6098.2,
+      6452.2,
+      6190.7
+    ]
+  },
+  "rockies-mobile-auto": {
+    "mapBytes": 29623644,
+    "targetBytes": 12369920,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 23,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        413824
+      ],
+      [
+        "forest_ground_04.webp",
+        153348
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        699742
+      ],
+      [
+        "gravelly_sand.webp",
+        181188
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        682632
+      ],
+      [
+        "rock_face_03.webp",
+        147038
+      ],
+      [
+        "bark_willow_02.webp",
+        229004
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        711832
+      ],
+      [
+        "rock_face_03-surface.webp",
+        636262
+      ]
+    ],
+    "scene": "rockies",
+    "tier": "mobile",
+    "mode": "probe",
+    "seed": 7,
+    "distance": 10951.051409333333,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 10129.400000002235,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 9,
+        "triangles": 130748
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 4,
+        "triangles": 82068
+      },
+      "probe": {
+        "passes": 6,
+        "calls": 60,
+        "triangles": 793320
+      }
+    },
+    "geometries": 18,
+    "textures": 18,
+    "programs": 20,
+    "draws": 18,
+    "triangles": 159071,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0,
+    "before": {
+      "geometries": 18,
+      "textures": 18,
+      "programs": 20
+    },
+    "samples": [
+      635.4,
+      609.9,
+      998.5,
+      1354,
+      2205.8,
+      915.9,
+      874.1,
+      1546.8,
+      582.6,
+      503.7,
+      514.9,
+      863.9
+    ]
+  },
+  "rockies-ultra-main": {
+    "mapBytes": 117986660,
+    "targetBytes": 33554432,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 33,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ],
+      [
+        "frontier-horizons.webp",
+        405968
+      ],
+      [
+        "field-atlas-full.webp",
+        2573034
+      ]
+    ],
+    "scene": "rockies",
+    "tier": "ultra",
+    "mode": "main",
+    "seed": 7,
+    "distance": 10951.051409333333,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 22697.699999999255,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 349464
+      }
+    },
+    "geometries": 20,
+    "textures": 17,
+    "programs": 13,
+    "draws": 13,
+    "triangles": 719576,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0
+  },
+  "rockies-ultra-probe": {
+    "mapBytes": 80549212,
+    "targetBytes": 49479680,
+    "shaders": [
+      {
+        "compiled": true,
+        "log": ""
+      },
+      {
+        "compiled": true,
+        "log": ""
+      }
+    ],
+    "activeUniforms": 23,
+    "imagesAndModels": [
+      [
+        "labrador.glb",
+        953856
+      ],
+      [
+        "sprays.webp",
+        1142494
+      ],
+      [
+        "forest_ground_04.webp",
+        663098
+      ],
+      [
+        "forest_ground_04-surface.webp",
+        2662556
+      ],
+      [
+        "gravelly_sand.webp",
+        785134
+      ],
+      [
+        "gravelly_sand-surface.webp",
+        2667872
+      ],
+      [
+        "rock_face_03.webp",
+        590002
+      ],
+      [
+        "rock_face_03-surface.webp",
+        2420564
+      ],
+      [
+        "bark_willow_02.webp",
+        872064
+      ],
+      [
+        "bark_willow_02-surface.webp",
+        2710202
+      ]
+    ],
+    "scene": "rockies",
+    "tier": "ultra",
+    "mode": "probe",
+    "seed": 7,
+    "distance": 10951.051409333333,
+    "viewport": [
+      800,
+      450
+    ],
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "initMs": 17379.5,
+    "setup": {
+      "sun": {
+        "passes": 1,
+        "calls": 11,
+        "triangles": 349464
+      },
+      "bed": {
+        "passes": 1,
+        "calls": 5,
+        "triangles": 281894
+      },
+      "probe": {
+        "passes": 6,
+        "calls": 72,
+        "triangles": 2105616
+      }
+    },
+    "geometries": 20,
+    "textures": 18,
+    "programs": 20,
+    "draws": 20,
+    "triangles": 377787,
+    "reflectionCalls": 0,
+    "reflectionTriangles": 0,
+    "extraPasses": 0,
+    "error": 0,
+    "before": {
+      "geometries": 20,
+      "textures": 18,
+      "programs": 20
+    },
+    "samples": [
+      914,
+      1091.6,
+      886.7,
+      1251.1,
+      1179.2,
+      884,
+      704.8,
+      1007.4,
+      803.3,
+      1103.9,
+      1026.5,
+      659.7
+    ]
+  }
+}
