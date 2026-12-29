@@ -183,6 +183,23 @@ try {
   page.on('console', msg => {
     if (args.includes('wildlife-breaks') && msg.type() === 'error' && /Couldn't load texture/.test(msg.text())) console.error(msg.text())
   })
+  if (args.includes('gl-trace')) await page.addInitScript(() => {
+    const events = window.glTrace = { counts:{}, slow:[], frames:[] }
+    const prototype = WebGL2RenderingContext.prototype
+    for (const method of ['compileShader','linkProgram','getProgramParameter','getShaderParameter',
+      'useProgram','texImage2D','texSubImage2D','texStorage2D','bufferData','generateMipmap',
+      'drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','getUniformLocation']) {
+      const call = prototype[method]
+      prototype[method] = function (...args) {
+        const start = performance.now()
+        const value = call.apply(this,args)
+        const ms = performance.now()-start
+        events.counts[method] = (events.counts[method] || 0)+1
+        if (ms >= 4 && events.slow.length<120) events.slow.push({method,start,ms,mode:window.retrieverDebug?.mode})
+        return value
+      }
+    }
+  })
   await page.addInitScript(initial => {
     const quality = new URLSearchParams(location.search).get('qaview') || initial.quality
     const profile = { quality, masterVolume: 0 }
@@ -258,6 +275,8 @@ try {
       const start = performance.now()
       callback(stamp)
       const frame = window.retrieverDebug
+      if (window.glTrace && performance.now()-start>=25 && window.glTrace.frames.length<80)
+        window.glTrace.frames.push({start,ms:performance.now()-start,mode:frame?.mode,tick:frame?.ticks,...window.glTrace.counts})
       if (qa.soak && !qa.stopCapture && window.storeHuntFrame && frame?.mode === 'running' && qa.lastTick !== frame.ticks) {
         qa.lastTick = frame.ticks
         window.storeHuntFrame(frame.ticks,document.querySelector('#trail').toDataURL('image/jpeg',.92))
@@ -1167,6 +1186,7 @@ try {
     const soak = await page.evaluate(() => ({ ...window.phaseThreeQA.soak, state: window.retrieverDebug }))
     const endPerformance = await page.evaluate(() => window.retrieverPerformance())
     const wallSeconds = (performance.now()-recordingStarted)/1000
+    if (args.includes('gl-trace')) await writeFile(resolve(output,'gl.json'),JSON.stringify(await page.evaluate(() => window.glTrace),null,2)+'\n')
     await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from, wallSeconds,
       offline: args.includes('offline'), introPlays, sameDocument, quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
       videoStart, videoEnd:videoStart === null ? null : (performance.now() - recordingStarted) / 1000,
