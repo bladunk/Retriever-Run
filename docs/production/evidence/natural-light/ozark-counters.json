@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 21,
+    "peakGeometries": 76,
+    "presentation": {
+      "samples": 171,
+      "maxMs": 1990.1999999999534,
+      "over20": 168,
+      "over33_3": 168,
+      "over50": 168,
+      "over100": 168,
+      "averageMs": 673.77
+    },
+    "cpu": {
+      "samples": 172,
+      "maxMs": 1350.6999999999534,
+      "over20": 3,
+      "over33_3": 2,
+      "over50": 2,
+      "over100": 2,
+      "averageMs": 15.6
+    },
+    "averageFPS": 1.5
+  },
+  {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 21,
+    "peakGeometries": 76,
+    "presentation": {
+      "samples": 171,
+      "maxMs": 1747.7000000000116,
+      "over20": 168,
+      "over33_3": 168,
+      "over50": 168,
+      "over100": 167,
+      "averageMs": 564.7
+    },
+    "cpu": {
+      "samples": 172,
+      "maxMs": 1014.1999999999971,
+      "over20": 2,
+      "over33_3": 2,
+      "over50": 2,
+      "over100": 2,
+      "averageMs": 12.89
+    },
+    "averageFPS": 1.8
+  }
+]

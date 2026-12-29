@@ -96,7 +96,7 @@ export function createHazard(parent, type, x = 0, z = 0, wide = false, variant =
   if (type === 'stream') return object.add(createPuddleSurface(marshWater, true))
   if (type === 'washout') return object
   if (type === 'rock') {
-    object.add(rockMesh(variant, turn))
+    object.add(rockMesh(variant, turn), contactShadow('rock'))
     return object
   }
   if (type === 'leaning-tree') {

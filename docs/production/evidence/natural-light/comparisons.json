@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Southern Cypress Swamp",
+    "key": "cypress",
+    "fps": 15,
+    "seconds": 10,
+    "from": 37.5,
+    "inputs": 5,
+    "seed": 17
+  },
+  {
+    "label": "Ozark River Country",
+    "key": "ozark",
+    "fps": 15,
+    "seconds": 10,
+    "from": 131,
+    "inputs": 8,
+    "seed": 17
+  },
+  {
+    "label": "Canadian Boreal Forest",
+    "key": "boreal",
+    "fps": 15,
+    "seconds": 10,
+    "from": 366.5,
+    "inputs": 8,
+    "seed": 17
+  }
+]

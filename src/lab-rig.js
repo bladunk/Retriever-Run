@@ -37,6 +37,19 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
     restSpaces.push(rest)
     dressMesh.push(tintLabradorCoat(node.material, rest, breed))
   })
+  // Only recolour materials owned by this dog. Never tint the pickup pool
+  // in the mouth. Restore the exact equipped palette before any kit change.
+  const palette = new Map()
+  function remember(node) {
+    if (node === mouth) return
+    if (node.material?.color) palette.set(node.material,node.material.color.clone())
+    for (const child of node.children) remember(child)
+  }
+  function illuminate(shade) {
+    for (const [material,base] of palette) {
+      material.color.setRGB(base.r*(1-.43*shade),base.g*(1-.32*shade),base.b*(1-.16*shade))
+    }
+  }
   let dressVest
   const planting = createPawPlanting(root, meshes)
   const mixer = new T.AnimationMixer(root)
@@ -132,6 +145,8 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       disposeModel({ root, mix: mixer })
     },
     appearance(gear) {
+      illuminate(0)
+      palette.clear()
       collarMaterial.color.setHex(gear.collar.color)
       dressCollar(gear.collar)
       bandana.appearance(gear.collar)
@@ -148,13 +163,15 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       for (const dress of dressMesh) dress(gear.coat)
       if (gear.vest.color !== null) dressVest ??= meshes.map((mesh, index) => createWorkingVest(mesh, restSpaces[index]))
       for (const dress of dressVest ?? []) dress(gear.vest)
+      remember(root)
     },
     reset() {
       air = groundCorrection = compression = earFollow = banking = sit = 0
       idle = 0
     },
-    pose({ dt, time, stride, airborne, jumpPhase, sliding, idle: resting, turn, landing, ground, wet = 0,
+    pose({ cover = 0, direct = 0, dt, time, stride, airborne, jumpPhase, sliding, idle: resting, turn, landing, ground, wet = 0,
       lateralSpeed = 0, retrieve, sinceRetrieve = Infinity, gait = 'idle', sit: sitting = false, kennel = false, speed = 11 }) {
+      illuminate(kennel || resting ? 0 : cover*(.39+.61*direct))
       const blend = -Math.expm1(-15 * dt)
       idle += (Number(resting) - idle) * blend
       air += (Number(airborne) - air) * -Math.expm1(-34 * dt)

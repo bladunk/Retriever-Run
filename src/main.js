@@ -1,3 +1,4 @@
+import { shadeAt } from './field-light.js'
 import { createCameraMotion } from './camera-motion.js'
 import { migrationChapter } from './migration-chapter.js'
 import { shareFrom } from './share-entry.js'
@@ -788,6 +789,7 @@ function initialize() {
       if (idle) titleWeather = weather
       setRockWeather(weather)
       trailPose = {
+        sun: weather.sun, direct: weather.direct, cover: shadeAt(distance,body.x,body.z),
         x: body.x, z: body.z, height, ground, sliding: body.depth, stride: replayStride ?? previousStride + (stride - previousStride) * alpha,
         time: visualTime, heading: idle ? -2.10 : body.angle - (run.mastery ? Math.max(-.14,Math.min(.14,display.lateralSpeed * .021)) : 0), turn, dt, idle, landing, wet: weather.wet,
         speed: display.speed, lateralSpeed: display.lateralSpeed, retrieve: carriedBird, sinceRetrieve: visualTime - lastRetrieve,
