@@ -71,7 +71,8 @@ await mkdir(output, { recursive: true })
 const origin = 'http://127.0.0.1:' + server.address().port
 const browser = await engine.launch(engine === chromium ? {
   executablePath: process.env.FIELD_CHROMIUM || undefined,
-  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  headless:!args.includes('mesa'),
+  args: args.includes('mesa') ? ['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist'] : ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 } : {})
 const quality = args.find(arg => ['low','high','balanced','auto'].includes(arg)) ?? 'balanced'
 const results = []
@@ -183,6 +184,31 @@ try {
   page.on('console', msg => {
     if (args.includes('wildlife-breaks') && msg.type() === 'error' && /Couldn't load texture/.test(msg.text())) console.error(msg.text())
   })
+  if (args.includes('gl-trace')) await page.addInitScript(() => {
+    const events = window.glTrace = { counts:{}, slow:[], frames:[] }
+    const prototype = WebGL2RenderingContext.prototype
+    const names = new WeakMap()
+    const methods = new Set([...Object.getOwnPropertyNames(prototype),...Object.getOwnPropertyNames(Object.getPrototypeOf(prototype))])
+    for (const method of methods) {
+      const call = Object.getOwnPropertyDescriptor(prototype,method)?.value ??
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(prototype),method)?.value
+      if (typeof call !== 'function' || method==='constructor') continue
+      prototype[method] = function (...args) {
+        const start = performance.now()
+        if (method==='shaderSource') {
+          const label=args[1].match(/#define SHADER_NAME[^\n]*/)?.[0]
+          const type=args[1].match(/#define SHADER_TYPE[^\n]*/)?.[0]
+          const features=args[1].match(/^#define (USE_MAP|USE_SKINNING|USE_INSTANCING|USE_COLOR|USE_MORPHTARGETS)$/gm)
+          names.set(args[0],[label,type,args[1].length,features])
+        } else if (method==='attachShader') names.set(args[0],names.get(args[1]))
+        const value = call.apply(this,args)
+        const ms = performance.now()-start
+        events.counts[method] = (events.counts[method] || 0)+1
+        if (ms >= 4 && events.slow.length<120) events.slow.push({method,start,ms,program:names.get(args[0]),mode:window.retrieverDebug?.mode})
+        return value
+      }
+    }
+  })
   await page.addInitScript(initial => {
     const quality = new URLSearchParams(location.search).get('qaview') || initial.quality
     const profile = { quality, masterVolume: 0 }
@@ -205,7 +231,15 @@ try {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: replay.inputs[replay.next++].key }))
     }
 
+    // During portrait filming allow exactly one game submission between
+    // browser captures. Keep DOM HUD and WebGL on the same simulation tick.
+    const pending = []
+    qa.release = () => {
+      qa.held = false
+      for (const fn of pending.splice(0)) window.requestAnimationFrame(fn)
+    }
     window.requestAnimationFrame = callback => native(ms => {
+      if (qa.held) { pending.push(callback); return }
       // A single display clock is shared by the game and other rAF callers.
       // Advancing it on both callbacks would double the scripted cadence.
       if (qa.soak?.precise) {
@@ -258,6 +292,10 @@ try {
       const start = performance.now()
       callback(stamp)
       const frame = window.retrieverDebug
+      if (window.glTrace && performance.now()-start>=25 && window.glTrace.frames.length<80)
+        window.glTrace.frames.push({start,ms:performance.now()-start,mode:frame?.mode,tick:frame?.ticks,...window.glTrace.counts})
+      if (qa.filmHUD && frame?.mode === 'running' && window.retrieverSimulationState().ticks >= qa.soak.stopTick)
+        qa.held = true
       if (qa.soak && !qa.stopCapture && window.storeHuntFrame && frame?.mode === 'running' && qa.lastTick !== frame.ticks) {
         qa.lastTick = frame.ticks
         window.storeHuntFrame(frame.ticks,document.querySelector('#trail').toDataURL('image/jpeg',.92))
@@ -960,8 +998,8 @@ try {
     const fps = option('film-fps', 24)
     const length = option('seconds', 3.5)
     const requested = option('from-seconds', 449)
-    assert.ok([15, 24, 30, 60].includes(fps))
-    assert.ok(Number.isFinite(length) && length > 0 && length <= 10)
+    assert.ok([10, 12, 15, 24, 30, 60].includes(fps))
+    assert.ok(Number.isFinite(length) && length > 0 && length <= 120)
     const ticksPerFrame = 120 / fps
     const from = Array.from({length:19}, (_,index) => requested + index/2).find(time => {
       const { pose } = simulateMastery(seed,time,{gauntlet:true,wildcard})
@@ -979,12 +1017,37 @@ try {
     },{ inputs,from,length,ticksPerFrame })
     await page.locator('#primary').tap()
     await settle(distance,quality)
-    await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
-    if (args.includes('frames')) {
+    if (!args.includes('hud')) await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
+    if (args.includes('hud')) {
+      assert.ok(engine === chromium && !args.includes('frames'), 'HUD mode uses Chromium DOM capture instead of canvas frames')
+      const session = await context.newCDPSession(page)
+      const count = Math.round(length*fps)
+      for (let index=0; index<count; index++) {
+        const target = (index+1)*ticksPerFrame
+        await page.evaluate(stop => {
+          const qa=window.phaseThreeQA
+          qa.filmHUD = true
+          qa.soak.stopTick=stop
+          qa.release()
+        },target)
+        await page.waitForFunction(()=>window.phaseThreeQA.held || window.retrieverDebug?.mode==='over',null,{polling:32,timeout:60000})
+        assert.equal(await page.evaluate(()=>window.retrieverSimulationState().ticks),target)
+        const frame = await session.send('Page.captureScreenshot',{format:'jpeg',quality:92})
+        await writeFile(resolve(output,String(index).padStart(4,'0')+'.jpg'),Buffer.from(frame.data,'base64'))
+        if (index%(fps*5)===0) console.log('Portrait frame',index)
+      }
+      const data = await page.evaluate(() => ({
+        driver:(gl => gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER))(document.querySelector('#trail').getContext('webgl2')),
+        state:window.retrieverSimulationState(), executed:window.phaseThreeQA.soak.next,
+        hunt:window.retrieverPerformance().hunt, build:window.retrieverPerformance().build,
+      }))
+      assert.equal(data.state.mode,'running')
+      await writeFile(resolve(output,'motion.json'),JSON.stringify({...data,inputs},null,2)+'\n')
+    } else if (args.includes('frames')) {
       const stop = Math.round(length * fps) * ticksPerFrame
       await page.evaluate(tick => { window.phaseThreeQA.soak.stopTick = tick },stop)
       await page.waitForFunction(t => window.retrieverSimulationState().ticks >= t ||
-        window.retrieverDebug.mode === 'over',stop,{timeout:420000})
+        window.retrieverDebug.mode === 'over',stop,{timeout:Math.max(420000,length*20000)})
       const data = await page.evaluate(() => {
         const { build, hunt, cameraMotion, fairness } = window.retrieverPerformance()
         return { build, hunt, cameraMotion, appearances:fairness?.encounteredPatterns?.appearances,
@@ -1167,6 +1230,7 @@ try {
     const soak = await page.evaluate(() => ({ ...window.phaseThreeQA.soak, state: window.retrieverDebug }))
     const endPerformance = await page.evaluate(() => window.retrieverPerformance())
     const wallSeconds = (performance.now()-recordingStarted)/1000
+    if (args.includes('gl-trace')) await writeFile(resolve(output,'gl.json'),JSON.stringify(await page.evaluate(() => window.glTrace),null,2)+'\n')
     await writeFile(resolve(output, 'soak.json'), JSON.stringify({ engine: engine.name(), seed, duration, from, wallSeconds,
       offline: args.includes('offline'), introPlays, sameDocument, quality, executed: soak.next, samples: soak.samples, elapsed: soak.state.elapsed,
       videoStart, videoEnd:videoStart === null ? null : (performance.now() - recordingStarted) / 1000,
