@@ -5,47 +5,6 @@ on:
 permissions:
   contents: read
 jobs:
-  motion:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {shot: pass1-gulf, at: 6}
-          - {shot: pass1-cypress, at: 37.5}
-          - {shot: pass1-flyway, at: 67}
-          - {shot: pass1-timber, at: 101.5}
-    runs-on: ubuntu-latest
-    timeout-minutes: 52
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            src
-            build
-            public
-            scripts
-            test
-            tools/forge
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: npm
-      - run: |
-          df -h .
-          npm ci
-          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
-          python3 -m pip install Pillow numpy
-      - run: |
-          npm run build
-          export FIELD_QA_OUTPUT="$PWD/qa-output/${{ matrix.shot }}"
-          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frames cinematic-motion seed=17 from-seconds=${{ matrix.at }} seconds=3 film-fps=15
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.shot }}
-          path: qa-output/
-          retention-days: 90
   trace:
     runs-on: ubuntu-latest
     timeout-minutes: 52
@@ -71,19 +30,14 @@ jobs:
           python3 -m pip install Pillow numpy
       - run: |
           npm run build
-          FIELD_QA_OUTPUT=qa-output/pass1-trace node scripts/phase-three-browser.mjs wildcard low small soak offline precise fast fast-long seconds=15 seed=7 gl-trace
+          FIELD_QA_OUTPUT=qa-output/names-trace node scripts/phase-three-browser.mjs wildcard low small soak offline precise fast fast-long seconds=15 seed=7 gl-trace
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pass1-trace
+          name: names-trace
           path: qa-output/
           retention-days: 90
-  stills:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {level: balanced}
+  opening:
     runs-on: ubuntu-latest
     timeout-minutes: 52
     steps:
@@ -108,11 +62,10 @@ jobs:
           python3 -m pip install Pillow numpy
       - run: |
           npm run build
-          export FIELD_QA_OUTPUT="$PWD/qa-output/pass1-${{ matrix.level }}"
-          node scripts/phase-three-browser.mjs wildcard ${{ matrix.level }} small film-capture frontier-pairs only=gulf only=cypress only=flyway only=timber
+          FIELD_QA_OUTPUT=qa-output/sync node scripts/phase-three-browser.mjs wildcard balanced small film-capture hud cinematic-motion seed=17 from-seconds=0 seconds=3 film-fps=12
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pass1-${{ matrix.level }}
+          name: sync
           path: qa-output/
           retention-days: 90
