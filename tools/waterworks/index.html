@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Waterworks · Retriever Run</title>
+<style>
+*{box-sizing:border-box}body{background:#112021;color:#fff;margin:0;font:14px system-ui}
+canvas{display:block;width:100%;height:100dvh;touch-action:none}
+header,footer{position:fixed;display:flex;align-items:center;gap:9px;flex-wrap:wrap;z-index:2;width:100%;padding:22px 3%;background:linear-gradient(#071819ed,transparent)}
+strong{letter-spacing:3px;font-size:13px;margin-right:auto}b{color:#f3c06d}
+footer{bottom:0;background:linear-gradient(transparent,#081919da)}
+button,select{background:#102223de;border:1px solid #f2e4bf66;border-radius:4px;color:#fff;padding:9px;font:inherit}
+input{flex:1;min-width:55px;accent-color:#f1bc58}output{font-variant-numeric:tabular-nums}#load{position:absolute;top:44%;width:100%;text-align:center}
+small{text-shadow:0 1px 4px black}body.clean header,body.clean footer{display:none}
+@media(max-width:750px){strong{width:100%}header,footer{padding:10px}small{display:none}select{font-size:12px;padding:6px}}
+</style>
+<header><strong><b>11</b>　WATERWORKS</strong>
+<select id="scene" aria-label="Habitat"></select>
+<select id="tier" aria-label="Render quality"><option value="experimental">Experimental</option><option value="ultra">Ultra</option><option value="mobile">Mobile</option></select>
+<select id="mode" aria-label="Reflection"><option value="auto">Tier default</option><option value="main">Main water</option><option value="probe">Probe</option><option value="banks">Reduced planar</option><option value="planar">Full planar</option></select>
+<select id="shot" aria-label="Camera"><option value="follow">Trail</option><option value="shore">Shoreline</option><option value="open">Reflections</option><option value="paws">Splash</option></select></header>
+<div id="load">Preparing the waterline…</div>
+<canvas></canvas>
+<footer><button id="toggle">Pause</button><input aria-label="Time" type="range" id="seek" min="0" max="5" step="0.01"><output></output>
+<small>Drag to look around · H hides controls</small></footer>
+<script type="module" src="./run.js"></script>
+</html>
