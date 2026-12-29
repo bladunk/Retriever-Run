@@ -186,16 +186,17 @@ try {
   if (args.includes('gl-trace')) await page.addInitScript(() => {
     const events = window.glTrace = { counts:{}, slow:[], frames:[] }
     const prototype = WebGL2RenderingContext.prototype
-    for (const method of ['compileShader','linkProgram','getProgramParameter','getShaderParameter',
-      'useProgram','texImage2D','texSubImage2D','texStorage2D','bufferData','generateMipmap',
-      'drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','getUniformLocation']) {
-      const call = prototype[method]
+    const methods = new Set([...Object.getOwnPropertyNames(prototype),...Object.getOwnPropertyNames(Object.getPrototypeOf(prototype))])
+    for (const method of methods) {
+      const call = Object.getOwnPropertyDescriptor(prototype,method)?.value ??
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(prototype),method)?.value
+      if (typeof call !== 'function' || method==='constructor') continue
       prototype[method] = function (...args) {
         const start = performance.now()
         const value = call.apply(this,args)
         const ms = performance.now()-start
         events.counts[method] = (events.counts[method] || 0)+1
-        if (ms >= 4 && events.slow.length<120) events.slow.push({method,start,ms,mode:window.retrieverDebug?.mode})
+        if (ms >= 4 && events.slow.length<120) events.slow.push({method,start,ms,stack:ms>100 ? new Error().stack : undefined,mode:window.retrieverDebug?.mode})
         return value
       }
     }
@@ -980,7 +981,7 @@ try {
     const length = option('seconds', 3.5)
     const requested = option('from-seconds', 449)
     assert.ok([15, 24, 30, 60].includes(fps))
-    assert.ok(Number.isFinite(length) && length > 0 && length <= 10)
+    assert.ok(Number.isFinite(length) && length > 0 && length <= 120)
     const ticksPerFrame = 120 / fps
     const from = Array.from({length:19}, (_,index) => requested + index/2).find(time => {
       const { pose } = simulateMastery(seed,time,{gauntlet:true,wildcard})
@@ -998,12 +999,12 @@ try {
     },{ inputs,from,length,ticksPerFrame })
     await page.locator('#primary').tap()
     await settle(distance,quality)
-    await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
+    if (!args.includes('hud')) await page.addStyleTag({content:'#game > :not(#trail) { visibility:hidden!important }'})
     if (args.includes('frames')) {
       const stop = Math.round(length * fps) * ticksPerFrame
       await page.evaluate(tick => { window.phaseThreeQA.soak.stopTick = tick },stop)
       await page.waitForFunction(t => window.retrieverSimulationState().ticks >= t ||
-        window.retrieverDebug.mode === 'over',stop,{timeout:420000})
+        window.retrieverDebug.mode === 'over',stop,{timeout:Math.max(420000,length*20000)})
       const data = await page.evaluate(() => {
         const { build, hunt, cameraMotion, fairness } = window.retrieverPerformance()
         return { build, hunt, cameraMotion, appearances:fairness?.encounteredPatterns?.appearances,
