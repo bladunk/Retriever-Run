@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  trace:
+  portrait:
     runs-on: ubuntu-latest
     timeout-minutes: 52
     steps:
@@ -30,10 +30,16 @@ jobs:
           python3 -m pip install Pillow numpy
       - run: |
           npm run build
-          FIELD_QA_OUTPUT=qa-output/paw-trace node scripts/phase-three-browser.mjs wildcard low small soak offline precise fast fast-long seconds=15 seed=7 gl-trace
+          export FIELD_QA_OUTPUT="$PWD/qa-output/opening"
+          node scripts/phase-three-browser.mjs wildcard balanced small film-capture hud cinematic-motion seed=17 from-seconds=0 seconds=120 film-fps=12
+          mkdir -p result/opening
+          cp qa-output/opening/*.json result/opening/
+          python3 -m pip install imageio-ffmpeg
+          FFMPEG=$(python3 -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')
+          "$FFMPEG" -loglevel error -framerate 12 -i qa-output/opening/%04d.jpg -pix_fmt yuv420p -c:v libx264 -preset fast -crf 18 -movflags +faststart result/opening/Hunt.mp4
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: paw-trace
-          path: qa-output/
+          name: opening
+          path: result/
           retention-days: 90

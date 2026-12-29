@@ -91,6 +91,8 @@ export function bankSurface(base) {
         float timber=smoothstep(${expeditionRegions[3].fadeFrom},${expeditionRegions[3].fadeTo},d)*
           (1.-smoothstep(${expeditionRegions[4].fadeFrom},${expeditionRegions[4].fadeTo},d));
         float bottomland=timber+swamp;
+        float delta=smoothstep(swampRange.y-29.,swampRange.y+18.,d)*
+          (1.-smoothstep(${expeditionRegions[3].fadeFrom},${expeditionRegions[3].fadeTo},d));
         float braid=smoothstep(platteRange.x-36.,platteRange.x+36.,d)*(1.-smoothstep(platteRange.y-36.,platteRange.y+36.,d));
         float alpine=smoothstep(alpineStart-35.,alpineStart+42.,d);
         float current=channel.y, silt=waterProfile.x;
@@ -164,6 +166,10 @@ export function bankSurface(base) {
           below=mix(below,below*vec3(.44,.61,.49),bottomland);
           sun*=1.-bottomland*(.63+.32*cover);
         }
+        // A turbid backwater still carries a glancing strip of open sky.
+        vec3 siltLight=vec3(.165,.116,.058)*(.58+.62*sun);
+        mirror=mix(mirror,siltLight,delta*(.70-.34*grazing));
+        below=mix(below,siltLight,delta*(1.-exp(-2.6*path))*.78);
         float strand=smoothstep(.014,.10+.05*bar,depth);
         float amount=(.065+.78*grazing+.12*waterProfile.z+.14*swamp)*strand;
         vec3 color=mix(below,mirror,min(.86,amount));

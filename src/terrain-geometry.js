@@ -170,6 +170,7 @@ export function buildTile(index, seed = 0) {
     const bankMix = T.MathUtils.lerp(from.bankMix,to.bankMix,blend)
     const thaw = T.MathUtils.lerp(from.thaw,to.thaw,blend)
     if (bankMix) alpineTint.setHex(from.bank).lerp(otherTint.setHex(to.bank),blend)
+    const southern = 1-T.MathUtils.smoothstep(distance,expeditionRegions[4].fadeFrom,expeditionRegions[4].fadeTo)
     const left = shoulder(distance,-1,zone), right = shoulder(distance,1,zone)
     sediment.setHex(left.nearColor).lerp(otherTint.setHex(left.farColor),zone.blend)
     for (let col = 0; col < offsets.length; col++) {
@@ -179,7 +180,6 @@ export function buildTile(index, seed = 0) {
       const y = terrainElevation(distance, x, zone, margin)
       const cut = edge < 10 ? drainage(distance,x) : 0
       const verge = Math.sin(distance*.58 + x*1.12)*.17 + Math.cos(distance*.21 - x*3.6)*.12
-      const southern = 1-T.MathUtils.smoothstep(distance,expeditionRegions[4].fadeFrom,expeditionRegions[4].fadeTo)
       const incursion = southern*(.37*Math.sin(x*1.71+distance*.39)+.24*Math.cos(x*2.91-distance*.54)+.25)
       const edgeFade = T.MathUtils.smoothstep(edge - margin.edge + incursion + verge - .92*cut,-.89,.92)
       uvs.push(x / 2.5, -distance / 2.5)

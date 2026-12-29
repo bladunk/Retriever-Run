@@ -118,11 +118,11 @@ export function southernReach({key,index,seed,earth,landmark,sign,trees,details,
         const k=far.vertex([u,v,w],color,.18)
         far.vertex([u+.04,v+.71*height,w],color,.85)
         if(last!==undefined) {
-          // Ribbons face inward. Two stepped breaks per half-metre
+          // Ribbons face inward. Stepped breaks along the top
           // leave a ragged line even when a player looks down the bank.
           if(side===1) far.indices.push(last,last+1,k,k,last+1,k+1)
           else far.indices.push(k,last+1,last,k+1,last+1,k)
-          for (let b=0;b<2;b++) {
+          for (let b=0;b<(row<2?2:1);b++) {
             const t=(b+random())*.45
             const l=far.vertex([u-side*.1,v+height*between(.85,1.21),w+t],color,1.39)
             if(side===1) far.indices.push(last+1,l,k+1)
@@ -158,17 +158,17 @@ export function southernReach({key,index,seed,earth,landmark,sign,trees,details,
   if (coast && index===8) {
     // One high skein on the approach to the pier. Encoded in the solid
     // batch, outside the authored wildlife and discovery systems.
-    for(let i=0;i<11;i++) {
+    for(let i=0;i<9;i++) {
       const rank=Math.ceil(i/2)
       const d=start+13-rank*2.18+random()
-      const [u,v,w]=point(d,(i%2 ? 1 : -1)*rank*2.34,between(10.2,11.9))
+      const [u,v,w]=point(d,(i%2 ? 1 : -1)*rank*2.34,between(11.6,13.2))
       const phase=random()*6.28
       const feather=0x413e31
       for(const sign of [-1,1]) {
         const k=far.vertex([u,v,w-.45],feather,1,phase,-20)
         far.vertex([u,v,w+.49],feather,1,phase,-20)
         far.vertex([u+sign*.53,v+.23,w+.11],feather,1,phase,-20.4)
-        far.vertex([u+sign*1.01,v+.16,w+.24],feather,1,phase,-21)
+        far.vertex([u+sign*.87,v+.16,w+.24],feather,1,phase,-21)
         far.indices.push(k,k+1,k+2,k+1,k,k+2,k+1,k+2,k+3,k+2,k+1,k+3)
       }
     }
