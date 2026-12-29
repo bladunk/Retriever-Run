@@ -1,0 +1,50 @@
+name: Confluence review
+on:
+  push:
+    branches: [codex/11b-capture]
+permissions:
+  contents: read
+jobs:
+  take:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {shot: a-gulf, at: 6, ref: 61d5aadd32e599631a39b97ae5bc501b52ccd9ac}
+          - {shot: a-timber, at: 101.5, ref: 61d5aadd32e599631a39b97ae5bc501b52ccd9ac}
+          - {shot: a-farm, at: 155, ref: 61d5aadd32e599631a39b97ae5bc501b52ccd9ac}
+          - {shot: a-alpine, at: 429, ref: 61d5aadd32e599631a39b97ae5bc501b52ccd9ac}
+          - {shot: b-farm, at: 155, ref: 1936f5947ce0c3a23d10f3f64d57d590ed377290}
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.ref }}
+          sparse-checkout: |
+            src
+            build
+            public
+            scripts
+            test
+            tools/forge
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: |
+          df -h .
+          npm ci
+          echo "FIELD_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          python3 -m pip install Pillow numpy
+      - run: |
+          npm run build
+          export FIELD_QA_OUTPUT="$PWD/qa-output/${{ matrix.shot }}"
+          node scripts/phase-three-browser.mjs wildcard balanced small film-capture frames cinematic-motion seed=17 from-seconds=${{ matrix.at }} seconds=10 film-fps=15
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.shot }}
+          path: qa-output/
+          retention-days: 90
