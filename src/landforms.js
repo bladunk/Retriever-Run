@@ -1,4 +1,3 @@
-import { tidalOpening } from './southern-reaches.js'
 import { expeditionBlend } from './expedition.js'
 import { alpineView } from './alpine-landscape.js'
 import { drainage, shoulder } from './trail-margin.js'
@@ -6,6 +5,16 @@ import { trailHeight } from './trail.js'
 
 const saturate = value => Math.min(1, Math.max(0, value))
 const dome = value => Math.exp(-value * value)
+
+function smooth(x,a,b) {
+  const t=saturate((x-a)/(b-a))
+  return t*t*(3-2*t)
+}
+
+function tidalOpening(d) {
+  // Coming out of the first stands, the banks fall away to a wide sound.
+  return smooth(d,135,185)*(1-smooth(d,226,289))
+}
 
 export function shoreHeight(region, distance, x) {
   const edge = Math.abs(x)

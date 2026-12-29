@@ -304,11 +304,7 @@ let contextReady = true
 
 function makeRenderer() {
   try {
-    const renderer = new T.WebGLRenderer({ canvas: ui.trail, antialias: true, powerPreference: 'high-performance' })
-    // Three reads three synchronous diagnostic logs on every first use,
-    // even for a successful link. Keep validation in development and opt-in QA.
-    renderer.debug.checkShaderErrors = import.meta.env.DEV || studioRequested || flags.has('check-shaders')
-    return renderer
+    return new T.WebGLRenderer({ canvas: ui.trail, antialias: true, powerPreference: 'high-performance' })
   } catch {
     ui['menu-copy'].textContent = 'Wildlands needs a browser with WebGL 2 and hardware acceleration.'
     ui.primary.hidden = true

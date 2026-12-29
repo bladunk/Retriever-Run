@@ -4,11 +4,6 @@ import * as T from 'three'
 import { centerAt, headingAt, seededRandom, segmentLength } from './trail.js'
 import { innerOffset } from './terrain-grid.js'
 
-export function tidalOpening(d) {
-  // Coming out of the first stands, the banks fall away to a wide sound.
-  return T.MathUtils.smoothstep(d,135,185)*(1-T.MathUtils.smoothstep(d,226,289))
-}
-
 export function southernReach({key,index,seed,earth,landmark,sign,trees,details,solids}) {
   if (!['gulf','cypress','flyway','timber'].includes(key)) return
   const start = index*segmentLength
@@ -21,10 +16,10 @@ export function southernReach({key,index,seed,earth,landmark,sign,trees,details,
   const near = batch(), far = batch()
   function batch() {
     const xyz=[], normals=[], colors=[], uv=[], layers=[], indices=[]
-    function vertex(p, rgb, light=1, sway=0) {
+    function vertex(p, rgb, light=1, sway=0, wing=0) {
       xyz.push(...p)
       tint.setHex(rgb).multiplyScalar(light).toArray(colors,colors.length)
-      uv.push(-sway,0)
+      uv.push(-sway,wing)
       normals.push(0,.88,.47)
       layers.push(0)
       return layers.length-1
@@ -87,18 +82,95 @@ export function southernReach({key,index,seed,earth,landmark,sign,trees,details,
     }
   }
   for (const side of [-1,1]) {
-    const count=coast ? 98 : delta ? 48 : 25
+    const count=coast ? 146 : delta ? 65 : 29
     for(let i=0;i<count;i++) {
       const d=start+between(.7,29.3)
       const pocket=.5+.33*Math.sin(d*.37+side)+.17*Math.cos(d*.84-side)
       const nearBank=i%3===0
-      const reach=nearBank ? 3.56+random()*1.41+.41*Math.sin(d*.33+side)
+      const reach=nearBank ? 3.52+random()**2*1.35+.38*Math.sin(d*.33+side)
         : 5+random()**1.6*(coast?20:8)
       const x=side*reach
       if(!clear(d,x) || pocket<.15 || earth(d,x)<water-.29) continue
-      const h=(nearBank?.36:coast?1.27:.85)*(.54+.66*pocket)
+      const h=(nearBank ? .47 : coast ? 1.41 : .85)*(.54+.66*pocket)
       const color=coast ? (i%3?0xc39d4b:0x888037) : delta ? 0xb19548 : 0x637937
-      tuft(d,x,h,nearBank?12:17,reach,color)
+      tuft(d,x,h,nearBank?14:21,reach,color)
+    }
+  }
+  if (coast || delta) {
+    // Low, continuous masses behind the loose blades. Sample their roots
+    // on the actual grid. An open channel cuts cleanly through the bed.
+    for (const side of [-1,1]) for (let row=0;row<4;row++) {
+      const offset=coast ? [4.2,6.5,11,18][row] : [5.2,8.1,16,21][row]
+      const h=coast ? [.47,.88,1.04,1.36][row] : [.29,.74,1.12,1.28][row]
+      const spread=coast ? 1.9 : .64
+      let last
+      for (let j=0;j<=60;j++) {
+        const at = start+j*.5
+        const x = side*(offset+spread*(.57*Math.sin(at*.21+side+row)+.44*Math.sin(at*.081+row)))
+        const y=earth(at,x)
+        if (y<(coast?-.67:-.5) || Math.abs(x)<3.38 || !clear(at,x)) {
+          last=undefined
+          continue
+        }
+        const [u,v,w]=point(at,x,y-.07)
+        const height=h*(.76+.21*Math.sin(at*.66+row)+.13*Math.sin(at*1.03)+random()*.14)
+        const color=coast ? (row%2 ? 0xb08a3c : 0x8e812f) : row>1 ? 0xcba25f : 0x95833f
+        const k=far.vertex([u,v,w],color,.18)
+        far.vertex([u+.04,v+.71*height,w],color,.85)
+        if(last!==undefined) {
+          // Ribbons face inward. Two stepped breaks per half-metre
+          // leave a ragged line even when a player looks down the bank.
+          if(side===1) far.indices.push(last,last+1,k,k,last+1,k+1)
+          else far.indices.push(k,last+1,last,k+1,last+1,k)
+          for (let b=0;b<2;b++) {
+            const t=(b+random())*.45
+            const l=far.vertex([u-side*.1,v+height*between(.85,1.21),w+t],color,1.39)
+            if(side===1) far.indices.push(last+1,l,k+1)
+            else far.indices.push(k+1,l,last+1)
+          }
+        }
+        last=k
+      }
+    }
+  }
+  if (delta && (index===38 || index===46 || index===51)) {
+    // Small grain elevator groups occupy a raised field edge, never the
+    // channel floor. The two lower bins sit behind a narrow service tower.
+    const side=index===46 ? -1 : 1
+    const at=start+16
+    const x=side*23
+    const field=earth(at,x)
+    if (field>-.49) {
+      for (let j=-1;j<=1;j++) {
+        const d=at+j*5.2
+        const head=field+5.8-j*.38
+        limb(far,point(d,x,-1.4),point(d,x,head),2.18,2.18,0xb9afa0,12)
+        limb(far,point(d,x,head),point(d,x,head+1.68),2.34,.28,0x796052,12)
+        for(let b=1;b<=3;b++)
+          limb(far,point(d,x,head-b*1.34),point(d,x,head-b*1.34+.095),2.20,2.20,0x635e53,12)
+      }
+      const tower=x+side*4
+      limb(far,point(at,tower,-1.4),point(at,tower,field+12),1.13,1.13,0x884431,4)
+      for(const j of [-1,1])
+        limb(far,point(at,tower,field+11),point(at+j*5.2,x,field+7.22),.145,.15,0x655342)
+    }
+  }
+  if (coast && index===8) {
+    // One high skein on the approach to the pier. Encoded in the solid
+    // batch, outside the authored wildlife and discovery systems.
+    for(let i=0;i<11;i++) {
+      const rank=Math.ceil(i/2)
+      const d=start+13-rank*2.18+random()
+      const [u,v,w]=point(d,(i%2 ? 1 : -1)*rank*2.34,between(10.2,11.9))
+      const phase=random()*6.28
+      const feather=0x413e31
+      for(const sign of [-1,1]) {
+        const k=far.vertex([u,v,w-.45],feather,1,phase,-20)
+        far.vertex([u,v,w+.49],feather,1,phase,-20)
+        far.vertex([u+sign*.53,v+.23,w+.11],feather,1,phase,-20.4)
+        far.vertex([u+sign*1.01,v+.16,w+.24],feather,1,phase,-21)
+        far.indices.push(k,k+1,k+2,k+1,k,k+2,k+1,k+2,k+3,k+2,k+1,k+3)
+      }
     }
   }
   if(coast && index===7) {
@@ -133,16 +205,17 @@ export function southernReach({key,index,seed,earth,landmark,sign,trees,details,
         if(swamp && ground<-.38)
           limb(near,[u,ground-.25,v],[u+.07,water+between(.21,.71),v],.24,.052,0x695b41)
       }
-      if (i%3!==1) {
-        const rise=y+h*between(.26,.37)
-        const reach=Math.min(edge-3.7,h*between(.14,.29))
-        const tip=[x-side*reach,rise+.75,z+1.1]
-        limb(near,[x,rise,z],tip,.23,.046,0x695443)
-        limb(near,[tip[0]+side*.79,rise+.59,z+.77],[tip[0]-.37*side,rise+1.53,z+1.4],.11,.03,0x645748,4)
+      if ((swamp ? random()<.74 : random()<.29) && edge>5.95) {
+        const rise=y+h*between(.19,.34)
+        const reach=Math.min(edge-4.5,h*between(.087,.24))
+        const curve=between(-.42,1.32), sweep=between(-1.92,2.6)
+        const tip=[x-side*reach,rise+curve,z+sweep]
+        limb(near,[x,rise,z],tip,.17,.039,0x695443)
+        limb(near,[x-side*reach*.66,rise+curve*.66,z+sweep*.66],[tip[0]-.19*side,rise+curve+between(.56,1.55),z+sweep*.67],.11,.03,0x645748,4)
         if(swamp) for(let j=0;j<21;j++) {
           const t=between(.16,.99), u=x-side*t*reach
           const length=between(.75,2.46)*(.72+.28*Math.sin(t*14))
-          const v=rise+.75*t, w=z+1.1*t
+          const v=rise+curve*t, w=z+sweep*t
           const k=near.vertex([u-.12,v,w],0x4d5a34)
           near.vertex([u+.1,v,w],0x65704e)
           near.vertex([u+.16,v-length,w+.074],0xb2ac78,1.1,length*.57)
@@ -166,6 +239,21 @@ export function southernReach({key,index,seed,earth,landmark,sign,trees,details,
           if(n) near.indices.push(k,k+n+1,k+n)
         }
       }
+    }
+  }
+  if (key==='timber' && index%3!==0) {
+    // A snapped water oak receding into the flooded interior.
+    const side=index%2 ? -1 : 1
+    const d=start+between(6,14)
+    const x=side*between(5.4,7.6)
+    const root=point(d,x,earth(d,x)-.2)
+    const butt=point(d,x,1.36)
+    limb(near,root,butt,.67,.41,0x593b25,7)
+    limb(near,butt,point(d+9,x+side*4,-.4),.39,.19,0x70553d,7)
+    for (let j=1;j<5;j++) {
+      const t=j/5
+      limb(near,point(d+9*t,x+side*4*t,1.36-1.76*t),
+        point(d+9*t+.7,x+side*(4*t+1),between(.95,2.22)),.16,.036,0x625139)
     }
   }
   near.finish(details)
