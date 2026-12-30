@@ -8,10 +8,10 @@ export const forestProfiles = Object.fromEntries(landscapeProfiles.map(region =>
 const northernStands = {
   ozark: [['whiteOak','hickory'], ['sycamore','whiteOak'], ['sugarMaple','sycamore'], ['hickory','sugarMaple'], ['whiteOak','sycamore']],
   timber: [['bottomlandOak','willowOak'],['willowOak','bottomlandOak'],['bottomlandOak','tupelo']],
-  parklands: [['aspen','birch'],['aspen','aspen'],['birch','aspen'],['aspen','snag']],
-  boreal: [['blackSpruce','jackPine'],['fir','blackSpruce'],['blackSpruce','snag'],['spruce','blackSpruce'],['jackPine','tamarack']],
+  parklands: [['goldenAspen','birch'],['aspen','goldenAspen'],['birch','aspen'],['goldenAspen','snag'],['aspen','birch']],
+  boreal: [['blackSpruce','jackPine'],['fir','blackSpruce'],['blackSpruce','snag'],['spruce','blackSpruce'],['jackPine','tamarack'],['blackSpruce','birch'],['fir','spruce']],
   foothills: [['jackPine','fir'],['fir','aspen'],['spruce','fir'],['jackPine','snag'],['fir','spruce']],
-  mountain: [['fir', 'snowPine'], ['snowPine', 'spruce'], ['snowPine', 'snag'], ['fir', 'snowPine'], ['spruce', 'jackPine']],
+  mountain: [['fir', 'snowPine'], ['snowPine', 'spruce'], ['snowPine', 'snag'], ['fir', 'snowPine'], ['spruce', 'jackPine'], ['lodgepole','fir'], ['snowPine','lodgepole']],
 }
 
 export function forestProfileAt(territory, tile) {
@@ -34,6 +34,7 @@ const shapes = {
   willowOak: [.39, .37, .96, 0x625440, [0x8d9454, 0xa39253, 0x728352]],
   oak: [.43, .40, .86, 0x66513f, [0x976843, 0xaf7444, 0x786f45]],
   maple: [.31, .37, .90, 0x6a5848, [0xa96a46, 0xbc8245, 0x864d35]],
+  goldenAspen: [.25, .28, .96, 0xf3ead9, [0xf6b62f, 0xe38423, 0xffce52]],
   aspen: [.23, .27, .96, 0xc8c3a7, [0xc19850, 0xb69b55, 0x918b4d]],
   birch: [.23, .18, .92, 0xc4bc9f, [0xa2a163, 0x92965d, 0xaf9b61]],
   snag: [.25, .27, .79, 0x6e6151, []],
@@ -42,12 +43,13 @@ const shapes = {
   fir: [.24, .23, .97, 0x6c6355, [0x537468, 0x47685b, 0x728481]],
   jackPine: [.30, .34, .99, 0x7c6f5d, [0x546b52, 0x637b54, 0x546451]],
   tamarack: [.25, .20, .95, 0x756955, [0x9d9253, 0xadb16a, 0x77834d]],
+  lodgepole: [.185, .41, .97, 0x695348, [0x30554b,0x456456,0x698067]],
   snowPine: [.28, .21, .98, 0x635d51, [0x718b8c, 0xa3b5b7, 0x59776c]],
 }
 
 const cache = new Map()
 const residents = new Map()
-const conifers = new Set(['spruce', 'blackSpruce', 'fir', 'jackPine', 'snowPine', 'tamarack'])
+const conifers = new Set(['lodgepole', 'spruce', 'blackSpruce', 'fir', 'jackPine', 'snowPine', 'tamarack'])
 
 export function assignForestGeometry(mesh, geometry) {
   const previous = mesh.geometry

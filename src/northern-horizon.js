@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { expeditionRegions } from './expedition.js'
+import { skyline } from './frontier-sky.js'
 import { alpineView } from './alpine-landscape.js'
 import { centerAt, seededRandom } from './trail.js'
 
@@ -23,8 +24,8 @@ const ridges = [
 function mountainMesh(layer, fine) {
   const random = seededRandom(47509 + layer * 491)
   const points = [], heights = [], faces = []
-  const columns = fine ? 168 : 96
-  const bands = fine ? 12 : 7
+  const columns = fine ? 194 : 136
+  const bands = fine ? 10 : 6
   for (let i = 0; i <= columns; i++) {
     const x = (i / columns - .5) * 453.6
     let contour = 3 + 1.6 * Math.sin(x * .071 - layer)
@@ -37,7 +38,8 @@ function mountainMesh(layer, fine) {
     }
     const fracture = Math.sin(x * .31 + layer * 5.4) * 1.6 + Math.cos(x * .57 - layer * 3.1) * 1.45
       + Math.cos(x * .14 + Math.sin(x * .053) * 2.6) * 2.2
-    const peak = contour + fracture * (.45 + contour * .015)
+    const fault = Math.abs(Math.sin(x*.39+layer*7.1)) + .5*Math.abs(Math.cos(x*.92))
+    const peak = contour + fracture * (.65 + contour * .024) + (fault-.95)*7.6
     for (let row = 0; row < bands; row++) {
       const t = row / (bands - 1)
       const spur = Math.sin(x * .079 + row * .63) * (1 - t) * .08
@@ -71,7 +73,7 @@ export function createNorthernHorizon(scene) {
   const mountains = [0, 1].map(layer => {
     const geometries = [mountainMesh(layer, false), mountainMesh(layer, true)]
     const material = new T.ShaderMaterial({
-      uniforms: { haze, frost, amount, layer: { value: layer }, horizonDetail: { value: 0 }, finish: { value: 0 }, exposure:{value:0} },
+      uniforms: { ...skyline, haze, frost, amount, layer: { value: layer }, horizonDetail: { value: 0 }, finish: { value: 0 }, exposure:{value:0} },
       side: T.DoubleSide,
       transparent: true,
       depthWrite: false,
@@ -94,6 +96,8 @@ export function createNorthernHorizon(scene) {
       `,
       fragmentShader: `
         uniform vec3 haze;
+        uniform sampler2D horizonMap;
+        uniform vec4 horizonView;
         uniform float frost, amount, layer, horizonDetail, finish;
         varying vec2 face;
         varying vec3 ridgePoint, ridgeNormal;
@@ -110,10 +114,10 @@ export function createNorthernHorizon(scene) {
           float faults = (stone.y*.27 + stone.x*.091 + erosion*1.72 + gullies*.34);
           float strata = smoothstep(-.35,.50,sin(faults))*(1.-smoothstep(.35,1.21,fwidth(faults)));
           if (horizonDetail > .5) strata *= .82+.18*sin(faults*2.13);
-          float snowLine = mix(.85,.65,frost)+.14*erosion;
+          float snowLine = mix(.82,.48,frost)+.13*erosion;
           float pitch = smoothstep(.22,.80,abs(rockNormal.y));
           float snowfield = smoothstep(snowLine-.10,snowLine+.15,face.x+.20*gullies+.08*pitch);
-          snowfield *= 1.-.75*max(bedrock,strata*.77)*(1.-pitch);
+          snowfield *= (.22+.78*pitch)*(1.-.72*max(bedrock,strata*.77)*(1.-pitch));
           vec3 rock = mix(vec3(.069,.100,.133),vec3(.285,.318,.338),faceLight);
           rock *= .75+.23*faceLight+erosion*.08-bedrock*.19-strata*.24;
           vec3 snow = mix(vec3(.235,.337,.447),vec3(.89,.92,.94),faceLight*.88+.12);
@@ -123,7 +127,15 @@ export function createNorthernHorizon(scene) {
           float forest = (1.-smoothstep(.16,.51,face.x+.12*chute))*(.76+.21*gullies);
           shade *= .96+.08*strata-.22*chute;
           shade = mix(shade,vec3(.092,.132,.114)*(.49+.58*faceLight+.16*erosion),forest*(1.-finish*.55));
-          float separation = (.72+layer*.21)*smoothstep(-.09,.27,face.x)*amount;
+          // Reuse a rock-only crop of the divide. The relief coordinates
+          // are local to each massif, never screen-space or camera yaw.
+          float bearing = atan(ridgePoint.x,-ridgePoint.z);
+          vec2 rockUV = vec2(.276+.133*bearing+.045*layer,
+            .052+.064*clamp(face.x,0.,1.2)+.007*erosion);
+          vec3 strataColor = texture2D(horizonMap,rockUV).rgb;
+          vec3 ledge = strataColor*(.49+.47*faceLight+.33*snowfield);
+          shade = mix(shade,ledge,horizonView.w*.83);
+          float separation = (.66+layer*.22)*smoothstep(-.02,.37,face.x)*amount;
           gl_FragColor = vec4(mix(haze,shade,.53+layer*.32),separation);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -143,13 +155,13 @@ export function createNorthernHorizon(scene) {
     frost.value = snow
     amount.value = northern
     const {from,to,blend} = alpineView(distance)
-    const exposure = T.MathUtils.lerp(from.ridge,to.ridge,blend)
+    const exposure = .54*T.MathUtils.lerp(from.ridge,to.ridge,blend)
     for (const [index, { mountain: ridge, geometries }] of mountains.entries()) {
       if (!wasVisible && northern > 0) ridge.geometry = geometries[Number(detail > .80)]
       ridge.material.uniforms.horizonDetail.value = Number(detail > .80)
       ridge.material.uniforms.finish.value = finish
       ridge.visible = northern > 0
-      ridge.scale.y = 1 - vista * (index ? .55 : .72)
+      ridge.scale.y = 1 - vista * (index ? .59 : .72)
       ridge.material.uniforms.exposure.value = exposure
       // The valley stays on its world bearing through the alpine bands.
       const origin = horizonPosition(distance, index)

@@ -1,3 +1,5 @@
+import { strand, thrustBeds } from './northern-banks.js'
+import { escarpment, lakeOpening } from './northern-relief.js'
 import { limestone, bluffHeight, gravelBars } from './ozark-valley.js'
 import { plainsTint, valleyOpening } from './heartland/relief.js'
 import { cropRows } from './heartland/fields.js'
@@ -236,6 +238,16 @@ export function buildTile(index, seed = 0) {
         tint.lerp(otherTint.setHex(bluff ? 0xb6a482 : 0x52595b),crag*bare*.83)
         tint.multiplyScalar(1-crag*(.10+.13*Math.sin(y*.72+distance*.041+wave)))
       }
+      if (surface>9 && edge>3.08) {
+        const wash = Math.sin(.107*distance+x*.73)+.57*Math.sin(.31*distance-x*1.27)
+        const shore = (1-T.MathUtils.smoothstep(Math.abs(y-waterline),.08,.76))*edgeFade
+        const moss = Math.max(0,1-Math.abs(surface-12))*edgeFade
+        const moraine = T.MathUtils.smoothstep(surface,12,14)*edgeFade
+        tint.lerp(otherTint.setHex(0x496337),moss*(.46+.26*wash))
+        tint.lerp(otherTint.setHex(0x54684b),moraine*(1-T.MathUtils.smoothstep(y,.32,5))*
+          T.MathUtils.smoothstep(wash,-.76,.97)*.81)
+        tint.lerp(otherTint.setHex(surface<11 ? 0x786145 : 0x978f7f),shore*.86*Math.min(1,surface-9))
+      }
       plainsTint(tint, otherTint, surface, distance, x, y)
       const farmland = T.MathUtils.lerp(Number(zone.from.kind === 'field'), Number(zone.to.kind === 'field'), zone.blend)
       const tire = Math.max(0, 1 - Math.abs(Math.abs(x) - 1.56 - .13 * Math.sin(distance * .12)) / .57)
@@ -386,7 +398,13 @@ export function buildTile(index, seed = 0) {
       const lowest = wetRoots ? -1.53 : shoreTree ? -.62 : -.38
       if (key === 'ozark' && i < 4 && ground < -.18) continue
       if (ground < lowest || i > 1 && vegetationPocket(colors.kind, at, x) < -.39) continue
-      if (key === 'parklands' && i > 2 && Math.sin(at*.035+side) + .43*Math.sin(x*.30) < -.37) continue
+      if (key === 'parklands') {
+        const meadow = Math.sin(at*.024+side)+.55*Math.cos(at*.011+x*.14)
+        if (meadow>.18 && i>1 || i>9 && meadow>-.74) continue
+      }
+      if (northern && lakeOpening(colors.kind,at,side)>.52 && Math.abs(x)<38) continue
+      if ((key==='mountain' || key==='foothills') && (ground>10+2*Math.sin(at*.17+x) ||
+          escarpment(at,side)>3 && Math.abs(x)>9 && Math.abs(x)<26)) continue
       if (key === 'boreal' && i > 3 && Math.sin(at*.025+side) > .78 && Math.abs(x)<14) continue
       // Open stands on grazing land. Keep the gallery back from the
       // main threads as the central Platte comes into view.
@@ -394,10 +412,12 @@ export function buildTile(index, seed = 0) {
           key === 'sandhills' && (index%7!==2 || side<0 || ground>2) ||
           key === 'platte' && (ground<-.37 || i>3 || Math.abs(x)<18+21*valleyOpening(at)) ||
           key === 'prairie' && i===0 && index%3!==0) continue
-      const height = colors.treeScale * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
+      const stunting = colors.index>=12 ? 1-.036*Math.min(14,Math.max(0,ground)) : 1
+      const height = colors.treeScale * stunting * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
       // Fixed two-batch partition, independent of camera and graphics level.
-      const kind = key === 'ozark' || key === 'parklands' || key === 'timber' ? Number(Math.abs(x) > (key === 'timber' ? 10.4 : 15))
+      const kind = colors.index>=12 ? Number(Math.abs(x)>14 || i%5===4)
+        : key === 'ozark' || key === 'parklands' || key === 'timber' ? Number(Math.abs(x) > (key === 'timber' ? 10.4 : 15))
         : (i + index + Number(side === 1)) % 3 === 0 ? 1 : 0
       // Roots follow the same limited lateral warp as the ground grid.
       // Far trees used to rotate their full offset around a trail bend.
@@ -585,6 +605,13 @@ export function buildTile(index, seed = 0) {
     if (bluff) solids.push(bluff)
   }
   if (colors.heartland) dressPlains({add,key,index,seed,earth,landmark,sign,details,solids,waterline})
+  if (northern) {
+    strand({key,index,seed,add,earth,waterline,stone,sign,landmark,branch})
+    if (colors.index>=13) {
+      const wall = thrustBeds(index,seed,warp)
+      if (wall) solids.push(wall)
+    }
+  }
   const detail = mergedPacket(details)
   const solid = mergedPacket(solids)
   const reeds = []

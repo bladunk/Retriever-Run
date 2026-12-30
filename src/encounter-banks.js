@@ -105,7 +105,10 @@ export function makeEncounterBanks(scene,pack,material,camera) {
       const mesh=pool[i]
       mesh.range=pack.ranges[piece.id][piece.variant]
       mesh.section=piece
-      mesh.scale.set(piece.side,piece.rise,piece.scale)
+      // Granite outcrops were ten-metre spikes standing in open water.
+      // Keep the talus at the row, with low ledges on the landward side.
+      const cliff = piece.id==='cliff'
+      mesh.scale.set(piece.side,cliff ? piece.rise*.41 : piece.rise,piece.scale)
     }
     shown=pieces.length
   }
@@ -118,7 +121,7 @@ export function makeEncounterBanks(scene,pack,material,camera) {
       mesh.visible=dz<85 && dz> -19
       if(!mesh.visible)continue
       mesh.rotation.y=placeOnTrail(mesh.position,p.d,p.x,origin)
-      mesh.position.y=p.y
+      mesh.position.y=p.y-(p.id==='cliff' ? .51 : 0)
       if(camera) {
         mesh.updateWorldMatrix(false,false)
         tested++

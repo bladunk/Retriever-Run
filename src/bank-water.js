@@ -97,6 +97,7 @@ export function bankSurface(base) {
           (1.-smoothstep(${expeditionRegions[3].fadeFrom},${expeditionRegions[3].fadeTo},d));
         float braid=smoothstep(platteRange.x-36.,platteRange.x+36.,d)*(1.-smoothstep(platteRange.y-36.,platteRange.y+36.,d));
         float alpine=smoothstep(alpineStart-35.,alpineStart+42.,d);
+        float glacier=smoothstep(${expeditionRegions[14].fadeFrom},${expeditionRegions[14].fadeTo},d);
         float current=channel.y, silt=waterProfile.x;
         // Two phases conceal a flow-field reset. The low tier retains
         // directional movement without advecting a second wave layer.
@@ -143,6 +144,7 @@ export function bankSurface(base) {
         vec3 extinction=mix(vec3(2.9,1.28,.91),vec3(3.2,4.5,6.6),silt)*(.69+bar*.58);
         vec3 transmission=exp(-extinction*path);
         vec3 basin=mix(waterTint,vec3(.014,.105,.114),alpine*.67);
+        basin=mix(basin,vec3(.007,.311,.347)*(.69+.58*bar),glacier);
         basin=mix(basin,vec3(.047,.044,.023),swamp*.80);
         basin=mix(basin,vec3(.080,.101,.069),gulf*.63);
         vec3 below=mix(basin*(.55+sun*.55),gravel,transmission);
@@ -150,6 +152,10 @@ export function bankSurface(base) {
         vec3 mirror=sky*(.45+.31*waterProfile.z);
         if(waterDetail>.5 || alpine+gulf>.01)
           mirror=mix(mirror,distantLight(ray,mirror,waterWeather),(.68+.3*alpine)*(1.-twilight));
+        // Broken dark band of reflected spruce at the base of the
+        // glacial wall. Keep the photographic snowline above it.
+        float timberline=1.-smoothstep(.033,.104,ray.y+.027*w.x+.018*bar);
+        mirror=mix(mirror,vec3(.016,.082,.09),glacier*timberline*.72);
         float trees=min(1.,abs(channel.w));
         vec2 veil=vec2(0.);
         if(waterDetail>.5 && dist<36.)
@@ -184,11 +190,11 @@ export function bankSurface(base) {
         below=mix(below,siltLight,delta*(1.-exp(-2.6*path))*.78);
         float strand=smoothstep(.014,.10+.05*bar,depth);
         float amount=(.065+.78*grazing+.12*waterProfile.z+.14*swamp)*strand*(1.-.28*ozark);
-        vec3 color=mix(below,mirror,min(.86,amount));
+        vec3 color=mix(below,mirror,min(.86,amount*(1.-.18*glacier)));
         float glint=clamp(dot(ray,waterSun),0.,1.);
         color+=waterLight*sun*strand*(pow(glint,65.)*(.08+.27*gulf)+pow(glint,390.)*(.14+.79*focus+gulf*.71));
         // Fine broken riffles across the shallow, fast part of the pool.
-        float riffle=ozark*focus*current*(1.-smoothstep(.16,.52,depth));
+        float riffle=(ozark+alpine-.81*glacier)*focus*current*(1.-smoothstep(.16,.52,depth));
         color+=waterLight*riffle*smoothstep(.15,.36,w.y-w.z*.59)*.36;
         float lace=smoothstep(.025,.11,depth)*(1.-smoothstep(.11,.25,depth));
         color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.y*.27)*(.34+ozark*.86);
@@ -204,7 +210,7 @@ export function bankSurface(base) {
         color += ring * rainFocus * (1. - age) * waterWeather * vec3(.038,.048,.047);
       }
         if (waterFrost>.01) {
-          float frozen=(1.-smoothstep(.42,.65,depth+.15*(bar-.5)+.13*sin(p.y*.37+p.x*.22)))*waterFrost;
+          float frozen=(1.-smoothstep(.42,.65,depth+.15*(bar-.5)+.13*sin(p.y*.37+p.x*.22)))*waterFrost*(1.-.86*glacier);
           color=mix(color,mix(vec3(.27,.39,.44),vec3(.53,.62,.68),bar),frozen);
         }
         gl_FragColor=vec4(color,1.);

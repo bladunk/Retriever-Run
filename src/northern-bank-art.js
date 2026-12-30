@@ -17,7 +17,7 @@ export function dressNorthernScenery({ region, index, seed, earth, waterline, la
   const sample = seededRandom(Math.imul(index+207,0x662961) ^ seed)
   const start = index*segmentLength
   for (const side of [-1,1]) {
-    for (let n=0; n<4; n++) {
+    for (let n=0; n<3; n++) {
       const at = 4.5+n*6.5+sample()*1.7
       const x = side*(7.8+(n%2)*10.5+sample()*4.1)
       const floor = earth(start+at,x)

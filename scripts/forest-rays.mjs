@@ -13,8 +13,9 @@ import { fitGrove } from '../src/canopy.js'
 // comparison also test both batches containing roots, banks and set pieces.
 const ozark = process.argv.includes('--ozark')
 const southern = ozark || process.argv.includes('--southern')
+const northern = process.argv.includes('--northern')
 const heartland = process.argv.includes('--heartland')
-const duration = ozark ? 156 : southern ? 120 : heartland ? 300 : 450
+const duration = northern ? 480 : ozark ? 156 : southern ? 120 : heartland ? 300 : 450
 // Generate once per checkout for the six lane/quality passes. Cache only
 // in the bounded regional survey. No assets are shared across checkouts.
 const packets = new Map()
@@ -34,7 +35,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
     if(cache.has(index)) return cache.get(index)
     const id = root + ':' + seed + ':' + index
     const packet = packets.get(id) ?? buildTile(index,index<3?0:seed)
-    if (heartland) packets.set(id,packet)
+    if (heartland || northern) packets.set(id,packet)
     const {trees,territory}=packet
     const variants=forestProfileAt(territory,index)
     const set=[]
@@ -44,7 +45,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       const height=trees[i+3]
       if(Math.abs(pos.x+centerAt(index*30)-centerAt(index*30-pos.z))>20) continue
       const choice=variants[0]===variants[1]?0:trees[i+6]
-      const slope=choice===1 && (territory==='ozark' || (after || southern) && ['parklands','timber'].includes(territory))
+      const slope=choice===1 && (territory==='ozark' || northern && after && packet.northern && territory!=='manitoba' || (after || southern || northern) && ['parklands','timber'].includes(territory))
       const compact=slope || !high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
       const shape=territory==='cypress'?cypressModel(choice?2:Math.abs(index)%2)
         :forestModel(variants[choice],compact,Math.abs(index+choice)%2,slope)
@@ -61,7 +62,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       object.updateMatrixWorld()
       set.push(object)
     }
-    if (southern || heartland) for (const part of [packet.detail,packet.solid]) {
+    if (southern || heartland || northern) for (const part of [packet.detail,packet.solid]) {
       if (!part) continue
       const geometry = new T.BufferGeometry()
       geometry.setAttribute('position',new T.BufferAttribute(part.buffers.position.values,3))
@@ -85,7 +86,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   let last=0
   for(let row=next();row.time<duration;row=next()){
     const lead=Math.max(row.gate?row.gate.duration/2-.05:.13,[.13,.29,.45][Math.abs(last-row.lane)])
-    for(const item of row.entities) if(item.hazard && item.type!=='goose' && (!ozark || row.time>=114) && (!heartland || row.time>=150))
+    for(const item of row.entities) if(item.hazard && item.type!=='goose' && (!ozark || row.time>=114) && (!heartland || row.time>=150) && (!northern || row.time>=295))
       rows.push({row,item,lead,clearAt:null,seen:0,blocked:0,clipped:0})
     last=row.lane
   }
