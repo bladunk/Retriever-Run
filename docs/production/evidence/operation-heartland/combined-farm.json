@@ -1,0 +1,51 @@
+{
+  "seed": 7,
+  "seconds": 163,
+  "distance": 3451.7307199999996,
+  "weather": "Heavy rain",
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "74095e0"
+  },
+  "drawingBuffer": {
+    "width": 320,
+    "height": 568,
+    "scale": 1,
+    "devicePixelRatio": 1,
+    "preset": "balanced"
+  },
+  "residentTiles": 7,
+  "triangles": 168213,
+  "draws": 91,
+  "geometries": 61,
+  "textures": 16,
+  "programs": 26,
+  "presentationMs": {
+    "samples": 25,
+    "median": 449.2,
+    "p95": 2672.7,
+    "p99": 3124.3,
+    "max": 3124.3,
+    "over16_7": 24,
+    "over20": 23,
+    "over33_3": 23,
+    "over50": 22,
+    "over100": 21,
+    "slow": 23,
+    "average": 768.45
+  },
+  "cpuMs": {
+    "samples": 26,
+    "median": 38.7,
+    "p95": 2405,
+    "p99": 2680.5,
+    "max": 2680.5,
+    "over16_7": 20,
+    "over20": 20,
+    "over33_3": 15,
+    "over50": 12,
+    "over100": 6,
+    "slow": 15,
+    "average": 379.95
+  }
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "key": "gulf",
+    "widthP10": 4.962,
+    "widthP90": 6.989,
+    "trees": 2,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 14078.25
+  },
+  {
+    "key": "cypress",
+    "widthP10": 3.153,
+    "widthP90": 5.504,
+    "trees": 94,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 11215
+  },
+  {
+    "key": "flyway",
+    "widthP10": 5.766,
+    "widthP90": 7.689,
+    "trees": 27,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 14616.5
+  },
+  {
+    "key": "timber",
+    "widthP10": 3.576,
+    "widthP90": 5.849,
+    "trees": 89,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 11953.25
+  },
+  {
+    "key": "ozark",
+    "widthP10": 5.155,
+    "widthP90": 7.194,
+    "trees": 59,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 11759.75
+  },
+  {
+    "key": "farm",
+    "widthP10": 5.779,
+    "widthP90": 7.997,
+    "trees": 10,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 11725.75
+  },
+  {
+    "key": "platte",
+    "widthP10": 5.664,
+    "widthP90": 8.063,
+    "trees": 4,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 9466.5
+  },
+  {
+    "key": "sandhills",
+    "widthP10": 4.222,
+    "widthP90": 6.353,
+    "trees": 0,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 11470.75
+  },
+  {
+    "key": "prairie",
+    "widthP10": 3.5,
+    "widthP90": 5.711,
+    "trees": 7,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 12138.5
+  },
+  {
+    "key": "dakota",
+    "widthP10": 5.074,
+    "widthP90": 7.291,
+    "trees": 13,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 11750
+  },
+  {
+    "key": "manitoba",
+    "widthP10": 4.533,
+    "widthP90": 7.067,
+    "trees": 15,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 10058
+  },
+  {
+    "key": "parklands",
+    "widthP10": 3.814,
+    "widthP90": 6.384,
+    "trees": 65,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 10113.75
+  },
+  {
+    "key": "boreal",
+    "widthP10": 3.437,
+    "widthP90": 6.283,
+    "trees": 77,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 10518
+  },
+  {
+    "key": "foothills",
+    "widthP10": 4.95,
+    "widthP90": 7.687,
+    "trees": 53,
+    "above10cm": 0,
+    "maxGap": 0.001,
+    "trianglesPerTile": 10159.5
+  },
+  {
+    "key": "mountain",
+    "widthP10": 4.714,
+    "widthP90": 7.669,
+    "trees": 31,
+    "above10cm": 0,
+    "maxGap": 0,
+    "trianglesPerTile": 10777.75
+  }
+]

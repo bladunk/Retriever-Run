@@ -196,13 +196,7 @@ export function dressMigrationLandmark({ add, region, index, earth, waterline, r
       branch(steel, x + side * .57, y + 2.26, back - end * .24, x - side * .22, cap, z + end * .20, .035)
     }
     const axle = z + .45
-    const diameter = 1.26
-    for (let blade = 0; blade < 12; blade++) {
-      const angle = blade * Math.PI / 6
-      const sin = Math.sin(angle), cos = Math.cos(angle)
-      put(0x80785e, x + sin * diameter * .69, cap + cos * diameter * .69, axle, .23, .68, .064, -angle + .23, 0)
-      branch(steel, x, cap, axle, x + sin * diameter, cap + cos * diameter, axle, .032)
-    }
+    // Heartland packs the moving wheel with the other solid scenery.
     put(steel, x, cap, axle, .29, .25, .31, 0, 0)
     put(0x665f4c, x, cap + .06, z - .72, .13, .52, 1.13, 0, 0)
     put(0x756048, x + 1.35, y + .19, z + 1.48, 1.75, .39, .72, 0, 0)

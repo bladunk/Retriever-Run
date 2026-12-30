@@ -13,7 +13,11 @@ import { fitGrove } from '../src/canopy.js'
 // comparison also test both batches containing roots, banks and set pieces.
 const ozark = process.argv.includes('--ozark')
 const southern = ozark || process.argv.includes('--southern')
-const duration = ozark ? 156 : southern ? 120 : 450
+const heartland = process.argv.includes('--heartland')
+const duration = ozark ? 156 : southern ? 120 : heartland ? 300 : 450
+// Generate once per checkout for the six lane/quality passes. Cache only
+// in the bounded regional survey. No assets are shared across checkouts.
+const packets = new Map()
 const material=new T.MeshBasicMaterial({side:T.DoubleSide})
 const dt=1/60
 const measures=[]
@@ -28,7 +32,9 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   const cache=new Map()
   function grove(index) {
     if(cache.has(index)) return cache.get(index)
-    const packet=buildTile(index,index<3?0:seed)
+    const id = root + ':' + seed + ':' + index
+    const packet = packets.get(id) ?? buildTile(index,index<3?0:seed)
+    if (heartland) packets.set(id,packet)
     const {trees,territory}=packet
     const variants=forestProfileAt(territory,index)
     const set=[]
@@ -55,7 +61,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       object.updateMatrixWorld()
       set.push(object)
     }
-    if (southern) for (const part of [packet.detail,packet.solid]) {
+    if (southern || heartland) for (const part of [packet.detail,packet.solid]) {
       if (!part) continue
       const geometry = new T.BufferGeometry()
       geometry.setAttribute('position',new T.BufferAttribute(part.buffers.position.values,3))
@@ -79,7 +85,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   let last=0
   for(let row=next();row.time<duration;row=next()){
     const lead=Math.max(row.gate?row.gate.duration/2-.05:.13,[.13,.29,.45][Math.abs(last-row.lane)])
-    for(const item of row.entities) if(item.hazard && item.type!=='goose' && (!ozark || row.time>=114))
+    for(const item of row.entities) if(item.hazard && item.type!=='goose' && (!ozark || row.time>=114) && (!heartland || row.time>=150))
       rows.push({row,item,lead,clearAt:null,seen:0,blocked:0,clipped:0})
     last=row.lane
   }

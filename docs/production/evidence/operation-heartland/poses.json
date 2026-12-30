@@ -1,0 +1,1766 @@
+{
+  "before-low": {
+    "dakota": {
+      "seed": 7,
+      "seconds": 283,
+      "distance": 6755.19036,
+      "weather": "Autumn sunrise",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 115116,
+      "draws": 60,
+      "geometries": 58,
+      "textures": 15,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 24,
+        "median": 347.8,
+        "p95": 555.1,
+        "p99": 580.7,
+        "max": 580.7,
+        "over16_7": 24,
+        "over20": 24,
+        "over33_3": 24,
+        "over50": 22,
+        "over100": 22,
+        "slow": 24,
+        "average": 343.47
+      },
+      "cpuMs": {
+        "samples": 25,
+        "median": 11.7,
+        "p95": 460,
+        "p99": 1559.4,
+        "max": 1559.4,
+        "over16_7": 7,
+        "over20": 5,
+        "over33_3": 4,
+        "over50": 4,
+        "over100": 3,
+        "slow": 4,
+        "average": 101.18
+      }
+    },
+    "prairie": {
+      "seed": 7,
+      "seconds": 253,
+      "distance": 5898.866306666667,
+      "weather": "Sleet",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 114082,
+      "draws": 65,
+      "geometries": 54,
+      "textures": 15,
+      "programs": 23,
+      "presentationMs": {
+        "samples": 30,
+        "median": 436,
+        "p95": 890.3,
+        "p99": 1547.5,
+        "max": 1547.5,
+        "over16_7": 29,
+        "over20": 29,
+        "over33_3": 28,
+        "over50": 28,
+        "over100": 27,
+        "slow": 28,
+        "average": 476.25
+      },
+      "cpuMs": {
+        "samples": 31,
+        "median": 17.2,
+        "p95": 1166.1,
+        "p99": 3618.4,
+        "max": 3618.4,
+        "over16_7": 16,
+        "over20": 15,
+        "over33_3": 12,
+        "over50": 6,
+        "over100": 5,
+        "slow": 12,
+        "average": 191.4
+      }
+    },
+    "sandhills": {
+      "seed": 7,
+      "seconds": 223,
+      "distance": 5060.564,
+      "weather": "Snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 100209,
+      "draws": 48,
+      "geometries": 45,
+      "textures": 16,
+      "programs": 23,
+      "presentationMs": {
+        "samples": 28,
+        "median": 507.5,
+        "p95": 1092.1,
+        "p99": 1103.2,
+        "max": 1103.2,
+        "over16_7": 28,
+        "over20": 27,
+        "over33_3": 27,
+        "over50": 27,
+        "over100": 24,
+        "slow": 27,
+        "average": 531.85
+      },
+      "cpuMs": {
+        "samples": 29,
+        "median": 18,
+        "p95": 688.9,
+        "p99": 713.2,
+        "max": 713.2,
+        "over16_7": 16,
+        "over20": 10,
+        "over33_3": 10,
+        "over50": 8,
+        "over100": 4,
+        "slow": 10,
+        "average": 79.94
+      }
+    },
+    "platte": {
+      "seed": 7,
+      "seconds": 193,
+      "distance": 4243.212986666666,
+      "weather": "Windy",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 131344,
+      "draws": 64,
+      "geometries": 53,
+      "textures": 17,
+      "programs": 23,
+      "presentationMs": {
+        "samples": 24,
+        "median": 390.8,
+        "p95": 1146.5,
+        "p99": 1579,
+        "max": 1579,
+        "over16_7": 24,
+        "over20": 23,
+        "over33_3": 23,
+        "over50": 22,
+        "over100": 21,
+        "slow": 23,
+        "average": 510.82
+      },
+      "cpuMs": {
+        "samples": 25,
+        "median": 19.3,
+        "p95": 387.4,
+        "p99": 947.5,
+        "max": 947.5,
+        "over16_7": 15,
+        "over20": 12,
+        "over33_3": 12,
+        "over50": 7,
+        "over100": 3,
+        "slow": 12,
+        "average": 94.49
+      }
+    },
+    "farm": {
+      "seed": 7,
+      "seconds": 163,
+      "distance": 3451.7307199999996,
+      "weather": "Heavy rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 201059,
+      "draws": 87,
+      "geometries": 61,
+      "textures": 16,
+      "programs": 25,
+      "presentationMs": {
+        "samples": 20,
+        "median": 308.3,
+        "p95": 778.7,
+        "p99": 873.9,
+        "max": 873.9,
+        "over16_7": 19,
+        "over20": 19,
+        "over33_3": 18,
+        "over50": 18,
+        "over100": 16,
+        "slow": 18,
+        "average": 384.61
+      },
+      "cpuMs": {
+        "samples": 21,
+        "median": 19.8,
+        "p95": 473.7,
+        "p99": 496.1,
+        "max": 496.1,
+        "over16_7": 13,
+        "over20": 10,
+        "over33_3": 9,
+        "over50": 5,
+        "over100": 3,
+        "slow": 9,
+        "average": 76.97
+      }
+    }
+  },
+  "before-balanced": {
+    "dakota": {
+      "seed": 7,
+      "seconds": 283,
+      "distance": 6755.19036,
+      "weather": "Autumn sunrise",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 145349,
+      "draws": 68,
+      "geometries": 59,
+      "textures": 24,
+      "programs": 25,
+      "presentationMs": {
+        "samples": 31,
+        "median": 327.3,
+        "p95": 1446.6,
+        "p99": 1845.5,
+        "max": 1845.5,
+        "over16_7": 29,
+        "over20": 29,
+        "over33_3": 27,
+        "over50": 25,
+        "over100": 24,
+        "slow": 27,
+        "average": 393.19
+      },
+      "cpuMs": {
+        "samples": 32,
+        "median": 11.1,
+        "p95": 979,
+        "p99": 1625.2,
+        "max": 1625.2,
+        "over16_7": 14,
+        "over20": 9,
+        "over33_3": 6,
+        "over50": 4,
+        "over100": 3,
+        "slow": 6,
+        "average": 106.74
+      }
+    },
+    "prairie": {
+      "seed": 7,
+      "seconds": 253,
+      "distance": 5898.866306666667,
+      "weather": "Sleet",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 143887,
+      "draws": 72,
+      "geometries": 57,
+      "textures": 23,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 34,
+        "median": 289.2,
+        "p95": 1442.8,
+        "p99": 1782.4,
+        "max": 1782.4,
+        "over16_7": 32,
+        "over20": 31,
+        "over33_3": 29,
+        "over50": 28,
+        "over100": 25,
+        "slow": 29,
+        "average": 398.78
+      },
+      "cpuMs": {
+        "samples": 35,
+        "median": 9.4,
+        "p95": 694.9,
+        "p99": 1305.8,
+        "max": 1305.8,
+        "over16_7": 8,
+        "over20": 8,
+        "over33_3": 8,
+        "over50": 6,
+        "over100": 3,
+        "slow": 8,
+        "average": 83.15
+      }
+    },
+    "sandhills": {
+      "seed": 7,
+      "seconds": 223,
+      "distance": 5060.564,
+      "weather": "Snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 124077,
+      "draws": 53,
+      "geometries": 48,
+      "textures": 24,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 36,
+        "median": 322,
+        "p95": 996.5,
+        "p99": 1006.3,
+        "max": 1006.3,
+        "over16_7": 34,
+        "over20": 34,
+        "over33_3": 34,
+        "over50": 31,
+        "over100": 29,
+        "slow": 34,
+        "average": 334.64
+      },
+      "cpuMs": {
+        "samples": 37,
+        "median": 9.6,
+        "p95": 504.1,
+        "p99": 799.6,
+        "max": 799.6,
+        "over16_7": 12,
+        "over20": 11,
+        "over33_3": 10,
+        "over50": 6,
+        "over100": 3,
+        "slow": 10,
+        "average": 63.63
+      }
+    },
+    "platte": {
+      "seed": 7,
+      "seconds": 193,
+      "distance": 4243.212986666666,
+      "weather": "Windy",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 156010,
+      "draws": 71,
+      "geometries": 55,
+      "textures": 25,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 33,
+        "median": 319.5,
+        "p95": 1060.7,
+        "p99": 2515.8,
+        "max": 2515.8,
+        "over16_7": 30,
+        "over20": 30,
+        "over33_3": 27,
+        "over50": 27,
+        "over100": 25,
+        "slow": 27,
+        "average": 460.88
+      },
+      "cpuMs": {
+        "samples": 34,
+        "median": 12.3,
+        "p95": 2171.4,
+        "p99": 2556.7,
+        "max": 2556.7,
+        "over16_7": 13,
+        "over20": 12,
+        "over33_3": 8,
+        "over50": 5,
+        "over100": 4,
+        "slow": 8,
+        "average": 198.81
+      }
+    },
+    "farm": {
+      "seed": 7,
+      "seconds": 163,
+      "distance": 3451.7307199999996,
+      "weather": "Heavy rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 225983,
+      "draws": 94,
+      "geometries": 62,
+      "textures": 23,
+      "programs": 26,
+      "presentationMs": {
+        "samples": 25,
+        "median": 239,
+        "p95": 1882.2,
+        "p99": 2018.5,
+        "max": 2018.5,
+        "over16_7": 23,
+        "over20": 20,
+        "over33_3": 18,
+        "over50": 17,
+        "over100": 14,
+        "slow": 18,
+        "average": 434.75
+      },
+      "cpuMs": {
+        "samples": 26,
+        "median": 14.3,
+        "p95": 1351.2,
+        "p99": 1709.3,
+        "max": 1709.3,
+        "over16_7": 11,
+        "over20": 10,
+        "over33_3": 8,
+        "over50": 5,
+        "over100": 4,
+        "slow": 8,
+        "average": 207.62
+      }
+    }
+  },
+  "before-high": {
+    "dakota": {
+      "seed": 7,
+      "seconds": 283,
+      "distance": 6755.19036,
+      "weather": "Autumn sunrise",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 167890,
+      "draws": 71,
+      "geometries": 62,
+      "textures": 16,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 30,
+        "median": 405.4,
+        "p95": 1285.9,
+        "p99": 1563,
+        "max": 1563,
+        "over16_7": 30,
+        "over20": 29,
+        "over33_3": 28,
+        "over50": 27,
+        "over100": 25,
+        "slow": 28,
+        "average": 531.23
+      },
+      "cpuMs": {
+        "samples": 31,
+        "median": 12.5,
+        "p95": 1341.7,
+        "p99": 1595.3,
+        "max": 1595.3,
+        "over16_7": 11,
+        "over20": 8,
+        "over33_3": 8,
+        "over50": 7,
+        "over100": 3,
+        "slow": 8,
+        "average": 142.84
+      }
+    },
+    "prairie": {
+      "seed": 7,
+      "seconds": 253,
+      "distance": 5898.866306666667,
+      "weather": "Sleet",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 163317,
+      "draws": 77,
+      "geometries": 60,
+      "textures": 23,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 32,
+        "median": 347.8,
+        "p95": 2309.8,
+        "p99": 2573.6,
+        "max": 2573.6,
+        "over16_7": 31,
+        "over20": 29,
+        "over33_3": 28,
+        "over50": 26,
+        "over100": 24,
+        "slow": 28,
+        "average": 520.06
+      },
+      "cpuMs": {
+        "samples": 33,
+        "median": 9.9,
+        "p95": 693.1,
+        "p99": 1262.1,
+        "max": 1262.1,
+        "over16_7": 12,
+        "over20": 10,
+        "over33_3": 7,
+        "over50": 6,
+        "over100": 3,
+        "slow": 7,
+        "average": 90
+      }
+    },
+    "sandhills": {
+      "seed": 7,
+      "seconds": 223,
+      "distance": 5060.564,
+      "weather": "Snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 136405,
+      "draws": 57,
+      "geometries": 52,
+      "textures": 24,
+      "programs": 23,
+      "presentationMs": {
+        "samples": 32,
+        "median": 425.3,
+        "p95": 835.9,
+        "p99": 1262.1,
+        "max": 1262.1,
+        "over16_7": 30,
+        "over20": 30,
+        "over33_3": 28,
+        "over50": 26,
+        "over100": 25,
+        "slow": 28,
+        "average": 398.44
+      },
+      "cpuMs": {
+        "samples": 33,
+        "median": 11,
+        "p95": 942.8,
+        "p99": 2355.9,
+        "max": 2355.9,
+        "over16_7": 12,
+        "over20": 10,
+        "over33_3": 8,
+        "over50": 5,
+        "over100": 3,
+        "slow": 8,
+        "average": 128.16
+      }
+    },
+    "platte": {
+      "seed": 7,
+      "seconds": 193,
+      "distance": 4243.212986666666,
+      "weather": "Windy",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 178189,
+      "draws": 74,
+      "geometries": 57,
+      "textures": 19,
+      "programs": 22,
+      "presentationMs": {
+        "samples": 30,
+        "median": 242.8,
+        "p95": 1227.9,
+        "p99": 1366.3,
+        "max": 1366.3,
+        "over16_7": 26,
+        "over20": 26,
+        "over33_3": 24,
+        "over50": 24,
+        "over100": 21,
+        "slow": 24,
+        "average": 339.08
+      },
+      "cpuMs": {
+        "samples": 31,
+        "median": 10.6,
+        "p95": 1154.5,
+        "p99": 1214.2,
+        "max": 1214.2,
+        "over16_7": 11,
+        "over20": 11,
+        "over33_3": 7,
+        "over50": 7,
+        "over100": 5,
+        "slow": 7,
+        "average": 135.41
+      }
+    },
+    "farm": {
+      "seed": 7,
+      "seconds": 163,
+      "distance": 3451.7307199999996,
+      "weather": "Heavy rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "8de3f54"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 251194,
+      "draws": 100,
+      "geometries": 62,
+      "textures": 24,
+      "programs": 27,
+      "presentationMs": {
+        "samples": 29,
+        "median": 163.9,
+        "p95": 854.6,
+        "p99": 920.1,
+        "max": 920.1,
+        "over16_7": 24,
+        "over20": 23,
+        "over33_3": 22,
+        "over50": 20,
+        "over100": 18,
+        "slow": 22,
+        "average": 229
+      },
+      "cpuMs": {
+        "samples": 30,
+        "median": 7.9,
+        "p95": 679.2,
+        "p99": 683.8,
+        "max": 683.8,
+        "over16_7": 6,
+        "over20": 5,
+        "over33_3": 5,
+        "over50": 4,
+        "over100": 4,
+        "slow": 5,
+        "average": 86.64
+      }
+    }
+  },
+  "pass1": {
+    "dakota": {
+      "seed": 7,
+      "seconds": 283,
+      "distance": 6755.19036,
+      "weather": "Autumn sunrise",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b6d8a07"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 143418,
+      "draws": 67,
+      "geometries": 59,
+      "textures": 18,
+      "programs": 25,
+      "presentationMs": {
+        "samples": 29,
+        "median": 363.7,
+        "p95": 1694.1,
+        "p99": 2312.2,
+        "max": 2312.2,
+        "over16_7": 27,
+        "over20": 27,
+        "over33_3": 26,
+        "over50": 24,
+        "over100": 21,
+        "slow": 26,
+        "average": 505.94
+      },
+      "cpuMs": {
+        "samples": 30,
+        "median": 11.6,
+        "p95": 514.5,
+        "p99": 2018.6,
+        "max": 2018.6,
+        "over16_7": 13,
+        "over20": 13,
+        "over33_3": 8,
+        "over50": 6,
+        "over100": 3,
+        "slow": 8,
+        "average": 111.5
+      }
+    },
+    "prairie": {
+      "seed": 7,
+      "seconds": 253,
+      "distance": 5898.866306666667,
+      "weather": "Sleet",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b6d8a07"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 137229,
+      "draws": 70,
+      "geometries": 56,
+      "textures": 23,
+      "programs": 23,
+      "presentationMs": {
+        "samples": 36,
+        "median": 588.6,
+        "p95": 1608.2,
+        "p99": 2327.8,
+        "max": 2327.8,
+        "over16_7": 33,
+        "over20": 33,
+        "over33_3": 33,
+        "over50": 32,
+        "over100": 30,
+        "slow": 33,
+        "average": 597.37
+      },
+      "cpuMs": {
+        "samples": 37,
+        "median": 13.9,
+        "p95": 1299.4,
+        "p99": 1983.3,
+        "max": 1983.3,
+        "over16_7": 17,
+        "over20": 16,
+        "over33_3": 13,
+        "over50": 11,
+        "over100": 6,
+        "slow": 13,
+        "average": 140.36
+      }
+    },
+    "sandhills": {
+      "seed": 7,
+      "seconds": 223,
+      "distance": 5060.564,
+      "weather": "Snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b6d8a07"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 113594,
+      "draws": 49,
+      "geometries": 44,
+      "textures": 23,
+      "programs": 23,
+      "presentationMs": {
+        "samples": 33,
+        "median": 443.1,
+        "p95": 891.7,
+        "p99": 1207.6,
+        "max": 1207.6,
+        "over16_7": 32,
+        "over20": 32,
+        "over33_3": 32,
+        "over50": 32,
+        "over100": 31,
+        "slow": 32,
+        "average": 436.83
+      },
+      "cpuMs": {
+        "samples": 34,
+        "median": 11.1,
+        "p95": 92.9,
+        "p99": 1027.3,
+        "max": 1027.3,
+        "over16_7": 10,
+        "over20": 6,
+        "over33_3": 5,
+        "over50": 4,
+        "over100": 1,
+        "slow": 5,
+        "average": 46.22
+      }
+    },
+    "platte": {
+      "seed": 7,
+      "seconds": 193,
+      "distance": 4243.212986666666,
+      "weather": "Windy",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b6d8a07"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 122103,
+      "draws": 63,
+      "geometries": 50,
+      "textures": 23,
+      "programs": 22,
+      "presentationMs": {
+        "samples": 33,
+        "median": 322.5,
+        "p95": 2300.6,
+        "p99": 2718.7,
+        "max": 2718.7,
+        "over16_7": 31,
+        "over20": 30,
+        "over33_3": 28,
+        "over50": 28,
+        "over100": 27,
+        "slow": 28,
+        "average": 585.62
+      },
+      "cpuMs": {
+        "samples": 34,
+        "median": 9,
+        "p95": 394.9,
+        "p99": 1752.2,
+        "max": 1752.2,
+        "over16_7": 13,
+        "over20": 10,
+        "over33_3": 9,
+        "over50": 8,
+        "over100": 2,
+        "slow": 9,
+        "average": 81.28
+      }
+    },
+    "farm": {
+      "seed": 7,
+      "seconds": 163,
+      "distance": 3451.7307199999996,
+      "weather": "Heavy rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b6d8a07"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 163715,
+      "draws": 90,
+      "geometries": 61,
+      "textures": 20,
+      "programs": 26,
+      "presentationMs": {
+        "samples": 27,
+        "median": 110.3,
+        "p95": 1737.8,
+        "p99": 2182.4,
+        "max": 2182.4,
+        "over16_7": 21,
+        "over20": 20,
+        "over33_3": 20,
+        "over50": 16,
+        "over100": 14,
+        "slow": 20,
+        "average": 500
+      },
+      "cpuMs": {
+        "samples": 28,
+        "median": 15.9,
+        "p95": 1190.2,
+        "p99": 1686.5,
+        "max": 1686.5,
+        "over16_7": 14,
+        "over20": 13,
+        "over33_3": 11,
+        "over50": 8,
+        "over100": 7,
+        "slow": 11,
+        "average": 237.94
+      }
+    }
+  },
+  "final-low": {
+    "dakota": {
+      "seed": 7,
+      "seconds": 283,
+      "distance": 6755.19036,
+      "weather": "Autumn sunrise",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 113582,
+      "draws": 59,
+      "geometries": 58,
+      "textures": 15,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 25,
+        "median": 474.3,
+        "p95": 765.7,
+        "p99": 1363.3,
+        "max": 1363.3,
+        "over16_7": 25,
+        "over20": 25,
+        "over33_3": 25,
+        "over50": 24,
+        "over100": 22,
+        "slow": 25,
+        "average": 460.9
+      },
+      "cpuMs": {
+        "samples": 26,
+        "median": 21.1,
+        "p95": 1122,
+        "p99": 1705.7,
+        "max": 1705.7,
+        "over16_7": 15,
+        "over20": 14,
+        "over33_3": 9,
+        "over50": 6,
+        "over100": 4,
+        "slow": 9,
+        "average": 144.77
+      }
+    },
+    "prairie": {
+      "seed": 7,
+      "seconds": 253,
+      "distance": 5898.866306666667,
+      "weather": "Sleet",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 111259,
+      "draws": 63,
+      "geometries": 52,
+      "textures": 16,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 28,
+        "median": 441.9,
+        "p95": 793.5,
+        "p99": 793.6,
+        "max": 793.6,
+        "over16_7": 28,
+        "over20": 28,
+        "over33_3": 27,
+        "over50": 27,
+        "over100": 26,
+        "slow": 27,
+        "average": 428.44
+      },
+      "cpuMs": {
+        "samples": 29,
+        "median": 19.1,
+        "p95": 428.4,
+        "p99": 489.9,
+        "max": 489.9,
+        "over16_7": 15,
+        "over20": 13,
+        "over33_3": 11,
+        "over50": 8,
+        "over100": 4,
+        "slow": 11,
+        "average": 67.48
+      }
+    },
+    "sandhills": {
+      "seed": 7,
+      "seconds": 223,
+      "distance": 5060.564,
+      "weather": "Snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 95235,
+      "draws": 44,
+      "geometries": 41,
+      "textures": 14,
+      "programs": 21,
+      "presentationMs": {
+        "samples": 29,
+        "median": 319.3,
+        "p95": 707.2,
+        "p99": 885.4,
+        "max": 885.4,
+        "over16_7": 29,
+        "over20": 28,
+        "over33_3": 28,
+        "over50": 28,
+        "over100": 26,
+        "slow": 28,
+        "average": 363.34
+      },
+      "cpuMs": {
+        "samples": 30,
+        "median": 11,
+        "p95": 67.9,
+        "p99": 2706.4,
+        "max": 2706.4,
+        "over16_7": 10,
+        "over20": 7,
+        "over33_3": 4,
+        "over50": 2,
+        "over100": 1,
+        "slow": 4,
+        "average": 104.88
+      }
+    },
+    "platte": {
+      "seed": 7,
+      "seconds": 193,
+      "distance": 4243.212986666666,
+      "weather": "Windy",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 105078,
+      "draws": 57,
+      "geometries": 49,
+      "textures": 16,
+      "programs": 21,
+      "presentationMs": {
+        "samples": 24,
+        "median": 442.8,
+        "p95": 692.8,
+        "p99": 787.9,
+        "max": 787.9,
+        "over16_7": 24,
+        "over20": 24,
+        "over33_3": 24,
+        "over50": 24,
+        "over100": 24,
+        "slow": 24,
+        "average": 462.77
+      },
+      "cpuMs": {
+        "samples": 25,
+        "median": 13.1,
+        "p95": 87,
+        "p99": 951.5,
+        "max": 951.5,
+        "over16_7": 11,
+        "over20": 9,
+        "over33_3": 7,
+        "over50": 5,
+        "over100": 1,
+        "slow": 7,
+        "average": 60.72
+      }
+    },
+    "farm": {
+      "seed": 7,
+      "seconds": 163,
+      "distance": 3451.7307199999996,
+      "weather": "Heavy rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "triangles": 146873,
+      "draws": 86,
+      "geometries": 54,
+      "textures": 15,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 29,
+        "median": 419.8,
+        "p95": 856.4,
+        "p99": 878.3,
+        "max": 878.3,
+        "over16_7": 28,
+        "over20": 27,
+        "over33_3": 26,
+        "over50": 26,
+        "over100": 26,
+        "slow": 26,
+        "average": 419.89
+      },
+      "cpuMs": {
+        "samples": 30,
+        "median": 11.3,
+        "p95": 134.5,
+        "p99": 2003.6,
+        "max": 2003.6,
+        "over16_7": 11,
+        "over20": 10,
+        "over33_3": 9,
+        "over50": 7,
+        "over100": 3,
+        "slow": 9,
+        "average": 94.68
+      }
+    }
+  },
+  "final-balanced": {
+    "dakota": {
+      "seed": 7,
+      "seconds": 283,
+      "distance": 6755.19036,
+      "weather": "Autumn sunrise",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 143374,
+      "draws": 67,
+      "geometries": 59,
+      "textures": 16,
+      "programs": 25,
+      "presentationMs": {
+        "samples": 29,
+        "median": 608.1,
+        "p95": 1330,
+        "p99": 1389.7,
+        "max": 1389.7,
+        "over16_7": 28,
+        "over20": 28,
+        "over33_3": 27,
+        "over50": 27,
+        "over100": 26,
+        "slow": 27,
+        "average": 621.41
+      },
+      "cpuMs": {
+        "samples": 30,
+        "median": 20.7,
+        "p95": 1156.7,
+        "p99": 1291.2,
+        "max": 1291.2,
+        "over16_7": 17,
+        "over20": 16,
+        "over33_3": 13,
+        "over50": 7,
+        "over100": 4,
+        "slow": 13,
+        "average": 138.04
+      }
+    },
+    "prairie": {
+      "seed": 7,
+      "seconds": 253,
+      "distance": 5898.866306666667,
+      "weather": "Sleet",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 137825,
+      "draws": 70,
+      "geometries": 56,
+      "textures": 23,
+      "programs": 23,
+      "presentationMs": {
+        "samples": 36,
+        "median": 875.3,
+        "p95": 2059.3,
+        "p99": 2402.8,
+        "max": 2402.8,
+        "over16_7": 36,
+        "over20": 35,
+        "over33_3": 35,
+        "over50": 35,
+        "over100": 31,
+        "slow": 35,
+        "average": 895.85
+      },
+      "cpuMs": {
+        "samples": 37,
+        "median": 17.8,
+        "p95": 1876.9,
+        "p99": 2046.1,
+        "max": 2046.1,
+        "over16_7": 21,
+        "over20": 17,
+        "over33_3": 15,
+        "over50": 12,
+        "over100": 5,
+        "slow": 15,
+        "average": 184.04
+      }
+    },
+    "sandhills": {
+      "seed": 7,
+      "seconds": 223,
+      "distance": 5060.564,
+      "weather": "Snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 113630,
+      "draws": 49,
+      "geometries": 44,
+      "textures": 16,
+      "programs": 22,
+      "presentationMs": {
+        "samples": 33,
+        "median": 611.6,
+        "p95": 1471.5,
+        "p99": 1511.3,
+        "max": 1511.3,
+        "over16_7": 32,
+        "over20": 32,
+        "over33_3": 32,
+        "over50": 32,
+        "over100": 32,
+        "slow": 32,
+        "average": 651.69
+      },
+      "cpuMs": {
+        "samples": 34,
+        "median": 18.2,
+        "p95": 163.5,
+        "p99": 1185,
+        "max": 1185,
+        "over16_7": 19,
+        "over20": 14,
+        "over33_3": 11,
+        "over50": 8,
+        "over100": 2,
+        "slow": 11,
+        "average": 64.05
+      }
+    },
+    "platte": {
+      "seed": 7,
+      "seconds": 193,
+      "distance": 4243.212986666666,
+      "weather": "Windy",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 125475,
+      "draws": 63,
+      "geometries": 50,
+      "textures": 23,
+      "programs": 22,
+      "presentationMs": {
+        "samples": 34,
+        "median": 338.1,
+        "p95": 2555.6,
+        "p99": 3806.9,
+        "max": 3806.9,
+        "over16_7": 32,
+        "over20": 32,
+        "over33_3": 31,
+        "over50": 31,
+        "over100": 29,
+        "slow": 31,
+        "average": 588.08
+      },
+      "cpuMs": {
+        "samples": 35,
+        "median": 10.1,
+        "p95": 1414.5,
+        "p99": 2940.6,
+        "max": 2940.6,
+        "over16_7": 10,
+        "over20": 10,
+        "over33_3": 7,
+        "over50": 5,
+        "over100": 2,
+        "slow": 7,
+        "average": 141.74
+      }
+    },
+    "farm": {
+      "seed": 7,
+      "seconds": 163,
+      "distance": 3451.7307199999996,
+      "weather": "Heavy rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "triangles": 169581,
+      "draws": 92,
+      "geometries": 58,
+      "textures": 23,
+      "programs": 25,
+      "presentationMs": {
+        "samples": 32,
+        "median": 903.6,
+        "p95": 2515.8,
+        "p99": 3809.3,
+        "max": 3809.3,
+        "over16_7": 30,
+        "over20": 29,
+        "over33_3": 28,
+        "over50": 27,
+        "over100": 23,
+        "slow": 28,
+        "average": 879.57
+      },
+      "cpuMs": {
+        "samples": 33,
+        "median": 45.9,
+        "p95": 2859.5,
+        "p99": 3118.2,
+        "max": 3118.2,
+        "over16_7": 20,
+        "over20": 20,
+        "over33_3": 18,
+        "over50": 15,
+        "over100": 8,
+        "slow": 18,
+        "average": 376.71
+      }
+    }
+  },
+  "final-high": {
+    "dakota": {
+      "seed": 7,
+      "seconds": 283,
+      "distance": 6755.19036,
+      "weather": "Autumn sunrise",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 164015,
+      "draws": 70,
+      "geometries": 62,
+      "textures": 18,
+      "programs": 25,
+      "presentationMs": {
+        "samples": 30,
+        "median": 974.4,
+        "p95": 3065.9,
+        "p99": 5236.7,
+        "max": 5236.7,
+        "over16_7": 30,
+        "over20": 30,
+        "over33_3": 30,
+        "over50": 29,
+        "over100": 27,
+        "slow": 30,
+        "average": 1125.7
+      },
+      "cpuMs": {
+        "samples": 31,
+        "median": 60.6,
+        "p95": 1413.3,
+        "p99": 3542.7,
+        "max": 3542.7,
+        "over16_7": 24,
+        "over20": 24,
+        "over33_3": 22,
+        "over50": 17,
+        "over100": 9,
+        "slow": 22,
+        "average": 263.12
+      }
+    },
+    "prairie": {
+      "seed": 7,
+      "seconds": 253,
+      "distance": 5898.866306666667,
+      "weather": "Sleet",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 152890,
+      "draws": 75,
+      "geometries": 60,
+      "textures": 20,
+      "programs": 24,
+      "presentationMs": {
+        "samples": 32,
+        "median": 989.8,
+        "p95": 1983.2,
+        "p99": 2344.5,
+        "max": 2344.5,
+        "over16_7": 30,
+        "over20": 30,
+        "over33_3": 30,
+        "over50": 30,
+        "over100": 29,
+        "slow": 30,
+        "average": 937.61
+      },
+      "cpuMs": {
+        "samples": 33,
+        "median": 42.7,
+        "p95": 1921.6,
+        "p99": 2435.1,
+        "max": 2435.1,
+        "over16_7": 24,
+        "over20": 21,
+        "over33_3": 17,
+        "over50": 16,
+        "over100": 6,
+        "slow": 17,
+        "average": 189.54
+      }
+    },
+    "sandhills": {
+      "seed": 7,
+      "seconds": 223,
+      "distance": 5060.564,
+      "weather": "Snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 121990,
+      "draws": 52,
+      "geometries": 47,
+      "textures": 19,
+      "programs": 22,
+      "presentationMs": {
+        "samples": 32,
+        "median": 904.1,
+        "p95": 2029.1,
+        "p99": 2134,
+        "max": 2134,
+        "over16_7": 32,
+        "over20": 32,
+        "over33_3": 32,
+        "over50": 32,
+        "over100": 29,
+        "slow": 32,
+        "average": 927.58
+      },
+      "cpuMs": {
+        "samples": 33,
+        "median": 29.2,
+        "p95": 587.5,
+        "p99": 744.8,
+        "max": 744.8,
+        "over16_7": 23,
+        "over20": 21,
+        "over33_3": 16,
+        "over50": 12,
+        "over100": 3,
+        "slow": 16,
+        "average": 74.65
+      }
+    },
+    "platte": {
+      "seed": 7,
+      "seconds": 193,
+      "distance": 4243.212986666666,
+      "weather": "Windy",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 137451,
+      "draws": 66,
+      "geometries": 53,
+      "textures": 17,
+      "programs": 22,
+      "presentationMs": {
+        "samples": 32,
+        "median": 1130.8,
+        "p95": 2416.5,
+        "p99": 5781.6,
+        "max": 5781.6,
+        "over16_7": 31,
+        "over20": 31,
+        "over33_3": 31,
+        "over50": 30,
+        "over100": 29,
+        "slow": 31,
+        "average": 1344.85
+      },
+      "cpuMs": {
+        "samples": 33,
+        "median": 59.4,
+        "p95": 2610.3,
+        "p99": 4109.4,
+        "max": 4109.4,
+        "over16_7": 27,
+        "over20": 24,
+        "over33_3": 21,
+        "over50": 21,
+        "over100": 4,
+        "slow": 21,
+        "average": 252.67
+      }
+    },
+    "farm": {
+      "seed": 7,
+      "seconds": 163,
+      "distance": 3451.7307199999996,
+      "weather": "Heavy rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "fcaa622"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "triangles": 183045,
+      "draws": 93,
+      "geometries": 62,
+      "textures": 22,
+      "programs": 26,
+      "presentationMs": {
+        "samples": 25,
+        "median": 399.7,
+        "p95": 2502.1,
+        "p99": 2666.8,
+        "max": 2666.8,
+        "over16_7": 24,
+        "over20": 23,
+        "over33_3": 21,
+        "over50": 19,
+        "over100": 19,
+        "slow": 21,
+        "average": 830.78
+      },
+      "cpuMs": {
+        "samples": 26,
+        "median": 28.4,
+        "p95": 1808.7,
+        "p99": 6751.3,
+        "max": 6751.3,
+        "over16_7": 21,
+        "over20": 18,
+        "over33_3": 13,
+        "over50": 12,
+        "over100": 7,
+        "slow": 13,
+        "average": 524.55
+      }
+    }
+  }
+}

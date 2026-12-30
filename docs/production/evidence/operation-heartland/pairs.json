@@ -1,0 +1,149 @@
+[
+  {
+    "fps": 10,
+    "seconds": 4,
+    "from": 150,
+    "inputs": 5,
+    "seed": 17,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 154.00001020769707,
+      "distance": 3220.278081541771
+    },
+    "actions": [
+      {
+        "at": 150.675,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 150.85,
+        "key": "ArrowDown"
+      },
+      {
+        "at": 151.775,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 153.35,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 153.50833333333333,
+        "key": "ArrowDown"
+      }
+    ]
+  },
+  {
+    "fps": 10,
+    "seconds": 4,
+    "from": 191.5,
+    "inputs": 4,
+    "seed": 17,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 195.5000036168011,
+      "distance": 4310.422543760067
+    },
+    "actions": [
+      {
+        "at": 192.16666666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 193.2,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 194.21666666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 195.15833333333333,
+        "key": "ArrowLeft"
+      }
+    ]
+  },
+  {
+    "fps": 10,
+    "seconds": 4,
+    "from": 222,
+    "inputs": 4,
+    "seed": 17,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 226.0000281835758,
+      "distance": 5143.512615949337
+    },
+    "actions": [
+      {
+        "at": 222.825,
+        "key": "ArrowLeft"
+      },
+      {
+        "at": 223.54166666666666,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 224.48333333333332,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 224.65,
+        "key": "ArrowRight"
+      }
+    ]
+  },
+  {
+    "fps": 10,
+    "seconds": 4,
+    "from": 249,
+    "inputs": 2,
+    "seed": 17,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 253.00002883133934,
+      "distance": 5898.866309025456
+    },
+    "actions": [
+      {
+        "at": 249.69166666666666,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 252.10833333333332,
+        "key": "ArrowLeft"
+      }
+    ]
+  },
+  {
+    "fps": 10,
+    "seconds": 4,
+    "from": 279,
+    "inputs": 3,
+    "seed": 17,
+    "state": {
+      "ticks": 480,
+      "mode": "running",
+      "elapsed": 283.00003340223185,
+      "distance": 6755.190362522535
+    },
+    "actions": [
+      {
+        "at": 279.25,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 280.19166666666666,
+        "key": "ArrowRight"
+      },
+      {
+        "at": 280.95,
+        "key": "ArrowDown"
+      }
+    ]
+  }
+]
