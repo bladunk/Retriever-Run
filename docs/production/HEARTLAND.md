@@ -39,6 +39,17 @@ Chromium 156 on Linux with Mesa llvmpipe via ANGLE. The table uses the renderer'
 
 All five are below the 180,000 triangle and 100 draw review lines for these Balanced poses. Farm fell 25%. Its first pass reached 163,715. The final pass spent some of that saving on the leaf edges. These snapshots do not bound every frame. Near standing corn went from 126 to 36 triangles per stalk, far corn from 19 to 13, with unchanged 112-instance capacity. Heavy seed-head or rush clumps fall from at most 30 to 10 per Heartland tile. Smaller blades, cattle, wires, waterline cover and flights use the existing worker detail and opaque batches. No extra render target or per-frame scene allocation.
 
+### Quality and close-ups
+
+Each sheet shows the same running pose on Low, Balanced and High. The bottom row magnifies the same 160 × 155 pixel crop from main, the first revision and the final build. See [Farm](evidence/operation-heartland/farm.jpg), [Platte](evidence/operation-heartland/platte.jpg), [Sandhills](evidence/operation-heartland/sandhills.jpg), [Prairie](evidence/operation-heartland/prairie.jpg), [Dakota](evidence/operation-heartland/dakota.jpg) and the [full pose records](evidence/operation-heartland/poses.json). All 15 matched poses submitted fewer triangles. Low Farm went from 201,059 to 146,873. High Farm went from 251,194 to **183,045**, still a heavy view to check on hardware.
+
+## Validation
+
+* Node 24.22.3 with fresh `npm ci` installs. `npm test` passed all 67 test files. `npm run build` passed with the large-chunk warning. `npm run verify:production` checked all 326 files, 80,178,705 bytes, including 321 required files at 30,784,835 bytes. Manifest `bdf6f49e80466d2ef26f`.
+* [Gauntlet parity](evidence/operation-heartland/parity.jsonl) from `node scripts/frontier-parity.mjs ../baseline` matched row and input digests and outcomes for two controlled coast-to-collision runs and 30, 60 and 120 minute simulations.
+* [Terrain](evidence/operation-heartland/terrain.json) from `node scripts/terra-survey.mjs` measures all 15 territories. The additional [planting survey](evidence/operation-heartland/contacts.json) from `node scripts/heartland-contact.mjs` checked 75 Heartland tiles across seeds 7, 17 and 31. Downward rays from 129 trees, 1,998 crop instances, 573 clumps and 4,577 reeds all hit the rendered mesh. The largest positive gap was 4.14 mm, deepest insertion 41.1 mm. This checks pivots, not every leaf, wire or animal foot.
+* The regional tests compare seam normals and colors, lane heights, crop density and triangle limits, deterministic packets, motion coordinates and index bounds. An initial assertion omitted the existing 8 mm render offset under the collision floor. The corrected test explicitly preserves that offset.
+
 ## Ownership and recovery
 
 * Shared hooks are in `landforms.js`, `terrain-geometry.js`, `terrain.js`, `migration-landmarks.js`, `migration-landscapes.js` and `corn.js`. Region-only work lives in `src/heartland/`. Two QA scripts gain a bounded regional survey or a longer capture limit. No change to camera, lanes, challenge director, collision, ranked data, saves, service worker, backend or release ledger.
