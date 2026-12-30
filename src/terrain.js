@@ -275,6 +275,7 @@ export function createTerrain(scene, showSign, probe) {
   let terrainSeed = 0
   const seedAt = index => index < 3 ? 0 : terrainSeed
   let primedGrove = false
+  let primedCrossing = false
   let requestedEnvironment = false
   let requestedFerns = false
   let keepOpeningFerns = false
@@ -627,6 +628,15 @@ export function createTerrain(scene, showSign, probe) {
     },
     count() { return tiles.reduce((count, tile) => count + Number(tile.index !== null), 0) },
     prepareHabitat(renderer, camera, prime, detail, distance) {
+      // The covered coast draws bankWater. The first playable puddle uses
+      // a separate program. Reuse a regular, non-instanced mesh layout for
+      // compilation only, without drawing it or allocating another buffer.
+      if (prime && !primedCrossing && distance < 120 && renderer.extensions.has('KHR_parallel_shader_compile')) {
+        primedCrossing = true
+        const surface = new T.Mesh(tiles[0].water.geometry, marshWater)
+        renderer.compileAsync(surface,camera,scene).catch(() => { /* draw on first use */ })
+        return true
+      }
       // At some coastal seeds the first instanced grove is outside the
       // title frustum. Start the exact program asynchronously while idle.
       if (prime && !primedGrove && distance < 120) {
@@ -655,7 +665,7 @@ export function createTerrain(scene, showSign, probe) {
       }
       if (detail > 0 && requestedFerns) return fernGPU.step(renderer, camera, environmentAssets.get('ferns'))
     },
-    invalidateGPU() { primedGrove = false; for (const gpu of warmers) gpu.clear() },
+    invalidateGPU() { primedCrossing = primedGrove = false; for (const gpu of warmers) gpu.clear() },
     readyAt(distance) {
       const index = Math.floor(distance / segmentLength)
       return slot(index).index === index && slot(index).seed === seedAt(index)

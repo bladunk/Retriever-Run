@@ -1,3 +1,4 @@
+import { limestone, bluffHeight, gravelBars } from './ozark-valley.js'
 import { plainsTint, valleyOpening } from './heartland/relief.js'
 import { cropRows } from './heartland/fields.js'
 import { dressPlains } from './heartland/scenery.js'
@@ -205,6 +206,10 @@ export function buildTile(index, seed = 0) {
       const wetSoil = edgeFade * Math.max(0,1-Math.abs(y-waterline-.07)/.27) *
         (.17+.10*Math.sin(distance*.81+x*1.66))
       tint.multiplyScalar(1 - shadowBand - wetSoil)
+      if (rock && edge>3.08) {
+        const shingle = (1-T.MathUtils.smoothstep(Math.abs(y+.43),.10,.53))
+        tint.lerp(otherTint.setHex(0xc0a87d),rock*shingle*.87)
+      }
       const braid = T.MathUtils.lerp(Number(zone.from.kind === 'braids'),Number(zone.to.kind === 'braids'),zone.blend)
       if (braid && edge > 5) {
         const bar = Math.max(0,1-Math.abs(y-waterline-.23)/.54)
@@ -311,6 +316,7 @@ export function buildTile(index, seed = 0) {
       const z = between(-29.7, -.3)
       const y = earth(start - z, x)
       add(stone, i % 2 ? colors.bank : 0x6d6454, x, y, z, between(.035, .24), between(.018, .19), between(.08, .32))
+      if (key === 'ozark' && y < -.30) continue
       if (i % 2 === 0) {
         for (let blade = 0; blade < 4; blade++) {
           const px = x + between(-.17, .17), pz = z + between(-.18, .18)
@@ -333,7 +339,7 @@ export function buildTile(index, seed = 0) {
           // Horizontal bedding, darker at the waterline. Use the existing
           // near batch and patch count, inset into the sloping shoulder.
           add(bankPatch, y < -.22 ? 0x746956 : 0xb7a485, x, y - .09, z,
-            width, height*1.23, length*1.38, .06, yaw*.13, side*.08, false, 6)
+            width*.72, height*(y<-.3 ? 1.73 : 1.28), length*.79, .09, yaw, side*.13, false, 6)
         } else add(bankPatch, colors.bank, x, y - .06, z, width, height, length, 0, yaw, 0, false, 1)
       } else {
         const width = between(.23, .68)
@@ -367,16 +373,18 @@ export function buildTile(index, seed = 0) {
       const x = side * (key === 'sandhills' ? between(36, 64)
         : key === 'farm' ? (index%4===0 ? 21 + i*4.1 : between(17, 48)) : key === 'platte' ? nearBank ? between(14, 23) : between(29, 43)
         : key === 'manitoba' ? between(8.8, 43)
-        : key === 'ozark' ? i < 3 ? between(7.3, 9.4) : nearBank ? between(16, 21) : between(21, 39)
+        : key === 'ozark' ? i < 4 ? between(7.9, 10.3) : nearBank ? between(21, 27) : between(25, 43)
         : key === 'flyway' ? nearBank && side*Math.cos((start-z)*.021)>.26 ? between(10, 16) : between(21, 43)
         : key === 'boreal' ? nearBank ? between(7.6, 15.5) : between(16, 51)
         : key === 'mountain' ? nearBank ? between(7.8,19) : between(27,58)
         : nearBank ? between(5.7, 14.0) : between(16, 51))
       const at = start - z
       const ground = earth(at, x)
+      if (key === 'ozark' && Math.abs(x)<11 && bluffHeight(at,side)>2) continue
       const wetRoots = ['swamp', 'hardwood', 'levee'].includes(colors.kind)
       const shoreTree = ['willow', 'cottonwood'].includes(colors.species[i % 2])
       const lowest = wetRoots ? -1.53 : shoreTree ? -.62 : -.38
+      if (key === 'ozark' && i < 4 && ground < -.18) continue
       if (ground < lowest || i > 1 && vegetationPocket(colors.kind, at, x) < -.39) continue
       if (key === 'parklands' && i > 2 && Math.sin(at*.035+side) + .43*Math.sin(x*.30) < -.37) continue
       if (key === 'boreal' && i > 3 && Math.sin(at*.025+side) > .78 && Math.abs(x)<14) continue
@@ -467,7 +475,7 @@ export function buildTile(index, seed = 0) {
   const chimney = skipBarn ? null : dressNorthernBank({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x), waterline, random })
   const landmark = dressMigrationLandmark({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x),
     waterline, random, branch })
-  const { crops, harvested } = colors.heartland ? cropRows(key,index,seed,earth,landmark) : { crops: [], harvested: false }
+  const { crops, harvested } = colors.heartland ? cropRows(key,index,seed,earth,landmark) : { crops: [], harvested: (index + (seed >>> 4)) % 8 > 4 }
   dressWildBanks({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x), waterline })
   dressNorthernScenery({ add,region:colors,index,seed,earth,waterline,landmark,sign })
   if (key === 'mountain') {
@@ -514,7 +522,7 @@ export function buildTile(index, seed = 0) {
     let remaining = recruit()<.25 ? 0 : 2
     // A dry pocket in the new flooded-oak relief must not add seedlings
     // above the regional stand limit, even when every mature tree fits.
-    const limit = key==='timber' ? Math.min(treeCount,colors.treesPerSide*2) : treeCount
+    const limit = key!=='boreal' ? Math.min(treeCount,colors.treesPerSide*2) : treeCount
     for (let i=0;i<count && remaining && trees.length<limit*7;i+=7) {
       if (trees[i+6]!==0 || trees[i+3]<7 || recruit()<.32) continue
       const at = start-trees[i+2]
@@ -571,6 +579,11 @@ export function buildTile(index, seed = 0) {
   }
   dressColonies({key,index,seed,earth,waterline,sign,landmark,add})
   southernReach({key,index,seed,earth,landmark,sign,trees:scenicTrees,details,solids})
+  if (key === 'ozark') {
+    gravelBars({index,seed,earth,stone,bankPatch,add,branch})
+    const bluff = limestone(index,seed,warp)
+    if (bluff) solids.push(bluff)
+  }
   if (colors.heartland) dressPlains({add,key,index,seed,earth,landmark,sign,details,solids,waterline})
   const detail = mergedPacket(details)
   const solid = mergedPacket(solids)

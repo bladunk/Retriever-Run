@@ -1,3 +1,4 @@
+import { valleyFloor } from './ozark-valley.js'
 import { plainsHeight } from './heartland/relief.js'
 import { expeditionBlend } from './expedition.js'
 import { alpineView } from './alpine-landscape.js'
@@ -56,24 +57,7 @@ export function shoreHeight(region, distance, x) {
       const island = dome((edge-8+3*bend)/3.5) * (.25+.36*Math.sin(distance*.079+side))
       return [low + roots + island + bank + outer * .39 + .11, width * (.91+.21*bend)]
     }
-    case 'limestone': {
-      const inside = .5 + .5 * Math.sin(distance * .039 + (x < 0 ? 0 : Math.PI))
-      const run = 9.4 + 4.2 * inside + 1.3 * bend
-      const bendWater = .73 * dome((edge - run) / (3.7 + 1.14 * inside))
-      const shelf = .83 * dome((edge - 18 + bend * 2.7) / 6)
-      const ridge = saturate((edge - 17 - inside * 6) / 33) ** .86
-      const spans = 10.2 + 4.1 * Math.cos(distance * .057 + side) + 2.2 * bend
-      // The inside bend deposits a low bench. A wooded scarp backs the
-      // opposite shore. Keep the channel below both shelves.
-      const bench = dome((edge - 7.6 - bend) / 3.6) * inside * 1.63
-      // A low gravel lip facing stepped, undercut limestone beds.
-      const gravel = dome((edge - 5.8 - 1.25*bend) / 2.4) * (1-inside) * .58
-      const scarp = saturate((edge - 13 - inside * 5 - bend * 2) / 5)
-      const bluff = scarp * (1 - inside) * (3.3 + .87 * Math.cos(distance * .18))
-      const ledge = saturate((edge - 4.4 + bend) / 1.6) * dome((edge - 7) / 2.9) * inside
-      return [-.64 + ripple * .64 - bendWater + shelf + ridge * spans + bench + gravel + bluff +
-        ledge * (.68 + .33*Math.sin(distance*.14 + bend)), width * (1.07 + inside * .36)]
-    }
+    case 'limestone': return valleyFloor(distance,x,ripple,bend)
     case 'field':
     case 'braids':
     case 'dunes':

@@ -24,7 +24,7 @@ Object.assign(uniforms, { ...skyline,
 })
 
 export const marshWater = new T.ShaderMaterial({
-  uniforms, fog: true,
+  name: 'TrailWater', uniforms, fog: true,
   vertexShader: `
     attribute float marshDepth, marshCanopy;
     varying float bedDepth, bankCanopy;

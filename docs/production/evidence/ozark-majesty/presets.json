@@ -1,0 +1,122 @@
+{
+  "low": {
+    "ref": {
+      "seed": 7,
+      "seconds": 133,
+      "distance": 2692.3531066666665,
+      "lateral": 0,
+      "jump": 0,
+      "slide": 0,
+      "draws": 67,
+      "triangles": 151576,
+      "textures": 17,
+      "geometries": 52,
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      }
+    },
+    "final": {
+      "seed": 7,
+      "seconds": 133,
+      "distance": 2692.3531066666665,
+      "lateral": 0,
+      "jump": 0,
+      "slide": 0,
+      "draws": 67,
+      "triangles": 148642,
+      "textures": 16,
+      "geometries": 52,
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      }
+    }
+  },
+  "balanced": {
+    "ref": {
+      "seed": 7,
+      "seconds": 133,
+      "distance": 2692.3531066666665,
+      "lateral": 0,
+      "jump": 0,
+      "slide": 0,
+      "draws": 74,
+      "triangles": 179908,
+      "textures": 21,
+      "geometries": 57,
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      }
+    },
+    "final": {
+      "seed": 7,
+      "seconds": 133,
+      "distance": 2692.3531066666665,
+      "lateral": 0,
+      "jump": 0,
+      "slide": 0,
+      "draws": 74,
+      "triangles": 176945,
+      "textures": 22,
+      "geometries": 58,
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      }
+    }
+  },
+  "high": {
+    "ref": {
+      "seed": 7,
+      "seconds": 133,
+      "distance": 2692.3531066666665,
+      "lateral": 0,
+      "jump": 0,
+      "slide": 0,
+      "draws": 79,
+      "triangles": 216276,
+      "textures": 22,
+      "geometries": 60,
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      }
+    },
+    "final": {
+      "seed": 7,
+      "seconds": 133,
+      "distance": 2692.3531066666665,
+      "lateral": 0,
+      "jump": 0,
+      "slide": 0,
+      "draws": 79,
+      "triangles": 204728,
+      "textures": 22,
+      "geometries": 62,
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      }
+    }
+  }
+}

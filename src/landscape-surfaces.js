@@ -54,7 +54,7 @@ export function createLandscapeAtlas(load, apply, release) {
 // same geographic boundary as the base terrain and atmosphere.
 export const waterProfiles = Object.fromEntries(landscapeProfiles.map(({ key }, index) => [key, [
   [.60, .42, .67, .78], [.72, .12, .34, .27], [.91, .41, .54, .52],
-  [.67, .10, .39, .31], [.20, .76, .48, .48], [.69, .22, .61, .43],
+  [.67, .10, .39, .31], [.08, .91, .41, .63], [.69, .22, .61, .43],
   [.65, .95, .73, .35], [.41, .09, .71, .56], [.53, .11, .75, .46],
   [.42, .13, .79, .59], [.47, .14, .60, .45], [.31, .17, .61, .47],
   [.32, .14, .41, .48], [.17, .71, .53, .54], [.14, .63, .56, .42],
