@@ -4,6 +4,8 @@
 
 Codex owns `codex/heartland-14`, [draft #81](https://github.com/bladunk/Retriever-Run/pull/81), off merged main `184a7f734345f048a87234730d6f7ca002328ce8` (Southern Wilderness #80). Runtime and QA commit `73a8d09`, RC.14.0, local builds `8de3f54` and `fcaa622`. The workspace started with 7.5 GiB available, 8 GiB memory and two CPU equivalents. The baseline clone and independent Heartland worktree use separate installs and build directories.
 
+[Moving comparison](evidence/operation-heartland/comparison.mp4) · [Input trace and matched times](evidence/operation-heartland/pairs.json). The left side is merged main. The right side is Heartland. Seed 17, Balanced with HUD and normal chase camera, four simulated seconds per territory. The same guided inputs led to identical end states. The fixed-step driver selected neutral starts at 150, 191.5, 222, 249 and 279 seconds. These captures are silent and sampled at 10 fps. They show motion and sightlines, not native frame pacing.
+
 ## What to watch from the running camera
 
 | Territory | Main and first review | Final pass and remaining limits |
@@ -49,6 +51,24 @@ Each sheet shows the same running pose on Low, Balanced and High. The bottom row
 * [Gauntlet parity](evidence/operation-heartland/parity.jsonl) from `node scripts/frontier-parity.mjs ../baseline` matched row and input digests and outcomes for two controlled coast-to-collision runs and 30, 60 and 120 minute simulations.
 * [Terrain](evidence/operation-heartland/terrain.json) from `node scripts/terra-survey.mjs` measures all 15 territories. The additional [planting survey](evidence/operation-heartland/contacts.json) from `node scripts/heartland-contact.mjs` checked 75 Heartland tiles across seeds 7, 17 and 31. Downward rays from 129 trees, 1,998 crop instances, 573 clumps and 4,577 reeds all hit the rendered mesh. The largest positive gap was 4.14 mm, deepest insertion 41.1 mm. This checks pivots, not every leaf, wire or animal foot.
 * The regional tests compare seam normals and colors, lane heights, crop density and triangle limits, deterministic packets, motion coordinates and index bounds. An initial assertion omitted the existing 8 mm render offset under the collision floor. The corrected test explicitly preserves that offset.
+
+* [Lane survey](evidence/operation-heartland/rays.json) from `node scripts/forest-rays.mjs ../baseline 7 --heartland` tested 22,896 observations per checkout across both tree detail levels and left, center and right camera lanes. No blocked, clipped or never-visible hazard centers. Minimum modeled margin 0.804 s on both builds. Rays test tree triangles and the solid and detail batches. They exclude dive geese, independent animated instances and human contrast recognition.
+* [WebGL context loss](evidence/operation-heartland/context.json) paused at the same tick through restoration. The resumed hunt reached seven slots. [Offline check](evidence/operation-heartland/offline.json) passed the simulated interruption, verified-file retry, corrupt-cache repair, disconnected launch, background pause, restart and local hunt persistence. The first SwiftShader attempt hit the 95-second wait for a field report. A scratch copy of the same runner used headed Mesa, default 150 s waits, 150 s readiness and 360 s report waits. Assertions and game code were unchanged. The recorded 3.78 s software restart exceeds the device target. This test does not exercise a hosted update or establish iPhone timing.
+
+### Reproduction
+
+Use sibling baseline and candidate directories with Node 24, Chromium and `FIELD_CHROMIUM` set, Vite production builds, and a local X display for Mesa. The following commands use local Guest fixtures. Use clean output directories. Repeat each pose capture for low, balanced and high on both builds. Repeat motion on both builds at requested offsets 150, 191, 218, 249 and 278.
+
+```sh
+FIELD_QA_OUTPUT=../final-balanced node scripts/phase-three-browser.mjs mesa wildcard balanced small film-capture frontier-pairs only=farm only=platte only=sandhills only=prairie only=dakota
+FIELD_QA_OUTPUT=../after150 node scripts/phase-three-browser.mjs mesa wildcard balanced small film-capture hud cinematic-motion seed=17 from-seconds=150 seconds=4 film-fps=10
+FIELD_QA_OUTPUT=../hunt node scripts/phase-three-browser.mjs mesa wildcard balanced small film-capture hud cinematic-motion seed=31 from-seconds=144 seconds=162 film-fps=10
+FIELD_QA_OUTPUT=../context node scripts/phase-three-browser.mjs mesa wildcard balanced small context-check
+FIELD_QA_OUTPUT=../install node scripts/production-browser.mjs offline-only small repair
+python scripts/heartland-review.py .. docs/production/evidence/operation-heartland compare reel
+```
+
+Use `before-<tier>` and `final-<tier>` for poses. The optional `views` argument also reads the intermediate `pass1` Balanced captures. The intermediate images are preserved in the overview. The comparison reads `ref17` for the farm control, `ref<offset>` for the other controls and `after<offset>` for Heartland.
 
 ## Ownership and recovery
 
