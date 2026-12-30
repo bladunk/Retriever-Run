@@ -222,6 +222,20 @@ export function createFieldMaterial() {
             float cut = smoothstep(-.1,.64,sin(rings*130. + grain.r*1.7));
             diffuseColor.rgb *= mix(vec3(.74,.64,.52),vec3(1.34,1.17,.96),cut);
           }
+          // The Ozark folded face uses metre-scaled UVs. Vary the bedding
+          // interval and erode joints with the existing terrain grain.
+          if (vFieldLayer > 6.5 && vFieldLayer < 7.5) {
+            vec2 rock = vFieldUv;
+            vec3 weather = texture2D(fieldEarth,rock*vec2(2.4,.46)).rgb;
+            float erode = weather.g*.53 + grain.r*.48;
+            float level = rock.y*2.16 + sin(rock.y*2.1+rock.x*.24)*.38 + erode;
+            float seam = abs(fract(level)-.5);
+            float joint = abs(fract(rock.x*1.34+erode*.64+sin(rock.x*2.31)*.32)-.5);
+            float wear = smoothstep(.14,.47,weather.r+grain.g*.24);
+            float split = 1.-smoothstep(.01,.088,min(seam,joint*2.4));
+            float detail = 1.-smoothstep(.15,.62,fwidth(level));
+            diffuseColor.rgb *= (.54+.97*wear)*(1.-split*detail*(.48-.45*wear));
+          }
           diffuseColor.rgb *= 1. - fieldWet * (onWood ? .16 : .23);
           if (fieldFrost > .03 && onWood && !onCrossCut) {
             float dust = smoothstep(.52,.98,vSnowFace) * fieldFrost;

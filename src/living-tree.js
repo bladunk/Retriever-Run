@@ -1,11 +1,11 @@
 // One connected, ridged stem and swept branch sections. All dimensions are
 // fractions of mature height. Bake once per template, never during animation.
-export function growTree({kind, form, compact, slope, conifer, spread, top, bark, foliage,
+export function growTree({kind, form, compact, slope, conifer, valley, spread, top, bark, foliage,
   random, vertex, indices, spray, crownCluster}) {
   const swamp = kind === 'cypress'
   const flood = swamp || kind === 'tupelo'
   const pale = kind === 'aspen' || kind === 'birch'
-  const oak = kind.endsWith('Oak') || kind === 'oak'
+  const oak = kind==='sycamore' || kind.endsWith('Oak') || kind === 'oak'
   const willow = kind === 'willow'
   const radius = (swamp ? .038 : flood ? .035 : pale ? .016 : conifer ? .022 : oak ? .034 : .026) * (form ? 1.10 : .95)
   const tau = 2*Math.PI
@@ -28,7 +28,8 @@ export function growTree({kind, form, compact, slope, conifer, spread, top, bark
       const ridge = Math.sin(i*4.7+phase)
       const a = tau*i/sides+y*.42
       const r = scale*radius*(1+ridge*(y<.12 ? .22 : .097))
-      const id = vertex(x+Math.sin(a)*r,y,z+Math.cos(a)*r,bark,
+      const patch = kind==='sycamore' && Math.sin(y*34+i*4+phase)>.23
+      const id = vertex(x+Math.sin(a)*r,y,z+Math.cos(a)*r,patch ? 0x80715d : bark,
         (pale && i%5===0 ? .49 : .9)+ridge*.16+random()*.095)
       if (!i) first = id
       if (last !== undefined) {
@@ -80,9 +81,9 @@ export function growTree({kind, form, compact, slope, conifer, spread, top, bark
   if (!foliage.length || slope) {
     // Same attachment and shading as the hero forms, even at the back
     // of the stand. The tier is fixed at generation, never popped in.
-    for (let i=0;i<7;i++) {
+    for (let i=0;i<(valley ? 6 : 7);i++) {
       const a = phase+i*2.37+random()*.5
-      const attach = axis(.33+i*.072)
+      const attach = axis(.33+i*(valley ? .088 : .072))
       const reach = spread*(.56+random()*.25)*(1-i*.048)
       const fork = offset(attach,a+.22,reach*.54,.072)
       const tip = offset(fork,a-.20,reach*.46,.063+random()*.048)
@@ -179,11 +180,11 @@ export function growTree({kind, form, compact, slope, conifer, spread, top, bark
   for (let n=0;n<count;n++) {
     const t = n/count
     const a = phase+n*2.39996+random()*.61
-    const low = pale ? .44 : willow ? .34 : .29
+    const low = kind==='hickory' ? .42 : kind==='sugarMaple' ? .23 : pale ? .44 : willow ? .34 : .29
     const y = low+t*(.78-low)+random()*.048
     const attach = axis(y)
     const reach = spread*(.51+random()*.34)*(1-.51*t*t)
-    const rise = .16+.13*random()-.09*t
+    const rise = .16+.13*random()-.09*t + (kind==='sycamore' ? .07 : kind==='whiteOak' ? -.035 : 0)
     const fork = offset(attach,a-.33+random()*.66,reach*.52,rise*(.32+random()*.28))
     const end = offset(fork,a+.34,reach*.48,rise*.46)
     limb(attach,fork,end,a,radius*(.71-.43*t),compact ? 4 : 5)
