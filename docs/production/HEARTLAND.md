@@ -1,0 +1,53 @@
+# Operation Heartland · Assignment 14
+
+[Matched running views](evidence/operation-heartland/overview.jpg) show main, the first pass and the final composition. Read down the page in travel order. These are seed 7 Wildcard views 13 seconds into each territory, Balanced, portrait 320 × 568, HUD on. The clock is fixed for each comparison with seven terrain slots attached.
+
+Codex owns `codex/heartland-14`, [draft #81](https://github.com/bladunk/Retriever-Run/pull/81), off merged main `184a7f734345f048a87234730d6f7ca002328ce8` (Southern Wilderness #80). Runtime and QA commit `73a8d09`, RC.14.0, local builds `8de3f54` and `fcaa622`. The workspace started with 7.5 GiB available, 8 GiB memory and two CPU equivalents. The baseline clone and independent Heartland worktree use separate installs and build directories.
+
+## What to watch from the running camera
+
+| Territory | Main and first review | Final pass and remaining limits |
+| --- | --- | --- |
+| Midwest Farm Country | A second red barn repeats behind the first. Corn is expensive even in heavy rain. The first revision made the far crop edges look like solid green triangles. | Four 30-inch outer rows resolve into darker, broken leaf ridges, opposite soybeans and harvested parcels. Gravel approaches cross drainage cuts. Seeded bale groups, farmyard gaps, bins and fewer red barns give different views around bends. The game still uses its existing equipment, barn and round-bale models. The tall crop is a visual sample of a field, with wider in-row spacing than a planted stand. |
+| Platte River Valley | Sandy banks and trees crowded the view. Moving the cottonwoods back opened the valley but the water read as a single reservoir. | Watch the gallery part at roughly 4.24 km. Two staggered bars now intercept the channels, with pale sediment and gravel above the existing rippled, shallow water. The broad-winged flock is decorative. The separate rare crane passage retains its eligibility, encounter and discovery code. The water uses the existing one-pass approximation. |
+| Nebraska Sandhills | The two high walls concealed the folds behind them. | Oblique grass backs rise behind a low toe and wet swales. Green shelter, straw crests, isolated light blowouts, grazing silhouettes, stock fencing and a turning wheel above a tank replace the canyon impression. The second pass broke up the far ridge further. Cattle are distant, stationary silhouettes and snow weather can mute the color differences. |
+| Dakota Prairie Potholes | Straight verges and repeated fixed-height muddy patches made the pools look planted. | Intersecting, offset basins cut into cultivated uplands. Shore plants seek shallow water, with warm emergent heads, scattered stones and breaks for open mud. Some banks disappear behind the foreground barn and reeds at dog height. |
+| Northern Dakota Wetlands | Open water stopped at sparse, abrupt edges. | Broader sloughs wrap low points. Cool sky and water, denser reed tips and far migrating groups separate the landscape from the warmer potholes. Deciduous trees remain on the drier banks. Watch for bright shore glare at sunrise. |
+
+The terrain still uses the Terra Nova crown and margin functions. Both copies of each seam sample the same landform and color field. Living Forest projects the retained stands into the Natural Light mask. Confluence and Southern Wilderness provide shallow bed and water motion. The Waterworks laboratory's second reflection camera would repeat scene submission. Heartland keeps the existing pass, texture inventory and adaptive controls. It reuses the wind clock for stalks, grass tips, distant wings and the ranch rotor. A new moving cloud-shadow pass and animated cattle were deferred to avoid extra motion and shared shader changes.
+
+## Reference studies and licensing
+
+These are links to photographs used for visual research. No reference image, third-party mesh, texture, audio, dependency or new download entered the project. The new geometry, placement logic and colors in `src/heartland/` are original procedural work for Retriever Run. Existing models, surface scans and libraries retain their [project credits and terms](ASSET_LICENSES.md). Comparison media are captures of local game builds. The diagnostic environment uses Chromium, Mesa, Xvfb, DejaVu, Pillow and FFmpeg outside the game.
+
+* [Iowa Loess Hills](https://commons.wikimedia.org/wiki/File:Loess_hills.jpg), [Nebraska crop rows](https://commons.wikimedia.org/wiki/File:Nebraska_cropduster_1.jpg) and [grain bins](https://commons.wikimedia.org/wiki/File:Nebraska_grain_silo_RAAM_2015_by_Don_Ramey_Logan.jpg) show dark low crop edges, longer gentle slopes, silver bin groups and isolated tree lines.
+* [Central Nebraska Platte](https://commons.wikimedia.org/wiki/File:Platte_River_in_Central_Nebraska.jpeg), [March roost](https://commons.wikimedia.org/wiki/File:11th_Place_-_March_Morning_on_the_Platte_River_(7371879846).jpg) and [crane migration](https://commons.wikimedia.org/wiki/File:Sandhill_Crane_Migration_(8156340258).jpg) informed the exposed bars, low skyline and staggered flight.
+* [Seneca grassland](https://commons.wikimedia.org/wiki/File:Sand_Hills_Grassland_Near_Seneca,_Nebraska_07.jpg), [alkaline lake country](https://commons.wikimedia.org/wiki/File:Alkaline_Lakes_Area,_Nebraska_Sandhills_18.jpg), [a blowout](https://commons.wikimedia.org/wiki/File:Blowout_lg.jpg) and [the Niobrara at NE 7](https://commons.wikimedia.org/wiki/File:Niobrara_River_at_NE7_bridge.JPG) distinguish grass-covered folds and small pale scars from the more wooded river corridor.
+* [South Dakota potholes](https://commons.wikimedia.org/wiki/File:Prairie_Pothole_Landscape_South_Dakota_-_53106527617.jpg), [glacial basins](https://commons.wikimedia.org/wiki/File:Barringer-Arial.jpg) and [Chase Lake, North Dakota](https://commons.wikimedia.org/wiki/File:Pelican_peninsula.jpg) show agricultural boundaries, narrow necks and vegetated spits interrupting open water.
+
+## Rendering cost
+
+Chromium 156 on Linux with Mesa llvmpipe via ANGLE. The table uses the renderer's submitted triangles and draws in the matched Balanced views. No change to resolution, FOV, camera path, fog culling distance, quality selection or simulation. Counts can vary while assets settle. Timing in this two-core software environment is unsuitable for device FPS or thermal claims.
+
+| Seed 7 | Triangles on main | Heartland | Draws on main | Heartland |
+| --- | ---: | ---: | ---: | ---: |
+| Farm | 225,983 | 169,581 | 94 | 92 |
+| Platte | 156,010 | 125,475 | 71 | 63 |
+| Sandhills | 124,077 | 113,630 | 53 | 49 |
+| Prairie | 143,887 | 137,825 | 72 | 70 |
+| Dakota | 145,349 | 143,374 | 68 | 67 |
+
+All five are below the 180,000 triangle and 100 draw review lines for these Balanced poses. Farm fell 25%. Its first pass reached 163,715. The final pass spent some of that saving on the leaf edges. These snapshots do not bound every frame. Near standing corn went from 126 to 36 triangles per stalk, far corn from 19 to 13, with unchanged 112-instance capacity. Heavy seed-head or rush clumps fall from at most 30 to 10 per Heartland tile. Smaller blades, cattle, wires, waterline cover and flights use the existing worker detail and opaque batches. No extra render target or per-frame scene allocation.
+
+## Ownership and recovery
+
+* Shared hooks are in `landforms.js`, `terrain-geometry.js`, `terrain.js`, `migration-landmarks.js`, `migration-landscapes.js` and `corn.js`. Region-only work lives in `src/heartland/`. Two QA scripts gain a bounded regional survey or a longer capture limit. No change to camera, lanes, challenge director, collision, ranked data, saves, service worker, backend or release ledger.
+* Preserve the Ozark limestone case, tree selection, renderer setup and neighboring transitions when integrating. Recheck any simultaneous terrain hooks, solid shader injection, regional palettes and QA script edits. Rerun the full suite, build, manifest, rays and transition captures on the combined revision before approval.
+* Leave the draft unmerged to keep production unchanged. If a later approved integration needs rollback, revert the entire Heartland change set on a fresh branch, rebuild and verify the offline pack, then rehearse save restoration and cache recovery before release. No account, reset or migration is required.
+
+## Physical iPhone acceptance still required
+
+1. Back up a disposable local save. Record model, iOS, battery, thermal state and build. Start Safari cold on Auto with diagnostics and repeat warm without recording.
+2. Swipe through all lanes, jump and slide around gate, tractor, stream, goose and low timber cues, especially during the Platte opening, windmill approach and wetland glare. Check the dog, hooves, tank, fence, crop bases and emergent plants against the ground.
+3. Compare Low, Balanced and High, then Auto under sustained heat. Inspect weak frames at the first farm, crane entry, Sandhills ridges and Canada handoff. Record frame percentiles, long tasks, discarded time, draw, texture and geometry peaks.
+4. Finish a hunt, restart, background and resume, download and reopen offline, test interrupted update recovery on a private fixture and verify old progression survives. Compare with the same route on main. Owner artistic and device approval are separate gates.
