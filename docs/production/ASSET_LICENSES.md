@@ -13,6 +13,10 @@ Each manifest group points to a license record in this register. Existing licens
 
 The existing Settings credits link to model and recording credits. Asset inventory decisions in 5.3 stay part of the intake history. The supplied scans whose web redistribution rights remain unconfirmed stay outside the runtime. [5.3 asset inventory](../../ASSET-INVENTORY-5.3.md)
 
+## Assignment 13 · Ozark Majesty
+
+Original project geometry, colours and shaders in [ozark-valley.js](../../src/ozark-valley.js), Living Forest and the existing field and water passes. No new source download enters the runtime. Reused the installed forest, botany, masonry and earth maps without modifying files. The existing licenses, author links and digests still apply. [Study links](OZARK_MAJESTY.md#reference-study) point to NPS photographs used only for reference. The evidence contains project gameplay and two frames from the repository's experimental Waterworks film. All review media stays outside the content pack.
+
 ## Assignment 05 · Wilderness Encounters
 
 `src/assets/encounter-banks.bin` is original project artwork generated with Three.js (MIT) and the existing Forge bench. Its 44 sections use the existing field texture layers and material credits. The bank shapes, brush, timber, planking, stone faces and farm structures are authored in `scripts/art/wilderness-banks.mjs`. Rebuild on Node 24 using `node scripts/art/obstacle-forge.mjs --banks`. The reviewed pack is 4,103,112 bytes with SHA-256 `cfcae5ca38bd6e89fe4064be7a5cc386e4a02257bc55f1d5c1243aab220424dd`. The offline manifest records it as original core content.

@@ -297,6 +297,11 @@ try {
       if (qa.filmHUD && frame?.mode === 'running' && window.retrieverSimulationState().ticks >= qa.soak.stopTick)
         qa.held = true
       if (qa.soak && !qa.stopCapture && window.storeHuntFrame && frame?.mode === 'running' && qa.lastTick !== frame.ticks) {
+        if (initial.motionCosts && frame.ticks>0) {
+          const {draws,triangles,textures,geometries,programs}=window.retrieverPerformance()
+          qa.costs ??= []
+          qa.costs.push({tick:frame.ticks,draws,triangles,textures,geometries,programs})
+        }
         qa.lastTick = frame.ticks
         window.storeHuntFrame(frame.ticks,document.querySelector('#trail').toDataURL('image/jpeg',.92))
       }
@@ -326,7 +331,7 @@ try {
         qa.rendered++
       }
     })
-  }, { quality, mastery, untamed, freezePairs:args.includes('frontier-pairs'), vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
+  }, { quality, mastery, untamed, motionCosts:args.includes('motion-costs'), freezePairs:args.includes('frontier-pairs'), vest: args.includes('vest'), frontierFilm:args.includes('frontier-film') })
 
   function previewUrl(distance, seed, sceneQuality = quality) {
     const breed = args.includes('boyd') ? 'boyd' : args.includes('pointer') ? 'pointer' : 'lab'
@@ -1050,7 +1055,7 @@ try {
         window.retrieverDebug.mode === 'over',stop,{timeout:Math.max(420000,length*20000)})
       const data = await page.evaluate(() => {
         const { build, hunt, cameraMotion, fairness } = window.retrieverPerformance()
-        return { build, hunt, cameraMotion, appearances:fairness?.encounteredPatterns?.appearances,
+        return { costs:window.phaseThreeQA.costs, build, hunt, cameraMotion, appearances:fairness?.encounteredPatterns?.appearances,
           wilderness:fairness?.wilderness, executed:window.phaseThreeQA.soak.next,
           state:window.retrieverSimulationState() }
       })
