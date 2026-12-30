@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Assignment 13 · [Ozark Majesty](OZARK_MAJESTY.md)** is [draft #82](https://github.com/bladunk/Retriever-Run/pull/82) directly against main 184a7f7, the merge of #80. Codex owns codex/ozark-majesty, runtime 873278e. [Matched motion](evidence/ozark-majesty/comparison.mp4) · [Close views](evidence/ozark-majesty/detail.jpg) · [Waterworks comparison](evidence/ozark-majesty/waterworks.jpg). Preserve the 3.08 m half-width, two forest batches, worker seam contract and separate hazard-water material. CI passed 332 tests. Read the report for remaining device acceptance, recovery, shader and Farm transition work before Assignment 14. No merge, deployment, backend or competitive changes.
+**Assignment 13 · [Ozark Majesty](OZARK_MAJESTY.md)** is [draft #82](https://github.com/bladunk/Retriever-Run/pull/82) directly against main 184a7f7, the merge of #80. Codex owns codex/ozark-majesty, runtime 873278e. [Matched motion](evidence/ozark-majesty/comparison.mp4) · [Close views](evidence/ozark-majesty/detail.jpg) · [Waterworks comparison](evidence/ozark-majesty/waterworks.jpg). Preserve the 3.08 m half-width, two forest batches, worker seam contract and separate hazard-water material. CI passed 332 tests. [HUD transition](evidence/ozark-majesty/hunt.mp4) · [62 s reel](evidence/ozark-majesty/highlights.mp4) · [Resource checks](evidence/ozark-majesty/performance.json). The offline 635.17 s run reached 109 geometries and 19 textures. Ten restarts held steady. Seed 31 still peaks above the Balanced triangle review level approaching Farm. Read the report for remaining device acceptance, recovery, shader and Farm transition work before Assignment 14. No merge, deployment, backend or competitive changes.
 
 ### Historical Assignment 12 handoff
 

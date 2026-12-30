@@ -1,0 +1,3109 @@
+{
+  "autoBefore": {
+    "seed": 7,
+    "offline": true,
+    "wallSeconds": 394.011818276,
+    "elapsed": 20.008333333333482,
+    "quality": "auto",
+    "executed": 10,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "8de3f54"
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 20,
+      "peakGeometries": 68,
+      "presentation": {
+        "samples": 1048,
+        "maxMs": 1494.7000000000698,
+        "over20": 1043,
+        "over33_3": 1042,
+        "over50": 1041,
+        "over100": 1038,
+        "averageMs": 348.33
+      },
+      "cpu": {
+        "samples": 1049,
+        "maxMs": 3472,
+        "over20": 155,
+        "over33_3": 125,
+        "over50": 55,
+        "over100": 7,
+        "averageMs": 19.63
+      },
+      "averageFPS": 2.9
+    },
+    "adaptiveChanges": 3,
+    "presentationMs": {
+      "samples": 720,
+      "median": 352.4,
+      "p95": 715.9,
+      "p99": 895.5,
+      "max": 1494.7,
+      "over16_7": 720,
+      "over20": 720,
+      "over33_3": 719,
+      "over50": 719,
+      "over100": 718,
+      "slow": 719,
+      "average": 388.49
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "high"
+    },
+    "programs": 28,
+    "sampledMax": {
+      "textures": 20,
+      "tiles": 7,
+      "packs": 3,
+      "geometries": 68,
+      "draws": 72,
+      "triangles": 195319,
+      "tileSliceMs": 106.90000000002328
+    },
+    "tileTimings": [
+      {
+        "index": 7,
+        "buildMs": 377.5,
+        "unpackMs": 6.2000000000116415,
+        "integrationPeakMs": 5.400000000023283
+      },
+      {
+        "index": 8,
+        "buildMs": 458,
+        "unpackMs": 4.7000000000116415,
+        "integrationPeakMs": 3.7000000000116415
+      },
+      {
+        "index": 9,
+        "buildMs": 526.5999999999767,
+        "unpackMs": 0.5,
+        "integrationPeakMs": 0.20000000001164153
+      },
+      {
+        "index": 10,
+        "buildMs": 417,
+        "unpackMs": 2.4999999998835847,
+        "integrationPeakMs": 1.7999999999301508
+      },
+      {
+        "index": 11,
+        "buildMs": 605.2000000000698,
+        "unpackMs": 0.8999999999068677,
+        "integrationPeakMs": 0.5
+      },
+      {
+        "index": 12,
+        "buildMs": 294.80000000004657,
+        "unpackMs": 56,
+        "integrationPeakMs": 55.300000000046566
+      },
+      {
+        "index": 13,
+        "buildMs": 539.6999999999534,
+        "unpackMs": 107.59999999997672,
+        "integrationPeakMs": 106.90000000002328
+      }
+    ],
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 27490.29999999999
+      }
+    ],
+    "slowGL": [
+      {
+        "method": "getExtension",
+        "start": 2544.899999999965,
+        "ms": 38.79999999998836
+      },
+      {
+        "method": "shaderSource",
+        "start": 3151.5,
+        "ms": 30.599999999976717,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE ShaderMaterial",
+          1672,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 3183.1999999999534,
+        "ms": 149.20000000001164,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE ShaderMaterial",
+          11909,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 3343.6999999999534,
+        "ms": 585.9000000000233,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE ShaderMaterial",
+          6367,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 3940.899999999965,
+        "ms": 208.90000000002328,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          75098,
+          [
+            "#define USE_MAP"
+          ]
+        ]
+      },
+      {
+        "method": "getExtension",
+        "start": 4153.299999999988,
+        "ms": 30.70000000001164
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 4200.599999999977,
+        "ms": 719,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          75082,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 4936.299999999988,
+        "ms": 285.5,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17150,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getUniformLocation",
+        "start": 5249.5,
+        "ms": 31.899999999965075,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17923,
+          [
+            "#define USE_MAP"
+          ]
+        ]
+      },
+      {
+        "method": "getParameter",
+        "start": 5294.699999999953,
+        "ms": 339.4000000000233
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 5634.399999999965,
+        "ms": 54.40000000002328
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 12034.099999999977,
+        "ms": 90.59999999997672
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 13484.5,
+        "ms": 136.69999999995343,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          79366,
+          [
+            "#define USE_MAP"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 13682.299999999988,
+        "ms": 1225.5999999999767,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          76711,
+          null
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 14922.199999999953,
+        "ms": 374,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          75082,
+          null
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 15342.5,
+        "ms": 240,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          94223,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 15584,
+        "ms": 253.89999999996508,
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 15838.399999999965,
+        "ms": 53.5,
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 15920.599999999977,
+        "ms": 866.5,
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 16787.399999999965,
+        "ms": 42.90000000002328,
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 16831.099999999977,
+        "ms": 61.29999999998836,
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 16897.79999999999,
+        "ms": 1200.899999999965,
+        "program": [
+          "#define SHADER_NAME Waterworks banks",
+          "#define SHADER_TYPE ShaderMaterial",
+          16819,
+          null
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 18114.099999999977,
+        "ms": 792.7000000000116,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          91597,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 18913.899999999965,
+        "ms": 999,
+        "program": [
+          "#define SHADER_NAME Opaque landmarks",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          91405,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 19917.199999999953,
+        "ms": 1009.6000000000349,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42784,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 22989.79999999999,
+        "ms": 302.0999999999767,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          13546,
+          null
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 24093.29999999999,
+        "ms": 205.5,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          91262,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 24301.899999999965,
+        "ms": 1306,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE ShaderMaterial",
+          24967,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 25621.599999999977,
+        "ms": 880.7000000000116,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42763,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 26507,
+        "ms": 286.29999999998836,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          45518,
+          [
+            "#define USE_MAP",
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 26794.399999999965,
+        "ms": 34.70000000001164,
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 26835.5,
+        "ms": 483.3999999999651,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42784,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 27327.099999999977,
+        "ms": 156.70000000001164,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17004,
+          [
+            "#define USE_MAP"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "pixelStorei",
+        "start": 36845.09999999998,
+        "ms": 36.40000000002328,
+        "mode": "running"
+      },
+      {
+        "method": "activeTexture",
+        "start": 39046.69999999995,
+        "ms": 34.20000000001164,
+        "mode": "running"
+      },
+      {
+        "method": "uniformMatrix4fv",
+        "start": 54043.899999999965,
+        "ms": 38.40000000002328,
+        "mode": "running"
+      },
+      {
+        "method": "uniform2f",
+        "start": 58244.399999999965,
+        "ms": 36.20000000001164,
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 58707.69999999995,
+        "ms": 709,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          77806,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 59416.69999999995,
+        "ms": 126.60000000003492,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          19254,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "uniformMatrix4fv",
+        "start": 69445.5,
+        "ms": 37.29999999998836,
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 70016.79999999999,
+        "ms": 324,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17151,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 70340.79999999999,
+        "ms": 96.70000000001164,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17828,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 70443.79999999999,
+        "ms": 258.79999999998836,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17132,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "uniformMatrix4fv",
+        "start": 74645,
+        "ms": 41.699999999953434,
+        "mode": "running"
+      },
+      {
+        "method": "drawElements",
+        "start": 79743.09999999998,
+        "ms": 38.70000000001164,
+        "mode": "running"
+      },
+      {
+        "method": "drawElements",
+        "start": 92543.59999999998,
+        "ms": 37.40000000002328,
+        "mode": "running"
+      },
+      {
+        "method": "bindVertexArray",
+        "start": 93746.59999999998,
+        "ms": 44,
+        "mode": "running"
+      },
+      {
+        "method": "uniform3f",
+        "start": 94243.79999999999,
+        "ms": 36.899999999965075,
+        "mode": "running"
+      },
+      {
+        "method": "drawElements",
+        "start": 96046.39999999997,
+        "ms": 34,
+        "mode": "running"
+      },
+      {
+        "method": "bindVertexArray",
+        "start": 97649.69999999995,
+        "ms": 33.100000000034925,
+        "mode": "running"
+      },
+      {
+        "method": "bufferSubData",
+        "start": 98147.69999999995,
+        "ms": 33.20000000001164,
+        "mode": "running"
+      },
+      {
+        "method": "drawElements",
+        "start": 109546.19999999995,
+        "ms": 34.20000000001164,
+        "mode": "running"
+      },
+      {
+        "method": "bindVertexArray",
+        "start": 115943.59999999998,
+        "ms": 39.09999999997672,
+        "mode": "running"
+      }
+    ],
+    "callbacks": [
+      {
+        "mode": null,
+        "tick": null,
+        "ms": 2743,
+        "start": 2946.0999999999767,
+        "linkProgram": 6,
+        "texSubImage2D": 3,
+        "bufferData": 35
+      },
+      {
+        "mode": null,
+        "tick": null,
+        "ms": 98.69999999995343,
+        "start": 12030.5,
+        "linkProgram": 6,
+        "texSubImage2D": 5,
+        "bufferData": 35
+      },
+      {
+        "mode": "title",
+        "tick": 0,
+        "ms": 1958.9000000000233,
+        "start": 13342.899999999965,
+        "linkProgram": 10,
+        "texSubImage2D": 7,
+        "bufferData": 58
+      },
+      {
+        "mode": "title",
+        "tick": 0,
+        "ms": 5631.399999999965,
+        "start": 15307.299999999988,
+        "linkProgram": 15,
+        "texSubImage2D": 17,
+        "bufferData": 98
+      },
+      {
+        "mode": "title",
+        "tick": 0,
+        "ms": 348.5999999999767,
+        "start": 22954,
+        "linkProgram": 17,
+        "texSubImage2D": 30,
+        "bufferData": 162
+      },
+      {
+        "mode": "running",
+        "tick": 0,
+        "ms": 3472.7000000000116,
+        "start": 24018.29999999999,
+        "linkProgram": 22,
+        "texSubImage2D": 35,
+        "bufferData": 242
+      },
+      {
+        "mode": "running",
+        "tick": 72,
+        "ms": 92.60000000003492,
+        "start": 34090.399999999965,
+        "linkProgram": 22,
+        "texSubImage2D": 56,
+        "bufferData": 298
+      },
+      {
+        "mode": "running",
+        "tick": 430,
+        "ms": 849.7999999999884,
+        "start": 58700.09999999998,
+        "linkProgram": 25,
+        "texSubImage2D": 148,
+        "bufferData": 363
+      },
+      {
+        "mode": "running",
+        "tick": 608,
+        "ms": 707.7999999999884,
+        "start": 69996.5,
+        "linkProgram": 27,
+        "texSubImage2D": 193,
+        "bufferData": 367
+      },
+      {
+        "mode": "running",
+        "tick": 849,
+        "ms": 97.69999999995343,
+        "start": 96590,
+        "linkProgram": 27,
+        "texSubImage2D": 311,
+        "bufferData": 380
+      },
+      {
+        "mode": "running",
+        "tick": 857,
+        "ms": 74.79999999998836,
+        "start": 97623.29999999999,
+        "linkProgram": 27,
+        "texSubImage2D": 315,
+        "bufferData": 380
+      },
+      {
+        "mode": "running",
+        "tick": 867,
+        "ms": 62.800000000046566,
+        "start": 99433.19999999995,
+        "linkProgram": 27,
+        "texSubImage2D": 320,
+        "bufferData": 386
+      },
+      {
+        "mode": "running",
+        "tick": 907,
+        "ms": 70.79999999998836,
+        "start": 105632,
+        "linkProgram": 27,
+        "texSubImage2D": 340,
+        "bufferData": 386
+      },
+      {
+        "mode": "running",
+        "tick": 1072,
+        "ms": 64,
+        "start": 122727,
+        "linkProgram": 27,
+        "texSubImage2D": 424,
+        "bufferData": 418
+      },
+      {
+        "mode": "running",
+        "tick": 1148,
+        "ms": 69.60000000003492,
+        "start": 130227.69999999995,
+        "linkProgram": 27,
+        "texSubImage2D": 462,
+        "bufferData": 424
+      },
+      {
+        "mode": "running",
+        "tick": 1206,
+        "ms": 67.59999999997672,
+        "start": 139623.8,
+        "linkProgram": 27,
+        "texSubImage2D": 492,
+        "bufferData": 466
+      },
+      {
+        "mode": "running",
+        "tick": 1242,
+        "ms": 73.09999999997672,
+        "start": 147236.8,
+        "linkProgram": 27,
+        "texSubImage2D": 511,
+        "bufferData": 466
+      },
+      {
+        "mode": "running",
+        "tick": 1274,
+        "ms": 62.29999999998836,
+        "start": 153137.59999999998,
+        "linkProgram": 27,
+        "texSubImage2D": 527,
+        "bufferData": 466
+      }
+    ],
+    "auto": [
+      {
+        "elapsed": 0,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 19,
+        "geometries": 43,
+        "packs": 2,
+        "tiles": 4
+      },
+      {
+        "elapsed": 0.5000000000000007,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 19,
+        "geometries": 51,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 1,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 19,
+        "geometries": 52,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 1.5333333333333314,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 54,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 2,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 56,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 2.5333333333333314,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 57,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 3.0166666666666666,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 57,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 3.516666666666665,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 57,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 4,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 4.500000000000025,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 5,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 5.500000000000025,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 56,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 6.008333333333334,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 56,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 6.508333333333359,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 53,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 7.008333333333334,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 53,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 7.508333333333359,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 54,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 8.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 53,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 8.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 53,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 9,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 55,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 9.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 55,
+        "packs": 2,
+        "tiles": 7
+      },
+      {
+        "elapsed": 10,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 10.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 11,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 11.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 12,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 59,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 12.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 58,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 13,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 13.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 14.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 14.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 15.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 65,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 15.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 65,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 16.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 66,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 16.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 66,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 17.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 66,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 17.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 67,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 18.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 67,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 18.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 67,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 19,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 67,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 19.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 68,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 20,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 20,
+        "geometries": 68,
+        "packs": 3,
+        "tiles": 7
+      }
+    ]
+  },
+  "autoAfter": {
+    "seed": 7,
+    "offline": true,
+    "wallSeconds": 194.109136873,
+    "elapsed": 20.00833333333364,
+    "quality": "auto",
+    "executed": 10,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "1241bce"
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 26,
+      "peakGeometries": 72,
+      "presentation": {
+        "samples": 1048,
+        "maxMs": 886.2999999998137,
+        "over20": 1038,
+        "over33_3": 1035,
+        "over50": 1034,
+        "over100": 944,
+        "averageMs": 173.27
+      },
+      "cpu": {
+        "samples": 1049,
+        "maxMs": 1315.9000000001397,
+        "over20": 71,
+        "over33_3": 31,
+        "over50": 16,
+        "over100": 9,
+        "averageMs": 13.2
+      },
+      "averageFPS": 5.8
+    },
+    "adaptiveChanges": 3,
+    "presentationMs": {
+      "samples": 720,
+      "median": 160.3,
+      "p95": 348.3,
+      "p99": 511.8,
+      "max": 886.3,
+      "over16_7": 718,
+      "over20": 717,
+      "over33_3": 717,
+      "over50": 717,
+      "over100": 684,
+      "slow": 717,
+      "average": 182.78
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "high"
+    },
+    "programs": 32,
+    "sampledMax": {
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "geometries": 72,
+      "draws": 72,
+      "triangles": 195319,
+      "tileSliceMs": 51.60000000009313
+    },
+    "tileTimings": [
+      {
+        "index": 7,
+        "buildMs": 62.39999999990687,
+        "unpackMs": 0.7999999995809048,
+        "integrationPeakMs": 0.39999999990686774
+      },
+      {
+        "index": 8,
+        "buildMs": 338.30000000004657,
+        "unpackMs": 1.1999999997206032,
+        "integrationPeakMs": 0.8999999999068677
+      },
+      {
+        "index": 9,
+        "buildMs": 173.5999999998603,
+        "unpackMs": 1.1000000000931323,
+        "integrationPeakMs": 0.6999999999534339
+      },
+      {
+        "index": 10,
+        "buildMs": 328,
+        "unpackMs": 0.6999999997206032,
+        "integrationPeakMs": 0.30000000004656613
+      },
+      {
+        "index": 11,
+        "buildMs": 567.8000000000466,
+        "unpackMs": 2.800000000046566,
+        "integrationPeakMs": 2.1000000000931323
+      },
+      {
+        "index": 12,
+        "buildMs": 104.5,
+        "unpackMs": 11.900000000139698,
+        "integrationPeakMs": 11
+      },
+      {
+        "index": 13,
+        "buildMs": 181.79999999981374,
+        "unpackMs": 8.5,
+        "integrationPeakMs": 7.600000000093132
+      }
+    ],
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 11006.100000000093
+      }
+    ],
+    "slowGL": [
+      {
+        "method": "getProgramInfoLog",
+        "start": 2601.6999999999534,
+        "ms": 101.5,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE ShaderMaterial",
+          11909,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 2713.600000000093,
+        "ms": 54.199999999953434,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE ShaderMaterial",
+          6367,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 2824.8000000000466,
+        "ms": 71.0999999998603,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          75098,
+          [
+            "#define USE_MAP"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 2922.600000000093,
+        "ms": 60.89999999990687,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          75082,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 2993.399999999907,
+        "ms": 31.300000000046566,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17150,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getParameter",
+        "start": 3054.8000000000466,
+        "ms": 37.699999999953434
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 3092.6999999999534,
+        "ms": 41.60000000009313
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 4473.300000000047,
+        "ms": 394.39999999990687,
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 5555.5,
+        "ms": 210.30000000004657,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          95097,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 5774.800000000047,
+        "ms": 727.0999999998603,
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 6530.800000000047,
+        "ms": 465.89999999990687,
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 6997,
+        "ms": 101.69999999995343,
+        "mode": "title"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 7098.899999999907,
+        "ms": 42.700000000186265,
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 7144.399999999907,
+        "ms": 147.9000000001397,
+        "program": [
+          "#define SHADER_NAME Waterworks banks",
+          "#define SHADER_TYPE ShaderMaterial",
+          17800,
+          null
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 7292.300000000047,
+        "ms": 39,
+        "program": [
+          "#define SHADER_NAME Waterworks banks",
+          "#define SHADER_TYPE ShaderMaterial",
+          2060,
+          null
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 7343.699999999953,
+        "ms": 45.699999999953434,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          92471,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 7397.800000000047,
+        "ms": 62,
+        "program": [
+          "#define SHADER_NAME Opaque landmarks",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          92279,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 7668.699999999953,
+        "ms": 30.699999999953434,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          79366,
+          [
+            "#define USE_MAP"
+          ]
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 7717.300000000047,
+        "ms": 116.5,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          76711,
+          null
+        ],
+        "mode": "title"
+      },
+      {
+        "method": "bindBuffer",
+        "start": 9017.699999999953,
+        "ms": 33.4000000001397,
+        "mode": "title"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 9748.300000000047,
+        "ms": 1058.5,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          92136,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 10814.600000000093,
+        "ms": 25.5,
+        "program": [
+          "#define SHADER_NAME TrailWater",
+          "#define SHADER_TYPE ShaderMaterial",
+          24977,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 10847.5,
+        "ms": 38.39999999990687,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42763,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 10897.600000000093,
+        "ms": 54.199999999953434,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42784,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 10955.800000000047,
+        "ms": 48.800000000046566,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17004,
+          [
+            "#define USE_MAP"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 11427.699999999953,
+        "ms": 303.69999999995343,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          45518,
+          [
+            "#define USE_MAP",
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 11731.5,
+        "ms": 68.30000000004657,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          20570,
+          [
+            "#define USE_INSTANCING",
+            "#define USE_MAP",
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "texSubImage2D",
+        "start": 11800.600000000093,
+        "ms": 74.0999999998603,
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 30443.399999999907,
+        "ms": 438.10000000009313,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          13546,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 30881.899999999907,
+        "ms": 123.5,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17776,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 32380.300000000047,
+        "ms": 357.39999999990687,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          77806,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 32737.699999999953,
+        "ms": 34.199999999953434,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          19254,
+          [
+            "#define USE_COLOR"
+          ]
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 37527.89999999991,
+        "ms": 276.10000000009313,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17151,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 37804.19999999995,
+        "ms": 62.4000000001397,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17828,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 109567.30000000005,
+        "ms": 351.19999999995343,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42745,
+          null
+        ],
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 109918.5,
+        "ms": 130.69999999995343,
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          19787,
+          null
+        ],
+        "mode": "running"
+      }
+    ],
+    "callbacks": [
+      {
+        "mode": null,
+        "tick": null,
+        "ms": 782.5,
+        "start": 2352.1999999999534,
+        "linkProgram": 6,
+        "texSubImage2D": 3,
+        "bufferData": 35
+      },
+      {
+        "mode": "title",
+        "tick": 0,
+        "ms": 417.19999999995343,
+        "start": 4454.800000000047,
+        "linkProgram": 6,
+        "texSubImage2D": 5,
+        "bufferData": 35
+      },
+      {
+        "mode": "title",
+        "tick": 0,
+        "ms": 2082.1999999999534,
+        "start": 5413.5,
+        "linkProgram": 12,
+        "texSubImage2D": 14,
+        "bufferData": 75
+      },
+      {
+        "mode": "title",
+        "tick": 0,
+        "ms": 251.80000000004657,
+        "start": 7616.300000000047,
+        "linkProgram": 15,
+        "texSubImage2D": 16,
+        "bufferData": 98
+      },
+      {
+        "mode": "title",
+        "tick": 0,
+        "ms": 78.89999999990687,
+        "start": 8730.300000000047,
+        "linkProgram": 17,
+        "texSubImage2D": 30,
+        "bufferData": 158
+      },
+      {
+        "mode": "running",
+        "tick": 0,
+        "ms": 1317.1000000000931,
+        "start": 9690.199999999953,
+        "linkProgram": 21,
+        "texSubImage2D": 37,
+        "bufferData": 198
+      },
+      {
+        "mode": "running",
+        "tick": 4,
+        "ms": 64.5999999998603,
+        "start": 11092.100000000093,
+        "linkProgram": 21,
+        "texSubImage2D": 38,
+        "bufferData": 198
+      },
+      {
+        "mode": "running",
+        "tick": 16,
+        "ms": 465.60000000009313,
+        "start": 11412.399999999907,
+        "linkProgram": 21,
+        "texSubImage2D": 43,
+        "bufferData": 238
+      },
+      {
+        "mode": "running",
+        "tick": 36,
+        "ms": 78.39999999990687,
+        "start": 12729.800000000047,
+        "linkProgram": 21,
+        "texSubImage2D": 49,
+        "bufferData": 266
+      },
+      {
+        "mode": "running",
+        "tick": 386,
+        "ms": 578.5,
+        "start": 30431.199999999953,
+        "linkProgram": 28,
+        "texSubImage2D": 147,
+        "bufferData": 351
+      },
+      {
+        "mode": "running",
+        "tick": 430,
+        "ms": 405,
+        "start": 32369.800000000047,
+        "linkProgram": 29,
+        "texSubImage2D": 158,
+        "bufferData": 362
+      },
+      {
+        "mode": "running",
+        "tick": 608,
+        "ms": 386.0999999998603,
+        "start": 37516.10000000009,
+        "linkProgram": 31,
+        "texSubImage2D": 203,
+        "bufferData": 402
+      },
+      {
+        "mode": "running",
+        "tick": 661,
+        "ms": 62.699999999953434,
+        "start": 40029.5,
+        "linkProgram": 31,
+        "texSubImage2D": 227,
+        "bufferData": 408
+      },
+      {
+        "mode": "running",
+        "tick": 725,
+        "ms": 183.80000000004657,
+        "start": 44203.80000000005,
+        "linkProgram": 31,
+        "texSubImage2D": 259,
+        "bufferData": 413
+      },
+      {
+        "mode": "running",
+        "tick": 911,
+        "ms": 103.10000000009313,
+        "start": 56995.69999999995,
+        "linkProgram": 31,
+        "texSubImage2D": 352,
+        "bufferData": 421
+      },
+      {
+        "mode": "running",
+        "tick": 1560,
+        "ms": 672.5999999998603,
+        "start": 109386.80000000005,
+        "linkProgram": 32,
+        "texSubImage2D": 681,
+        "bufferData": 545
+      },
+      {
+        "mode": "running",
+        "tick": 1777,
+        "ms": 265.5999999998603,
+        "start": 132543.1000000001,
+        "linkProgram": 32,
+        "texSubImage2D": 791,
+        "bufferData": 590
+      },
+      {
+        "mode": "running",
+        "tick": 1781,
+        "ms": 86.5,
+        "start": 133518.6000000001,
+        "linkProgram": 32,
+        "texSubImage2D": 793,
+        "bufferData": 590
+      },
+      {
+        "mode": "running",
+        "tick": 1807,
+        "ms": 101.0999999998603,
+        "start": 139156.30000000005,
+        "linkProgram": 32,
+        "texSubImage2D": 806,
+        "bufferData": 590
+      },
+      {
+        "mode": "running",
+        "tick": 1861,
+        "ms": 75.9000000001397,
+        "start": 145559.69999999995,
+        "linkProgram": 32,
+        "texSubImage2D": 833,
+        "bufferData": 599
+      }
+    ],
+    "auto": [
+      {
+        "elapsed": 0,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 17,
+        "geometries": 36,
+        "packs": 3,
+        "tiles": 3
+      },
+      {
+        "elapsed": 0.5000000000000007,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 18,
+        "geometries": 50,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 1,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 18,
+        "geometries": 50,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 1.5333333333333314,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 23,
+        "geometries": 50,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 2,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 25,
+        "geometries": 52,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 2.5333333333333314,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 25,
+        "geometries": 53,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 3.0166666666666666,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 25,
+        "geometries": 53,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 3.516666666666665,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 55,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 4,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 4.500000000000025,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 5,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 5.500000000000025,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 60,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 6.008333333333334,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 60,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 6.508333333333359,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 57,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 7.008333333333334,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 57,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 7.508333333333359,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 58,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 8.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 57,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 8.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 57,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 9,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 59,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 9.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "low"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 59,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 10,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 10.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 11,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 11.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 12,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 63,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 12.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 62,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 13,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 66,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 13.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 66,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 14.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 66,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 14.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "balanced"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 66,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 15.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 69,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 15.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 69,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 16.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 70,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 16.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 70,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 17.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 70,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 17.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 71,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 18.008333333333333,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 71,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 18.508333333333304,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 71,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 19,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 71,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 19.516666666666637,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 72,
+        "packs": 3,
+        "tiles": 7
+      },
+      {
+        "elapsed": 20,
+        "buffer": {
+          "width": 102,
+          "height": 181,
+          "scale": 0.3199999928474426,
+          "devicePixelRatio": 0.3199999928474426,
+          "preset": "high"
+        },
+        "atlas": "full",
+        "textures": 26,
+        "geometries": 72,
+        "packs": 3,
+        "tiles": 7
+      }
+    ]
+  },
+  "long": {
+    "seed": 7,
+    "offline": true,
+    "wallSeconds": 1249.3693390749997,
+    "elapsed": 635.1666666666667,
+    "quality": "low",
+    "executed": 550,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "1241bce"
+    },
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 109,
+      "presentation": {
+        "samples": 2823,
+        "maxMs": 2416.100000000093,
+        "over20": 2818,
+        "over33_3": 2810,
+        "over50": 2807,
+        "over100": 2647,
+        "averageMs": 428.57
+      },
+      "cpu": {
+        "samples": 2824,
+        "maxMs": 2190.600000000006,
+        "over20": 1161,
+        "over33_3": 834,
+        "over50": 581,
+        "over100": 133,
+        "averageMs": 35.33
+      },
+      "averageFPS": 2.3
+    },
+    "adaptiveChanges": 0,
+    "presentationMs": {
+      "samples": 720,
+      "median": 163.3,
+      "p95": 743.2,
+      "p99": 1086.3,
+      "max": 1808.6,
+      "over16_7": 720,
+      "over20": 720,
+      "over33_3": 720,
+      "over50": 720,
+      "over100": 580,
+      "slow": 720,
+      "average": 255.65
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "programs": 31,
+    "sampledMax": {
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "geometries": 108,
+      "draws": 90,
+      "triangles": 195772,
+      "tileSliceMs": 79.5999999998603
+    },
+    "tileTimings": [
+      {
+        "index": 567,
+        "buildMs": 92.80000000004657,
+        "unpackMs": 0.6000000000931323,
+        "integrationPeakMs": 0.30000000004656613
+      },
+      {
+        "index": 568,
+        "buildMs": 52,
+        "unpackMs": 0.4000000001396984,
+        "integrationPeakMs": 0.20000000018626451
+      },
+      {
+        "index": 569,
+        "buildMs": 122.29999999981374,
+        "unpackMs": 1.0999999998603016,
+        "integrationPeakMs": 0.5
+      },
+      {
+        "index": 564,
+        "buildMs": 84.29999999981374,
+        "unpackMs": 0.7999999995809048,
+        "integrationPeakMs": 0.30000000004656613
+      },
+      {
+        "index": 565,
+        "buildMs": 50.5,
+        "unpackMs": 1.5,
+        "integrationPeakMs": 0.5
+      },
+      {
+        "index": 566,
+        "buildMs": 60,
+        "unpackMs": 4.300000000046566,
+        "integrationPeakMs": 3.5
+      }
+    ],
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 32096.600000000006
+      },
+      {
+        "territory": "cypress",
+        "wall": 225,
+        "at": 102881.7
+      },
+      {
+        "territory": "flyway",
+        "wall": 225,
+        "at": 197201.7
+      },
+      {
+        "territory": "timber",
+        "wall": 225,
+        "at": 266451.1
+      },
+      {
+        "territory": "ozark",
+        "wall": 225,
+        "at": 342278.39999999997
+      },
+      {
+        "territory": "farm",
+        "wall": 225,
+        "at": 394260
+      },
+      {
+        "territory": "platte",
+        "wall": 225,
+        "at": 450086.3
+      },
+      {
+        "territory": "sandhills",
+        "wall": 225,
+        "at": 494442.7
+      },
+      {
+        "territory": "prairie",
+        "wall": 225,
+        "at": 535598.5
+      },
+      {
+        "territory": "dakota",
+        "wall": 225,
+        "at": 599059.6000000001
+      },
+      {
+        "territory": "manitoba",
+        "wall": 225,
+        "at": 659795.1000000001
+      },
+      {
+        "territory": "parklands",
+        "wall": 225,
+        "at": 716090.9
+      },
+      {
+        "territory": "boreal",
+        "wall": 225,
+        "at": 774898.6000000001
+      },
+      {
+        "territory": "foothills",
+        "wall": 225,
+        "at": 842157.3
+      },
+      {
+        "territory": "mountain",
+        "wall": 225,
+        "at": 926683
+      }
+    ]
+  },
+  "install": {
+    "engine": "chromium",
+    "baseline": false,
+    "upgrade": false,
+    "disclosure": "30.63 MB to download \u00b7 30.78 MB total",
+    "interruptedAsset": "labrador.glb",
+    "injectedNetworkErrors": 0,
+    "interruption": "The download stopped. Retry to resume from your verified files.",
+    "coldReadyMsIncludingRetry": 99914,
+    "restartMs": 3855,
+    "wallFrameIntervals": {
+      "observations": 2,
+      "median": 366.69999999998254,
+      "p95": 366.69999999998254,
+      "slow": 1
+    },
+    "corruptFileRepaired": true,
+    "offlineReadyMs": 21003,
+    "offlineBuild": {
+      "version": "1.0.0-rc.14.0",
+      "id": "1241bce"
+    }
+  },
+  "context": {
+    "before": {
+      "mode": "running",
+      "ticks": 0,
+      "draws": 59,
+      "geometries": 47,
+      "textures": 20,
+      "tiles": 5
+    },
+    "lost": {
+      "mode": "paused",
+      "ticks": 0,
+      "draws": 59,
+      "geometries": 47,
+      "textures": 20,
+      "tiles": 5
+    },
+    "restored": {
+      "mode": "paused",
+      "ticks": 0,
+      "draws": 59,
+      "geometries": 47,
+      "textures": 20,
+      "tiles": 5
+    },
+    "resumed": {
+      "mode": "running",
+      "ticks": 62,
+      "draws": 65,
+      "geometries": 48,
+      "textures": 19,
+      "tiles": 7
+    }
+  },
+  "restarts": [
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 6,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    },
+    {
+      "geometries": 47,
+      "textures": 17,
+      "programs": 21,
+      "tiles": 7,
+      "wildlife": 0,
+      "pool": {
+        "keys": 9,
+        "idle": 5
+      }
+    }
+  ],
+  "return": {
+    "finish": {
+      "mode": "running",
+      "geometries": 98,
+      "textures": 17,
+      "programs": 31,
+      "tiles": 6,
+      "wildlife": 0,
+      "elapsed": 635.1666666666667
+    },
+    "title": {
+      "mode": "title",
+      "geometries": 98,
+      "textures": 17,
+      "programs": 31,
+      "tiles": 6,
+      "wildlife": 0,
+      "elapsed": 0
+    },
+    "next": {
+      "mode": "running",
+      "geometries": 93,
+      "textures": 17,
+      "programs": 31,
+      "tiles": 7,
+      "wildlife": 0,
+      "elapsed": 2.016666666666667
+    }
+  }
+}

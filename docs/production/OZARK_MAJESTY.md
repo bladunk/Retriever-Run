@@ -58,6 +58,31 @@ Codex owns the branch from main 184a7f7 through runtime 873278e. Browser build l
 
 The two stress suites covered 10,000 sessions and 100,020 scenarios. Independent Gauntlet comparisons agreed through two hours. Terrain rays found no gap over 10 cm at 584 tree pivots including 45 Ozark samples. Both checkouts passed 16,530 observations across 114–156 s on three seeds in both detail settings, including 10,836 in Ozark itself. All three lane positions were modeled with comfort on. Zero blocked, clipped or never clear, minimum modeled margin 0.804 s. This includes solid and detail meshes plus nearby trees, excludes geese, and cannot establish player recognition, every root tip or device visibility.
 
+## Endurance and recovery
+
+[Counter summaries, GL waits and recovery](evidence/ozark-majesty/performance.json)
+
+- Low, seed 7, one continuous offline run through all 15 territories and Endless. Reached 635.17 s, 550 actions and 2,823 intervals with zero discarded samples. Returned to title, then reached 2.02 s in a new hunt. Peaks of 109 geometries against the 130 gate and 19 textures match Southern Wilderness. Sampled maxima of seven tiles, two packs, 90 calls and 195,772 triangles were unchanged across the full run.
+- Used the existing accelerated 102 × 181 Low diagnostic buffer for that comparison. The separate films and preset comparisons use 320 × 568. The full-run software presentation interval averaged 428.57 ms and peaked at 2,416.1 ms versus 110.75 and 602 ms in the earlier report. Browser work shared two CPUs with the tests and recording here. The clock, host and contention preclude attributing the slowdown to the visual changes or inferring iPhone performance.
+- Ten offline restart endpoints each held at 47 geometries, 17 textures and 21 programs. Context loss paused the hunt. Restoration kept it paused until explicit resume advanced ticks. An interrupted Labrador transfer retried, a corrupted audio cache entry was repaired, and the installed app reopened and completed another hunt offline. No real account, owner save, hosted upgrade or rollback was exercised.
+- Local Node 24 reported 67 passing test files. CI on Node 22 counted the individual tests. Browser capture used local Chromium and ANGLE with Mesa llvmpipe, including a scratch launch configuration for the production recovery fixture. All requested draft evidence is outside the installed application.
+
+### Auto and first use
+
+The 20 s seed 7 forced Auto exercise switches Balanced → Low → Balanced → High in both builds. The full landscape atlas remained active through the switches. The HUD instrumentation separates real presentation intervals from the scripted simulation clock.
+
+| Chromium software trace | Main | Candidate |
+| --- | ---: | ---: |
+| Mean and worst presentation, 1,048 samples | 348 / 1,495 ms | 173 / 886 ms |
+| Rolling p50 / p95 / p99, last 720 | 352 / 716 / 896 ms | 160 / 348 / 512 ms |
+| Peak geometries / textures | 68 / 20 | 72 / 26 |
+| Largest sampled terrain integration slice | 107 ms | 52 ms |
+| Largest recorded running texture subimage call | 35 ms | 74 ms |
+
+Program queries were the largest measured CPU waits. Main waited 1,306 ms on the unnamed 24,967-character water program at Hunt entry. The covered coast uses a different bank material from the first crossing. During an available title preparation slot, request parallel compilation of the crossing material on a regular mesh with borrowed geometry. Context restoration rearms preparation. Keep error checks and fall back to ordinary first use if the extension or idle time is unavailable. The corresponding named TrailWater query took 26 ms on the candidate. A different standard material still waited 1,058 ms. There were later waits at ticks 430 and 608 in both runs. Worker generation is asynchronous, while tile integration, plant setup, texture uploads and other programs can still compete during transitions. No evidence here justifies changing the streamer or lowering quality.
+
+These traces used separate software browser sessions with different CPU contention and cache histories. Main shared the machine with other QA tasks. The change addresses one first-use opportunity. The timing difference cannot be attributed solely to it or used to explain the exact 1,329.6 ms historical Auto sample. Retest cold and warm on device. The higher Auto residency here remains inside 130 geometries and 34 textures. Counts alone cannot establish memory use.
+
 ## Reproducing this review
 
 Use a separate main checkout at 184a7f7, with the same locked dependencies. Run the candidate harness against the corresponding source and build for each control. Use a fresh directory per output, a local browser and disposable guest data. On this two-core runner the harness used longer Playwright waits for slow software rendering. There were no changes to simulation rate, gates or render profiles.
