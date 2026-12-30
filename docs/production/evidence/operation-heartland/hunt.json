@@ -1,0 +1,629 @@
+{
+  "fps": 10,
+  "seconds": 162,
+  "from": 144,
+  "inputs": [
+    {
+      "at": 145.425,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 146.36666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 147.93333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 148.1,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 149.3,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 150.21666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 150.38333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 151.9,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 152.85,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 154.54166666666666,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 155.45833333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 157.10833333333332,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 158.05833333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 159.725,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 160.64166666666668,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 162.31666666666666,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 163.875,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 164.8,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 164.96666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 166.43333333333334,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 167.375,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 167.54166666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 168.90833333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 169.075,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 170.625,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 172.125,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 173.075,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 174.61666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 175.70833333333334,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 176.625,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 178.18333333333334,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 179.125,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 179.73333333333332,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 180.65,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 180.81666666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 182.225,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 182.24166666666667,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 183.16666666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 185.625,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 186.56666666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 188.09166666666667,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 189.775,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 191.34166666666667,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 192.25833333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 192.425,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 193.83333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 195.275,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 196.83333333333334,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 197.78333333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 199.33333333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 199.5,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 200.45833333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 202.74166666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 203.68333333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 204.33333333333334,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 205.25,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 206.80833333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 207.725,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 208.61666666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 209.55833333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 211.25,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 212.16666666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 212.33333333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 213.08333333333334,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 215.49166666666667,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 216.21666666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 217.15833333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 217.88333333333333,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 218.8,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 218.96666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 219.71666666666667,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 221.375,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 222.31666666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 222.48333333333332,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 223.2,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 225.60833333333332,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 227.55,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 228.49166666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 229.25,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 230.19166666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 232.35,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 234.79166666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 235.46666666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 236.40833333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 238.525,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 239.44166666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 240.275,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 241.21666666666667,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 241.38333333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 242.13333333333333,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 244.69166666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 245.36666666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 246.30833333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 247.08333333333334,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 248.91666666666666,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 249.83333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 250,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 253.33333333333334,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 254.25,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 255.00833333333333,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 256.60833333333335,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 257.525,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 258.2416666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 259.18333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 259.9583333333333,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 260.9,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 262.9,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 265.46666666666664,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 266.7083333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 267.4,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 269.325,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 270.2416666666667,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 270.40833333333336,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 271.2583333333333,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 272.2,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 273.53333333333336,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 274.225,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 276.7916666666667,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 277.96666666666664,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 278.64166666666665,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 279.55833333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 279.725,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 280.9916666666667,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 282.8333333333333,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 285.2083333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 285.85833333333335,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 286.8,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 288.1166666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 288.7916666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 289.73333333333335,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 289.9,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 292.625,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 293.2916666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 294.23333333333335,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 295.01666666666665,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 295.9583333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 296.125,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 297.43333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 298.05833333333334,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 298.9916666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 300.44166666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 301.1666666666667,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 303.5833333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 304.2583333333333,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 305.1666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 306.06666666666666,
+      "key": "ArrowUp"
+    }
+  ],
+  "seed": 31,
+  "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+  "state": {
+    "ticks": 19440,
+    "mode": "running",
+    "elapsed": 306.00001478826573,
+    "distance": 7419.3269591684
+  },
+  "executed": 145,
+  "hunt": {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 21,
+    "peakGeometries": 104,
+    "presentation": {
+      "samples": 1643,
+      "maxMs": 6180.299999999988,
+      "over20": 1642,
+      "over33_3": 1642,
+      "over50": 1642,
+      "over100": 1639,
+      "averageMs": 955.77
+    },
+    "cpu": {
+      "samples": 1644,
+      "maxMs": 4969.799999999988,
+      "over20": 468,
+      "over33_3": 299,
+      "over50": 217,
+      "over100": 58,
+      "averageMs": 30.81
+    },
+    "averageFPS": 1
+  },
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "fcaa622"
+  }
+}

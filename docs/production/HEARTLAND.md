@@ -1,5 +1,9 @@
 # Operation Heartland · Assignment 14
 
+[75-second highlight reel](evidence/operation-heartland/heartland.mp4) · [Continuous 162-second run](evidence/operation-heartland/hunt.mp4) · [Run trace](evidence/operation-heartland/hunt.json)
+
+The uninterrupted seed 31 run begins at route time 144 s on the Ozark approach and ends at 306 s in Manitoba. Watch the transition from corn to water at 00:36, open Platte bars around 00:49, the ranch wheel around 01:07, the potholes at 01:36 and northern wetlands at 02:06. The HUD and chase camera are enabled throughout. This is a locally guided Wildcard replay. The highlights use 13, 16, 21, 12 and 13 seconds respectively in territory order.
+
 [Matched running views](evidence/operation-heartland/overview.jpg) show main, the first pass and the final composition. Read down the page in travel order. These are seed 7 Wildcard views 13 seconds into each territory, Balanced, portrait 320 × 568, HUD on. The clock is fixed for each comparison with seven terrain slots attached.
 
 Codex owns `codex/heartland-14`, [draft #81](https://github.com/bladunk/Retriever-Run/pull/81), off merged main `184a7f734345f048a87234730d6f7ca002328ce8` (Southern Wilderness #80). Runtime and QA commit `73a8d09`, RC.14.0, local builds `8de3f54` and `fcaa622`. The workspace started with 7.5 GiB available, 8 GiB memory and two CPU equivalents. The baseline clone and independent Heartland worktree use separate installs and build directories.
@@ -12,7 +16,7 @@ Codex owns `codex/heartland-14`, [draft #81](https://github.com/bladunk/Retrieve
 | --- | --- | --- |
 | Midwest Farm Country | A second red barn repeats behind the first. Corn is expensive even in heavy rain. The first revision made the far crop edges look like solid green triangles. | Four 30-inch outer rows resolve into darker, broken leaf ridges, opposite soybeans and harvested parcels. Gravel approaches cross drainage cuts. Seeded bale groups, farmyard gaps, bins and fewer red barns give different views around bends. The game still uses its existing equipment, barn and round-bale models. The tall crop is a visual sample of a field, with wider in-row spacing than a planted stand. |
 | Platte River Valley | Sandy banks and trees crowded the view. Moving the cottonwoods back opened the valley but the water read as a single reservoir. | Watch the gallery part at roughly 4.24 km. Two staggered bars now intercept the channels, with pale sediment and gravel above the existing rippled, shallow water. The broad-winged flock is decorative. The separate rare crane passage retains its eligibility, encounter and discovery code. The water uses the existing one-pass approximation. |
-| Nebraska Sandhills | The two high walls concealed the folds behind them. | Oblique grass backs rise behind a low toe and wet swales. Green shelter, straw crests, isolated light blowouts, grazing silhouettes, stock fencing and a turning wheel above a tank replace the canyon impression. The second pass broke up the far ridge further. Cattle are distant, stationary silhouettes and snow weather can mute the color differences. |
+| Nebraska Sandhills | The two high walls concealed the folds behind them. | Oblique grass backs rise behind a low toe and wet swales. Green shelter, straw crests, isolated light blowouts, grazing silhouettes, stock fencing and a turning wheel above a tank replace the canyon impression. The second pass broke up the far ridge further. Cattle are distant, stationary silhouettes. Under snow lighting the far ridges still read smoother than the hummocks in the Seneca photographs. |
 | Dakota Prairie Potholes | Straight verges and repeated fixed-height muddy patches made the pools look planted. | Intersecting, offset basins cut into cultivated uplands. Shore plants seek shallow water, with warm emergent heads, scattered stones and breaks for open mud. Some banks disappear behind the foreground barn and reeds at dog height. |
 | Northern Dakota Wetlands | Open water stopped at sparse, abrupt edges. | Broader sloughs wrap low points. Cool sky and water, denser reed tips and far migrating groups separate the landscape from the warmer potholes. Deciduous trees remain on the drier banks. Watch for bright shore glare at sunrise. |
 
@@ -51,9 +55,10 @@ Each sheet shows the same running pose on Low, Balanced and High. The bottom row
 * [Gauntlet parity](evidence/operation-heartland/parity.jsonl) from `node scripts/frontier-parity.mjs ../baseline` matched row and input digests and outcomes for two controlled coast-to-collision runs and 30, 60 and 120 minute simulations.
 * [Terrain](evidence/operation-heartland/terrain.json) from `node scripts/terra-survey.mjs` measures all 15 territories. The additional [planting survey](evidence/operation-heartland/contacts.json) from `node scripts/heartland-contact.mjs` checked 75 Heartland tiles across seeds 7, 17 and 31. Downward rays from 129 trees, 1,998 crop instances, 573 clumps and 4,577 reeds all hit the rendered mesh. The largest positive gap was 4.14 mm, deepest insertion 41.1 mm. This checks pivots, not every leaf, wire or animal foot.
 * The regional tests compare seam normals and colors, lane heights, crop density and triangle limits, deterministic packets, motion coordinates and index bounds. An initial assertion omitted the existing 8 mm render offset under the collision floor. The corrected test explicitly preserves that offset.
-
 * [Lane survey](evidence/operation-heartland/rays.json) from `node scripts/forest-rays.mjs ../baseline 7 --heartland` tested 22,896 observations per checkout across both tree detail levels and left, center and right camera lanes. No blocked, clipped or never-visible hazard centers. Minimum modeled margin 0.804 s on both builds. Rays test tree triangles and the solid and detail batches. They exclude dive geese, independent animated instances and human contrast recognition.
 * [WebGL context loss](evidence/operation-heartland/context.json) paused at the same tick through restoration. The resumed hunt reached seven slots. [Offline check](evidence/operation-heartland/offline.json) passed the simulated interruption, verified-file retry, corrupt-cache repair, disconnected launch, background pause, restart and local hunt persistence. The first SwiftShader attempt hit the 95-second wait for a field report. A scratch copy of the same runner used headed Mesa, default 150 s waits, 150 s readiness and 360 s report waits. Assertions and game code were unchanged. The recorded 3.78 s software restart exceeds the device target. This test does not exercise a hosted update or establish iPhone timing.
+
+* Seed 31 reached 19,440 ticks and 7,419 m in running mode, executing 145 inputs. The last queued input fell just beyond the end of the clip. The recording peaked at 104 geometries and 21 textures, below 130 and 34. Zero simulation time was discarded under the stepped driver. Wall presentation averaged 956 ms with concurrent CPU rendering and screenshot capture. The 10 fps movie plays at simulated speed. The first recording stopped during a Cloud interruption. The delivered run was recaptured from the start in one session. This is a regional resource check, not a new full-route offline endurance measurement.
 
 ### Reproduction
 
@@ -69,6 +74,19 @@ python scripts/heartland-review.py .. docs/production/evidence/operation-heartla
 ```
 
 Use `before-<tier>` and `final-<tier>` for poses. The optional `views` argument also reads the intermediate `pass1` Balanced captures. The intermediate images are preserved in the overview. The comparison reads `ref17` for the farm control, `ref<offset>` for the other controls and `after<offset>` for Heartland.
+
+## Parallel review with Ozark Majesty
+
+[Assignment 13, PR #82](https://github.com/bladunk/Retriever-Run/pull/82) was open at `88240651f69d7f79408f3d1f36c02f7919de3ce4` with the same main base. Main remained `184a7f7`. All six common files were compared with a three-way text check on scratch copies of the published patches. No peer checkout or branch was modified. The two PRs are independent against main. **Expect manual integration in three files after the first lands.**
+
+| File | Integration requirement |
+| --- | --- |
+| `src/landforms.js` | Keep both imports. Route limestone through Ozark's valleyFloor and the five following cases through plainsHeight. The adjacent cases conflict in a text merge. |
+| `src/terrain-geometry.js` | Retain both sets of imports and both gated dressing calls before packet merge. Check Ozark gravel, bluff and tree selections separately from the Heartland stands and crop rows. |
+| `scripts/forest-rays.mjs` | Combine the flags and row filters. Keep Ozark's 114–156 s and Heartland's 150–300 s windows. Both require solid and detail meshes. Preserve the independent southern survey. |
+| `src/terrain.js`, `src/migration-landscapes.js`, `scripts/phase-three-browser.mjs` | Text checks were clean. Check the program warmup, adjacent palette entries and capture telemetry together. |
+
+Run both survey modes, cover the 146–154 s exit on the three presets, then recheck costs, context, saves and offline installation on a separate combined revision. No combined build or deployment was made here.
 
 ## Ownership and recovery
 
