@@ -9,6 +9,10 @@ import { distanceAtTime, challengeDirector } from '../src/difficulty.js'
 import { centerAt, placeOnTrail, laneWidth } from '../src/trail.js'
 import { fitGrove } from '../src/canopy.js'
 
+// The Confluence baseline already fitted the outer-slope mesh. In this
+// comparison also test both batches containing roots, banks and set pieces.
+const southern = process.argv.includes('--southern')
+const duration = southern ? 120 : 450
 const material=new T.MeshBasicMaterial({side:T.DoubleSide})
 const dt=1/60
 const measures=[]
@@ -33,7 +37,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       const height=trees[i+3]
       if(Math.abs(pos.x+centerAt(index*30)-centerAt(index*30-pos.z))>20) continue
       const choice=variants[0]===variants[1]?0:trees[i+6]
-      const slope=choice===1 && (territory==='ozark' || after && ['parklands','timber'].includes(territory))
+      const slope=choice===1 && (territory==='ozark' || (after || southern) && ['parklands','timber'].includes(territory))
       const compact=slope || !high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
       const shape=territory==='cypress'?cypressModel(choice?2:Math.abs(index)%2)
         :forestModel(variants[choice],compact,Math.abs(index+choice)%2,slope)
@@ -50,6 +54,17 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       object.updateMatrixWorld()
       set.push(object)
     }
+    if (southern) for (const part of [packet.detail,packet.solid]) {
+      if (!part) continue
+      const geometry = new T.BufferGeometry()
+      geometry.setAttribute('position',new T.BufferAttribute(part.buffers.position.values,3))
+      geometry.setIndex(new T.BufferAttribute(part.index,1))
+      const object = new T.Mesh(geometry,material)
+      object.position.set(centerAt(index*30),0,-index*30)
+      object.updateMatrixWorld()
+      geometry.computeBoundingBox()
+      set.push(object)
+    }
     cache.set(index,set)
     for (const key of cache.keys()) if(key<index-7)cache.delete(key)
     return set
@@ -61,14 +76,14 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   const next=createWildcardCourse(seed)
   const rows=[]
   let last=0
-  for(let row=next();row.time<450;row=next()){
+  for(let row=next();row.time<duration;row=next()){
     const lead=Math.max(row.gate?row.gate.duration/2-.05:.13,[.13,.29,.45][Math.abs(last-row.lane)])
     for(const item of row.entities) if(item.hazard && item.type!=='goose')
       rows.push({row,item,lead,clearAt:null,seen:0,blocked:0,clipped:0})
     last=row.lane
   }
   let first=0
-  for (let i=0;i<450*60;i++) {
+  for (let i=0;i<duration*60;i++) {
     const t=i*dt, d=distanceAtTime(t,challengeDirector)
     const heading=rig.heading
     updateFollow(rig,layout,d,lane*laneWidth,dt,comfort)

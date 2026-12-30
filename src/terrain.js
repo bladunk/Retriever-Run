@@ -135,6 +135,17 @@ function softenLOD(material, distant, baseShader) {
   material.onBeforeCompile = shader => {
     baseShader?.(shader)
     shader.uniforms.lodRange = lodRange
+    if (material === detailMaterial) {
+      shader.uniforms.windClock = windClock
+      shader.uniforms.windStrength = windStrength
+      shader.vertexShader = 'uniform float windClock, windStrength;\n'+shader.vertexShader.replace('#include <begin_vertex>', `
+        #include <begin_vertex>
+        if (fieldLayer==0. && uv.x<0.) {
+          float gust = sin(windClock*1.73+position.z*.64+position.x*.32);
+          transformed.x -= uv.x*(.041+.084*windStrength)*gust;
+        }
+      `)
+    }
     shader.vertexShader = 'varying float vTrailDepth;\n' + shader.vertexShader.replace('#include <fog_vertex>', `
       #include <fog_vertex>
       vec4 lodPosition = vec4(transformed, 1.);
@@ -160,6 +171,14 @@ landmarkMaterial.name = 'Opaque landmarks'
 landmarkMaterial.customProgramCacheKey = () => 'field-solid-landmarks'
 landmarkMaterial.onBeforeCompile = shader => {
   terrainMaterial.onBeforeCompile(shader)
+  shader.uniforms.windClock = windClock
+  shader.vertexShader = 'uniform float windClock;\n'+shader.vertexShader.replace('#include <begin_vertex>', `
+    #include <begin_vertex>
+    if (fieldLayer==0. && uv.y<=-20.) {
+      transformed.x += 10.*sin(windClock*.205-2.);
+      transformed.y += (-uv.y-20.)*.49*sin(windClock*15.+uv.x);
+    }
+  `)
   shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `
     #include <fog_fragment>
     #ifdef USE_FOG
@@ -248,6 +267,7 @@ export function createTerrain(scene, showSign, probe) {
   let center = 0
   let terrainSeed = 0
   const seedAt = index => index < 3 ? 0 : terrainSeed
+  let primedGrove = false
   let requestedEnvironment = false
   let requestedFerns = false
   let keepOpeningFerns = false
@@ -600,6 +620,16 @@ export function createTerrain(scene, showSign, probe) {
     },
     count() { return tiles.reduce((count, tile) => count + Number(tile.index !== null), 0) },
     prepareHabitat(renderer, camera, prime, detail, distance) {
+      // At some coastal seeds the first instanced grove is outside the
+      // title frustum. Start the exact program asynchronously while idle.
+      if (prime && !primedGrove && distance < 120) {
+        const tree = tiles.find(tile => tile.forest[0].instanceColor)?.forest[0]
+        if (tree && renderer.extensions.has('KHR_parallel_shader_compile')) {
+          primedGrove = true
+          renderer.compileAsync(tree,camera,scene).catch(() => { /* draw on first use */ })
+          return true
+        }
+      }
       if (prime && distance < 120 && !requestedEnvironment) {
         requestedEnvironment = true
         requestPack('grass')
@@ -618,7 +648,7 @@ export function createTerrain(scene, showSign, probe) {
       }
       if (detail > 0 && requestedFerns) return fernGPU.step(renderer, camera, environmentAssets.get('ferns'))
     },
-    invalidateGPU() { for (const gpu of warmers) gpu.clear() },
+    invalidateGPU() { primedGrove = false; for (const gpu of warmers) gpu.clear() },
     readyAt(distance) {
       const index = Math.floor(distance / segmentLength)
       return slot(index).index === index && slot(index).seed === seedAt(index)

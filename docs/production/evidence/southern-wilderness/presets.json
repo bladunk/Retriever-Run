@@ -1,0 +1,314 @@
+[
+  {
+    "region": "gulf",
+    "preset": "low",
+    "seconds": 13,
+    "weather": "Autumn sunrise",
+    "geometries": [
+      48,
+      47
+    ],
+    "draws": [
+      66,
+      65
+    ],
+    "triangles": [
+      124418,
+      128343
+    ],
+    "textures": [
+      19,
+      18
+    ],
+    "programs": [
+      21,
+      21
+    ]
+  },
+  {
+    "region": "gulf",
+    "preset": "balanced",
+    "seconds": 13,
+    "weather": "Autumn sunrise",
+    "geometries": [
+      53,
+      51
+    ],
+    "draws": [
+      73,
+      70
+    ],
+    "triangles": [
+      158959,
+      157545
+    ],
+    "textures": [
+      21,
+      19
+    ],
+    "programs": [
+      21,
+      20
+    ]
+  },
+  {
+    "region": "gulf",
+    "preset": "high",
+    "seconds": 13,
+    "weather": "Autumn sunrise",
+    "geometries": [
+      57,
+      54
+    ],
+    "draws": [
+      76,
+      73
+    ],
+    "triangles": [
+      180356,
+      175623
+    ],
+    "textures": [
+      25,
+      21
+    ],
+    "programs": [
+      21,
+      20
+    ]
+  },
+  {
+    "region": "cypress",
+    "preset": "low",
+    "seconds": 43,
+    "weather": "Overcast",
+    "geometries": [
+      52,
+      53
+    ],
+    "draws": [
+      59,
+      58
+    ],
+    "triangles": [
+      141514,
+      136695
+    ],
+    "textures": [
+      18,
+      18
+    ],
+    "programs": [
+      23,
+      23
+    ]
+  },
+  {
+    "region": "cypress",
+    "preset": "balanced",
+    "seconds": 43,
+    "weather": "Overcast",
+    "geometries": [
+      52,
+      53
+    ],
+    "draws": [
+      66,
+      65
+    ],
+    "triangles": [
+      174683,
+      171137
+    ],
+    "textures": [
+      21,
+      20
+    ],
+    "programs": [
+      23,
+      23
+    ]
+  },
+  {
+    "region": "cypress",
+    "preset": "high",
+    "seconds": 43,
+    "weather": "Overcast",
+    "geometries": [
+      56,
+      56
+    ],
+    "draws": [
+      69,
+      68
+    ],
+    "triangles": [
+      188687,
+      185141
+    ],
+    "textures": [
+      21,
+      19
+    ],
+    "programs": [
+      23,
+      24
+    ]
+  },
+  {
+    "region": "flyway",
+    "preset": "low",
+    "seconds": 73,
+    "weather": "Overcast",
+    "geometries": [
+      54,
+      57
+    ],
+    "draws": [
+      64,
+      67
+    ],
+    "triangles": [
+      140128,
+      138516
+    ],
+    "textures": [
+      18,
+      19
+    ],
+    "programs": [
+      23,
+      24
+    ]
+  },
+  {
+    "region": "flyway",
+    "preset": "balanced",
+    "seconds": 73,
+    "weather": "Overcast",
+    "geometries": [
+      56,
+      58
+    ],
+    "draws": [
+      75,
+      78
+    ],
+    "triangles": [
+      177722,
+      172541
+    ],
+    "textures": [
+      19,
+      20
+    ],
+    "programs": [
+      25,
+      26
+    ]
+  },
+  {
+    "region": "flyway",
+    "preset": "high",
+    "seconds": 73,
+    "weather": "Overcast",
+    "geometries": [
+      59,
+      61
+    ],
+    "draws": [
+      78,
+      81
+    ],
+    "triangles": [
+      210776,
+      201149
+    ],
+    "textures": [
+      22,
+      20
+    ],
+    "programs": [
+      25,
+      26
+    ]
+  },
+  {
+    "region": "timber",
+    "preset": "low",
+    "seconds": 103,
+    "weather": "Morning fog",
+    "geometries": [
+      59,
+      59
+    ],
+    "draws": [
+      64,
+      63
+    ],
+    "triangles": [
+      146619,
+      132902
+    ],
+    "textures": [
+      18,
+      18
+    ],
+    "programs": [
+      24,
+      24
+    ]
+  },
+  {
+    "region": "timber",
+    "preset": "balanced",
+    "seconds": 103,
+    "weather": "Morning fog",
+    "geometries": [
+      58,
+      61
+    ],
+    "draws": [
+      75,
+      74
+    ],
+    "triangles": [
+      183076,
+      168682
+    ],
+    "textures": [
+      24,
+      21
+    ],
+    "programs": [
+      25,
+      25
+    ]
+  },
+  {
+    "region": "timber",
+    "preset": "high",
+    "seconds": 103,
+    "weather": "Morning fog",
+    "geometries": [
+      64,
+      63
+    ],
+    "draws": [
+      77,
+      76
+    ],
+    "triangles": [
+      252229,
+      209564
+    ],
+    "textures": [
+      22,
+      21
+    ],
+    "programs": [
+      25,
+      25
+    ]
+  }
+]

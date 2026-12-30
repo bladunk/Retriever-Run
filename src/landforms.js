@@ -6,6 +6,16 @@ import { trailHeight } from './trail.js'
 const saturate = value => Math.min(1, Math.max(0, value))
 const dome = value => Math.exp(-value * value)
 
+function smooth(x,a,b) {
+  const t=saturate((x-a)/(b-a))
+  return t*t*(3-2*t)
+}
+
+function tidalOpening(d) {
+  // Coming out of the first stands, the banks fall away to a wide sound.
+  return smooth(d,135,185)*(1-smooth(d,226,289))
+}
+
 export function shoreHeight(region, distance, x) {
   const edge = Math.abs(x)
   const side = x < 0 ? 1.2 : 4.7
@@ -21,7 +31,9 @@ export function shoreHeight(region, distance, x) {
       const backwater = 28 + 6.5 * Math.sin(distance * .036 + side * 1.51)
       const flat = -.32 + ripple * .81 + .19 * Math.sin(x * .36 + distance * .052)
       const fingers = dome((edge - 19 - 4.1 * bend) / 6.6) * (.34 + .26 * Math.sin(distance * .033 - side))
-      return [flat + fingers - (1.08 + .38*bend) * dome((edge - creek) / (4.2 + 1.8*bend)) - .68 * dome((edge - backwater) / 5.5), width * .84]
+      const pool = tidalOpening(distance) * saturate((edge-4)/3)
+      const shoals = .14*Math.sin(distance*.14+x*.45)*Math.cos(x*.26-distance*.06)
+      return [flat + shoals + fingers - pool*(1.11+fingers) - (1.08 + .38*bend) * dome((edge - creek) / (4.2 + 1.8*bend)) - .68 * dome((edge - backwater) / 5.5), width * .84]
     }
     case 'swamp': {
       const hummock = dome((edge - 12 - bend * 5) / 3.6) * (1 + .18 * bend)
@@ -29,8 +41,9 @@ export function shoreHeight(region, distance, x) {
       return [low + hummock * .82 - bay * .19 + outer * .76 + .17 * Math.sin(x * .48 + distance * .205), width * .78]
     }
     case 'levee': {
-      const levee = 1.33 * dome((edge - 6.9 - bend * 1.1) / 2.12)
-      const drainage = 1.38 * dome((edge - 14.3 - bend * 5.1) / (4.6 - 1.8*bend))
+      const levee = .95 * dome((edge - 6.9 - bend * 1.1) / 2.12)
+      const oxbow = Math.sin(distance*.026+side)
+      const drainage = 1.54 * dome((edge - 13.8 - oxbow * 6.4) / (5.3 - 2.5*oxbow))
       const contour = edge + 2.0 * Math.sin(distance * .019 + side) + .94 * Math.sin(distance * .079)
       const bunds = .39 * Math.max(0, Math.cos(contour * .39)) ** 5
       const dry = .25 + .39 * Math.sin(distance * .028 + side)
@@ -39,7 +52,8 @@ export function shoreHeight(region, distance, x) {
     case 'hardwood': {
       const roots = .25 * Math.sin(edge * .38 + bend) * Math.cos(distance * .048 - side)
       const bank = .54 * dome((edge - 15 - 4.3 * bend) / 6.2)
-      return [low + roots + bank + outer * .39 + .11, width * 1.02]
+      const island = dome((edge-8+3*bend)/3.5) * (.25+.36*Math.sin(distance*.079+side))
+      return [low + roots + island + bank + outer * .39 + .11, width * (.91+.21*bend)]
     }
     case 'limestone': {
       const inside = .5 + .5 * Math.sin(distance * .039 + (x < 0 ? 0 : Math.PI))

@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**Assignment 12 · [Southern Wilderness](SOUTHERN_WILDERNESS.md)** is [draft #80](https://github.com/bladunk/Retriever-Run/pull/80), directly against main. Confluence #79 merged as `2111dd9`. The live RC.14.0 build checked at handoff was `919c776`, manifest `b9eb9ca4e31c2ec33f93`. No merge, deployment or backend change was made for 12. Do not merge the temporary capture branch.
+
+Codex owns `codex/12-southern-wilderness`. The first-use spray fix, bank optics, contours, regional geometry and QA are in `8565248` through `4f0a3d2`. Keep the final stand cap and shader guard. [Two-minute HUD Hunt](evidence/southern-wilderness/hunt.mp4) · [A/B](evidence/southern-wilderness/comparison.mp4) · [Highlights](evidence/southern-wilderness/southern-wilderness.mp4) · [Measurements](evidence/southern-wilderness/performance.json). Local review build `8de3f54` passed 329 tests, production verification, offline 635 s at 109/130 geometries, ten restarts, context recovery, both lane surveys and Gauntlet parity through two hours. No camera, game rules, save, progression or service changes.
+
+Next checkpoint is owner review of the four regions and physical iPhone diagnostics. Auto texture peaks improved in the short exercise but software presentation times rose. Retest cold program waits, Cypress foliage, changing levels, outer-lane visibility and heat before approval. Preserve the earlier launch and recovery commitments below. Assignment 13 should prioritize any reproducible stalls before the Ozark pass.
+
+### Original Confluence handoff
+
 **Assignment 11B · [Confluence](CONFLUENCE.md)** is [draft #79](https://github.com/bladunk/Retriever-Run/pull/79), directly against main `61d5aad`. Living Forest #76 reached main. Natural Light #77 reached only the former integration branch. Waterworks #78 reached main as a lab. Review only #79 for the runtime combination. There is no prerequisite merge or retarget. Production remains on the earlier graphics.
 
 Codex recovered the entire #77 delta in `1936f59`, integrated bank optics and spray in `516d5b4`, then optimized dry faces, distant crops and canopy pages in `c4dc1c3`. The Auto budget follow-up `7e5a23a` shares wave and contact storage and replaces a root texture with uniforms. The final commit owns the tests, review tools, evidence and this ledger. The [90-second reel](evidence/confluence/confluence.mp4), [three-way comparison](evidence/confluence/compare.mp4) and [measurement record](evidence/confluence/performance.json) cover the integrated renderer. No gameplay or backend changes. The temporary capture branch is for QA only and must never be merged.

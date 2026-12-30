@@ -1,0 +1,995 @@
+{
+  "probe-trace": {
+    "elapsed": 15.066666666666666,
+    "seed": 7,
+    "quality": "low",
+    "executed": 6,
+    "offline": true,
+    "wallSeconds": 13.945545322,
+    "introPlays": 0,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 60,
+      "presentation": {
+        "samples": 67,
+        "maxMs": 848.0999999999985,
+        "over20": 57,
+        "over33_3": 55,
+        "over50": 54,
+        "over100": 51,
+        "averageMs": 144.91
+      },
+      "cpu": {
+        "samples": 68,
+        "maxMs": 843.0999999999985,
+        "over20": 5,
+        "over33_3": 5,
+        "over50": 5,
+        "over100": 5,
+        "averageMs": 37.86
+      },
+      "averageFPS": 6.9
+    },
+    "programs": 28,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "0643014"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 3966.2000000000007
+      }
+    ],
+    "adaptiveChanges": 0,
+    "max": {
+      "draws": 68,
+      "triangles": 132532,
+      "geometries": 60,
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 4.80000000000291
+    },
+    "sampleCount": 30,
+    "slowGL": [
+      {
+        "method": "getProgramInfoLog",
+        "start": 3995.100000000002,
+        "ms": 489.1999999999971,
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 4484.600000000002,
+        "ms": 346.90000000000146,
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 12385.7,
+        "ms": 250.59999999999854,
+        "mode": "running"
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 12154.2,
+        "ms": 231.40000000000146,
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 7384.399999999998,
+        "ms": 219.5,
+        "mode": "running"
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 6443.700000000001,
+        "ms": 209.5,
+        "mode": "running"
+      }
+    ],
+    "slowRunningCallbacks": [
+      {
+        "tick": 54,
+        "start": 3989.100000000002,
+        "ms": 843.1999999999971,
+        "mode": "running",
+        "linkProgram": 24,
+        "texImage2D": 8,
+        "getProgramInfoLog": 22,
+        "getShaderInfoLog": 44
+      },
+      {
+        "tick": 1566,
+        "start": 12147.399999999998,
+        "ms": 491.6000000000058,
+        "mode": "running",
+        "linkProgram": 28,
+        "texImage2D": 8,
+        "getProgramInfoLog": 27,
+        "getShaderInfoLog": 54
+      },
+      {
+        "tick": 432,
+        "start": 6294.200000000001,
+        "ms": 361.59999999999854,
+        "mode": "running",
+        "linkProgram": 25,
+        "texImage2D": 8,
+        "getProgramInfoLog": 23,
+        "getShaderInfoLog": 46
+      },
+      {
+        "tick": 621,
+        "start": 7260.899999999998,
+        "ms": 346.20000000000437,
+        "mode": "running",
+        "linkProgram": 27,
+        "texImage2D": 8,
+        "getProgramInfoLog": 25,
+        "getShaderInfoLog": 50
+      },
+      {
+        "tick": 0,
+        "start": 3761.100000000002,
+        "ms": 205.29999999999563,
+        "mode": "running",
+        "linkProgram": 23,
+        "texImage2D": 8,
+        "getProgramInfoLog": 21,
+        "getShaderInfoLog": 42
+      }
+    ],
+    "slow54": [
+      {
+        "tick": 54,
+        "start": 3989.100000000002,
+        "ms": 843.1999999999971,
+        "mode": "running",
+        "linkProgram": 24,
+        "texImage2D": 8,
+        "getProgramInfoLog": 22,
+        "getShaderInfoLog": 44
+      }
+    ]
+  },
+  "before": {
+    "elapsed": 15.066666666666668,
+    "seed": 7,
+    "quality": "low",
+    "executed": 6,
+    "offline": true,
+    "wallSeconds": 16.153826393000003,
+    "introPlays": 0,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 60,
+      "presentation": {
+        "samples": 67,
+        "maxMs": 930.8999999999651,
+        "over20": 53,
+        "over33_3": 53,
+        "over50": 53,
+        "over100": 50,
+        "averageMs": 172.2
+      },
+      "cpu": {
+        "samples": 68,
+        "maxMs": 926.0999999999767,
+        "over20": 5,
+        "over33_3": 5,
+        "over50": 5,
+        "over100": 5,
+        "averageMs": 39.37
+      },
+      "averageFPS": 5.8
+    },
+    "programs": 28,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "0643014"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 4392
+      }
+    ],
+    "adaptiveChanges": 0,
+    "max": {
+      "draws": 68,
+      "triangles": 132532,
+      "geometries": 60,
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 5.099999999976717
+    },
+    "sampleCount": 30,
+    "slowGL": [
+      {
+        "method": "getProgramInfoLog",
+        "start": 4420.299999999988,
+        "ms": 543.2999999999884,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          45518,
+          [
+            "#define USE_MAP",
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 3451.5,
+        "ms": 438.20000000001164,
+        "mode": "title",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          13546,
+          null
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 4963.700000000012,
+        "ms": 349.5999999999767,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          20570,
+          [
+            "#define USE_INSTANCING",
+            "#define USE_MAP",
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 14226.900000000023,
+        "ms": 329.5999999999767,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          19787,
+          null
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 8342.599999999977,
+        "ms": 258.4000000000233,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17828,
+          null
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 7281.900000000023,
+        "ms": 229.59999999997672,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          19254,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      }
+    ],
+    "slowRunningCallbacks": [
+      {
+        "tick": 54,
+        "start": 4415.200000000012,
+        "ms": 926.2000000000116,
+        "mode": "running",
+        "linkProgram": 24,
+        "texImage2D": 8,
+        "getProgramInfoLog": 22,
+        "getShaderInfoLog": 44
+      },
+      {
+        "tick": 1566,
+        "start": 14029.400000000023,
+        "ms": 529.2999999999884,
+        "mode": "running",
+        "linkProgram": 28,
+        "texImage2D": 8,
+        "getProgramInfoLog": 27,
+        "getShaderInfoLog": 54
+      },
+      {
+        "tick": 621,
+        "start": 8205.299999999988,
+        "ms": 398.79999999998836,
+        "mode": "running",
+        "linkProgram": 27,
+        "texImage2D": 8,
+        "getProgramInfoLog": 25,
+        "getShaderInfoLog": 50
+      },
+      {
+        "tick": 432,
+        "start": 7118.200000000012,
+        "ms": 394.8999999999651,
+        "mode": "running",
+        "linkProgram": 25,
+        "texImage2D": 8,
+        "getProgramInfoLog": 23,
+        "getShaderInfoLog": 46
+      },
+      {
+        "tick": 0,
+        "start": 4243.799999999988,
+        "ms": 148.60000000003492,
+        "mode": "running",
+        "linkProgram": 22,
+        "texImage2D": 8,
+        "getProgramInfoLog": 20,
+        "getShaderInfoLog": 40
+      }
+    ],
+    "slow54": [
+      {
+        "tick": 54,
+        "start": 4415.200000000012,
+        "ms": 926.2000000000116,
+        "mode": "running",
+        "linkProgram": 24,
+        "texImage2D": 8,
+        "getProgramInfoLog": 22,
+        "getShaderInfoLog": 44
+      }
+    ]
+  },
+  "after": {
+    "elapsed": 15.066666666666668,
+    "seed": 7,
+    "quality": "low",
+    "executed": 6,
+    "offline": true,
+    "wallSeconds": 15.884980243999998,
+    "introPlays": 0,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 19,
+      "peakGeometries": 58,
+      "presentation": {
+        "samples": 67,
+        "maxMs": 582.4000000000233,
+        "over20": 57,
+        "over33_3": 56,
+        "over50": 56,
+        "over100": 53,
+        "averageMs": 167.44
+      },
+      "cpu": {
+        "samples": 68,
+        "maxMs": 503.5999999999767,
+        "over20": 5,
+        "over33_3": 5,
+        "over50": 5,
+        "over100": 5,
+        "averageMs": 30.11
+      },
+      "averageFPS": 6
+    },
+    "programs": 26,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "5cdabf5"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 4367.700000000012
+      }
+    ],
+    "adaptiveChanges": 0,
+    "max": {
+      "draws": 66,
+      "triangles": 144394,
+      "geometries": 58,
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 5.5
+    },
+    "sampleCount": 30,
+    "slowGL": [
+      {
+        "method": "getProgramInfoLog",
+        "start": 2246,
+        "ms": 552.3999999999651,
+        "mode": "title",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          79366,
+          [
+            "#define USE_MAP"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 4401.599999999977,
+        "ms": 458.70000000001164,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          45518,
+          [
+            "#define USE_MAP",
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 3577.2999999999884,
+        "ms": 449.29999999998836,
+        "mode": "title",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17776,
+          null
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 8534.200000000012,
+        "ms": 280.19999999995343,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17828,
+          null
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 7406.799999999988,
+        "ms": 241,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          19254,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 7234.099999999977,
+        "ms": 172.70000000001164,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          77806,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      }
+    ],
+    "slowRunningCallbacks": [
+      {
+        "tick": 27,
+        "start": 4388,
+        "ms": 503.70000000001164,
+        "mode": "running",
+        "linkProgram": 22,
+        "texImage2D": 8,
+        "getProgramInfoLog": 21,
+        "getShaderInfoLog": 42
+      },
+      {
+        "tick": 621,
+        "start": 8388.899999999965,
+        "ms": 430.30000000004657,
+        "mode": "running",
+        "linkProgram": 25,
+        "texImage2D": 8,
+        "getProgramInfoLog": 24,
+        "getShaderInfoLog": 48
+      },
+      {
+        "tick": 432,
+        "start": 7225.099999999977,
+        "ms": 423.9000000000233,
+        "mode": "running",
+        "linkProgram": 23,
+        "texImage2D": 8,
+        "getProgramInfoLog": 22,
+        "getShaderInfoLog": 44
+      },
+      {
+        "tick": 0,
+        "start": 4149,
+        "ms": 219.09999999997672,
+        "mode": "running",
+        "linkProgram": 21,
+        "texImage2D": 8,
+        "getProgramInfoLog": 20,
+        "getShaderInfoLog": 40
+      },
+      {
+        "tick": 1566,
+        "start": 14111.299999999988,
+        "ms": 179,
+        "mode": "running",
+        "linkProgram": 26,
+        "texImage2D": 8,
+        "getProgramInfoLog": 26,
+        "getShaderInfoLog": 52
+      }
+    ],
+    "slow54": []
+  },
+  "after2": {
+    "elapsed": 15.066666666666668,
+    "seed": 7,
+    "quality": "low",
+    "executed": 6,
+    "offline": true,
+    "wallSeconds": 15.427962372999998,
+    "introPlays": 0,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 18,
+      "peakGeometries": 57,
+      "presentation": {
+        "samples": 67,
+        "maxMs": 621.8000000000466,
+        "over20": 56,
+        "over33_3": 56,
+        "over50": 56,
+        "over100": 54,
+        "averageMs": 165.98
+      },
+      "cpu": {
+        "samples": 68,
+        "maxMs": 511.8999999999651,
+        "over20": 5,
+        "over33_3": 5,
+        "over50": 5,
+        "over100": 5,
+        "averageMs": 34.55
+      },
+      "averageFPS": 6
+    },
+    "programs": 25,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "5cdabf5"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 4004.1999999999534
+      }
+    ],
+    "adaptiveChanges": 0,
+    "max": {
+      "draws": 66,
+      "triangles": 142534,
+      "geometries": 57,
+      "textures": 18,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 6.399999999965075
+    },
+    "sampleCount": 30,
+    "slowGL": [
+      {
+        "method": "getShaderInfoLog",
+        "start": 8032.399999999965,
+        "ms": 356.20000000001164,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17828,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 6704.099999999977,
+        "ms": 312.4000000000233,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          77806,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 13681.29999999993,
+        "ms": 275.70000000006985,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          19787,
+          null
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 4628.099999999977,
+        "ms": 261.5999999999767,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          45518,
+          [
+            "#define USE_MAP",
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 1592.1999999999534,
+        "ms": 200.70000000001164,
+        "mode": "title",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          94223,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 13506.900000000023,
+        "ms": 174.39999999990687,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42745,
+          null
+        ]
+      }
+    ],
+    "slowRunningCallbacks": [
+      {
+        "tick": 621,
+        "start": 7881.299999999988,
+        "ms": 511.8999999999651,
+        "mode": "running",
+        "linkProgram": 24,
+        "texImage2D": 7,
+        "getProgramInfoLog": 23,
+        "getShaderInfoLog": 46
+      },
+      {
+        "tick": 1566,
+        "start": 13499.699999999953,
+        "ms": 459.70000000006985,
+        "mode": "running",
+        "linkProgram": 25,
+        "texImage2D": 7,
+        "getProgramInfoLog": 25,
+        "getShaderInfoLog": 50
+      },
+      {
+        "tick": 432,
+        "start": 6690.099999999977,
+        "ms": 426.29999999998836,
+        "mode": "running",
+        "linkProgram": 22,
+        "texImage2D": 7,
+        "getProgramInfoLog": 21,
+        "getShaderInfoLog": 42
+      },
+      {
+        "tick": 108,
+        "start": 4624,
+        "ms": 380.29999999998836,
+        "mode": "running",
+        "linkProgram": 21,
+        "texImage2D": 7,
+        "getProgramInfoLog": 20,
+        "getShaderInfoLog": 40
+      },
+      {
+        "tick": 0,
+        "start": 3719,
+        "ms": 285.79999999998836,
+        "mode": "running",
+        "linkProgram": 20,
+        "texImage2D": 7,
+        "getProgramInfoLog": 19,
+        "getShaderInfoLog": 38
+      }
+    ],
+    "slow54": []
+  },
+  "before2": {
+    "elapsed": 15.066666666666668,
+    "seed": 7,
+    "quality": "low",
+    "executed": 6,
+    "offline": true,
+    "wallSeconds": 14.700923411,
+    "introPlays": 0,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 18,
+      "peakGeometries": 58,
+      "presentation": {
+        "samples": 67,
+        "maxMs": 671.0999999999767,
+        "over20": 58,
+        "over33_3": 57,
+        "over50": 57,
+        "over100": 54,
+        "averageMs": 156.77
+      },
+      "cpu": {
+        "samples": 68,
+        "maxMs": 663.9000000000233,
+        "over20": 6,
+        "over33_3": 6,
+        "over50": 6,
+        "over100": 5,
+        "averageMs": 33.53
+      },
+      "averageFPS": 6.4
+    },
+    "programs": 26,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "0643014"
+    },
+    "drawingBuffer": {
+      "width": 102,
+      "height": 181,
+      "scale": 0.3199999928474426,
+      "devicePixelRatio": 0.3199999928474426,
+      "preset": "low"
+    },
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 3937.6999999999534
+      }
+    ],
+    "adaptiveChanges": 0,
+    "max": {
+      "draws": 68,
+      "triangles": 132532,
+      "geometries": 58,
+      "textures": 18,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 6.300000000046566
+    },
+    "sampleCount": 30,
+    "slowGL": [
+      {
+        "method": "getProgramInfoLog",
+        "start": 3962.3000000000466,
+        "ms": 421.19999999995343,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17150,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 13141.800000000047,
+        "ms": 275.5999999999767,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          19787,
+          null
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 7670.199999999953,
+        "ms": 263.60000000009313,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17828,
+          null
+        ]
+      },
+      {
+        "method": "getShaderInfoLog",
+        "start": 4383.5,
+        "ms": 238.40000000002328,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshBasicMaterial",
+          17861,
+          [
+            "#define USE_INSTANCING"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 1741.4000000000233,
+        "ms": 160.09999999997672,
+        "mode": "title",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshStandardMaterial",
+          94223,
+          [
+            "#define USE_COLOR"
+          ]
+        ]
+      },
+      {
+        "method": "getProgramInfoLog",
+        "start": 12983.199999999953,
+        "ms": 158.60000000009313,
+        "mode": "running",
+        "program": [
+          "#define SHADER_NAME ",
+          "#define SHADER_TYPE MeshLambertMaterial",
+          42745,
+          null
+        ]
+      }
+    ],
+    "slowRunningCallbacks": [
+      {
+        "tick": 54,
+        "start": 3958.5999999999767,
+        "ms": 664,
+        "mode": "running",
+        "linkProgram": 21,
+        "texImage2D": 7,
+        "getProgramInfoLog": 20,
+        "getShaderInfoLog": 40
+      },
+      {
+        "tick": 1566,
+        "start": 12976.099999999977,
+        "ms": 443.5999999999767,
+        "mode": "running",
+        "linkProgram": 26,
+        "texImage2D": 7,
+        "getProgramInfoLog": 26,
+        "getShaderInfoLog": 52
+      },
+      {
+        "tick": 621,
+        "start": 7530.599999999977,
+        "ms": 406.4000000000233,
+        "mode": "running",
+        "linkProgram": 25,
+        "texImage2D": 7,
+        "getProgramInfoLog": 24,
+        "getShaderInfoLog": 48
+      },
+      {
+        "tick": 0,
+        "start": 3719.6999999999534,
+        "ms": 218.40000000002328,
+        "mode": "running",
+        "linkProgram": 20,
+        "texImage2D": 7,
+        "getProgramInfoLog": 19,
+        "getShaderInfoLog": 38
+      },
+      {
+        "tick": 432,
+        "start": 6518.099999999977,
+        "ms": 156,
+        "mode": "running",
+        "linkProgram": 23,
+        "texImage2D": 7,
+        "getProgramInfoLog": 22,
+        "getShaderInfoLog": 44
+      },
+      {
+        "tick": 81,
+        "start": 4623.800000000047,
+        "ms": 70.09999999997672,
+        "mode": "running",
+        "linkProgram": 22,
+        "texImage2D": 7,
+        "getProgramInfoLog": 21,
+        "getShaderInfoLog": 42
+      }
+    ],
+    "slow54": [
+      {
+        "tick": 54,
+        "start": 3958.5999999999767,
+        "ms": 664,
+        "mode": "running",
+        "linkProgram": 21,
+        "texImage2D": 7,
+        "getProgramInfoLog": 20,
+        "getShaderInfoLog": 40
+      }
+    ]
+  }
+}
