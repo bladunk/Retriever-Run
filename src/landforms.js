@@ -1,3 +1,4 @@
+import { plainsHeight } from './heartland/relief.js'
 import { expeditionBlend } from './expedition.js'
 import { alpineView } from './alpine-landscape.js'
 import { drainage, shoulder } from './trail-margin.js'
@@ -73,44 +74,12 @@ export function shoreHeight(region, distance, x) {
       return [-.64 + ripple * .64 - bendWater + shelf + ridge * spans + bench + gravel + bluff +
         ledge * (.68 + .33*Math.sin(distance*.14 + bend)), width * (1.07 + inside * .36)]
     }
-    case 'field': {
-      const wide = saturate((edge-8)/23)
-      const shoulder = .42 + 1.3*wide + wide*(1.14*Math.sin(distance*.021+x*.087) + .70*bend)
-      const ditch = 1.19*dome((edge-6.7-bend*1.17)/1.41)
-      const farmPond = 2.33*dome((edge - 27 - 4*bend)/7.1)*dome(Math.sin(distance*.014+side)*1.85)
-      return [shoulder - ditch - farmPond + .34*outer, width * 1.26]
-    }
-    case 'braids': {
-      const bendRun = Math.sin(distance*.018+side)
-      const channel = 11.3 + 4.6*bendRun + 1.61*Math.sin(distance*.048-side)
-      const branch = 26.4 + 6.8*Math.sin(distance*.014+side*.52)
-      const banks = .86*saturate((edge-32)/33) + .52*dome((edge-5.5)/2.5)
-      const mainWidth = 4.4 + 1.6*Math.sin(distance*.015+side)
-      const braid = .69*dome((edge-channel)/mainWidth) + .58*dome((edge-branch)/6.4)
-      const midbar = .36*dome((edge-(channel+branch)*.5)/5.6)*(.65+.35*Math.sin(distance*.063+side))
-      const slip = .41*dome((edge-channel-1.37)/2.37)*dome(1.48*Math.sin(distance*.024+side))
-      const bar = midbar + slip + .55*dome((edge-channel+3.6*bend)/2.3)*dome(1.9*Math.cos(distance*.053-side))
-      return [-.42 + banks - braid + bar + ripple*.48, width * .91]
-    }
-    case 'dunes': {
-      const crest = .5+.5*Math.sin(edge*.107+side+distance*.018+.53*Math.sin(distance*.037))
-      const farCrest = .5+.5*Math.cos(x*.059-distance*.013+1.32*bend)
-      const grassRidge = 9.7*crest**1.36*saturate((edge-6)/19) + 10.1*outer*farCrest
-      const wetMeadow = 1.52*dome((edge-12.2+5.5*bend)/5.7) * (.65+.35*Math.sin(distance*.034+side))
-      return [.27 + grassRidge + outer*1.2 - wetMeadow + ripple*.45, width * 1.86]
-    }
-    case 'pothole': {
-      const nearer = dome((edge-12.1-4.5*bend)/7.8)*dome(1.77*Math.sin(distance*.028+side))
-      const farther = dome((edge-32-6.1*Math.sin(distance*.019+side))/9.9)*dome(1.39*Math.sin(distance*.021-side))
-      const prairie = .37+.52*bend + outer*(2.42+.86*Math.sin(x*.106-distance*.024))
-      return [prairie+ripple-2.05*nearer-2.48*farther, width * 1.31]
-    }
-    case 'slough': {
-      const basin = 16.5+7.1*Math.sin(distance*.023+side)+2.7*bend
-      const open = dome((edge-basin)/(11.6+3.1*bend))*dome(1.18*Math.sin(distance*.035+side+x*.019))
-      const spit = 1.05*dome((edge-18.9-5.1*bend)/3.3)*dome(Math.sin(distance*.043)*1.83)
-      return [.04 + ripple*.65 - 1.87*open + spit + outer*(2.40+.89*bend), width * 1.34]
-    }
+    case 'field':
+    case 'braids':
+    case 'dunes':
+    case 'pothole':
+    case 'slough':
+      return plainsHeight(region.kind, distance, x, width, ripple, bend, side)
     case 'lacustrine': {
       const opening = 22 + 7.1*Math.sin(distance*.014+side)
       const lagoon = dome((edge-opening)/(16.8+4.2*bend))*dome(.97*Math.cos(distance*.037-side))

@@ -999,7 +999,7 @@ try {
     const length = option('seconds', 3.5)
     const requested = option('from-seconds', 449)
     assert.ok([10, 12, 15, 24, 30, 60].includes(fps))
-    assert.ok(Number.isFinite(length) && length > 0 && length <= 120)
+    assert.ok(Number.isFinite(length) && length > 0 && length <= 165)
     const ticksPerFrame = 120 / fps
     const from = Array.from({length:19}, (_,index) => requested + index/2).find(time => {
       const { pose } = simulateMastery(seed,time,{gauntlet:true,wildcard})

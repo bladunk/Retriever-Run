@@ -1,3 +1,6 @@
+import { plainsTint, valleyOpening } from './heartland/relief.js'
+import { cropRows } from './heartland/fields.js'
+import { dressPlains } from './heartland/scenery.js'
 import { southernReach } from './southern-reaches.js'
 import { bankRoots, bedSample } from './bank-field.js'
 import { projectTrees } from './sunlight.js'
@@ -228,6 +231,7 @@ export function buildTile(index, seed = 0) {
         tint.lerp(otherTint.setHex(bluff ? 0xb6a482 : 0x52595b),crag*bare*.83)
         tint.multiplyScalar(1-crag*(.10+.13*Math.sin(y*.72+distance*.041+wave)))
       }
+      plainsTint(tint, otherTint, surface, distance, x, y)
       const farmland = T.MathUtils.lerp(Number(zone.from.kind === 'field'), Number(zone.to.kind === 'field'), zone.blend)
       const tire = Math.max(0, 1 - Math.abs(Math.abs(x) - 1.56 - .13 * Math.sin(distance * .12)) / .57)
       const tread = Math.abs(Math.cos((distance + x * .48) * 3.81)) ** 5
@@ -361,7 +365,7 @@ export function buildTile(index, seed = 0) {
       const z = between(-29.12, -.86)
       const nearBank = i < Math.ceil(colors.treesPerSide * .58)
       const x = side * (key === 'sandhills' ? between(36, 64)
-        : key === 'farm' ? between(17, 48) : key === 'platte' ? nearBank ? between(14, 23) : between(29, 43)
+        : key === 'farm' ? (index%4===0 ? 21 + i*4.1 : between(17, 48)) : key === 'platte' ? nearBank ? between(14, 23) : between(29, 43)
         : key === 'manitoba' ? between(8.8, 43)
         : key === 'ozark' ? i < 3 ? between(7.3, 9.4) : nearBank ? between(16, 21) : between(21, 39)
         : key === 'flyway' ? nearBank && side*Math.cos((start-z)*.021)>.26 ? between(10, 16) : between(21, 43)
@@ -376,6 +380,12 @@ export function buildTile(index, seed = 0) {
       if (ground < lowest || i > 1 && vegetationPocket(colors.kind, at, x) < -.39) continue
       if (key === 'parklands' && i > 2 && Math.sin(at*.035+side) + .43*Math.sin(x*.30) < -.37) continue
       if (key === 'boreal' && i > 3 && Math.sin(at*.025+side) > .78 && Math.abs(x)<14) continue
+      // Open stands on grazing land. Keep the gallery back from the
+      // main threads as the central Platte comes into view.
+      if (key === 'farm' && (i===2 || Math.abs(x)>37) ||
+          key === 'sandhills' && (index%7!==2 || side<0 || ground>2) ||
+          key === 'platte' && (ground<-.37 || i>3 || Math.abs(x)<18+21*valleyOpening(at)) ||
+          key === 'prairie' && i===0 && index%3!==0) continue
       const height = colors.treeScale * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
       // Fixed two-batch partition, independent of camera and graphics level.
@@ -397,23 +407,6 @@ export function buildTile(index, seed = 0) {
             .11 + knee * .026, h, .17, 0, knee, side * .18, false, 4)
           batch = details
         }
-      }
-    }
-  }
-
-  const crops = []
-  const harvested = key === 'dakota' || (index + (seed >>> 4)) % (colors.heartland ? 11 : 8) > (colors.heartland ? 7 : 4)
-  if (key === 'farm' || key === 'platte' && index % 3 === 1 || key === 'dakota' && index % 5 === 1) {
-    const side = Math.floor(index / 5) % 2 ? -1 : 1
-    for (let plant = 0; plant < 16; plant++) {
-      for (let row = 0; row < 7; row++) {
-        const x = side * (8.1 + row * 1.15 + .72*Math.sin(start*.013+plant*.11) + between(-.12, .12))
-        const at = start + .68 + plant * 1.82 + between(-.21, .21)
-        const y = earth(at, x)
-        if (y < waterline + .17) continue
-        const heading = headingAt(at)
-        crops.push(centerAt(at) - base + x + (Math.cos(heading)-1)*innerOffset(x), y - .025,
-          start - at - Math.sin(heading)*innerOffset(x), between(.78, 1.28), between(0, Math.PI * 2), row % 3)
       }
     }
   }
@@ -468,22 +461,13 @@ export function buildTile(index, seed = 0) {
     }
   }
 
-  if (key === 'prairie' && index % 3 !== 1) {
-    const side = index % 2 ? 1 : -1
-    const x = side * between(7, 8.6)
-    add(bankPatch, 0x665840, x, -.61, -11.2, 3.5, .41, 8.1, 0, .1, 0, false, 1)
-    for (let i = 0; i < 45; i++) {
-      const px = x + between(-2.6, 2.6)
-      const z = -11.2 + between(-5.2, 5.2)
-      const h = between(.19, .43)
-      add(twig, i % 3 ? 0x927b45 : 0x6e5d42, px, -.44 + h * .5, z, .020, h, .023, .03, i, between(-.20, .23))
-      if (i % 3 === 0) add(strip, 0x907949, px + .092, -.42 + h * .42, z, .031, .25, .015, .23, i, -.90)
-    }
-  }
-
-  const chimney = dressNorthernBank({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x), waterline, random })
+  // Thin the legacy red barns where a new group of bins or a second
+  // farmyard is already on the skyline.
+  const skipBarn = key==='farm' && (index+seed)%3===0
+  const chimney = skipBarn ? null : dressNorthernBank({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x), waterline, random })
   const landmark = dressMigrationLandmark({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x),
     waterline, random, branch })
+  const { crops, harvested } = colors.heartland ? cropRows(key,index,seed,earth,landmark) : { crops: [], harvested: false }
   dressWildBanks({ add, region: colors, index, earth: (meters, x) => earth(start + meters, x), waterline })
   dressNorthernScenery({ add,region:colors,index,seed,earth,waterline,landmark,sign })
   if (key === 'mountain') {
@@ -587,6 +571,7 @@ export function buildTile(index, seed = 0) {
   }
   dressColonies({key,index,seed,earth,waterline,sign,landmark,add})
   southernReach({key,index,seed,earth,landmark,sign,trees:scenicTrees,details,solids})
+  if (colors.heartland) dressPlains({add,key,index,seed,earth,landmark,sign,details,solids,waterline})
   const detail = mergedPacket(details)
   const solid = mergedPacket(solids)
   const reeds = []
@@ -681,7 +666,7 @@ export function buildTile(index, seed = 0) {
       for (let patch = 0; patch < 5; patch++) {
         const at = start + 3 + patch*5.6
         const shore = 5.0 + (key === 'manitoba' ? 17.5 : 12.8)*plants()**1.65
-        for (let stem = 0; stem < 3; stem++) {
+        for (let stem = 0; stem < (colors.heartland ? 1 : 3); stem++) {
           const distance = at + (plants()-.5)*4.2
           const x = side*(shore + (plants()-.5)*2.2)
           const y = earth(distance,x)

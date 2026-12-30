@@ -174,7 +174,14 @@ landmarkMaterial.onBeforeCompile = shader => {
   shader.uniforms.windClock = windClock
   shader.vertexShader = 'uniform float windClock;\n'+shader.vertexShader.replace('#include <begin_vertex>', `
     #include <begin_vertex>
-    if (fieldLayer==0. && uv.y<=-20.) {
+    if (fieldLayer==0. && uv.y < -36.) {
+      vec2 arm = uv + vec2(0.,40.);
+      float a = windClock*.54;
+      transformed.xy += mat2(cos(a),sin(a),-sin(a),cos(a))*arm - arm;
+    } else if (fieldLayer==0. && uv.y < -28.) {
+      transformed.x += 12.*sin(windClock*.24);
+      transformed.y += (-uv.y-30.)*.46*sin(windClock*9.+uv.x);
+    } else if (fieldLayer==0. && uv.y<=-20.) {
       transformed.x += 10.*sin(windClock*.205-2.);
       transformed.y += (-uv.y-20.)*.49*sin(windClock*15.+uv.x);
     }
