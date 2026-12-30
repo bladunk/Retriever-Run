@@ -267,3 +267,17 @@ Original project shader code, worker-generated single-channel canopy data and an
 ## Assignment 11B · Confluence
 
 The bank field, wave texture, projected stands, shader, far crop LOD and splash treatment are project code and generated data. They adapt the [Waterworks study](../../tools/waterworks/REPORT.md) and reuse the existing horizon and ground atlases under their original terms above. No new downloaded textures, third-party code, models or redistribution rights are required. The two silent review edits and sheets in [Confluence](evidence/confluence/) are captures of the licensed game, with DejaVu Sans titles rasterized outside the gameplay frame. No fonts or review media enter the game package.
+
+## Assignment 12 · Southern Wilderness
+
+Original project work in `src/southern-reaches.js`, `src/southern-banks.js`, `src/landforms.js`, `src/bank-water.js` and the related terrain and material edits. The blades, grass shelves, plank pier, flying silhouettes, grain storage, buttresses, knees, moss, snags and floating leaves are procedurally built from vertices and colors. No downloaded mesh, sound, font, photo, new texture or third-party dependency entered the playable package. Existing vegetation, water, sky and wildlife retain the terms above. Git records the editable source and revisions.
+
+The [review media](evidence/southern-wilderness/) are captures of project builds. The comparison sheet also uses frames at 4 and 22 seconds from [our Waterworks reel](../../tools/waterworks/evidence/Waterworks.mp4), with [its original credits](../../tools/waterworks/ASSETS.md). Existing DejaVu fonts were used to rasterize evidence labels only.
+
+Photographs consulted for composition and geographic checks only. No pixels, textures or derived meshes from these images are redistributed here. Attribution and individual terms remain on the linked file pages.
+
+* Gulf — [Bayou Sauvage, Louisiana](https://commons.wikimedia.org/wiki/File:Avian_Diversity_-2010_12_09_Bayou_Savauge_LA.jpg), broken ochre margins, openings and unevenly spaced birds.
+* Cypress — [Atchafalaya Basin](https://commons.wikimedia.org/wiki/File:Atchafalaya_Basin.jpg) and [cypress detail](https://commons.wikimedia.org/wiki/File:Cypress_%285494219143%29.jpg), dark reflected canopy, islands of floating plants and trunk fluting.
+* Delta — [US 49 in the Mississippi Delta](https://commons.wikimedia.org/wiki/File:US_49_in_the_Mississippi_Delta_001.jpg), low horizontal fields punctuated by farm structures.
+* Timber — [Bayou DeView, Cache River National Wildlife Refuge](https://commons.wikimedia.org/wiki/File:Bayou_DeView_watershed_-_Cache_River_National_Wildlife_Refuge.jpg), upright trunks, root flares and narrow mirrored gaps.
+* [Living Forest botanical reference index](evidence/living-forest/references.json) for cordgrass, bald cypress, water tupelo and white oak.
