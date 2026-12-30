@@ -1,8 +1,10 @@
 # Assignment 13 · Operation Ozark Majesty
 
-[Draft #82 against main](https://github.com/bladunk/Retriever-Run/pull/82) · [Three matched runs](evidence/ozark-majesty/comparison.mp4) · [Close views](evidence/ozark-majesty/detail.jpg) · [Prototype and game](evidence/ozark-majesty/waterworks.jpg)
+[Draft #82 against main](https://github.com/bladunk/Retriever-Run/pull/82) · [41-second HUD run](evidence/ozark-majesty/hunt.mp4) · [62-second highlights](evidence/ozark-majesty/highlights.mp4) · [Three matched runs](evidence/ozark-majesty/comparison.mp4) · [Close views](evidence/ozark-majesty/detail.jpg) · [Prototype and game](evidence/ozark-majesty/waterworks.jpg)
 
-Watch the far bank at 0–7 s, then the left-hand gravel margin at 7–14 s and the opening into Farm Country at 14–21 s. The left column is Southern Wilderness, the right column is this draft. The most successful change is the scale of the valley. A narrow grey strip between evenly spaced trees has become a pool under pale cliffs. A second tier of trees sits above the river. Limestone still reads as squared blocks in places, especially along the bottom of the right wall. The wet trail can look straight and the green pools can show broad patches of reflection.
+The continuous [Hunt and input record](evidence/ozark-majesty/hud.json) follows seed 17 from 113 to 154 s. Watch the opening at 7 s and the Farm transition at 37 s. One 4,920-tick run, 36 inputs executed, 410 portrait captures, still running at 3,220.28 m. Peaks were 95 geometries and 22 textures. HUD readback averaged 1,371 ms between callbacks on this software renderer. The silent highlight reel opens with that uninterrupted run and then reprises the three candidate passages without the HUD, including two other seeds. The HUD portion uses 10 frames per simulated second and the three cuts use 12, with no interpolated movement.
+
+In the matched film, watch the far bank at 0–7 s, then the left-hand gravel margin at 7–14 s and the opening into Farm Country at 14–21 s. The left column is Southern Wilderness, the right column is this draft. The most successful change is the scale of the valley. A narrow grey strip between evenly spaced trees has become a pool under pale cliffs. A second tier of trees sits above the river. Limestone still reads as squared blocks in places, especially along the bottom of the right wall. The wet trail can look straight and the green pools can show broad patches of reflection.
 
 ## Reference study
 
@@ -38,11 +40,55 @@ The river shares Waterworks waves and the existing nearest-stem projections. Ref
 
 Captured 84 unique frames per side per seed, ticking from 10 to 840 at 120 Hz. Both builds received the same guided Wildcard input schedule and natural weather. Checked identical actions sent and executed, obstacle appearances, final ticks, distance and mode. Each pair matched 43 recent camera samples for time, distance, lateral position and yaw to 1e-10. Visibility counters for scenery may differ. Chromium software WebGL under Mesa, DPR 1, 12 captures per simulated second. This controls game speed during the recording. It provides no evidence of native frame rate. The Farm transition still deserves profiling.
 
+## Preset review
+
+[HUD comparisons](evidence/ozark-majesty/presets.jpg) · [Counters](evidence/ozark-majesty/presets.json)
+
+Seed 7 in light rain at 133 s and 2,692.35 m. Every drawing buffer is 320 × 568. Baseline stills used SwiftShader, candidate stills used Mesa llvmpipe, so small colour differences and async residency are less reliable than the matched moving pairs. The main visual change at this pose is the view from the rocky passage to the distant ridge. The high bank still has an abrupt dark line at the base.
+
+| Tier | Calls | Triangles | Geometries | Textures |
+| --- | ---: | ---: | ---: | ---: |
+| Low | 67 → 67 | 151,576 → 148,642 | 52 → 52 | 17 → 16 |
+| Balanced | 74 → 74 | 179,908 → 176,945 | 57 → 58 | 21 → 22 |
+| High | 79 → 79 | 216,276 → 204,728 | 60 → 62 | 22 → 22 |
+
 ## Verification and ownership
 
 Codex owns the branch from main 184a7f7 through runtime 873278e. Browser build labels are 8de3f54 and 1241bce. [CI](https://github.com/bladunk/Retriever-Run/actions/runs/52764426152) passed 332 tests, build and production verification, with deployment skipped. Local manifest 99c08cb8137d3d75bf44 has 326 files and 30,777,420 required bytes. The deployment configuration changes build identifiers.
 
 The two stress suites covered 10,000 sessions and 100,020 scenarios. Independent Gauntlet comparisons agreed through two hours. Terrain rays found no gap over 10 cm at 584 tree pivots including 45 Ozark samples. Both checkouts passed 16,530 observations across 114–156 s on three seeds in both detail settings, including 10,836 in Ozark itself. All three lane positions were modeled with comfort on. Zero blocked, clipped or never clear, minimum modeled margin 0.804 s. This includes solid and detail meshes plus nearby trees, excludes geese, and cannot establish player recognition, every root tip or device visibility.
+
+## Reproducing this review
+
+Use a separate main checkout at 184a7f7, with the same locked dependencies. Run the candidate harness against the corresponding source and build for each control. Use a fresh directory per output, a local browser and disposable guest data. On this two-core runner the harness used longer Playwright waits for slow software rendering. There were no changes to simulation rate, gates or render profiles.
+
+```sh
+npm ci
+npm test
+npm run build
+npm run verify:production
+npm run stress
+npm run stress:master
+node scripts/terra-survey.mjs
+node scripts/frontier-parity.mjs ../main
+for seed in 7 17 31; do node scripts/forest-rays.mjs ../main "$seed" --ozark; done
+export FIELD_CHROMIUM=/usr/bin/chromium
+capture() {
+  FIELD_QA_OUTPUT="qa-output/$1" node scripts/phase-three-browser.mjs wildcard small mesa "${@:2}"
+}
+capture journey balanced film-capture hud cinematic-motion seed=17 from-seconds=113 seconds=41 film-fps=10
+capture ozark17 balanced film-capture frames motion-costs cinematic-motion seed=17 from-seconds=124 seconds=7 film-fps=12
+capture ozark7 balanced film-capture frames motion-costs cinematic-motion seed=7 from-seconds=134 seconds=7 film-fps=12
+capture ozark31 balanced film-capture frames motion-costs cinematic-motion seed=31 from-seconds=140 seconds=7 film-fps=12
+for tier in low balanced high; do capture "$tier" "$tier" film-capture frontier-pairs only=ozark; done
+capture auto auto soak offline precise fast clarity-auto seconds=20 seed=7 gl-trace
+capture long low soak offline precise fast fast-long seconds=635 seed=7 return-check
+capture restarts low restart-cycle offline cycles=10
+capture context balanced context-check
+FIELD_QA_OUTPUT=qa-output/install npm run test:production -- small offline-only repair
+```
+
+Mesa mode needs an X display. Use Xvfb and llvmpipe for the local software setup. The motion harness finds the first neutral start near each request. Exclude the loading image at tick zero, match by positive tick and compare the same simulation timestamps. The new optional motion counter records one sample per saved tick. During development a scratch version recorded every callback and the film analysis kept the last observation at each saved tick.
 
 ## Physical iPhone acceptance still required
 
