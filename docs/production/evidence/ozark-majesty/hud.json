@@ -1,0 +1,185 @@
+{
+  "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+  "state": {
+    "ticks": 4920,
+    "mode": "running",
+    "elapsed": 154.00000594419927,
+    "distance": 3220.278090427423
+  },
+  "executed": 36,
+  "hunt": {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 22,
+    "peakGeometries": 95,
+    "presentation": {
+      "samples": 432,
+      "maxMs": 4742.299999999988,
+      "over20": 431,
+      "over33_3": 431,
+      "over50": 431,
+      "over100": 430,
+      "averageMs": 1370.75
+    },
+    "cpu": {
+      "samples": 433,
+      "maxMs": 3323.800000000003,
+      "over20": 201,
+      "over33_3": 150,
+      "over50": 97,
+      "over100": 27,
+      "averageMs": 51.44
+    },
+    "averageFPS": 0.7
+  },
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "1241bce"
+  },
+  "inputs": [
+    {
+      "at": 113,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 114.61666666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 114.78333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 116.20833333333333,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 117.775,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 118.725,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 120.58333333333333,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 122.15,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 123.1,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 125.78333333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 126.925,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 128.23333333333332,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 128.4,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 129.35833333333332,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 130.30833333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 132.10833333333332,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 133.03333333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 136.33333333333334,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 137.28333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 137.45,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 138.86666666666667,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 139.01666666666668,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 140.6,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 141.51666666666668,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 143.26666666666668,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 144.21666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 144.38333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 145.75833333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 146.93333333333334,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 147.88333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 149.7,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 150.675,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 150.85,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 151.775,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 153.35,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 153.50833333333333,
+      "key": "ArrowDown"
+    }
+  ]
+}

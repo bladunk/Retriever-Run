@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Assignment 13 · [Ozark Majesty](OZARK_MAJESTY.md)** is [draft #82](https://github.com/bladunk/Retriever-Run/pull/82) directly against main 184a7f7, the merge of #80. Codex owns codex/ozark-majesty, runtime 873278e. [Matched motion](evidence/ozark-majesty/comparison.mp4) · [Close views](evidence/ozark-majesty/detail.jpg) · [Waterworks comparison](evidence/ozark-majesty/waterworks.jpg). Preserve the 3.08 m half-width, two forest batches, worker seam contract and separate hazard-water material. CI passed 332 tests. [HUD transition](evidence/ozark-majesty/hunt.mp4) · [62 s reel](evidence/ozark-majesty/highlights.mp4) · [Resource checks](evidence/ozark-majesty/performance.json). The offline 635.17 s run reached 109 geometries and 19 textures. Ten restarts held steady. Seed 31 still peaks above the Balanced triangle review level approaching Farm. Read the report for remaining device acceptance, recovery, shader and Farm transition work before Assignment 14. No merge, deployment, backend or competitive changes.
+
+### Historical Assignment 12 handoff
+
 **Assignment 12 · [Southern Wilderness](SOUTHERN_WILDERNESS.md)** is [draft #80](https://github.com/bladunk/Retriever-Run/pull/80), directly against main. Confluence #79 merged as `2111dd9`. The live RC.14.0 build checked at handoff was `919c776`, manifest `b9eb9ca4e31c2ec33f93`. No merge, deployment or backend change was made for 12. Do not merge the temporary capture branch.
 
 Codex owns `codex/12-southern-wilderness`. The first-use spray fix, bank optics, contours, regional geometry and QA are in `8565248` through `4f0a3d2`. Keep the final stand cap and shader guard. [Two-minute HUD Hunt](evidence/southern-wilderness/hunt.mp4) · [A/B](evidence/southern-wilderness/comparison.mp4) · [Highlights](evidence/southern-wilderness/southern-wilderness.mp4) · [Measurements](evidence/southern-wilderness/performance.json). Local review build `8de3f54` passed 329 tests, production verification, offline 635 s at 109/130 geometries, ten restarts, context recovery, both lane surveys and Gauntlet parity through two hours. No camera, game rules, save, progression or service changes.

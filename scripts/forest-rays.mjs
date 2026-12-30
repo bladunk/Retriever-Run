@@ -11,8 +11,9 @@ import { fitGrove } from '../src/canopy.js'
 
 // The Confluence baseline already fitted the outer-slope mesh. In this
 // comparison also test both batches containing roots, banks and set pieces.
-const southern = process.argv.includes('--southern')
-const duration = southern ? 120 : 450
+const ozark = process.argv.includes('--ozark')
+const southern = ozark || process.argv.includes('--southern')
+const duration = ozark ? 156 : southern ? 120 : 450
 const material=new T.MeshBasicMaterial({side:T.DoubleSide})
 const dt=1/60
 const measures=[]
@@ -78,7 +79,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   let last=0
   for(let row=next();row.time<duration;row=next()){
     const lead=Math.max(row.gate?row.gate.duration/2-.05:.13,[.13,.29,.45][Math.abs(last-row.lane)])
-    for(const item of row.entities) if(item.hazard && item.type!=='goose')
+    for(const item of row.entities) if(item.hazard && item.type!=='goose' && (!ozark || row.time>=114))
       rows.push({row,item,lead,clearAt:null,seen:0,blocked:0,clipped:0})
     last=row.lane
   }

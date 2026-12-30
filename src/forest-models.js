@@ -6,7 +6,7 @@ import { seededRandom } from './trail.js'
 export const forestProfiles = Object.fromEntries(landscapeProfiles.map(region => [region.key, region.species]))
 
 const northernStands = {
-  ozark: [['oak','maple'], ['oak','bottomlandOak'], ['maple','oak'], ['bottomlandOak','oak']],
+  ozark: [['whiteOak','hickory'], ['sycamore','whiteOak'], ['sugarMaple','sycamore'], ['hickory','sugarMaple'], ['whiteOak','sycamore']],
   timber: [['bottomlandOak','willowOak'],['willowOak','bottomlandOak'],['bottomlandOak','tupelo']],
   parklands: [['aspen','birch'],['aspen','aspen'],['birch','aspen'],['aspen','snag']],
   boreal: [['blackSpruce','jackPine'],['fir','blackSpruce'],['blackSpruce','snag'],['spruce','blackSpruce'],['jackPine','tamarack']],
@@ -20,6 +20,12 @@ export function forestProfileAt(territory, tile) {
 }
 
 const shapes = {
+  // The valley has its own growth habits and autumn palette. Keep the
+  // shared farm oak and flooded bottomland templates unchanged.
+  whiteOak: [.44, .40, .92, 0x685a4e, [0x8e893f, 0x736e37, 0xae753e]],
+  hickory: [.32, .41, .95, 0x76634d, [0xc49035, 0x938337, 0xbfa749]],
+  sycamore: [.40, .33, .94, 0xb9ad90, [0x87964f, 0x647943, 0x9c954d]],
+  sugarMaple: [.35, .33, .88, 0x786453, [0xb7532b, 0xd88732, 0xa96138]],
   willow: [.38, .28, .86, 0x645e4b, [0x788755, 0x6a8050, 0x929b5a]],
   cypress: [.25, .29, .89, 0x69614b, [0x647549, 0x717845, 0x82804a]],
   tupelo: [.30, .20, .90, 0x615347, [0x587044, 0x71794a, 0x8b8149]],
@@ -69,6 +75,7 @@ export function forestSurface() {
 // structural forks, with one leaf volume and three sprays per bough.
 export function forestModel(kind, compact = false, form = 0, slope = false) {
   const [baseSpread, , top, bark, foliage] = shapes[kind]
+  const valley = northernStands.ozark.some(stand => stand.includes(kind))
   const conifer = conifers.has(kind)
   const spread = baseSpread * (form ? 1.21 : .94) * (kind === 'cottonwood' ? 1.13 : 1)
   const mobile = compact || slope
@@ -91,14 +98,22 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
     // shared instanced geometry. No additional pass or per-tree material.
     const reach = Math.hypot(x,z)
     const light = .67 + .47*Math.max(0,y) + Math.min(.25,reach*.67)
+    if (valley && u<0) value *= .65+.51*Math.max(0,y)
     color.setHex(tint).multiplyScalar(value * light).toArray(colors, colors.length)
     return index
   }
 
   // Irregular foliage sprays fan from the ends of branches, with staggered margins.
   function spray(x, y, z, length, width, angle, rise, tint, points = 8, roll = .25) {
+    if (valley) {
+      // Smaller, cupped leaf groups around a much deeper core. Keep
+      // extreme UVs away from the pale edge of the atlas.
+      length *= .98
+      width *= .96
+      points = 6
+    }
     const uCenter = conifer ? .75 : .247
-    const index = vertex(x, y + width * .16, z, tint, 1.05, uCenter, .492)
+    const index = vertex(x, y + width * (valley ? .32 : .16), z, tint, 1.05, uCenter, .492)
     const sin = Math.sin(angle), cos = Math.cos(angle)
     for (let n = 0; n < points; n++) {
       const phase = n / points * Math.PI * 2
@@ -106,7 +121,7 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
       const u = Math.cos(phase) * length * scale, v = Math.sin(phase) * width * scale
       vertex(x + cos * u - sin * v, y + u * rise + v * roll + (random() - .65) * width * .26,
         z + sin * u + cos * v, tint, .75 + random() * .33,
-        uCenter + Math.cos(phase) * .212, .492 + Math.sin(phase) * .212)
+        uCenter + Math.cos(phase) * (valley ? .19 : .212), .492 + Math.sin(phase) * (valley ? .19 : .212))
       indices.push(index, index + n + 1, index + (n + 1) % points + 1)
     }
   }
@@ -115,6 +130,11 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
   // A negative U marks the inner crown for denser leaf transmission.
   // Break up the rim in both rings, with no extra faces or draw calls.
   function crownCluster(x, y, z, length, width, height, angle, tint) {
+    if (valley) {
+      length *= 1.11
+      width *= 1.10
+      height *= 1.56
+    }
     const sides = mobile ? 5 : 7
     const axis = conifer ? .75 : .247
     const first = positions.length / 3
@@ -123,7 +143,7 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
       const phase = (n + ring*.20) * Math.PI*2/sides
       // Map the flanks to an annulus. Equal UV radii sample almost
       // the same perimeter twice, stretching leaf edges into vertical bars.
-      const uvRadius = ring ? .219 : .112
+      const uvRadius = ring ? .219 : valley ? .153 : .112
       const contour = .69 + random()*.52
       const u = Math.cos(phase)*length*contour*(ring ? .82 : 1)
       const v = Math.sin(phase)*width*contour
@@ -139,7 +159,7 @@ export function forestModel(kind, compact = false, form = 0, slope = false) {
     }
   }
 
-  growTree({kind, form, compact, slope, conifer, spread, top, bark, foliage,
+  growTree({kind, form, compact, slope, conifer, valley, spread, top, bark, foliage,
     random, vertex, indices, spray, crownCluster})
 
   const geometry = new T.BufferGeometry()

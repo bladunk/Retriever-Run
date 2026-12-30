@@ -91,6 +91,8 @@ export function bankSurface(base) {
         float timber=smoothstep(${expeditionRegions[3].fadeFrom},${expeditionRegions[3].fadeTo},d)*
           (1.-smoothstep(${expeditionRegions[4].fadeFrom},${expeditionRegions[4].fadeTo},d));
         float bottomland=timber+swamp;
+        float ozark=smoothstep(${expeditionRegions[4].fadeFrom},${expeditionRegions[4].fadeTo},d)*
+          (1.-smoothstep(${expeditionRegions[5].fadeFrom},${expeditionRegions[5].fadeTo},d));
         float delta=smoothstep(swampRange.y-29.,swampRange.y+18.,d)*
           (1.-smoothstep(${expeditionRegions[3].fadeFrom},${expeditionRegions[3].fadeTo},d));
         float braid=smoothstep(platteRange.x-36.,platteRange.x+36.,d)*(1.-smoothstep(platteRange.y-36.,platteRange.y+36.,d));
@@ -166,17 +168,30 @@ export function bankSurface(base) {
           below=mix(below,below*vec3(.44,.61,.49),bottomland);
           sun*=1.-bottomland*(.63+.32*cover);
         }
+        if (ozark>.001) {
+          // Low rays pick up bank colour and streaks of reflected stone.
+          // Shared wave normals bend this approximation under real stems.
+          float seam=smoothstep(.36,.59,bar+.46*w.x+.24*ray.y+.24*w.z);
+          vec3 bank=mix(vec3(.023,.051,.035),vec3(.20,.19,.14),seam);
+          mirror=mix(mirror,bank*(.69+.36*sun),ozark*(.84-.36*veil.x));
+          vec3 pool=vec3(.018,.094,.088)*(.67+.46*sun+.23*w.z);
+          vec3 shallows=gravel*vec3(1.31,1.28,1.13);
+          below=mix(below,mix(pool,shallows,exp(-path*vec3(4.8,2.7,2.1))),ozark);
+        }
         // A turbid backwater still carries a glancing strip of open sky.
         vec3 siltLight=vec3(.165,.116,.058)*(.58+.62*sun);
         mirror=mix(mirror,siltLight,delta*(.70-.34*grazing));
         below=mix(below,siltLight,delta*(1.-exp(-2.6*path))*.78);
         float strand=smoothstep(.014,.10+.05*bar,depth);
-        float amount=(.065+.78*grazing+.12*waterProfile.z+.14*swamp)*strand;
+        float amount=(.065+.78*grazing+.12*waterProfile.z+.14*swamp)*strand*(1.-.28*ozark);
         vec3 color=mix(below,mirror,min(.86,amount));
         float glint=clamp(dot(ray,waterSun),0.,1.);
         color+=waterLight*sun*strand*(pow(glint,65.)*(.08+.27*gulf)+pow(glint,390.)*(.14+.79*focus+gulf*.71));
+        // Fine broken riffles across the shallow, fast part of the pool.
+        float riffle=ozark*focus*current*(1.-smoothstep(.16,.52,depth));
+        color+=waterLight*riffle*smoothstep(.15,.36,w.y-w.z*.59)*.36;
         float lace=smoothstep(.025,.11,depth)*(1.-smoothstep(.11,.25,depth));
-        color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.y*.27)*.34;
+        color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.y*.27)*(.34+ozark*.86);
         color*=mix(.72,1.,strand);
       if (waterDetail > .5 && waterWeather > .40) {
         vec2 grid = p * 1.8;
