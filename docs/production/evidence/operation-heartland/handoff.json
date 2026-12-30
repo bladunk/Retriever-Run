@@ -1,0 +1,85 @@
+{
+  "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+  "state": {
+    "ticks": 1440,
+    "mode": "running",
+    "elapsed": 156.00001478840213,
+    "distance": 3271.447686840431
+  },
+  "executed": 11,
+  "hunt": {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 20,
+    "peakGeometries": 80,
+    "presentation": {
+      "samples": 142,
+      "maxMs": 5554.39999999851,
+      "over20": 141,
+      "over33_3": 140,
+      "over50": 140,
+      "over100": 139,
+      "averageMs": 1321.76
+    },
+    "cpu": {
+      "samples": 143,
+      "maxMs": 6309.699999999255,
+      "over20": 94,
+      "over33_3": 73,
+      "over50": 52,
+      "over100": 18,
+      "averageMs": 121.71
+    },
+    "averageFPS": 0.8
+  },
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "74095e0"
+  },
+  "inputs": [
+    {
+      "at": 145.425,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 146.36666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 147.93333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 148.1,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 149.3,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 150.21666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 150.38333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 151.9,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 152.85,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 154.54166666666666,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 155.45833333333334,
+      "key": "ArrowRight"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "seed": 7,
+    "region": "farm",
+    "trees": 15,
+    "crops": 411,
+    "shoreGrass": 50,
+    "reeds": 339,
+    "outside": 0,
+    "gap": 0.000013534239698742567,
+    "deepest": -0.041067518411473714
+  },
+  {
+    "seed": 7,
+    "region": "platte",
+    "trees": 4,
+    "crops": 224,
+    "shoreGrass": 33,
+    "reeds": 289,
+    "outside": 0,
+    "gap": 1.407049481372269e-7,
+    "deepest": -0.04100121889466379
+  },
+  {
+    "seed": 7,
+    "region": "sandhills",
+    "trees": 0,
+    "crops": 0,
+    "shoreGrass": 43,
+    "reeds": 323,
+    "outside": 0,
+    "gap": 0,
+    "deepest": -0.028300177376685554
+  },
+  {
+    "seed": 7,
+    "region": "prairie",
+    "trees": 9,
+    "crops": 0,
+    "shoreGrass": 31,
+    "reeds": 261,
+    "outside": 0,
+    "gap": 0.0000068454194703804205,
+    "deepest": -0.026858830440488646
+  },
+  {
+    "seed": 7,
+    "region": "dakota",
+    "trees": 14,
+    "crops": 0,
+    "shoreGrass": 32,
+    "reeds": 315,
+    "outside": 0,
+    "gap": 0.0011241727323536566,
+    "deepest": -0.025440964332112515
+  },
+  {
+    "seed": 17,
+    "region": "farm",
+    "trees": 12,
+    "crops": 469,
+    "shoreGrass": 49,
+    "reeds": 336,
+    "outside": 0,
+    "gap": 0.000011841666811562845,
+    "deepest": -0.041054132257826836
+  },
+  {
+    "seed": 17,
+    "region": "platte",
+    "trees": 4,
+    "crops": 224,
+    "shoreGrass": 31,
+    "reeds": 297,
+    "outside": 0,
+    "gap": 0.0000011199407339290701,
+    "deepest": -0.04100290099955828
+  },
+  {
+    "seed": 17,
+    "region": "sandhills",
+    "trees": 0,
+    "crops": 0,
+    "shoreGrass": 43,
+    "reeds": 318,
+    "outside": 0,
+    "gap": 0,
+    "deepest": -0.025160138182016567
+  },
+  {
+    "seed": 17,
+    "region": "prairie",
+    "trees": 8,
+    "crops": 0,
+    "shoreGrass": 31,
+    "reeds": 259,
+    "outside": 0,
+    "gap": 0.0005654199001412508,
+    "deepest": -0.028941446192959575
+  },
+  {
+    "seed": 17,
+    "region": "dakota",
+    "trees": 15,
+    "crops": 0,
+    "shoreGrass": 39,
+    "reeds": 318,
+    "outside": 0,
+    "gap": 0.000005755025384246437,
+    "deepest": -0.026071784678990184
+  },
+  {
+    "seed": 31,
+    "region": "farm",
+    "trees": 16,
+    "crops": 446,
+    "shoreGrass": 50,
+    "reeds": 342,
+    "outside": 0,
+    "gap": 0.000005128321184599827,
+    "deepest": -0.04105637817025354
+  },
+  {
+    "seed": 31,
+    "region": "platte",
+    "trees": 4,
+    "crops": 224,
+    "shoreGrass": 35,
+    "reeds": 295,
+    "outside": 0,
+    "gap": 4.179241273050138e-7,
+    "deepest": -0.04100289060029638
+  },
+  {
+    "seed": 31,
+    "region": "sandhills",
+    "trees": 0,
+    "crops": 0,
+    "shoreGrass": 44,
+    "reeds": 316,
+    "outside": 0,
+    "gap": 0,
+    "deepest": -0.032176287051903785
+  },
+  {
+    "seed": 31,
+    "region": "prairie",
+    "trees": 10,
+    "crops": 0,
+    "shoreGrass": 28,
+    "reeds": 257,
+    "outside": 0,
+    "gap": 0.004136434599629979,
+    "deepest": -0.025177665159581863
+  },
+  {
+    "seed": 31,
+    "region": "dakota",
+    "trees": 18,
+    "crops": 0,
+    "shoreGrass": 35,
+    "reeds": 313,
+    "outside": 0,
+    "gap": 0.000053070307401981154,
+    "deepest": -0.02695224622734571
+  }
+]

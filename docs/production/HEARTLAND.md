@@ -1,14 +1,18 @@
 # Operation Heartland · Assignment 14
 
+**Combined revision** · [Ozark to Farm, 12 seconds](evidence/operation-heartland/handoff.mp4) · [Integration checks](#integration-with-ozark-majesty)
+
+Draft #81 includes merged #82 from main `4676cde`. The new handoff capture and integration checks use combined build `74095e0`. The longer films and matched three-tier comparison below isolate the original Heartland change before #82, with Southern Wilderness as the control.
+
 [75-second highlight reel](evidence/operation-heartland/heartland.mp4) · [Continuous 162-second run](evidence/operation-heartland/hunt.mp4) · [Run trace](evidence/operation-heartland/hunt.json)
 
 The uninterrupted seed 31 run begins at route time 144 s on the Ozark approach and ends at 306 s in Manitoba. Watch the transition from corn to water at 00:36, open Platte bars around 00:49, the ranch wheel around 01:07, the potholes at 01:36 and northern wetlands at 02:06. The HUD and chase camera are enabled throughout. This is a locally guided Wildcard replay. The highlights use 13, 16, 21, 12 and 13 seconds respectively in territory order.
 
 [Matched running views](evidence/operation-heartland/overview.jpg) show main, the first pass and the final composition. Read down the page in travel order. These are seed 7 Wildcard views 13 seconds into each territory, Balanced, portrait 320 × 568, HUD on. The clock is fixed for each comparison with seven terrain slots attached.
 
-Codex owns `codex/heartland-14`, [draft #81](https://github.com/bladunk/Retriever-Run/pull/81), off merged main `184a7f734345f048a87234730d6f7ca002328ce8` (Southern Wilderness #80). Runtime and QA commit `73a8d09`, RC.14.0, local builds `8de3f54` and `fcaa622`. The workspace started with 7.5 GiB available, 8 GiB memory and two CPU equivalents. The baseline clone and independent Heartland worktree use separate installs and build directories.
+Codex owns `codex/heartland-14`, [draft #81](https://github.com/bladunk/Retriever-Run/pull/81), originally based on `184a7f734345f048a87234730d6f7ca002328ce8` (Southern Wilderness #80). Runtime and QA commit `73a8d09`, RC.14.0, local builds `8de3f54` and `fcaa622`. The workspace started with 7.5 GiB available, 8 GiB memory and two CPU equivalents. The baseline clone and independent Heartland worktree use separate installs and build directories.
 
-[Moving comparison](evidence/operation-heartland/comparison.mp4) · [Input trace and matched times](evidence/operation-heartland/pairs.json). The left side is merged main. The right side is Heartland. Seed 17, Balanced with HUD and normal chase camera, four simulated seconds per territory. The same guided inputs led to identical end states. The fixed-step driver selected neutral starts at 150, 191.5, 222, 249 and 279 seconds. These captures are silent and sampled at 10 fps. They show motion and sightlines, not native frame pacing.
+[Moving comparison](evidence/operation-heartland/comparison.mp4) · [Input trace and matched times](evidence/operation-heartland/pairs.json). The left side is main at `184a7f7`. The right side is Heartland. Seed 17, Balanced with HUD and normal chase camera, four simulated seconds per territory. The same guided inputs led to identical end states. The fixed-step driver selected neutral starts at 150, 191.5, 222, 249 and 279 seconds. These captures are silent and sampled at 10 fps. They show motion and sightlines, not native frame pacing.
 
 ## What to watch from the running camera
 
@@ -75,23 +79,29 @@ python scripts/heartland-review.py .. docs/production/evidence/operation-heartla
 
 Use `before-<tier>` and `final-<tier>` for poses. The optional `views` argument also reads the intermediate `pass1` Balanced captures. The intermediate images are preserved in the overview. The comparison reads `ref17` for the farm control, `ref<offset>` for the other controls and `after<offset>` for Heartland.
 
-## Parallel review with Ozark Majesty
+## Integration with Ozark Majesty
 
-[Assignment 13, PR #82](https://github.com/bladunk/Retriever-Run/pull/82) was open at `88240651f69d7f79408f3d1f36c02f7919de3ce4` with the same main base. Main remained `184a7f7`. All six common files were compared with a three-way text check on scratch copies of the published patches. No peer checkout or branch was modified. The two PRs are independent against main. **Expect manual integration in three files after the first lands.**
+[Assignment 13, PR #82](https://github.com/bladunk/Retriever-Run/pull/82) landed on main at `4676cde4c2a43cbc17735f59c8aabf75547362f1`. The Heartland worktree incorporated that parent in `77c1e8f`. No peer checkout or branch was modified. The landing affected six common files and produced three conflicts, all resolved on the draft branch.
 
-| File | Integration requirement |
+| File | Combined behavior |
 | --- | --- |
-| `src/landforms.js` | Keep both imports. Route limestone through Ozark's valleyFloor and the five following cases through plainsHeight. The adjacent cases conflict in a text merge. |
-| `src/terrain-geometry.js` | Retain both sets of imports and both gated dressing calls before packet merge. Check Ozark gravel, bluff and tree selections separately from the Heartland stands and crop rows. |
-| `scripts/forest-rays.mjs` | Combine the flags and row filters. Keep Ozark's 114–156 s and Heartland's 150–300 s windows. Both require solid and detail meshes. Preserve the independent southern survey. |
-| `src/terrain.js`, `src/migration-landscapes.js`, `scripts/phase-three-browser.mjs` | Text checks were clean. Check the program warmup, adjacent palette entries and capture telemetry together. |
+| `src/landforms.js` | Limestone calls Ozark's valleyFloor. The five central cases call plainsHeight. |
+| `src/terrain-geometry.js` | Ozark gravel and bluffs and the Heartland banks use their own region guards. Both run before the packet merge. Both stand selections are retained. |
+| `scripts/forest-rays.mjs` | Preserved Ozark's 114–156 s and Heartland's 150–300 s survey windows and their row filters. Both test the solid and detail batches. The southern survey remains available independently. |
+| `src/terrain.js`, `src/migration-landscapes.js`, `scripts/phase-three-browser.mjs` | Clean text integration retained the program warmup, palettes and capture telemetry. |
 
-Run both survey modes, cover the 146–154 s exit on the three presets, then recheck costs, context, saves and offline installation on a separate combined revision. No combined build or deployment was made here.
+### Checks on the combined build
+
+* GitHub's Node 22 build job passed on `77c1e8f` including a clean install, full tests, production build and manifest check. Deployment was skipped. Local `npm test` on Node 24 passed all 68 test files with zero skipped or cancelled. Local production build `74095e0` verified 326 files, 80,187,889 bytes, 321 required files, 30,794,019 required bytes, manifest `b90e14205ed52422667d`.
+* Compared each property of `buildTile(i,7)` with a separate source copy of merged main from `ceil(ozark.marker/30)` while the tile center preceded the farm marker. All 24 packets matched exactly. [Planting checks](evidence/operation-heartland/combined-contact.json) passed across the same 75 tiles on three seeds. After the new transition there were two more samples, 7,279 total. All hit the ground and the maximum gap was 4.14 mm.
+* Rechecked all three lanes and both canopy settings with seed 7 against merged main. [Ozark window](evidence/operation-heartland/combined-ozark-rays.json) had 6,744 observations per checkout. [Heartland window](evidence/operation-heartland/rays.json) had 22,896, with identical results to the original run. No blocked, clipped or never-visible centers. To reproduce, run `node scripts/forest-rays.mjs ../oz-main 7 --ozark` and repeat with `--heartland`. The local rerun used a scratch acceleration that grouped triangles in cells with exact bounding boxes before the same double-sided ray tests.
+* [Combined transition](evidence/operation-heartland/handoff.mp4) and [trace](evidence/operation-heartland/handoff.json) repeat seed 31 in Balanced portrait at 144–156 s. The run executed 11 inputs across 1,440 ticks and continued through the first tractor. It reached 80 geometries and 20 textures with zero discarded simulation time. Reproduce with the continuous capture command above and `seconds=12`.
+* The [combined Farm view](evidence/operation-heartland/combined-farm.png) at 163 s on seed 7 [measured](evidence/operation-heartland/combined-farm.json) 168,213 triangles and 91 draws at Balanced, 320 × 568 with all seven tiles. The left log and right rock frame a clear center lane in heavy rain. The next row is harder to distinguish through the haze.
+* [Combined offline check](evidence/operation-heartland/combined-offline.json) passed with the same Mesa setup and extended waits. Interrupting the Labrador download triggered retry. The game reused verified files, replaced a damaged cache entry, launched disconnected on build `74095e0`, paused in the background and preserved the local hunt count. Software restart took 2.20 s and disconnected launch took 9.53 s. These times still require physical hardware comparison.
 
 ## Ownership and recovery
 
 * Shared hooks are in `landforms.js`, `terrain-geometry.js`, `terrain.js`, `migration-landmarks.js`, `migration-landscapes.js` and `corn.js`. Region-only work lives in `src/heartland/`. Two QA scripts gain a bounded regional survey or a longer capture limit. No change to camera, lanes, challenge director, collision, ranked data, saves, service worker, backend or release ledger.
-* Preserve the Ozark limestone case, tree selection, renderer setup and neighboring transitions when integrating. Recheck any simultaneous terrain hooks, solid shader injection, regional palettes and QA script edits. Rerun the full suite, build, manifest, rays and transition captures on the combined revision before approval.
 * Leave the draft unmerged to keep production unchanged. If a later approved integration needs rollback, revert the entire Heartland change set on a fresh branch, rebuild and verify the offline pack, then rehearse save restoration and cache recovery before release. No account, reset or migration is required.
 
 ## Physical iPhone acceptance still required

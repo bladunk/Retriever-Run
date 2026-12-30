@@ -1,0 +1,42 @@
+{
+  "engine": "chromium",
+  "baseline": false,
+  "upgrade": false,
+  "disclosure": "30.65 MB to download · 30.79 MB total",
+  "interruptedAsset": "labrador.glb",
+  "injectedNetworkErrors": 0,
+  "interruption": "The download stopped. Retry to resume from your verified files.",
+  "coldReadyMsIncludingRetry": 52798,
+  "restartMs": 2196,
+  "wallFrameIntervals": {
+    "observations": 3,
+    "median": 66.60000000000582,
+    "p95": 100.10000000000582,
+    "slow": 2
+  },
+  "renderer": {
+    "draws": 58,
+    "triangles": 153187,
+    "geometries": 58,
+    "textures": 25,
+    "programs": 25,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "74095e0"
+    },
+    "drawingBuffer": {
+      "width": 185,
+      "height": 329,
+      "scale": 0.5799999833106995,
+      "devicePixelRatio": 0.5799999833106995,
+      "preset": "balanced"
+    },
+    "discarded": 0
+  },
+  "corruptFileRepaired": true,
+  "offlineReadyMs": 9526,
+  "offlineBuild": {
+    "version": "1.0.0-rc.14.0",
+    "id": "74095e0"
+  }
+}
