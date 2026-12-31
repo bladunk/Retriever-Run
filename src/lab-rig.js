@@ -50,6 +50,9 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       material.color.setRGB(base.r*(1-.43*shade),base.g*(1-.32*shade),base.b*(1-.16*shade))
     }
   }
+  // Only the 17B asset carries these shapes. The released rigs skip them.
+  const faceMesh = breed === 'boyd' && meshes.find(mesh =>
+    mesh.morphTargetDictionary?.Blink != null && mesh.morphTargetDictionary?.Pant != null)
   let dressVest
   const planting = createPawPlanting(root, meshes)
   const mixer = new T.AnimationMixer(root)
@@ -200,6 +203,13 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       weights[2] = (1 - idle) * air
       weights[3] = grounded * low
 
+      if (faceMesh) {
+        const { Blink, Pant } = faceMesh.morphTargetDictionary
+        const phase = (time + .25 * Math.sin(.89 * time)) % 4.7
+        faceMesh.morphTargetInfluences[Blink] = 1 - T.MathUtils.smoothstep(Math.abs(phase - 2), .014, .118)
+        faceMesh.morphTargetInfluences[Pant] = retrieve && sinceRetrieve < 1.43 ? .75 :
+          (.51 + .28 * Math.sin(12 * time)) * (1 - .68 * idle) * (1 - low)
+      }
       const alert = idle * (.13 + (.34 - .22 * sit) * Math.max(0, Math.sin(time * .40)))
       const phase = stride / oneTurn
       const effort = T.MathUtils.clamp((speed - 11) / 9, 0, 1)
