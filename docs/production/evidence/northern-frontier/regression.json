@@ -1,0 +1,447 @@
+{
+  "stress": {
+    "sessions": 10000,
+    "guided": 6001,
+    "freePlay": 3999,
+    "deaths": 3998,
+    "survived": 6002,
+    "ticks": 31865173,
+    "pickups": 430992,
+    "jumps": 23016,
+    "slides": 11531,
+    "pauses": 30638,
+    "longest": [
+      {
+        "seed": 0,
+        "seconds": 465,
+        "distance": 12023
+      },
+      {
+        "seed": 1,
+        "seconds": 600,
+        "distance": 15938
+      },
+      {
+        "seed": 2,
+        "seconds": 1200,
+        "distance": 33335
+      },
+      {
+        "seed": 3,
+        "seconds": 1800,
+        "distance": 50732
+      }
+    ],
+    "fromSeed": 0,
+    "hazards": [
+      "branch",
+      "drift",
+      "fallen",
+      "fence",
+      "goose",
+      "leaning-tree",
+      "log",
+      "puddle",
+      "rock",
+      "root",
+      "snowmobile",
+      "stream",
+      "tractor",
+      "tree",
+      "washout"
+    ],
+    "deathsBy": {
+      "stream": 3398,
+      "drift": 43,
+      "log": 134,
+      "puddle": 78,
+      "tree": 50,
+      "fence": 71,
+      "fallen": 26,
+      "leaning-tree": 36,
+      "branch": 29,
+      "root": 68,
+      "rock": 65
+    },
+    "wallSeconds": 1164.17
+  },
+  "master": {
+    "scenarios": 100020,
+    "seeds": 3334,
+    "ticks": 69103785,
+    "reactions": [
+      0.32,
+      0.38,
+      0.42,
+      0.45,
+      0.47
+    ],
+    "stageStats": [
+      {
+        "level": 1,
+        "territory": "Gulf Coast Marsh",
+        "scenarios": 3334,
+        "generated": 30006,
+        "transitions": 851
+      },
+      {
+        "level": 2,
+        "territory": "Gulf Coast Marsh",
+        "scenarios": 3334,
+        "generated": 30393,
+        "transitions": 1238
+      },
+      {
+        "level": 3,
+        "territory": "Southern Cypress Swamp",
+        "scenarios": 3334,
+        "generated": 35312,
+        "transitions": 974
+      },
+      {
+        "level": 4,
+        "territory": "Southern Cypress Swamp",
+        "scenarios": 3334,
+        "generated": 34379,
+        "transitions": 1034
+      },
+      {
+        "level": 5,
+        "territory": "Mississippi Delta",
+        "scenarios": 3334,
+        "generated": 36831,
+        "transitions": 997
+      },
+      {
+        "level": 6,
+        "territory": "Mississippi Delta",
+        "scenarios": 3334,
+        "generated": 38676,
+        "transitions": 993
+      },
+      {
+        "level": 7,
+        "territory": "Arkansas Flooded Timber",
+        "scenarios": 3334,
+        "generated": 39842,
+        "transitions": 1022
+      },
+      {
+        "level": 8,
+        "territory": "Arkansas Flooded Timber",
+        "scenarios": 3334,
+        "generated": 41066,
+        "transitions": 991
+      },
+      {
+        "level": 9,
+        "territory": "Ozark River Country",
+        "scenarios": 3334,
+        "generated": 42004,
+        "transitions": 995
+      },
+      {
+        "level": 10,
+        "territory": "Ozark River Country",
+        "scenarios": 3334,
+        "generated": 42619,
+        "transitions": 998
+      },
+      {
+        "level": 11,
+        "territory": "Midwest Farm Country",
+        "scenarios": 3334,
+        "generated": 42853,
+        "transitions": 985
+      },
+      {
+        "level": 12,
+        "territory": "Midwest Farm Country",
+        "scenarios": 3334,
+        "generated": 43137,
+        "transitions": 951
+      },
+      {
+        "level": 13,
+        "territory": "Platte River Valley",
+        "scenarios": 3334,
+        "generated": 44468,
+        "transitions": 976
+      },
+      {
+        "level": 14,
+        "territory": "Platte River Valley",
+        "scenarios": 3334,
+        "generated": 44927,
+        "transitions": 961
+      },
+      {
+        "level": 15,
+        "territory": "Nebraska Sandhills",
+        "scenarios": 3334,
+        "generated": 45361,
+        "transitions": 957
+      },
+      {
+        "level": 16,
+        "territory": "Nebraska Sandhills",
+        "scenarios": 3334,
+        "generated": 45243,
+        "transitions": 953
+      },
+      {
+        "level": 17,
+        "territory": "Dakota Prairie Potholes",
+        "scenarios": 3334,
+        "generated": 45050,
+        "transitions": 993
+      },
+      {
+        "level": 18,
+        "territory": "Dakota Prairie Potholes",
+        "scenarios": 3334,
+        "generated": 45198,
+        "transitions": 982
+      },
+      {
+        "level": 19,
+        "territory": "Northern Dakota Wetlands",
+        "scenarios": 3334,
+        "generated": 45302,
+        "transitions": 965
+      },
+      {
+        "level": 20,
+        "territory": "Northern Dakota Wetlands",
+        "scenarios": 3334,
+        "generated": 45512,
+        "transitions": 963
+      },
+      {
+        "level": 21,
+        "territory": "Manitoba Marshlands",
+        "scenarios": 3334,
+        "generated": 45431,
+        "transitions": 968
+      },
+      {
+        "level": 22,
+        "territory": "Manitoba Marshlands",
+        "scenarios": 3334,
+        "generated": 45553,
+        "transitions": 954
+      },
+      {
+        "level": 23,
+        "territory": "Saskatchewan Parklands",
+        "scenarios": 3334,
+        "generated": 45517,
+        "transitions": 980
+      },
+      {
+        "level": 24,
+        "territory": "Saskatchewan Parklands",
+        "scenarios": 3334,
+        "generated": 45572,
+        "transitions": 965
+      },
+      {
+        "level": 25,
+        "territory": "Canadian Boreal Forest",
+        "scenarios": 3334,
+        "generated": 43895,
+        "transitions": 957
+      },
+      {
+        "level": 26,
+        "territory": "Canadian Boreal Forest",
+        "scenarios": 3334,
+        "generated": 43904,
+        "transitions": 964
+      },
+      {
+        "level": 27,
+        "territory": "Canadian Rocky Mountain Foothills",
+        "scenarios": 3334,
+        "generated": 44467,
+        "transitions": 970
+      },
+      {
+        "level": 28,
+        "territory": "Canadian Rocky Mountain Foothills",
+        "scenarios": 3334,
+        "generated": 44675,
+        "transitions": 970
+      },
+      {
+        "level": 29,
+        "territory": "Canadian Mountain Wilderness",
+        "scenarios": 3334,
+        "generated": 44777,
+        "transitions": 982
+      },
+      {
+        "level": 30,
+        "territory": "Canadian Mountain Wilderness",
+        "scenarios": 3334,
+        "generated": 135035,
+        "transitions": 102
+      }
+    ],
+    "types": [
+      "branch",
+      "drift",
+      "fallen",
+      "fence",
+      "goose",
+      "leaning-tree",
+      "log",
+      "puddle",
+      "rock",
+      "root",
+      "snowmobile",
+      "stream",
+      "tractor",
+      "tree",
+      "washout"
+    ],
+    "wallSeconds": 373.53
+  },
+  "terrain": [
+    {
+      "key": "gulf",
+      "widthP10": 4.962,
+      "widthP90": 6.989,
+      "trees": 2,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 14078.25
+    },
+    {
+      "key": "cypress",
+      "widthP10": 3.153,
+      "widthP90": 5.504,
+      "trees": 94,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11215
+    },
+    {
+      "key": "flyway",
+      "widthP10": 5.766,
+      "widthP90": 7.689,
+      "trees": 27,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 14616.5
+    },
+    {
+      "key": "timber",
+      "widthP10": 3.576,
+      "widthP90": 5.849,
+      "trees": 89,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11953.25
+    },
+    {
+      "key": "ozark",
+      "widthP10": 5.155,
+      "widthP90": 7.194,
+      "trees": 45,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 13075
+    },
+    {
+      "key": "farm",
+      "widthP10": 5.779,
+      "widthP90": 7.997,
+      "trees": 10,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11725.75
+    },
+    {
+      "key": "platte",
+      "widthP10": 5.664,
+      "widthP90": 8.063,
+      "trees": 4,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 9466.5
+    },
+    {
+      "key": "sandhills",
+      "widthP10": 4.222,
+      "widthP90": 6.353,
+      "trees": 0,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11470.75
+    },
+    {
+      "key": "prairie",
+      "widthP10": 3.5,
+      "widthP90": 5.711,
+      "trees": 7,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 12138.5
+    },
+    {
+      "key": "dakota",
+      "widthP10": 5.074,
+      "widthP90": 7.291,
+      "trees": 13,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11750
+    },
+    {
+      "key": "manitoba",
+      "widthP10": 4.533,
+      "widthP90": 7.067,
+      "trees": 16,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 10755.25
+    },
+    {
+      "key": "parklands",
+      "widthP10": 3.814,
+      "widthP90": 6.384,
+      "trees": 43,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 10319
+    },
+    {
+      "key": "boreal",
+      "widthP10": 3.437,
+      "widthP90": 6.283,
+      "trees": 74,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 10579.25
+    },
+    {
+      "key": "foothills",
+      "widthP10": 4.95,
+      "widthP90": 7.687,
+      "trees": 32,
+      "above10cm": 0,
+      "maxGap": 0.001,
+      "trianglesPerTile": 9913.5
+    },
+    {
+      "key": "mountain",
+      "widthP10": 4.714,
+      "widthP90": 7.669,
+      "trees": 18,
+      "above10cm": 0,
+      "maxGap": 0,
+      "trianglesPerTile": 11338.25
+    }
+  ]
+}

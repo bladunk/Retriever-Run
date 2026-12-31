@@ -47,14 +47,16 @@ The baseline showed flat forest cards, twin water strips, sharp white rock props
 
 ## Verification
 
-Node 24.22.3, locked npm install, `npm test` passed all 69 test files with no skips, cancellations or failures. `npm run build` and `npm run verify:production` passed for build b78ac8a, manifest `52f05a100dbf39d93773`. There are 326 files totaling 80,198,688 bytes, with 321 required files totaling 30,804,818 bytes and a 146,809-byte shell. The existing Vite chunk warning remains. The local build label comes from the project configuration. Use the manifest and source SHA to distinguish captures.
+Node 24.22.3, locked npm install, `npm test` passed all 69 test files with no skips, cancellations or failures. `npm run build` and `npm run verify:production` passed for build b78ac8a, manifest `52f05a100dbf39d93773`. There are 326 files totaling 80,198,688 bytes, with 321 required files totaling 30,804,818 bytes and a 146,809-byte shell. The existing Vite chunk warning remains. GitHub Actions also passed the pull-request workflow at `4b70255`, including the runtime and review harness. The local build label comes from the project configuration. Use the manifest and source SHA to distinguish captures.
 
-* [Three-lane survey](evidence/northern-frontier/rays.json) sampled seed 7, 295–480 s, Comfort, 390 × 844, both canopy settings. Each checkout had 25,326 projected samples, zero blocked centers, zero clipped and zero never visible. This is a conservative ray test through tree triangles and opaque and detail bank packets, including alpha-card rectangles. It excludes moving goose hazards and does not certify the complete animated silhouette or detached encounter props.
+* [Regression results](evidence/northern-frontier/regression.json) cover 10,000 seeded sessions (6,001 guided), 100,020 obstacle windows over 3,334 seeds, and a separate terrain survey across all 15 territories. All three commands exited successfully. The five northern sections of the terrain survey measured 183 tree contacts with a largest positive gap rounded to 1 mm.
+* [Three-lane survey](evidence/northern-frontier/rays.json) sampled seeds 7, 17 and 31, 295–480 s, Comfort, 390 × 844, both canopy settings. Each checkout had 75,546 projected samples, zero blocked centers, zero clipped and zero never visible. This is a conservative ray test through tree triangles and opaque and detail bank packets, including alpha-card rectangles. It excludes moving goose hazards and does not certify the complete animated silhouette or detached encounter props.
 * [Contact](evidence/northern-frontier/contact.json) sampled 75 tiles, seeds 7, 17 and 31. All 6,217 trees, reeds and shore grass roots hit packed ground, maximum positive gap 1.34 mm and deepest embed 46.21 mm. This does not measure each individual loose stone, leaf or wildlife foot.
 * Northern tests cover the playable floor, wet shelf, shared cliff seams, interval continuity, seeded packets and bounded outer crowns. Each regional still is a warmed, seven-tile pose. Counts in motion include streaming and differ from fixed views.
 * [Gauntlet replay parity](evidence/northern-frontier/parity.json) compared the SHA-256 row and input trace digests, spawns, final pose, contact, score, results and metrics to a separate checkout of main. Coasting at 425 and 451 seconds produced matching terminal contacts. The 30, 60 and 120 minute simulations matched through their requested duration. The two-hour run covered 209,511 m with score 274,035. These are local deterministic simulations. No signed submission, hosted write or two-hour GPU claim.
 * [Offline recovery](evidence/northern-frontier/offline.json) deliberately interrupted labrador.glb, retried from verified files, corrupted one cached audio file and repaired only that file. The fixture relaunched offline, backgrounded, resumed, recorded exactly one run and reached the final Kennel item. Local Mesa needs extended startup waits. The test's assertions and runtime budgets remain in force.
 * [Three consecutive short hunts and context restoration](evidence/northern-frontier/restart.json) used the ordinary opening, seed 7 and Balanced. Geometry peaks were 57, 58 and 60 with no discarded ticks. Final program counts rose from 22 to 24 as wildlife residency grew from one rig to two. All remained bounded in this sample. A longer soak is needed to establish a plateau. Context loss and restoration held the hunt paused at tick zero until explicit resume. The next sample was running at tick 62 with seven tiles.
+* [Auto offline](evidence/northern-frontier/auto.json) ran the seed 7 opening under a forced pressure and recovery schedule. The first attempt timed out after 240 s of wall time at 8.47 s of simulated play. Only the Mesa Auto checkpoint timeout was extended for the rerun. It completed 20.01 s through Balanced → Low → Balanced → High with no discarded time, 72 peak geometries and 26 peak textures. The atlas never switched to compact. This checks adaptation logic under scripted load. It does not measure actual thermal recovery.
 
 ### Matched rendering costs
 
@@ -70,7 +72,7 @@ Node 24.22.3, locked npm install, `npm test` passed all 69 test files with no sk
 | Endless 461 s | 62 / 160,513 | — | 60 / 137,304 | 57 / 24 |
 | Endless 480 s | 60 / 159,614 | — | 53 / 123,378 | 55 / 21 |
 
-The most expensive fixed pose is now Parklands, 11,238 triangles below review. Boreal falls by 32.8% and Mountain by 17.3%. The strongest visual tradeoff in Boreal is a flatter back row in fog. At the first Endless pose textures rose from 21 to 24. Counts can change with asynchronous wildlife residency and do not measure VRAM. All captures retained a 320 × 568 drawing buffer at DPR 1. No quality preset was modified.
+The most expensive fixed pose is now Parklands, 11,238 triangles below review. Boreal falls by 32.8% and Mountain by 17.3%. The strongest visual tradeoff in Boreal is a flatter back row in fog. At the first Endless pose textures rose from 21 to 24. Counts can change with asynchronous wildlife residency and do not measure VRAM. All fixed-pose captures retained a 320 × 568 drawing buffer at DPR 1. No quality preset was modified.
 
 | Scene | Low | Balanced | High |
 | --- | ---: | ---: | ---: |
@@ -119,9 +121,12 @@ npm ci
 npm test
 npm run build
 npm run verify:production
+npm run stress
+npm run stress:master
+node scripts/terra-survey.mjs
 main=../main
 node scripts/frontier-parity.mjs "$main"
-node scripts/forest-rays.mjs "$main" 7 --northern
+for seed in 7 17 31; do node scripts/forest-rays.mjs "$main" "$seed" --northern; done
 node scripts/heartland-contact.mjs --northern
 export FIELD_CHROMIUM=/usr/bin/chromium LP_NUM_THREADS=2
 review=$(mktemp -d)
@@ -149,5 +154,7 @@ node_modules/.bin/vite build --mode art-studio --outDir "$review/studio"
 FIELD_BUILD="$review/studio" northern_capture alps balanced frontier-pairs studio-passes only=alpine-{2..8}
 python scripts/northern-review.py "$review" compare score hunt journey performance climates
 ```
+
+When a studio shot records fewer than seven tiles, repeat the affected index in its own folder. For example, use `FIELD_BUILD="$review/studio" northern_capture alps5 balanced frontier-pairs studio-passes only=alpine-5` for the 556 s view.
 
 The assembly script writes into this report's evidence directory. Use a disposable checkout for regeneration. `poses` and `studies` also require the intermediate working build's raw views (`pass` and `cycle`). The checked-in tables and sheets preserve those measurements and images. They are historical development samples and cannot be regenerated from the final code alone. A neutral start may be selected up to nine seconds past a request. Confirm the exact start in each take before comparing.
