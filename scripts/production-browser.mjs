@@ -77,7 +77,9 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
 await mkdir(output, { recursive: true })
 const url = 'http://127.0.0.1:' + server.address().port + prefix
 const browser = await engine.launch(safari ? {} : { executablePath: process.env.FIELD_CHROMIUM || undefined,
-  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+  headless:!args.includes('mesa'),
+  args: args.includes('mesa') ? ['--no-sandbox','--use-gl=angle','--use-angle=gl','--ignore-gpu-blocklist']
+    : ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 
 try {
   const context = await browser.newContext({ ...devices['iPhone 13'], viewport: args.includes('small') ? { width: 320, height: 568 } : { width: 390, height: 844 },
@@ -105,6 +107,7 @@ try {
       if (running && !window.qaPace && elapsed && window.qaIntervals.length < 120) window.qaIntervals.push(elapsed)
     })
   })
+  if (args.includes('mesa')) context.setDefaultTimeout(120_000)
   const page = await context.newPage()
   const errors = []
   let legacyDialogErrors = 0
@@ -165,7 +168,7 @@ try {
   const finish = async tab => {
     if (await tab.locator('#game').getAttribute('data-mode') === 'paused') await tab.locator('#primary').tap()
     await tab.evaluate(() => { window.qaPace = true })
-    await tab.locator('#field-report').waitFor({ timeout: 95_000 }).catch(async error => {
+    await tab.locator('#field-report').waitFor({ timeout: args.includes('mesa') ? 300_000 : 95_000 }).catch(async error => {
       console.error(await tab.evaluate(() => ({ mode: document.querySelector('#game').dataset.mode,
         stage: document.querySelector('#difficulty-stage')?.textContent,
         hunt: window.retrieverPerformance?.()?.hunt?.id })))

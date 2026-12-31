@@ -1,0 +1,2518 @@
+[
+  {
+    "region": "Manitoba",
+    "take": {
+      "fps": 10,
+      "seconds": 3,
+      "from": 314.5,
+      "inputs": 4,
+      "seed": 17
+    },
+    "baseline": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 317.5000294035916,
+        "distance": 7751.642150085565
+      },
+      "executed": 4,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 60,
+        "presentation": {
+          "samples": 52,
+          "maxMs": 2529.7999999999884,
+          "over20": 50,
+          "over33_3": 50,
+          "over50": 46,
+          "over100": 45,
+          "averageMs": 773.46
+        },
+        "cpu": {
+          "samples": 53,
+          "maxMs": 1242.7999999999884,
+          "over20": 28,
+          "over33_3": 21,
+          "over50": 14,
+          "over100": 7,
+          "averageMs": 81.01
+        },
+        "averageFPS": 1.3
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "inputs": [
+        {
+          "at": 315.3333333333333,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 316.5,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 316.6666666666667,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 317.18333333333334,
+          "key": "ArrowDown"
+        }
+      ]
+    },
+    "candidate": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 317.5000294035916,
+        "distance": 7751.642150085565
+      },
+      "executed": 4,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 16,
+        "peakGeometries": 60,
+        "presentation": {
+          "samples": 50,
+          "maxMs": 3628.8000000000466,
+          "over20": 50,
+          "over33_3": 50,
+          "over50": 50,
+          "over100": 49,
+          "averageMs": 1150.37
+        },
+        "cpu": {
+          "samples": 51,
+          "maxMs": 6190.5,
+          "over20": 33,
+          "over33_3": 24,
+          "over50": 19,
+          "over100": 9,
+          "averageMs": 188.48
+        },
+        "averageFPS": 0.9
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "inputs": [
+        {
+          "at": 315.3333333333333,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 316.5,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 316.6666666666667,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 317.18333333333334,
+          "key": "ArrowDown"
+        }
+      ]
+    },
+    "frames": [
+      {
+        "ticks": 12,
+        "elapsed": 314.60002940359425,
+        "distance": 7667.8275481099045,
+        "draws": 53,
+        "triangles": 135406,
+        "geometries": 52,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 24,
+        "elapsed": 314.70002940359416,
+        "distance": 7670.717569566476,
+        "draws": 53,
+        "triangles": 133710,
+        "geometries": 52,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 36,
+        "elapsed": 314.80002940359407,
+        "distance": 7673.607602036382,
+        "draws": 52,
+        "triangles": 132338,
+        "geometries": 52,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 48,
+        "elapsed": 314.900029403594,
+        "distance": 7676.497645519619,
+        "draws": 63,
+        "triangles": 150211,
+        "geometries": 57,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 60,
+        "elapsed": 315.0000294035939,
+        "distance": 7679.387700016172,
+        "draws": 59,
+        "triangles": 143818,
+        "geometries": 53,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 72,
+        "elapsed": 315.1000294035938,
+        "distance": 7682.277764738948,
+        "draws": 54,
+        "triangles": 145255,
+        "geometries": 53,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 84,
+        "elapsed": 315.2000294035937,
+        "distance": 7685.167838901723,
+        "draws": 55,
+        "triangles": 145939,
+        "geometries": 53,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 96,
+        "elapsed": 315.3000294035936,
+        "distance": 7688.0579225044985,
+        "draws": 59,
+        "triangles": 155139,
+        "geometries": 56,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 108,
+        "elapsed": 315.4000294035935,
+        "distance": 7690.948015547275,
+        "draws": 59,
+        "triangles": 155119,
+        "geometries": 54,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 120,
+        "elapsed": 315.50002940359343,
+        "distance": 7693.838118030051,
+        "draws": 58,
+        "triangles": 147999,
+        "geometries": 54,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 132,
+        "elapsed": 315.60002940359334,
+        "distance": 7696.728229952827,
+        "draws": 58,
+        "triangles": 145082,
+        "geometries": 54,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 144,
+        "elapsed": 315.70002940359325,
+        "distance": 7699.618351315603,
+        "draws": 58,
+        "triangles": 143188,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 156,
+        "elapsed": 315.80002940359316,
+        "distance": 7702.508482118378,
+        "draws": 58,
+        "triangles": 143188,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 168,
+        "elapsed": 315.90002940359307,
+        "distance": 7705.398622361154,
+        "draws": 58,
+        "triangles": 143188,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 180,
+        "elapsed": 316.000029403593,
+        "distance": 7708.2887720439285,
+        "draws": 58,
+        "triangles": 147431,
+        "geometries": 56,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 192,
+        "elapsed": 316.1000294035929,
+        "distance": 7711.178931166704,
+        "draws": 58,
+        "triangles": 153943,
+        "geometries": 58,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 204,
+        "elapsed": 316.2000294035928,
+        "distance": 7714.0690997294805,
+        "draws": 56,
+        "triangles": 153217,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 216,
+        "elapsed": 316.3000294035927,
+        "distance": 7716.959277732257,
+        "draws": 53,
+        "triangles": 152163,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 228,
+        "elapsed": 316.4000294035926,
+        "distance": 7719.8494651750325,
+        "draws": 53,
+        "triangles": 152063,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 240,
+        "elapsed": 316.5000294035925,
+        "distance": 7722.739662057808,
+        "draws": 52,
+        "triangles": 139277,
+        "geometries": 56,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 252,
+        "elapsed": 316.60002940359243,
+        "distance": 7725.6298683805835,
+        "draws": 57,
+        "triangles": 140707,
+        "geometries": 57,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 264,
+        "elapsed": 316.70002940359234,
+        "distance": 7728.520084143359,
+        "draws": 57,
+        "triangles": 140772,
+        "geometries": 57,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 276,
+        "elapsed": 316.80002940359225,
+        "distance": 7731.410309346135,
+        "draws": 57,
+        "triangles": 140872,
+        "geometries": 57,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 288,
+        "elapsed": 316.90002940359216,
+        "distance": 7734.300543988911,
+        "draws": 58,
+        "triangles": 141456,
+        "geometries": 57,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 300,
+        "elapsed": 317.00002940359207,
+        "distance": 7737.190788071687,
+        "draws": 59,
+        "triangles": 146884,
+        "geometries": 58,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 312,
+        "elapsed": 317.100029403592,
+        "distance": 7740.0810415944625,
+        "draws": 59,
+        "triangles": 146784,
+        "geometries": 58,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 324,
+        "elapsed": 317.2000294035919,
+        "distance": 7742.971304557238,
+        "draws": 60,
+        "triangles": 153664,
+        "geometries": 60,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 336,
+        "elapsed": 317.3000294035918,
+        "distance": 7745.861576960013,
+        "draws": 62,
+        "triangles": 155460,
+        "geometries": 58,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 348,
+        "elapsed": 317.4000294035917,
+        "distance": 7748.751858802789,
+        "draws": 62,
+        "triangles": 155360,
+        "geometries": 58,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 360,
+        "elapsed": 317.5000294035916,
+        "distance": 7751.642150085565,
+        "draws": 61,
+        "triangles": 151728,
+        "geometries": 58,
+        "textures": 16,
+        "programs": 23
+      }
+    ]
+  },
+  {
+    "region": "Parklands",
+    "take": {
+      "fps": 10,
+      "seconds": 3,
+      "from": 347,
+      "inputs": 4,
+      "seed": 17
+    },
+    "baseline": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 350.0000146553765,
+        "distance": 8691.486900041502
+      },
+      "executed": 4,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 62,
+        "presentation": {
+          "samples": 52,
+          "maxMs": 2491.8000000000466,
+          "over20": 49,
+          "over33_3": 47,
+          "over50": 47,
+          "over100": 47,
+          "averageMs": 827.62
+        },
+        "cpu": {
+          "samples": 53,
+          "maxMs": 1982.7000000000116,
+          "over20": 18,
+          "over33_3": 11,
+          "over50": 8,
+          "over100": 4,
+          "averageMs": 102.39
+        },
+        "averageFPS": 1.2
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "inputs": [
+        {
+          "at": 347.35833333333335,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 348.3,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 349.0416666666667,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 349.9583333333333,
+          "key": "ArrowRight"
+        }
+      ]
+    },
+    "candidate": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 350.0000146553765,
+        "distance": 8691.486900041502
+      },
+      "executed": 4,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 64,
+        "presentation": {
+          "samples": 50,
+          "maxMs": 3491,
+          "over20": 48,
+          "over33_3": 46,
+          "over50": 46,
+          "over100": 46,
+          "averageMs": 909.59
+        },
+        "cpu": {
+          "samples": 51,
+          "maxMs": 2163.1999999999534,
+          "over20": 29,
+          "over33_3": 20,
+          "over50": 16,
+          "over100": 4,
+          "averageMs": 121.73
+        },
+        "averageFPS": 1.1
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "inputs": [
+        {
+          "at": 347.35833333333335,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 348.3,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 349.0416666666667,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 349.9583333333333,
+          "key": "ArrowRight"
+        }
+      ]
+    },
+    "frames": [
+      {
+        "ticks": 12,
+        "elapsed": 347.10001465537914,
+        "distance": 8607.583313521383,
+        "draws": 59,
+        "triangles": 130993,
+        "geometries": 54,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 24,
+        "elapsed": 347.20001465537905,
+        "distance": 8610.476408482766,
+        "draws": 56,
+        "triangles": 129840,
+        "geometries": 54,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 36,
+        "elapsed": 347.30001465537896,
+        "distance": 8613.369512884148,
+        "draws": 56,
+        "triangles": 129840,
+        "geometries": 54,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 48,
+        "elapsed": 347.40001465537887,
+        "distance": 8616.262626725533,
+        "draws": 62,
+        "triangles": 143555,
+        "geometries": 58,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 60,
+        "elapsed": 347.5000146553788,
+        "distance": 8619.155750006916,
+        "draws": 61,
+        "triangles": 142280,
+        "geometries": 58,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 72,
+        "elapsed": 347.6000146553787,
+        "distance": 8622.0488827283,
+        "draws": 60,
+        "triangles": 138770,
+        "geometries": 58,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 84,
+        "elapsed": 347.7000146553786,
+        "distance": 8624.942024889684,
+        "draws": 59,
+        "triangles": 133797,
+        "geometries": 58,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 96,
+        "elapsed": 347.8000146553785,
+        "distance": 8627.835176491068,
+        "draws": 64,
+        "triangles": 143194,
+        "geometries": 61,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 108,
+        "elapsed": 347.9000146553784,
+        "distance": 8630.72833753245,
+        "draws": 64,
+        "triangles": 143194,
+        "geometries": 58,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 120,
+        "elapsed": 348.0000146553783,
+        "distance": 8633.621508013834,
+        "draws": 64,
+        "triangles": 143194,
+        "geometries": 57,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 132,
+        "elapsed": 348.10001465537823,
+        "distance": 8636.514687935218,
+        "draws": 59,
+        "triangles": 145405,
+        "geometries": 58,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 144,
+        "elapsed": 348.20001465537814,
+        "distance": 8639.4078772966,
+        "draws": 60,
+        "triangles": 145066,
+        "geometries": 59,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 156,
+        "elapsed": 348.30001465537805,
+        "distance": 8642.301076097985,
+        "draws": 60,
+        "triangles": 148164,
+        "geometries": 61,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 168,
+        "elapsed": 348.40001465537796,
+        "distance": 8645.194284339368,
+        "draws": 61,
+        "triangles": 155364,
+        "geometries": 58,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 180,
+        "elapsed": 348.50001465537787,
+        "distance": 8648.087502020751,
+        "draws": 61,
+        "triangles": 155464,
+        "geometries": 57,
+        "textures": 19,
+        "programs": 23
+      },
+      {
+        "ticks": 192,
+        "elapsed": 348.6000146553778,
+        "distance": 8650.980729142133,
+        "draws": 64,
+        "triangles": 155642,
+        "geometries": 60,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 204,
+        "elapsed": 348.7000146553777,
+        "distance": 8653.873965703517,
+        "draws": 63,
+        "triangles": 145969,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 216,
+        "elapsed": 348.8000146553776,
+        "distance": 8656.7672117049,
+        "draws": 62,
+        "triangles": 137643,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 228,
+        "elapsed": 348.9000146553775,
+        "distance": 8659.660467146285,
+        "draws": 61,
+        "triangles": 137543,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 240,
+        "elapsed": 349.0000146553774,
+        "distance": 8662.553732027669,
+        "draws": 61,
+        "triangles": 136856,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 252,
+        "elapsed": 349.1000146553773,
+        "distance": 8665.447006349052,
+        "draws": 61,
+        "triangles": 136856,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 264,
+        "elapsed": 349.20001465537723,
+        "distance": 8668.340290110435,
+        "draws": 62,
+        "triangles": 142396,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 276,
+        "elapsed": 349.30001465537714,
+        "distance": 8671.233583311818,
+        "draws": 62,
+        "triangles": 145858,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 288,
+        "elapsed": 349.40001465537705,
+        "distance": 8674.126885953201,
+        "draws": 62,
+        "triangles": 145858,
+        "geometries": 60,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 300,
+        "elapsed": 349.50001465537696,
+        "distance": 8677.020198034585,
+        "draws": 64,
+        "triangles": 153515,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 312,
+        "elapsed": 349.60001465537687,
+        "distance": 8679.913519555968,
+        "draws": 64,
+        "triangles": 153515,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 324,
+        "elapsed": 349.7000146553768,
+        "distance": 8682.806850517352,
+        "draws": 61,
+        "triangles": 150284,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 336,
+        "elapsed": 349.8000146553767,
+        "distance": 8685.700190918735,
+        "draws": 56,
+        "triangles": 128784,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 348,
+        "elapsed": 349.9000146553766,
+        "distance": 8688.59354076012,
+        "draws": 57,
+        "triangles": 136179,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 23
+      },
+      {
+        "ticks": 360,
+        "elapsed": 350.0000146553765,
+        "distance": 8691.486900041502,
+        "draws": 57,
+        "triangles": 136179,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 23
+      }
+    ]
+  },
+  {
+    "region": "Boreal",
+    "take": {
+      "fps": 10,
+      "seconds": 3,
+      "from": 379.5,
+      "inputs": 3,
+      "seed": 17
+    },
+    "baseline": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 382.5000138309945,
+        "distance": 9632.333175045696
+      },
+      "executed": 2,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 16,
+        "peakGeometries": 64,
+        "presentation": {
+          "samples": 50,
+          "maxMs": 4790.099999999977,
+          "over20": 50,
+          "over33_3": 49,
+          "over50": 49,
+          "over100": 46,
+          "averageMs": 1402.23
+        },
+        "cpu": {
+          "samples": 51,
+          "maxMs": 3266.600000000093,
+          "over20": 31,
+          "over33_3": 25,
+          "over50": 22,
+          "over100": 7,
+          "averageMs": 146.36
+        },
+        "averageFPS": 0.7
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "inputs": [
+        {
+          "at": 379.55,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 381.975,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 382.5416666666667,
+          "key": "ArrowDown"
+        }
+      ]
+    },
+    "candidate": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 382.5000138309945,
+        "distance": 9632.333175045696
+      },
+      "executed": 2,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 66,
+        "presentation": {
+          "samples": 50,
+          "maxMs": 4296.699999999255,
+          "over20": 50,
+          "over33_3": 48,
+          "over50": 48,
+          "over100": 45,
+          "averageMs": 1010.14
+        },
+        "cpu": {
+          "samples": 51,
+          "maxMs": 3696.89999999851,
+          "over20": 28,
+          "over33_3": 20,
+          "over50": 16,
+          "over100": 4,
+          "averageMs": 126.04
+        },
+        "averageFPS": 1
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "inputs": [
+        {
+          "at": 379.55,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 381.975,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 382.5416666666667,
+          "key": "ArrowDown"
+        }
+      ]
+    },
+    "frames": [
+      {
+        "ticks": 12,
+        "elapsed": 379.6000138309971,
+        "distance": 9548.337856108188,
+        "draws": 60,
+        "triangles": 144760,
+        "geometries": 60,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 24,
+        "elapsed": 379.700013830997,
+        "distance": 9551.23409222971,
+        "draws": 59,
+        "triangles": 138550,
+        "geometries": 60,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 36,
+        "elapsed": 379.80001383099693,
+        "distance": 9554.130339364568,
+        "draws": 57,
+        "triangles": 129663,
+        "geometries": 60,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 48,
+        "elapsed": 379.90001383099684,
+        "distance": 9557.026597512759,
+        "draws": 61,
+        "triangles": 138740,
+        "geometries": 63,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 60,
+        "elapsed": 380.00001383099675,
+        "distance": 9559.92286667428,
+        "draws": 61,
+        "triangles": 138740,
+        "geometries": 59,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 72,
+        "elapsed": 380.10001383099666,
+        "distance": 9562.819146849139,
+        "draws": 61,
+        "triangles": 138740,
+        "geometries": 59,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 84,
+        "elapsed": 380.20001383099657,
+        "distance": 9565.715438037329,
+        "draws": 58,
+        "triangles": 138734,
+        "geometries": 59,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 96,
+        "elapsed": 380.3000138309965,
+        "distance": 9568.61174023885,
+        "draws": 61,
+        "triangles": 145957,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 108,
+        "elapsed": 380.4000138309964,
+        "distance": 9571.508053453708,
+        "draws": 63,
+        "triangles": 151962,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 120,
+        "elapsed": 380.5000138309963,
+        "distance": 9574.404377681898,
+        "draws": 65,
+        "triangles": 154267,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 132,
+        "elapsed": 380.6000138309962,
+        "distance": 9577.30071292342,
+        "draws": 64,
+        "triangles": 146206,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 144,
+        "elapsed": 380.7000138309961,
+        "distance": 9580.197059178277,
+        "draws": 64,
+        "triangles": 146206,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 156,
+        "elapsed": 380.800013830996,
+        "distance": 9583.093416446469,
+        "draws": 62,
+        "triangles": 136158,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 168,
+        "elapsed": 380.90001383099593,
+        "distance": 9585.98978472799,
+        "draws": 62,
+        "triangles": 136158,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 180,
+        "elapsed": 381.00001383099584,
+        "distance": 9588.886164022848,
+        "draws": 63,
+        "triangles": 139169,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 192,
+        "elapsed": 381.10001383099575,
+        "distance": 9591.78255433104,
+        "draws": 63,
+        "triangles": 139169,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 204,
+        "elapsed": 381.20001383099566,
+        "distance": 9594.67895565256,
+        "draws": 63,
+        "triangles": 139169,
+        "geometries": 62,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 216,
+        "elapsed": 381.30001383099557,
+        "distance": 9597.575367987418,
+        "draws": 64,
+        "triangles": 144524,
+        "geometries": 63,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 228,
+        "elapsed": 381.4000138309955,
+        "distance": 9600.471791335609,
+        "draws": 63,
+        "triangles": 148113,
+        "geometries": 65,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 240,
+        "elapsed": 381.5000138309954,
+        "distance": 9603.36822569713,
+        "draws": 63,
+        "triangles": 148113,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 252,
+        "elapsed": 381.6000138309953,
+        "distance": 9606.264671071987,
+        "draws": 65,
+        "triangles": 153145,
+        "geometries": 60,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 264,
+        "elapsed": 381.7000138309952,
+        "distance": 9609.161127460178,
+        "draws": 61,
+        "triangles": 145514,
+        "geometries": 60,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 276,
+        "elapsed": 381.8000138309951,
+        "distance": 9612.057594861699,
+        "draws": 58,
+        "triangles": 132836,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 288,
+        "elapsed": 381.900013830995,
+        "distance": 9614.954073276556,
+        "draws": 63,
+        "triangles": 138653,
+        "geometries": 63,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 300,
+        "elapsed": 382.00001383099493,
+        "distance": 9617.850562704747,
+        "draws": 64,
+        "triangles": 140633,
+        "geometries": 63,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 312,
+        "elapsed": 382.10001383099484,
+        "distance": 9620.74706314627,
+        "draws": 63,
+        "triangles": 140473,
+        "geometries": 63,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 324,
+        "elapsed": 382.20001383099475,
+        "distance": 9623.643574601127,
+        "draws": 64,
+        "triangles": 141157,
+        "geometries": 63,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 336,
+        "elapsed": 382.30001383099466,
+        "distance": 9626.540097069317,
+        "draws": 65,
+        "triangles": 146967,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 348,
+        "elapsed": 382.40001383099457,
+        "distance": 9629.43663055084,
+        "draws": 65,
+        "triangles": 142147,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 360,
+        "elapsed": 382.5000138309945,
+        "distance": 9632.333175045696,
+        "draws": 66,
+        "triangles": 147953,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      }
+    ]
+  },
+  {
+    "region": "Foothills",
+    "take": {
+      "fps": 10,
+      "seconds": 3,
+      "from": 409.5,
+      "inputs": 3,
+      "seed": 17
+    },
+    "baseline": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 412.5000482946523,
+        "distance": 10501.700850045592
+      },
+      "executed": 3,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 18,
+        "peakGeometries": 70,
+        "presentation": {
+          "samples": 51,
+          "maxMs": 2006.1999999999534,
+          "over20": 49,
+          "over33_3": 48,
+          "over50": 47,
+          "over100": 46,
+          "averageMs": 836.62
+        },
+        "cpu": {
+          "samples": 52,
+          "maxMs": 1566.899999999965,
+          "over20": 24,
+          "over33_3": 21,
+          "over50": 15,
+          "over100": 6,
+          "averageMs": 115.41
+        },
+        "averageFPS": 1.2
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "inputs": [
+        {
+          "at": 410.53333333333336,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 411.1,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 412.03333333333336,
+          "key": "ArrowLeft"
+        }
+      ]
+    },
+    "candidate": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 412.5000482946523,
+        "distance": 10501.700850045592
+      },
+      "executed": 3,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 17,
+        "peakGeometries": 70,
+        "presentation": {
+          "samples": 50,
+          "maxMs": 5054.39999999851,
+          "over20": 49,
+          "over33_3": 48,
+          "over50": 48,
+          "over100": 45,
+          "averageMs": 1282.22
+        },
+        "cpu": {
+          "samples": 51,
+          "maxMs": 2110.10000000149,
+          "over20": 29,
+          "over33_3": 18,
+          "over50": 14,
+          "over100": 4,
+          "averageMs": 107.93
+        },
+        "averageFPS": 0.8
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "inputs": [
+        {
+          "at": 410.53333333333336,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 411.1,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 412.03333333333336,
+          "key": "ArrowLeft"
+        }
+      ]
+    },
+    "frames": [
+      {
+        "ticks": 12,
+        "elapsed": 409.6000482946549,
+        "distance": 10417.637205174855,
+        "draws": 57,
+        "triangles": 138249,
+        "geometries": 58,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 24,
+        "elapsed": 409.70004829465483,
+        "distance": 10420.535907496374,
+        "draws": 56,
+        "triangles": 134337,
+        "geometries": 58,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 36,
+        "elapsed": 409.80004829465474,
+        "distance": 10423.434612964562,
+        "draws": 55,
+        "triangles": 130827,
+        "geometries": 58,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 48,
+        "elapsed": 409.90004829465465,
+        "distance": 10426.333321579415,
+        "draws": 58,
+        "triangles": 136968,
+        "geometries": 61,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 60,
+        "elapsed": 410.00004829465456,
+        "distance": 10429.232033340935,
+        "draws": 57,
+        "triangles": 132048,
+        "geometries": 57,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 72,
+        "elapsed": 410.10004829465447,
+        "distance": 10432.130748249121,
+        "draws": 57,
+        "triangles": 132048,
+        "geometries": 57,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 84,
+        "elapsed": 410.2000482946544,
+        "distance": 10435.029466303973,
+        "draws": 56,
+        "triangles": 130800,
+        "geometries": 57,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 96,
+        "elapsed": 410.3000482946543,
+        "distance": 10437.928187505491,
+        "draws": 57,
+        "triangles": 132885,
+        "geometries": 61,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 108,
+        "elapsed": 410.4000482946542,
+        "distance": 10440.82691185368,
+        "draws": 58,
+        "triangles": 136260,
+        "geometries": 63,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 120,
+        "elapsed": 410.5000482946541,
+        "distance": 10443.725639348533,
+        "draws": 58,
+        "triangles": 136260,
+        "geometries": 59,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 132,
+        "elapsed": 410.600048294654,
+        "distance": 10446.624369990053,
+        "draws": 65,
+        "triangles": 141802,
+        "geometries": 62,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 144,
+        "elapsed": 410.7000482946539,
+        "distance": 10449.52310377824,
+        "draws": 64,
+        "triangles": 141702,
+        "geometries": 62,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 156,
+        "elapsed": 410.80004829465383,
+        "distance": 10452.421840713092,
+        "draws": 65,
+        "triangles": 142577,
+        "geometries": 63,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 168,
+        "elapsed": 410.90004829465374,
+        "distance": 10455.320580794612,
+        "draws": 64,
+        "triangles": 133886,
+        "geometries": 63,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 180,
+        "elapsed": 411.00004829465365,
+        "distance": 10458.219324022799,
+        "draws": 65,
+        "triangles": 134262,
+        "geometries": 63,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 192,
+        "elapsed": 411.10004829465356,
+        "distance": 10461.118070397652,
+        "draws": 65,
+        "triangles": 134262,
+        "geometries": 63,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 204,
+        "elapsed": 411.20004829465347,
+        "distance": 10464.01681991917,
+        "draws": 65,
+        "triangles": 134262,
+        "geometries": 63,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 216,
+        "elapsed": 411.3000482946534,
+        "distance": 10466.915572587355,
+        "draws": 65,
+        "triangles": 137364,
+        "geometries": 64,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 228,
+        "elapsed": 411.4000482946533,
+        "distance": 10469.814328402208,
+        "draws": 64,
+        "triangles": 137264,
+        "geometries": 64,
+        "textures": 17,
+        "programs": 26
+      },
+      {
+        "ticks": 240,
+        "elapsed": 411.5000482946532,
+        "distance": 10472.713087363729,
+        "draws": 68,
+        "triangles": 140864,
+        "geometries": 69,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 252,
+        "elapsed": 411.6000482946531,
+        "distance": 10475.611849471916,
+        "draws": 70,
+        "triangles": 144215,
+        "geometries": 66,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 264,
+        "elapsed": 411.700048294653,
+        "distance": 10478.510614726769,
+        "draws": 70,
+        "triangles": 144215,
+        "geometries": 66,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 276,
+        "elapsed": 411.8000482946529,
+        "distance": 10481.409383128288,
+        "draws": 68,
+        "triangles": 137328,
+        "geometries": 66,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 288,
+        "elapsed": 411.90004829465283,
+        "distance": 10484.308154676475,
+        "draws": 68,
+        "triangles": 132947,
+        "geometries": 67,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 300,
+        "elapsed": 412.00004829465274,
+        "distance": 10487.206929371328,
+        "draws": 69,
+        "triangles": 132136,
+        "geometries": 67,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 312,
+        "elapsed": 412.10004829465265,
+        "distance": 10490.105707212848,
+        "draws": 69,
+        "triangles": 132236,
+        "geometries": 67,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 324,
+        "elapsed": 412.20004829465256,
+        "distance": 10493.004488201033,
+        "draws": 69,
+        "triangles": 132236,
+        "geometries": 67,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 336,
+        "elapsed": 412.30004829465247,
+        "distance": 10495.903272335885,
+        "draws": 68,
+        "triangles": 130983,
+        "geometries": 67,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 348,
+        "elapsed": 412.4000482946524,
+        "distance": 10498.802059617405,
+        "draws": 69,
+        "triangles": 135881,
+        "geometries": 68,
+        "textures": 17,
+        "programs": 27
+      },
+      {
+        "ticks": 360,
+        "elapsed": 412.5000482946523,
+        "distance": 10501.700850045592,
+        "draws": 70,
+        "triangles": 139347,
+        "geometries": 70,
+        "textures": 17,
+        "programs": 27
+      }
+    ]
+  },
+  {
+    "region": "Mountain",
+    "take": {
+      "fps": 10,
+      "seconds": 3,
+      "from": 429,
+      "inputs": 3,
+      "seed": 17
+    },
+    "baseline": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 432.0000002758844,
+        "distance": 11067.025116000259
+      },
+      "executed": 3,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 69,
+        "presentation": {
+          "samples": 51,
+          "maxMs": 3809.100000000093,
+          "over20": 50,
+          "over33_3": 50,
+          "over50": 49,
+          "over100": 49,
+          "averageMs": 1019.87
+        },
+        "cpu": {
+          "samples": 52,
+          "maxMs": 2643.3000000000466,
+          "over20": 31,
+          "over33_3": 25,
+          "over50": 16,
+          "over100": 11,
+          "averageMs": 117.03
+        },
+        "averageFPS": 1
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "inputs": [
+        {
+          "at": 429.06666666666666,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 430.0083333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 430.76666666666665,
+          "key": "ArrowDown"
+        }
+      ]
+    },
+    "candidate": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 432.0000002758844,
+        "distance": 11067.025116000259
+      },
+      "executed": 3,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 69,
+        "presentation": {
+          "samples": 50,
+          "maxMs": 3220.8000000000466,
+          "over20": 50,
+          "over33_3": 50,
+          "over50": 50,
+          "over100": 49,
+          "averageMs": 1002.82
+        },
+        "cpu": {
+          "samples": 51,
+          "maxMs": 6302.800000000047,
+          "over20": 24,
+          "over33_3": 19,
+          "over50": 14,
+          "over100": 5,
+          "averageMs": 168.3
+        },
+        "averageFPS": 1
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "inputs": [
+        {
+          "at": 429.06666666666666,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 430.0083333333333,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 430.76666666666665,
+          "key": "ArrowDown"
+        }
+      ]
+    },
+    "frames": [
+      {
+        "ticks": 12,
+        "elapsed": 429.10000027588706,
+        "distance": 10982.94367677334,
+        "draws": 57,
+        "triangles": 124552,
+        "geometries": 57,
+        "textures": 19,
+        "programs": 24
+      },
+      {
+        "ticks": 24,
+        "elapsed": 429.20000027588696,
+        "distance": 10985.842992693348,
+        "draws": 59,
+        "triangles": 125669,
+        "geometries": 59,
+        "textures": 19,
+        "programs": 24
+      },
+      {
+        "ticks": 36,
+        "elapsed": 429.3000002758869,
+        "distance": 10988.742311760025,
+        "draws": 58,
+        "triangles": 121844,
+        "geometries": 59,
+        "textures": 19,
+        "programs": 24
+      },
+      {
+        "ticks": 48,
+        "elapsed": 429.4000002758868,
+        "distance": 10991.641633973368,
+        "draws": 60,
+        "triangles": 122716,
+        "geometries": 62,
+        "textures": 19,
+        "programs": 24
+      },
+      {
+        "ticks": 60,
+        "elapsed": 429.5000002758867,
+        "distance": 10994.540959333377,
+        "draws": 61,
+        "triangles": 119266,
+        "geometries": 60,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 72,
+        "elapsed": 429.6000002758866,
+        "distance": 10997.440287840052,
+        "draws": 62,
+        "triangles": 123346,
+        "geometries": 60,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 84,
+        "elapsed": 429.7000002758865,
+        "distance": 11000.339619493394,
+        "draws": 61,
+        "triangles": 123346,
+        "geometries": 60,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 96,
+        "elapsed": 429.8000002758864,
+        "distance": 11003.238954293403,
+        "draws": 56,
+        "triangles": 120031,
+        "geometries": 61,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 108,
+        "elapsed": 429.9000002758863,
+        "distance": 11006.138292240079,
+        "draws": 56,
+        "triangles": 119407,
+        "geometries": 61,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 120,
+        "elapsed": 430.00000027588624,
+        "distance": 11009.03763333342,
+        "draws": 57,
+        "triangles": 124210,
+        "geometries": 63,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 132,
+        "elapsed": 430.10000027588615,
+        "distance": 11011.936977573429,
+        "draws": 57,
+        "triangles": 126929,
+        "geometries": 65,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 144,
+        "elapsed": 430.20000027588605,
+        "distance": 11014.836324960103,
+        "draws": 57,
+        "triangles": 127226,
+        "geometries": 62,
+        "textures": 19,
+        "programs": 25
+      },
+      {
+        "ticks": 156,
+        "elapsed": 430.30000027588596,
+        "distance": 11017.735675493444,
+        "draws": 61,
+        "triangles": 127134,
+        "geometries": 65,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 168,
+        "elapsed": 430.4000002758859,
+        "distance": 11020.635029173454,
+        "draws": 62,
+        "triangles": 127998,
+        "geometries": 65,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 180,
+        "elapsed": 430.5000002758858,
+        "distance": 11023.53438600013,
+        "draws": 61,
+        "triangles": 120894,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 192,
+        "elapsed": 430.6000002758857,
+        "distance": 11026.433745973472,
+        "draws": 63,
+        "triangles": 123363,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 204,
+        "elapsed": 430.7000002758856,
+        "distance": 11029.33310909348,
+        "draws": 63,
+        "triangles": 123363,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 216,
+        "elapsed": 430.8000002758855,
+        "distance": 11032.232475360155,
+        "draws": 63,
+        "triangles": 122397,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 228,
+        "elapsed": 430.9000002758854,
+        "distance": 11035.131844773498,
+        "draws": 61,
+        "triangles": 120657,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 240,
+        "elapsed": 431.0000002758853,
+        "distance": 11038.031217333506,
+        "draws": 63,
+        "triangles": 126155,
+        "geometries": 67,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 252,
+        "elapsed": 431.10000027588524,
+        "distance": 11040.93059304018,
+        "draws": 64,
+        "triangles": 129545,
+        "geometries": 69,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 264,
+        "elapsed": 431.20000027588515,
+        "distance": 11043.829971893521,
+        "draws": 65,
+        "triangles": 130409,
+        "geometries": 65,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 276,
+        "elapsed": 431.30000027588505,
+        "distance": 11046.72935389353,
+        "draws": 66,
+        "triangles": 131666,
+        "geometries": 65,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 288,
+        "elapsed": 431.40000027588496,
+        "distance": 11049.628739040207,
+        "draws": 62,
+        "triangles": 126869,
+        "geometries": 65,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 300,
+        "elapsed": 431.5000002758849,
+        "distance": 11052.52812733355,
+        "draws": 60,
+        "triangles": 119361,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 312,
+        "elapsed": 431.6000002758848,
+        "distance": 11055.427518773558,
+        "draws": 59,
+        "triangles": 113615,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 324,
+        "elapsed": 431.7000002758847,
+        "distance": 11058.326913360233,
+        "draws": 61,
+        "triangles": 116452,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 336,
+        "elapsed": 431.8000002758846,
+        "distance": 11061.226311093575,
+        "draws": 61,
+        "triangles": 116452,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 348,
+        "elapsed": 431.9000002758845,
+        "distance": 11064.125711973584,
+        "draws": 60,
+        "triangles": 116028,
+        "geometries": 66,
+        "textures": 20,
+        "programs": 25
+      },
+      {
+        "ticks": 360,
+        "elapsed": 432.0000002758844,
+        "distance": 11067.025116000259,
+        "draws": 63,
+        "triangles": 121846,
+        "geometries": 68,
+        "textures": 20,
+        "programs": 25
+      }
+    ]
+  },
+  {
+    "region": "Endless",
+    "take": {
+      "fps": 10,
+      "seconds": 3,
+      "from": 453,
+      "inputs": 2,
+      "seed": 17
+    },
+    "baseline": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 456.0000558789742,
+        "distance": 11762.91876225105
+      },
+      "executed": 2,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 17,
+        "peakGeometries": 66,
+        "presentation": {
+          "samples": 52,
+          "maxMs": 3762.1999999999534,
+          "over20": 50,
+          "over33_3": 48,
+          "over50": 48,
+          "over100": 47,
+          "averageMs": 936.78
+        },
+        "cpu": {
+          "samples": 53,
+          "maxMs": 3594.70000000007,
+          "over20": 31,
+          "over33_3": 20,
+          "over50": 12,
+          "over100": 7,
+          "averageMs": 151.35
+        },
+        "averageFPS": 1.1
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "inputs": [
+        {
+          "at": 453.09166666666664,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 454.55833333333334,
+          "key": "ArrowUp"
+        }
+      ]
+    },
+    "candidate": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 360,
+        "mode": "running",
+        "elapsed": 456.0000558789742,
+        "distance": 11762.91876225105
+      },
+      "executed": 2,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 16,
+        "peakGeometries": 64,
+        "presentation": {
+          "samples": 50,
+          "maxMs": 3753,
+          "over20": 49,
+          "over33_3": 49,
+          "over50": 49,
+          "over100": 47,
+          "averageMs": 1004.46
+        },
+        "cpu": {
+          "samples": 51,
+          "maxMs": 2419.39999999851,
+          "over20": 18,
+          "over33_3": 16,
+          "over50": 10,
+          "over100": 3,
+          "averageMs": 80.44
+        },
+        "averageFPS": 1
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "inputs": [
+        {
+          "at": 453.09166666666664,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 454.55833333333334,
+          "key": "ArrowUp"
+        }
+      ]
+    },
+    "frames": [
+      {
+        "ticks": 12,
+        "elapsed": 453.10005587897683,
+        "distance": 11678.822236851856,
+        "draws": 57,
+        "triangles": 122726,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 24,
+        "elapsed": 453.20005587897674,
+        "distance": 11681.722000904798,
+        "draws": 57,
+        "triangles": 122726,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 36,
+        "elapsed": 453.30005587897665,
+        "distance": 11684.62177328385,
+        "draws": 54,
+        "triangles": 113020,
+        "geometries": 55,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 48,
+        "elapsed": 453.40005587897656,
+        "distance": 11687.521553985574,
+        "draws": 58,
+        "triangles": 117054,
+        "geometries": 58,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 60,
+        "elapsed": 453.50005587897647,
+        "distance": 11690.421343006521,
+        "draws": 58,
+        "triangles": 117054,
+        "geometries": 54,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 72,
+        "elapsed": 453.6000558789764,
+        "distance": 11693.321140343254,
+        "draws": 57,
+        "triangles": 116234,
+        "geometries": 54,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 84,
+        "elapsed": 453.7000558789763,
+        "distance": 11696.220945992329,
+        "draws": 57,
+        "triangles": 116234,
+        "geometries": 54,
+        "textures": 16,
+        "programs": 23
+      },
+      {
+        "ticks": 96,
+        "elapsed": 453.8000558789762,
+        "distance": 11699.120759950314,
+        "draws": 56,
+        "triangles": 119281,
+        "geometries": 59,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 108,
+        "elapsed": 453.9000558789761,
+        "distance": 11702.020582213774,
+        "draws": 57,
+        "triangles": 122717,
+        "geometries": 62,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 120,
+        "elapsed": 454.000055878976,
+        "distance": 11704.920412779278,
+        "draws": 57,
+        "triangles": 123084,
+        "geometries": 59,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 132,
+        "elapsed": 454.1000558789759,
+        "distance": 11707.820251643392,
+        "draws": 55,
+        "triangles": 117929,
+        "geometries": 59,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 144,
+        "elapsed": 454.20005587897583,
+        "distance": 11710.720098802687,
+        "draws": 56,
+        "triangles": 118453,
+        "geometries": 59,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 156,
+        "elapsed": 454.30005587897574,
+        "distance": 11713.619954253745,
+        "draws": 55,
+        "triangles": 111204,
+        "geometries": 60,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 168,
+        "elapsed": 454.40005587897565,
+        "distance": 11716.519817993132,
+        "draws": 56,
+        "triangles": 114009,
+        "geometries": 60,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 180,
+        "elapsed": 454.50005587897556,
+        "distance": 11719.419690017432,
+        "draws": 56,
+        "triangles": 111282,
+        "geometries": 60,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 192,
+        "elapsed": 454.60005587897547,
+        "distance": 11722.319570323221,
+        "draws": 56,
+        "triangles": 111282,
+        "geometries": 60,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 204,
+        "elapsed": 454.7000558789754,
+        "distance": 11725.219458907086,
+        "draws": 56,
+        "triangles": 111282,
+        "geometries": 60,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 216,
+        "elapsed": 454.8000558789753,
+        "distance": 11728.119355765613,
+        "draws": 57,
+        "triangles": 116105,
+        "geometries": 61,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 228,
+        "elapsed": 454.9000558789752,
+        "distance": 11731.019260895386,
+        "draws": 55,
+        "triangles": 116767,
+        "geometries": 63,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 240,
+        "elapsed": 455.0000558789751,
+        "distance": 11733.919174292992,
+        "draws": 55,
+        "triangles": 116767,
+        "geometries": 59,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 252,
+        "elapsed": 455.100055878975,
+        "distance": 11736.819095955028,
+        "draws": 57,
+        "triangles": 118568,
+        "geometries": 59,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 264,
+        "elapsed": 455.2000558789749,
+        "distance": 11739.719025878081,
+        "draws": 56,
+        "triangles": 118566,
+        "geometries": 59,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 276,
+        "elapsed": 455.30005587897483,
+        "distance": 11742.618964058749,
+        "draws": 57,
+        "triangles": 119994,
+        "geometries": 61,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 288,
+        "elapsed": 455.40005587897474,
+        "distance": 11745.518910493627,
+        "draws": 55,
+        "triangles": 114191,
+        "geometries": 61,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 300,
+        "elapsed": 455.50005587897465,
+        "distance": 11748.41886517932,
+        "draws": 56,
+        "triangles": 117337,
+        "geometries": 61,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 312,
+        "elapsed": 455.60005587897456,
+        "distance": 11751.31882811242,
+        "draws": 56,
+        "triangles": 117337,
+        "geometries": 61,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 324,
+        "elapsed": 455.70005587897447,
+        "distance": 11754.218799289538,
+        "draws": 56,
+        "triangles": 117337,
+        "geometries": 61,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 336,
+        "elapsed": 455.8000558789744,
+        "distance": 11757.118778707274,
+        "draws": 57,
+        "triangles": 122439,
+        "geometries": 62,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 348,
+        "elapsed": 455.9000558789743,
+        "distance": 11760.018766362242,
+        "draws": 57,
+        "triangles": 122439,
+        "geometries": 62,
+        "textures": 16,
+        "programs": 24
+      },
+      {
+        "ticks": 360,
+        "elapsed": 456.0000558789742,
+        "distance": 11762.91876225105,
+        "draws": 57,
+        "triangles": 124202,
+        "geometries": 64,
+        "textures": 16,
+        "programs": 24
+      }
+    ]
+  }
+]

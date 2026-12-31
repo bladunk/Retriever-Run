@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Assignment 15 · [Northern Frontier](NORTHERN_FRONTIER.md)** is [draft #83](https://github.com/bladunk/Retriever-Run/pull/83) directly against main `7424bc9`, which includes both Ozark Majesty and Heartland. Codex owns `codex/northern-frontier-15`, runtime `bb29bad`. [Matched HUD footage](evidence/northern-frontier/comparison.mp4) · [Mountain iterations](evidence/northern-frontier/basin.jpg) · [Alpine benchmarks](evidence/northern-frontier/labs.jpg) · [Gauntlet parity](evidence/northern-frontier/parity.json). No merge, release, backend change or activation.
+
+Keep the northern world-space shelves, stable outer tree mesh, two foliage batches per tile, fixed trail floor, existing sky and water atlas, separate hazard water and seeded scenery clocks. No new downloads. The first pass obscured the Rockies with a smooth white ridge. Preserve the lowered intermediate range. All 69 test files passed locally, with production build, manifest, offline retry and repair, three-lane sightline, contact and two-hour simulation checks. Follow the Assignment 15 report for acceptance and Assignment 16 priorities. Physical Safari review and save-backed upgrade and rollback rehearsal remain open.
+
+### Historical Assignment 13 handoff
+
 **Assignment 13 · [Ozark Majesty](OZARK_MAJESTY.md)** is [draft #82](https://github.com/bladunk/Retriever-Run/pull/82) directly against main 184a7f7, the merge of #80. Codex owns codex/ozark-majesty, runtime 873278e. [Matched motion](evidence/ozark-majesty/comparison.mp4) · [Close views](evidence/ozark-majesty/detail.jpg) · [Waterworks comparison](evidence/ozark-majesty/waterworks.jpg). Preserve the 3.08 m half-width, two forest batches, worker seam contract and separate hazard-water material. CI passed 332 tests. [HUD transition](evidence/ozark-majesty/hunt.mp4) · [62 s reel](evidence/ozark-majesty/highlights.mp4) · [Resource checks](evidence/ozark-majesty/performance.json). The offline 635.17 s run reached 109 geometries and 19 textures. Ten restarts held steady. Seed 31 still peaks above the Balanced triangle review level approaching Farm. Read the report for remaining device acceptance, recovery, shader and Farm transition work before Assignment 14. No merge, deployment, backend or competitive changes.
 
 ### Historical Assignment 12 handoff

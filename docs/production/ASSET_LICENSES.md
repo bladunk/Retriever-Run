@@ -285,3 +285,9 @@ Photographs consulted for composition and geographic checks only. No pixels, tex
 * Delta — [US 49 in the Mississippi Delta](https://commons.wikimedia.org/wiki/File:US_49_in_the_Mississippi_Delta_001.jpg), low horizontal fields punctuated by farm structures.
 * Timber — [Bayou DeView, Cache River National Wildlife Refuge](https://commons.wikimedia.org/wiki/File:Bayou_DeView_watershed_-_Cache_River_National_Wildlife_Refuge.jpg), upright trunks, root flares and narrow mirrored gaps.
 * [Living Forest botanical reference index](evidence/living-forest/references.json) for cordgrass, bald cypress, water tupelo and white oak.
+
+## Assignment 15 · Operation Northern Frontier
+
+The lake basins, cliff strips, outer conifer forms, shoreline details and shading are original project code. The changes reuse the project’s [frontier horizon atlas](../../src/assets/environment/frontier-horizons.webp), forest cutouts, field surfaces, existing wildlife models and Labrador. No new runtime art files, fonts, recordings, downloaded meshes or additional licenses. The existing source, editing and attribution records above still apply.
+
+The [review](NORTHERN_FRONTIER.md) links the photographic studies. They informed terrain, lighting and composition only. No photograph or traced geometry from the study is included. The lab sheet uses crops of our original [Horizon](evidence/horizon/rockies.webp) and [Waterworks](../../tools/waterworks/evidence/rockies-comparison.webp) review images. The other frames are project gameplay. DejaVu Sans is rasterized for captions. [Review assembly and music](../../scripts/northern-review.py) uses a new instrumental arrangement with synthesized sustained notes and the existing CC0 guitar, bass, drum and banjo samples in instruments.mp3, indexed by [the original film cue](../../scripts/cinematic/score.py). See [recording credits](../../AUDIO.md#recording-credits). The music is confined to the highlight edit.

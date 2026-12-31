@@ -22,6 +22,36 @@ const packets = new Map()
 const material=new T.MeshBasicMaterial({side:T.DoubleSide})
 const dt=1/60
 const measures=[]
+// Cull only against the exact bounds of each group. Group by first
+// corner, then include all three corners in the box, including long faces.
+const partitions=new WeakMap()
+function bankCells(part) {
+  if (partitions.has(part)) return partitions.get(part)
+  const xyz=part.buffers.position.values
+  const cells=new Map()
+  for (let i=0;i<part.index.length;i+=3) {
+    const j=3*part.index[i]
+    const key=Math.floor(xyz[j]/3)+','+Math.floor(xyz[j+2]/5)
+    if (!cells.has(key)) cells.set(key,[])
+    cells.get(key).push(part.index[i],part.index[i+1],part.index[i+2])
+  }
+  const groups=Array.from(cells.values(),indices=>{
+    // Keep local indices small and let Three compute the exact cell bounds.
+    const g=new T.BufferGeometry()
+    const coords=new Float32Array(indices.length*3)
+    for (const [i,n] of indices.entries()) {
+      coords[i*3]=xyz[n*3]
+      coords[i*3+1]=xyz[n*3+1]
+      coords[i*3+2]=xyz[n*3+2]
+    }
+    g.setAttribute('position',new T.BufferAttribute(coords,3))
+    g.computeBoundingBox()
+    g.computeBoundingSphere()
+    return g
+  })
+  partitions.set(part,groups)
+  return groups
+}
 const projection=false
 const sides=true
 async function audit(root,seed,high,after,lane=0,comfort=true) {
@@ -45,7 +75,9 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       const height=trees[i+3]
       if(Math.abs(pos.x+centerAt(index*30)-centerAt(index*30-pos.z))>20) continue
       const choice=variants[0]===variants[1]?0:trees[i+6]
-      const slope=choice===1 && (territory==='ozark' || northern && after && packet.northern && territory!=='manitoba' || (after || southern || northern) && ['parklands','timber'].includes(territory))
+      const northSlope=northern && after && packet.northern && territory!=='manitoba'
+      const slope=choice===1 && (territory==='ozark' || northSlope ||
+        (after || southern || northern) && ['parklands','timber'].includes(territory))
       const compact=slope || !high || (packet.northern || ['farm','platte','sandhills','prairie','dakota'].includes(territory)) && choice===1
       const shape=territory==='cypress'?cypressModel(choice?2:Math.abs(index)%2)
         :forestModel(variants[choice],compact,Math.abs(index+choice)%2,slope)
@@ -64,6 +96,15 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
     }
     if (southern || heartland || northern) for (const part of [packet.detail,packet.solid]) {
       if (!part) continue
+      if (northern) {
+        for (const geometry of bankCells(part)) {
+          const object=new T.Mesh(geometry,material)
+          object.position.set(centerAt(index*30),0,-index*30)
+          object.updateMatrixWorld()
+          set.push(object)
+        }
+        continue
+      }
       const geometry = new T.BufferGeometry()
       geometry.setAttribute('position',new T.BufferAttribute(part.buffers.position.values,3))
       geometry.setIndex(new T.BufferAttribute(part.index,1))
