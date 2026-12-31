@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Assignment 17 · [Perfect Retriever](PERFECT_RETRIEVER.md)** follows merged #84 at `015b70f`. Codex owns `codex/perfect-retriever-17` directly against main. Runtime `4fc43c5`, review tools `14e3682`, [72-second review](evidence/perfect-retriever/highlight.mp4) and [Hunt](evidence/perfect-retriever/portrait.mp4) in `776352e`. Keep authored skins, restored IK positions, fixed camera and gameplay stride. Run the studio outside dist. No service, progression or release changes.
+
+Read the [verification log](PERFECT_RETRIEVER.md#verification-log) and [device list](PERFECT_RETRIEVER.md#physical-iphone-acceptance-remains-open) before acceptance. Assignment 18 should start with residual toe drift and adult reference coverage. Preserve all four [Changing Seasons follow-ups](CHANGING_SEASONS.md#assignment-17-priorities), the prior creek warnings and the original review thresholds. No estate expansion.
+
 **Assignment 16 · [Changing Seasons](CHANGING_SEASONS.md)** is [draft #84](https://github.com/bladunk/Retriever-Run/pull/84) directly against merged main `325189e` (#83). Codex owns `codex/changing-seasons-16`, final runtime `65b66fe`, capture and survey tools `239e480` and `3933299`. Keep the two stand batches, per-instance wind bounds, terrain slot limits, 3.08 m floor, shared sky/water bearing, seeded front clock, regional soil and atmosphere blends and independent discovery schedule. Preserve the nine Endless bands. No changes to release/version, scoring, replay, save schema, services or production.
 
 [90-second highlights](evidence/changing-seasons/highlights.mp4) · [Full HUD migration](evidence/changing-seasons/migration.mp4) · [Matched crossings](evidence/changing-seasons/comparison.mp4) · [Weather](evidence/changing-seasons/weather.mp4) · [Extended Endless](evidence/changing-seasons/endless.mp4) · [Graphics tiers](evidence/changing-seasons/tiers.jpg). The uncut seed-31 run uses `0426133`. The original Ozark crown test caught a problem on the valley margin. Only tiles 79, 80, 102 and 103 changed afterward. Check the [corrected entry and exit](evidence/changing-seasons/ozark.mp4) separately.
