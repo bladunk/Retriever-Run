@@ -82,6 +82,20 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
     const bone = root.getObjectByName(name)
     return { bone, base: bone.quaternion.clone() }
   })
+  // Rotate each shoulder in the dog's sagittal plane. The four bind
+  // orientations are mirrored, so a shared local axis would splay the legs.
+  const shoulders = ['FrontShoulderL','FrontShoulderR','BackShoulderL','BackShoulderR'].map(name => {
+    const bone = root.getObjectByName(name)
+    const parent = bone.parent.getWorldQuaternion(new T.Quaternion()).invert()
+    const axis = pitchAxis.clone().applyQuaternion(root.getWorldQuaternion(new T.Quaternion())).applyQuaternion(parent)
+    secondaryMotion.push({ bone, base: bone.quaternion.clone() })
+    // The imported paw vertices are weighted to independent IK targets.
+    // Express one metre of backward travel in their parent space once.
+    const target = root.getObjectByName('IK' + name.replace('Shoulder', 'Leg'))
+    const origin = target.parent.worldToLocal(root.localToWorld(new T.Vector3()))
+    const backward = target.parent.worldToLocal(root.localToWorld(new T.Vector3(0, 0, -1 / scale))).sub(origin)
+    return { bone, axis, target, backward }
+  })
   const collarMaterial = new T.MeshStandardMaterial({ color: 0x61442d, roughness: .70 })
   const dressCollar = tintFieldPattern(collarMaterial)
   const strap = new T.LatheGeometry([
@@ -123,6 +137,7 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
   let idle = 1
   let groundCorrection = 0
   let compression = 0
+  let landingOffset = 0
   let earFollow = 0
   let banking = 0
   let sit = 0
@@ -166,7 +181,7 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       remember(root)
     },
     reset() {
-      air = groundCorrection = compression = earFollow = banking = sit = 0
+      air = groundCorrection = landingOffset = compression = earFollow = banking = sit = 0
       idle = 0
     },
     pose({ cover = 0, direct = 0, dt, time, stride, airborne, jumpPhase, sliding, idle: resting, turn, landing, ground, wet = 0,
@@ -195,13 +210,19 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
       action(animations.Idle, time / animations.Idle.getClip().duration % 1, Math.max(0, weights[0] - alert - walk))
       action(animations.Alert, time / animations.Alert.getClip().duration % 1, Math.max(0, alert - walk))
       action(animations.Walk, time / animations.Walk.getClip().duration % 1, walk)
+      // The source jump ends with both wrists folded. Extend into the
+      // leading forepaw pose on descent, then hand back to the live stride.
+      const brace = weights[2] * T.MathUtils.smoothstep(jumpPhase, .63, .97)
       const recovery = Math.min(weights[1] * .28, compression * .24)
-      // A modest phase bias gives the planted part of the gallop more
-      // time while keeping the footstep cadence and simulation untouched.
-      action(animations.Gallop, (phase + .018 * gather + 1) % 1, weights[1] - recovery)
+      // Compress the two support windows and linger through full extension.
+      // The phase derivative remains positive, even at maximum effort.
+      const cycle = phase + .013 * Math.sin(2 * stride - 1.63) - (.022 + .014 * effort) * Math.sin(stride + .52)
+      if (airborne) landingOffset = (cycle - .07 + 1.5) % 1 - .5
+      const contactPhase = airborne && brace > 0 ? .07 : cycle - landingOffset * compression
+      action(animations.Gallop, (contactPhase + 1) % 1, weights[1] - recovery + brace)
       action(animations.Land, 1 - Math.min(.97, compression), recovery)
       action(animations.Fail, .1, 0)
-      action(animations.Jump, jumpPhase, weights[2])
+      action(animations.Jump, jumpPhase, weights[2] - brace)
       action(animations.Low, .58, weights[3])
       // Restore the blended layer before applying the next procedural adjustment.
       planting.restore()
@@ -218,9 +239,11 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
 
       // The outer player group stays at terrain plus jump height. Only skeletal
       // joints lower into the crouch, and the rig child may receive upward support.
-      body.position.y += breath * .012 - low * .88 - compression * .065 - .47 * sit
+      body.position.y += breath * .012 - low * .88 - compression * .092 - .47 * sit
       const takeoff = Math.sin(2 * Math.PI * jumpPhase)
-      const jumpPitch = -.156 * air * takeoff
+      const jumpPitch = -.18 * air * takeoff
+      // Load the legs during the first airborne frames, never before input.
+      body.position.y -= .10 * air * Math.sin(Math.PI * Math.min(1, jumpPhase * 6))
       // Stabilize the muzzle against the shoulder pitch. The tail lags the
       // pelvis and counterbalances turns without displacing the actor.
       const gaitNod = Math.sin(stride * 2 - .96) * grounded * (1 - low) * .014
@@ -231,7 +254,7 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
           (kennel ? .102 * Math.sin(time * .23 + .6) : 0))))
       if (resting && (kennel || breed === 'boyd'))
         head.quaternion.multiply(lean.setFromAxisAngle(bankAxis, .050 * Math.sin(time * .54) * idle))
-      head.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, compression * .049 - .047 * air * takeoff + gaitNod + .13 * sit - .021 * breath))
+      head.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, compression * .072 - .076 * air * takeoff - .055 * low + gaitNod + .13 * sit - .021 * breath))
       const reaching = !resting && sinceRetrieve < .31 ? Math.sin(Math.PI * Math.max(0, sinceRetrieve) / .31) : 0
       head.quaternion.multiply(lean.setFromAxisAngle(headPitch, reaching * .28 * (1 - .82 * Math.max(low, air))))
       for (const [species, bird] of carry) {
@@ -252,14 +275,28 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
         earFollow + turnFold + activeEars*.038*Math.sin(stride-.43) + idle * .021 * Math.sin(time * 2.1)))
       secondaryMotion[1].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
         earFollow - turnFold + activeEars*.036*Math.sin(stride-.79) - idle * .022 * Math.sin(time * 1.6)))
-      const tailSway = idle * .045 * Math.sin(time * 2.6) + grounded * (1 - low) *
+      const tailSway = idle * (.08 + .055 * Math.sin(time * .93)) * Math.sin(time * 3.2) + grounded * (1 - low) *
         ((.110 + .051 * effort) * Math.sin(stride - 1.18) - .73 * banking + .044*Math.sin(time*3.8))
       secondaryMotion[2].bone.quaternion.multiply(lean.setFromAxisAngle(up, tailSway))
       secondaryMotion[3].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis,
         driving * (.086 + .038 * effort) * Math.sin(stride + .18) - .073 * air * takeoff - sit * .14))
       secondaryMotion[4].bone.quaternion.multiply(lean.setFromAxisAngle(up,
         banking * -.39 + driving * .055 * Math.sin(stride - 1.81)))
-      secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, sit * -.13 + driving * .042*Math.sin(stride - 1.06)))
+      secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(pitchAxis, sit * -.13 - .08 * low + driving * .066*Math.sin(stride - 1.06)))
+      const drive = driving * (1 - compression) * (.11 + .045 * effort) * (1 + .055 * Math.sin(time * 3.17))
+      const flight = air * Math.sin(Math.PI * jumpPhase)
+      const reach = flight * (.24 * Math.cos(oneTurn * jumpPhase) + .06)
+      for (let i = 0; i < shoulders.length; i++) {
+        const { bone, axis, target, backward } = shoulders[i]
+        const rear = i >= 2
+        const support = rear ? .60 : .17
+        const sweep = drive * Math.sin(oneTurn * (cycle - support - (i % 2) * .135))
+        const offset = rear ? flight * .14 * takeoff : -reach - .07 * compression
+        const arc = sweep * (rear ? .78 : 1) + offset
+        bone.quaternion.premultiply(lean.setFromAxisAngle(axis, arc))
+        target.position.addScaledVector(backward, arc * (rear ? .78 : .96))
+      }
+      secondaryMotion[5].bone.quaternion.multiply(lean.setFromAxisAngle(up, -.58 * banking))
       bandana.pose(time, stride, driving, banking)
       root.position.y = restingFloor
       root.updateMatrixWorld(true)

@@ -279,6 +279,7 @@ let stride = 0
 let foot = 0
 let landing = 0
 let splashUntil = 0
+let wetPaws = 0
 let pawWeather = { wet: 0, frost: 0 }
 let layout = cameraLayout(1)
 const follow = newCameraState()
@@ -791,7 +792,7 @@ function initialize() {
       trailPose = {
         sun: weather.sun, direct: weather.direct, cover: shadeAt(distance,body.x,body.z),
         x: body.x, z: body.z, height, ground, sliding: body.depth, stride: replayStride ?? previousStride + (stride - previousStride) * alpha,
-        time: visualTime, heading: idle ? -2.10 : body.angle - (run.mastery ? Math.max(-.14,Math.min(.14,display.lateralSpeed * .021)) : 0), turn, dt, idle, landing, wet: weather.wet,
+        time: visualTime, heading: idle ? -2.10 : body.angle - (run.mastery ? Math.max(-.14,Math.min(.14,display.lateralSpeed * .021)) : 0), turn, dt, idle, landing, wet: Math.max(weather.wet, wetPaws),
         speed: display.speed, lateralSpeed: display.lateralSpeed, retrieve: carriedBird, sinceRetrieve: visualTime - lastRetrieve,
         airborne: display.jump > 0, jumpPhase: display.jump > 0 ? 1 - display.jump / jumpDuration : 1,
       }
@@ -1081,12 +1082,16 @@ function step(dt) {
     return false
   }
   stride += dt * Math.PI * 2 * Math.min(2.86, 1.84 + (run.speed - 11) * .061)
-  const nextFoot = Math.floor(stride / Math.PI)
+  // First pad contact falls just after the wrap and half-stride.
+  const nextFoot = Math.floor(stride / Math.PI - .10)
+  wetPaws = Math.max(0, wetPaws - dt * .26)
   if (!run.jump && (nextFoot !== foot || wasAirborne) && !run.slide) {
     const surface = runningSurface()
+    if (surface === 'splash') wetPaws = .68
     sound.footstep(pawSurface(regionAt(run.elapsed), pawWeather.wet, pawWeather.frost, surface === 'splash'), wasAirborne)
     if (surface === 'mud' || surface === 'splash' || run.mastery && !reduceMotion() && (wasAirborne || nextFoot % 4 === 0)) {
-      spray.step(run.distance, run.x, run.elapsed, surface === 'splash', preset.detail,
+      const fore = wasAirborne || nextFoot % 2 === 0
+      spray.step(run.distance + (fore ? .91 : -.36), run.x, run.elapsed, surface === 'splash', preset.detail,
         pawSurface(regionAt(run.elapsed), pawWeather.wet, pawWeather.frost, surface === 'splash'))
     }
     if (wasAirborne) landing = 1
@@ -1510,7 +1515,8 @@ function resetTrail(seed) {
   ticks = 0
   samplePose(previous, run, run, 1)
   debug?.reset()
-  foot = 0
+  foot = -1
+  wetPaws = 0
   landing = 0
   splashUntil = 0
   cueUntil = 0

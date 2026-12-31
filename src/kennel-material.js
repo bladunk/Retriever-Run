@@ -116,6 +116,11 @@ export function tintLabradorCoat(material, modelToRest, breed = 'lab') {
           detail *= vec3(1.10,1.055,.98) * (1. + .041*ripple + .056*guard*grainFade);
           diffuseColor.rgb = mix(diffuseColor.rgb,detail,warmFur * .57);
         ` : ''}
+        // The rig maps wetness onto roughness .91 → .72. Deepen the
+        // undercoat first at the feet, preserving eye and nose pigment.
+        float damp = clamp((.91 - roughness) / .19, 0., 1.) * warmFur;
+        float nap = .5 + .5 * smallFur * grainFade;
+        diffuseColor.rgb *= 1. - damp * (.13 + .19 * ankles + .07 * nap);
         float dark = 1. - smoothstep(.046,.22,naturalCoat.r);
         float nose = smoothstep(2.29,2.48,p.z) * smoothstep(2.05,2.34,p.y);
         float eye = smoothstep(1.65,1.89,p.z) * (1. - smoothstep(2.11,2.32,p.z))
@@ -135,6 +140,7 @@ export function tintLabradorCoat(material, modelToRest, breed = 'lab') {
           diffuseColor.rgb += dark * eye * smoothstep(.018,.12,naturalCoat.r) * vec3(.043,.023,.010);
         ` : ''}
       `).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor -= damp * (.06 * nap + .085 * ankles);
         float gloss = dark * max(nose * .85, eye * .61);
         float noseGrain = sin(p.x*205. + shortFur*.48)*sin(p.y*192. + p.z*140.);
         roughnessFactor = mix(mix(.71,roughnessFactor,warmFur), .29 + .12*noseGrain*grainFade, gloss);
@@ -147,14 +153,14 @@ export function tintLabradorCoat(material, modelToRest, breed = 'lab') {
           normal = normalize(normal - (tangent*dFdx(grain) + bitangent*dFdy(grain))*scale);
         }
       `)
-    if (breed === 'lab') {
+    if (breed === 'lab' || breed === 'boyd') {
       // Broad grazing scatter survives minification better than painting
       // more individual hairs. Follow the deformed normal and actual light.
       shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
         float grazing = 1. - clamp(dot(normal,normalize(vViewPosition)),0.,1.);
         float guardLight = smoothstep(.14,.97,grazing) * warmFur * (.25 + .75*smoothstep(.1,1.62,p.y));
         vec3 skyCoat = sqrt(max(vec3(0.),outgoingLight*diffuseColor.rgb));
-        outgoingLight += guardLight * skyCoat * vec3(.53,.46,.36);
+        outgoingLight += guardLight * (1. - .58*damp) * skyCoat * vec3(.53,.46,.36);
         #include <opaque_fragment>
       `)
     }
