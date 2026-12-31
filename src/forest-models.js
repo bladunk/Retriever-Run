@@ -23,8 +23,9 @@ export function forestProfileAt(territory, tile) {
     const edge = zone.to.key
     if (edge === 'boreal') return territory === edge ? ['blackSpruce','birch'] : ['aspen','blackSpruce']
     if (edge === 'parklands') return ['aspen','willow']
-    if (edge === 'ozark') return ['whiteOak','bottomlandOak']
-    if (edge === 'farm') return ['hickory','cottonwood']
+    // Keep the valley's 400-triangle outer crowns on the Ozark side.
+    if (edge === 'ozark' && territory === 'timber') return ['whiteOak','bottomlandOak']
+    if (edge === 'farm' && territory === 'farm') return ['hickory','cottonwood']
     if (edge === 'foothills') return ['fir','jackPine']
   }
   const stands = northernStands[territory]

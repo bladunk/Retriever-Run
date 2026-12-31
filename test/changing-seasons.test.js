@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import { createAtmosphere, routeWeatherAt } from '../src/atmosphere.js'
 import { challengeDirector, distanceAtTime } from '../src/difficulty.js'
-import { expeditionRegions } from '../src/expedition.js'
+import { forestModel, forestProfileAt } from '../src/forest-models.js'
+import { segmentLength } from '../src/trail.js'
+import { expeditionRegions, regionAtDistance } from '../src/expedition.js'
 import { plantBatch, showBatch } from '../src/grove-visibility.js'
 
 test('fronts are seekable by seed, with no southern snow or mountain downpours', () => {
@@ -72,4 +74,18 @@ test('turns restore every planted transform and tint, including after an empty v
   assert.equal(mesh.count,3)
   assert.deepEqual(mesh.instanceMatrix.array,original)
   assert.deepEqual(mesh.instanceColor.array,colors)
+})
+
+test('mixed fringes preserve the cap on both edges of the Ozark valley', () => {
+  const start = Math.floor(expeditionRegions[4].marker/segmentLength)
+  const end = Math.ceil(expeditionRegions[5].marker/segmentLength)
+  for (let tile=start;tile<=end;tile++) {
+    const territory = regionAtDistance((tile+.5)*segmentLength).key
+    if (territory==='ozark') {
+      const outer = forestProfileAt(territory,tile)[1]
+      assert.ok(forestModel(outer,true,(tile+1)%2,true).index.count/3<=400)
+    }
+  }
+  assert.deepEqual(forestProfileAt('timber',start-1),['whiteOak','bottomlandOak'])
+  assert.deepEqual(forestProfileAt('farm',end),['hickory','cottonwood'])
 })

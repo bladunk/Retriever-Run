@@ -100,9 +100,9 @@ def comparison():
 
 
 def demonstration():
-    for folder in ['sun','rainbalanced','snowbalanced','aurora']:
-        data = load(folder)
-        for i in range(30):
+    for folder in ['sun',film,'rainbalanced','snowbalanced','aurora']:
+        start = 435 if folder==film else 0
+        for i in range(start,start+30):
             yield frame(folder,i)
 
 
@@ -131,6 +131,17 @@ if 'weather' in sys.argv:
         r = load(folder)[14]
         cells.append((r['weather'],f"Seed {load(folder,'take')['seed']}    •    {r['elapsed']:.1f} s",frame(folder,14)))
     gallery('weather',cells,2)
+    passes = []
+    clips = {}
+    for key,time in [('Flooded Timber',98),('Rockies',429)]:
+        for tag,folder in [('Main',f'p{time}'),('First pass',f'first{time}'),('Final',film)]:
+            take = load('p'+str(time),'take')
+            start = round(take['from']*10) if folder==film else 0
+            clip = load(folder)[start:start+30]
+            passes.append((key+'   /   '+tag,f"{clip[14]['elapsed']:.1f} s   •   {clip[14]['triangles']:,} triangles",frame(folder,start+14)))
+            clips[key+' / '+tag] = costs(clip)
+    gallery('iterations',passes,3)
+    write('iterations',clips)
 
 if 'run' in sys.argv:
     rows = load(film)
