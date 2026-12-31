@@ -243,3 +243,47 @@ def studies():
 
 if 'studies' in sys.argv:
     studies()
+
+
+def journey():
+    data = load('fullrun','costs')
+    sheet=Image.new('RGB',(1010,1426),ink)
+    label(sheet,10,9,'From Dakota to Endless    /    One continuous hunt    /    Seed 31',True)
+    moments = [(294,'Dakota'),(306,'Channel'),(316.1,'Flyover'),(335,'Parklands'),
+               (346,'Aspen'),(364,'Boreal'),(380,'Lake'),(397,'Foothills'),
+               (410,'Pass'),(430,'Glacial shore'),(447,'Last reach'),(456,'Endless')]
+    for j,(seconds,caption) in enumerate(moments):
+        i=round(10*(seconds-293))-1
+        assert abs(data[i]['elapsed']-seconds)<.001
+        x,y=10+250*(j%4),44+460*(j//4)
+        label(sheet,x,y,f"{seconds} s    /    {caption}")
+        sheet.paste(frame('fullrun',i).resize((240,426),Image.Resampling.LANCZOS),(x,y+24))
+    sheet.save(out/'journey.jpg',quality=94)
+
+
+def climates():
+    sheet=Image.new('RGB',(1000,1866),ink)
+    label(sheet,10,9,'Endless scenery    /    Seed 7    /    Balanced',True)
+    label(sheet,10,39,'461 and 480 s are production views. The remaining views use the extended local art studio.')
+    rows=load('final','report')['results']+load('alps','report')['results']
+    records=[]
+    for j in range(9):
+        key=f'alpine-{j}'
+        r=next(row for row in rows if row['label']==key)
+        folder='final' if j<2 else 'alps'
+        assert r['tiles']==7 and abs(r['elapsed']-r['seconds'])<.01
+        x,y=10+330*(j%3),71+598*(j//3)
+        label(sheet,x,y,f"{r['seconds']} s    /    {r['weather']}")
+        sheet.paste(Image.open(src/folder/(key+'.png')),(x,y+22))
+        row={k:r[k] for k in ['label','seed','seconds','distance','elapsed','weather']}
+        row['studio']=j>=2
+        row.update({k:r['perf'][k] for k in ['build','drawingBuffer','draws','triangles','geometries','textures']})
+        records.append(row)
+    sheet.save(out/'endless.jpg',quality=94)
+    write('endless',records)
+
+
+if 'journey' in sys.argv:
+    journey()
+if 'climates' in sys.argv:
+    climates()

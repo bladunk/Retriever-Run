@@ -6,7 +6,7 @@
 
 [Moving comparisons](evidence/northern-frontier/comparison.mp4) · [Matched inputs](evidence/northern-frontier/matched.json) · [Detail crops](evidence/northern-frontier/detail.jpg) · [Evergreen close-ups](evidence/northern-frontier/canopy.jpg) · [Basin in motion](evidence/northern-frontier/basin.jpg) · [Alpine studies](evidence/northern-frontier/labs.jpg)
 
-These are production Vite builds, Chromium WebGL2 on Mesa llvmpipe in a private localhost Guest fixture. The portrait camera, running Labrador, three lanes, HUD and the live hazard director are in use. Diagnostic overlays and callout toasts are suppressed. Inputs are scripted at 120 Hz, with one screenshot after each 12 ticks. Playback at 10 unique frames per second shows simulation pace. Capture requires much longer in software and cannot establish device frame rate or touch latency.
+Except for explicitly marked studies, these are production Vite builds, Chromium WebGL2 on Mesa llvmpipe in a private localhost Guest fixture. The portrait camera, running Labrador, three lanes, HUD and the live hazard director are in use. Diagnostic overlays and callout toasts are suppressed. Inputs are scripted at 120 Hz, with one screenshot after each 12 ticks. Playback at 10 unique frames per second shows simulation pace. Capture requires much longer in software and cannot establish device frame rate or touch latency.
 
 ### Regional study and decisions
 
@@ -40,6 +40,30 @@ Node 24.22.3, locked npm install, `npm test` passed all 69 test files with no sk
 * Northern tests cover the playable floor, wet shelf, shared cliff seams, interval continuity, seeded packets and bounded outer crowns. Each regional still is a warmed, seven-tile pose. Counts in motion include streaming and differ from fixed views.
 * [Gauntlet replay parity](evidence/northern-frontier/parity.json) compared the SHA-256 row and input trace digests, spawns, final pose, contact, score, results and metrics to a separate checkout of main. Coasting at 425 and 451 seconds produced matching terminal contacts. The 30, 60 and 120 minute simulations matched through their requested duration. The two-hour run covered 209,511 m with score 274,035. These are local deterministic simulations. No signed submission, hosted write or two-hour GPU claim.
 * [Offline recovery](evidence/northern-frontier/offline.json) deliberately interrupted labrador.glb, retried from verified files, corrupted one cached audio file and repaired only that file. The fixture relaunched offline, backgrounded, resumed, recorded exactly one run and reached the final Kennel item. Local Mesa needs extended startup waits. The test's assertions and runtime budgets remain in force.
+* [Three consecutive short hunts and context restoration](evidence/northern-frontier/restart.json) used the ordinary opening, seed 7 and Balanced. Geometry peaks were 57, 58 and 60 with no discarded ticks. Final program counts rose from 22 to 24 as wildlife residency grew from one rig to two. All remained bounded in this sample. A longer soak is needed to establish a plateau. Context loss and restoration held the hunt paused at tick zero until explicit resume. The next sample was running at tick 62 with seven tiles.
+
+### Matched rendering costs
+
+[Original counters](evidence/northern-frontier/poses.json) · [Low, Balanced and High](evidence/northern-frontier/tiers.jpg). Each link in the table shows the same point, seed 7, weather, gear and preset. Values are draws / submitted triangles. The first pass was a working build, recorded as `1b72048`. Its focus was the lake and tree treatments. The second pass concentrated on the mountains. The last two rows check the beginning of Endless.
+
+| Balanced, 320 × 568 | Main | First pass | Final | Final geometries / textures |
+| --- | ---: | ---: | ---: | ---: |
+| [Manitoba 313 s](evidence/northern-frontier/manitoba.jpg) | 62 / 149,443 | 56 / 137,365 | 56 / 137,365 | 51 / 22 |
+| [Parklands 343 s](evidence/northern-frontier/parklands.jpg) | 69 / 195,081 | 68 / 168,762 | 68 / 168,762 | 62 / 19 |
+| [Boreal 373 s](evidence/northern-frontier/boreal.jpg) | 63 / 193,018 | 59 / 130,069 | 59 / 129,652 | 58 / 17 |
+| [Foothills 403 s](evidence/northern-frontier/foothills.jpg) | 64 / 179,411 | 61 / 143,799 | 61 / 142,213 | 58 / 17 |
+| [Mountain 433 s](evidence/northern-frontier/mountain.jpg) | 76 / 176,798 | 70 / 147,564 | 69 / 146,236 | 56 / 16 |
+| Endless 461 s | 62 / 160,513 | — | 60 / 137,304 | 57 / 24 |
+| Endless 480 s | 60 / 159,614 | — | 53 / 123,378 | 55 / 21 |
+
+The most expensive fixed pose is now Parklands, 11,238 triangles below review. Boreal falls by 32.8% and Mountain by 17.3%. The strongest visual tradeoff in Boreal is a flatter back row in fog. At the first Endless pose textures rose from 21 to 24. Counts can change with asynchronous wildlife residency and do not measure VRAM. All captures retained a 320 × 568 drawing buffer at DPR 1. No quality preset was modified.
+
+| Scene | Low | Balanced | High |
+| --- | ---: | ---: | ---: |
+| Boreal 373 s | 53 / 104,618 | 59 / 129,652 | 61 / 144,829 |
+| Mountain 433 s | 64 / 128,469 | 69 / 146,236 | 74 / 162,623 |
+
+The six moving pairs use seed 17. Each lasts three seconds. Start times were 314.5, 347, 379.5, 409.5, 429 and 453 s. Matching includes inputs, executed count and terminal simulation state. The candidate's 180 samples peak at 70 draws, 155,642 triangles, 70 geometries and 20 textures. Both builds peaked at 70 geometries in these six clips. In the Boreal clip textures rose from 16 to 20. Only the candidate recorded per-frame draws and triangles in these short takes.
 
 ## Physical iPhone acceptance and Assignment 16
 
@@ -51,3 +75,42 @@ Node 24.22.3, locked npm install, `npm test` passed all 69 test files with no sk
 For Assignment 16, prioritize device stalls and costly streamed frames. Use the recorded timestamps before changing detail budgets. Inspect oblique views of the far forest and the limited mountain parallax. Consider an occlusion-aware distant ridge and a localized cascade only with measured headroom. Preserve the accepted shoreline, tree and worker contracts. No progression or Endless rewrite is needed.
 
 The runtime is confined to the terrain, bank, forest, horizon and incidental scenery modules in src. Tests, capture utilities, this report, licensing and the production ledger are the other owned paths. If rejected, leave the draft unmerged. For integration rollback revert the feature as one unit to the reviewed main revision, rebuild, verify the manifest and repeat the offline and replay checks. No data migration or server rollback is required.
+
+## Reproduction
+
+Use separate locked installs for the candidate and main `7424bc9`. The commands below use a Bash shell, Chromium, Mesa with an X display, Python with Pillow and NumPy, DejaVu Sans and FFmpeg with H.264 and AAC. Set `main` to the other checkout. Keep outputs separate. Use only local fixture data.
+
+```bash
+npm ci
+npm test
+npm run build
+npm run verify:production
+main=../main
+node scripts/frontier-parity.mjs "$main"
+node scripts/forest-rays.mjs "$main" 7 --northern
+node scripts/heartland-contact.mjs --northern
+export FIELD_CHROMIUM=/usr/bin/chromium LP_NUM_THREADS=2
+review=$(mktemp -d)
+northern_capture() {
+  FIELD_QA_OUTPUT="$review/$1" node scripts/phase-three-browser.mjs mesa wildcard small film-capture "${@:2}"
+}
+views=(frontier-pairs only=mountain only=foothills only=boreal only=parklands only=manitoba only=alpine-0 only=alpine-1)
+FIELD_SOURCE="$main" FIELD_BUILD="$main/dist" northern_capture main balanced "${views[@]}"
+northern_capture final balanced "${views[@]}"
+for tier in low high; do northern_capture "$tier" "$tier" frontier-pairs only=mountain only=boreal; done
+film=(balanced hud cinematic-motion motion-costs film-fps=10)
+for pair in 310/314.5 340/347 379/379.5 409/409.5 428/429 452/453; do
+  start=${pair#*/}
+  args=("${film[@]}" seed=17 seconds=3 from-seconds="$start")
+  FIELD_SOURCE="$main" FIELD_BUILD="$main/dist" northern_capture "b${pair%/*}" "${args[@]}"
+  northern_capture "a$start" "${args[@]}"
+done
+northern_capture fullrun "${film[@]}" seed=31 from-seconds=293 seconds=165
+northern_capture restarts balanced restart-cycle cycles=3
+northern_capture context balanced context-check
+FIELD_QA_OUTPUT="$review/recover" node scripts/production-browser.mjs mesa small offline-only repair
+git show HEAD:docs/production/evidence/horizon/rockies.webp > "$review/horizon.webp"
+python scripts/northern-review.py "$review" compare score hunt journey
+```
+
+The assembly script writes into this report's evidence directory. Use a disposable checkout for regeneration. `poses` and `studies` also consume the first working build's archived views (`pass` and `cycle`). The checked-in tables and sheets preserve those measurements and images. They are historical development samples and cannot be regenerated from the final code alone. A neutral start may be selected up to nine seconds past a request. Confirm the exact start in each take before comparing.
