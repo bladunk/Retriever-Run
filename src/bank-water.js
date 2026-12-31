@@ -45,7 +45,7 @@ export function bankSurface(base) {
       uniform vec2 worldOrigin, fieldOrigin;
       uniform vec3 waterSky, waterHorizon, waterSun, waterLight, waterTint;
       uniform vec4 waterProfile, openLight;
-      uniform float waterClock, waterDetail, waterWeather, waterWind, waterFrost, twilight;
+      uniform float waterClock, waterDetail, waterWeather, waterWind, bankRain, bankCloud, waterFrost, twilight;
       uniform float gulfEnd, alpineStart;
       uniform vec2 swampRange, platteRange;
       varying vec3 point, bed;
@@ -102,7 +102,7 @@ export function bankSurface(base) {
         // Two phases conceal a flow-field reset. The low tier retains
         // directional movement without advecting a second wave layer.
         vec2 uv=p*vec2(.076,.142);
-        vec2 wind=vec2(.009,-.016-.024*waterWind)*waterClock;
+        vec2 wind=vec2(.009,-.021)*waterClock + vec2(.0,.08*waterWind);
         vec4 w=texture2D(waves,uv+wind)-.5;
         if(waterDetail>.5 && dist<48.) {
           float phase=fract(waterClock*.42);
@@ -144,14 +144,14 @@ export function bankSurface(base) {
         vec3 extinction=mix(vec3(2.9,1.28,.91),vec3(3.2,4.5,6.6),silt)*(.69+bar*.58);
         vec3 transmission=exp(-extinction*path);
         vec3 basin=mix(waterTint,vec3(.014,.105,.114),alpine*.67);
-        basin=mix(basin,vec3(.007,.311,.347)*(.69+.58*bar),glacier);
+        basin=mix(basin,mix(vec3(.007,.311,.347),waterTint,.33)*(.69+.58*bar),glacier);
         basin=mix(basin,vec3(.047,.044,.023),swamp*.80);
         basin=mix(basin,vec3(.080,.101,.069),gulf*.63);
         vec3 below=mix(basin*(.55+sun*.55),gravel,transmission);
         vec3 sky=mix(waterHorizon,waterSky,smoothstep(.01,.57,ray.y));
         vec3 mirror=sky*(.45+.31*waterProfile.z);
         if(waterDetail>.5 || alpine+gulf>.01)
-          mirror=mix(mirror,distantLight(ray,mirror,waterWeather),(.68+.3*alpine)*(1.-twilight));
+          mirror=mix(mirror,distantLight(ray,mirror,bankCloud),(.68+.3*alpine)*(1.-twilight));
         // Broken dark band of reflected spruce at the base of the
         // glacial wall. Keep the photographic snowline above it.
         float timberline=1.-smoothstep(.033,.104,ray.y+.027*w.x+.018*bar);
@@ -199,7 +199,7 @@ export function bankSurface(base) {
         float lace=smoothstep(.025,.11,depth)*(1.-smoothstep(.11,.25,depth));
         color+=waterLight*lace*focus*current*smoothstep(.12,.41,w.z+w.y*.27)*(.34+ozark*.86);
         color*=mix(.72,1.,strand);
-      if (waterDetail > .5 && waterWeather > .40) {
+      if (waterDetail > .5 && bankRain > .01) {
         vec2 grid = p * 1.8;
         vec2 cell = floor(grid);
         float seed = fract(dot(cell, vec2(.754877,.56984)));
@@ -207,7 +207,7 @@ export function bankSurface(base) {
         float age = fract(waterClock * 1.81 + seed);
         float ring = 1. - smoothstep(.013, .041, abs(length(fract(grid) - center) - (.025 + age * .20)));
         float rainFocus = focus;
-        color += ring * rainFocus * (1. - age) * waterWeather * vec3(.038,.048,.047);
+        color += ring * rainFocus * (1. - age) * bankRain * vec3(.038,.048,.047);
       }
         if (waterFrost>.01) {
           float frozen=(1.-smoothstep(.42,.65,depth+.15*(bar-.5)+.13*sin(p.y*.37+p.x*.22)))*waterFrost*(1.-.86*glacier);

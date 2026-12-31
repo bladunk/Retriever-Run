@@ -1,0 +1,5519 @@
+{
+  "engine": "chromium",
+  "seed": 7,
+  "duration": 20,
+  "from": 0,
+  "wallSeconds": 1061.1912363820002,
+  "offline": true,
+  "introPlays": 0,
+  "sameDocument": false,
+  "quality": "auto",
+  "executed": 10,
+  "samples": [
+    {
+      "elapsed": 0,
+      "distance": 0,
+      "draws": 53,
+      "triangles": 145673,
+      "geometries": 48,
+      "textures": 19,
+      "tiles": 5,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": true,
+        "stabilizationRemainingMs": 1200,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 0,
+          "late": 0,
+          "seconds": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 0.5000000000000007,
+      "distance": 5.527533333333332,
+      "draws": 63,
+      "triangles": 168934,
+      "geometries": 52,
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": true,
+        "stabilizationRemainingMs": 667,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 0,
+          "late": 0,
+          "seconds": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 1,
+      "distance": 11.11013333333333,
+      "draws": 63,
+      "triangles": 167284,
+      "geometries": 52,
+      "textures": 19,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": true,
+        "stabilizationRemainingMs": 167,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 0,
+          "late": 0,
+          "seconds": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 1.5333333333333314,
+      "distance": 17.12560237037037,
+      "draws": 62,
+      "triangles": 166675,
+      "geometries": 54,
+      "textures": 20,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 10,
+          "late": 10,
+          "seconds": 0.33333333333333937
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 2,
+      "distance": 22.440533333333335,
+      "draws": 61,
+      "triangles": 161004,
+      "geometries": 56,
+      "textures": 23,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 24,
+          "late": 24,
+          "seconds": 0.800000000000014
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 2.5333333333333314,
+      "distance": 28.57347792592593,
+      "draws": 61,
+      "triangles": 155403,
+      "geometries": 57,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 4,
+          "late": 4,
+          "seconds": 0.13333333333333575
+        },
+        "lastWindow": {
+          "samples": 36,
+          "late": 36,
+          "meanMs": 33.33,
+          "maxMs": 33.33,
+          "seconds": 1.2,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 3.0166666666666666,
+      "distance": 34.18557725925926,
+      "draws": 64,
+      "triangles": 167973,
+      "geometries": 57,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 19,
+          "late": 18,
+          "seconds": 0.6166666666666767
+        },
+        "lastWindow": {
+          "samples": 36,
+          "late": 36,
+          "meanMs": 33.33,
+          "maxMs": 33.33,
+          "seconds": 1.2,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 3.516666666666665,
+      "distance": 40.04534614814815,
+      "draws": 64,
+      "triangles": 163658,
+      "geometries": 57,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 34,
+          "late": 33,
+          "seconds": 1.116666666666685
+        },
+        "lastWindow": {
+          "samples": 36,
+          "late": 36,
+          "meanMs": 33.33,
+          "maxMs": 33.33,
+          "seconds": 1.2,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 4,
+      "distance": 45.76213333333334,
+      "draws": 59,
+      "triangles": 132236,
+      "geometries": 58,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 2017,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 12,
+          "late": 11,
+          "seconds": 0.38333333333333935
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 4.500000000000025,
+      "distance": 51.7302,
+      "draws": 58,
+      "triangles": 130795,
+      "geometries": 59,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1517,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 27,
+          "late": 26,
+          "seconds": 0.8833333333333477
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 5,
+      "distance": 57.753333333333345,
+      "draws": 57,
+      "triangles": 126289,
+      "geometries": 61,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 127.69999999552965,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1017,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 5,
+          "late": 5,
+          "seconds": 0.16666666666666968
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 5.500000000000025,
+      "distance": 63.83153333333334,
+      "draws": 62,
+      "triangles": 130124,
+      "geometries": 62,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 542,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 29,
+          "late": 10,
+          "seconds": 0.6416666666666623
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 6.008333333333334,
+      "distance": 70.06748764814813,
+      "draws": 62,
+      "triangles": 128786,
+      "geometries": 64,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 25,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 60,
+          "late": 10,
+          "seconds": 1.158333333333311
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 6.508333333333359,
+      "distance": 76.25673875925926,
+      "draws": 59,
+      "triangles": 126729,
+      "geometries": 61,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 27,
+          "late": 0,
+          "seconds": 0.44999999999998347
+        },
+        "lastWindow": {
+          "samples": 63,
+          "late": 10,
+          "meanMs": 19.18,
+          "maxMs": 33.33,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 7.008333333333334,
+      "distance": 82.50105653703703,
+      "draws": 57,
+      "triangles": 125295,
+      "geometries": 61,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 57,
+          "late": 0,
+          "seconds": 0.9499999999999651
+        },
+        "lastWindow": {
+          "samples": 63,
+          "late": 10,
+          "meanMs": 19.18,
+          "maxMs": 33.33,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 7.508333333333359,
+      "distance": 88.80044098148147,
+      "draws": 60,
+      "triangles": 128485,
+      "geometries": 62,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 1,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 14,
+          "late": 0,
+          "seconds": 0.23333333333332476
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 8.008333333333333,
+      "distance": 95.1548920925926,
+      "draws": 60,
+      "triangles": 129231,
+      "geometries": 61,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 1,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 44,
+          "late": 0,
+          "seconds": 0.7333333333333064
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 8.508333333333304,
+      "distance": 101.56440987037035,
+      "draws": 58,
+      "triangles": 127443,
+      "geometries": 61,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 1,
+          "late": 0,
+          "seconds": 0.01666666666666606
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 9,
+      "distance": 107.9208,
+      "draws": 63,
+      "triangles": 131840,
+      "geometries": 63,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 31,
+          "late": 0,
+          "seconds": 0.5083333333333155
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 9.516666666666637,
+      "distance": 114.65777281481482,
+      "draws": 65,
+      "triangles": 132236,
+      "geometries": 63,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 2,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 62,
+          "late": 0,
+          "seconds": 1.0250000000000041
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 10,
+      "distance": 121.01333333333332,
+      "draws": 68,
+      "triangles": 152688,
+      "geometries": 66,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 2100,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 18,
+          "late": 0,
+          "seconds": 0.30000000000002186
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 10.516666666666637,
+      "distance": 127.8641105925926,
+      "draws": 65,
+      "triangles": 148483,
+      "geometries": 66,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1583,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 49,
+          "late": 0,
+          "seconds": 0.8166666666667252
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 11,
+      "distance": 134.32613333333336,
+      "draws": 71,
+      "triangles": 154401,
+      "geometries": 66,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1100,
+        "recoveryWindows": 1,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 6,
+          "late": 0,
+          "seconds": 0.10000000000000729
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 11.516666666666637,
+      "distance": 141.29071503703705,
+      "draws": 69,
+      "triangles": 152684,
+      "geometries": 66,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 583,
+        "recoveryWindows": 1,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 37,
+          "late": 0,
+          "seconds": 0.6166666666667112
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 12,
+      "distance": 147.85920000000002,
+      "draws": 67,
+      "triangles": 156669,
+      "geometries": 67,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 100,
+        "recoveryWindows": 1,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 66,
+          "late": 0,
+          "seconds": 1.100000000000079
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 12.516666666666637,
+      "distance": 154.9375861481482,
+      "draws": 65,
+      "triangles": 155056,
+      "geometries": 66,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 25,
+          "late": 0,
+          "seconds": 0.41666666666669705
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 13,
+      "distance": 161.61253333333335,
+      "draws": 72,
+      "triangles": 154160,
+      "geometries": 70,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 54,
+          "late": 0,
+          "seconds": 0.9000000000000643
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 13.516666666666637,
+      "distance": 168.80472392592594,
+      "draws": 70,
+      "triangles": 150938,
+      "geometries": 70,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 13,
+          "late": 0,
+          "seconds": 0.21666666666668247
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 14.008333333333333,
+      "distance": 175.70350542592595,
+      "draws": 67,
+      "triangles": 148385,
+      "geometries": 70,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 13.899999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 43,
+          "late": 0,
+          "seconds": 0.7083333333333826
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 14.508333333333304,
+      "distance": 182.7738232037037,
+      "draws": 75,
+      "triangles": 175459,
+      "geometries": 73,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 7.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 2400,
+        "recoveryWindows": 0,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 0,
+          "late": 0,
+          "seconds": 0
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 15.008333333333333,
+      "distance": 189.89920928703702,
+      "draws": 71,
+      "triangles": 170362,
+      "geometries": 73,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 7.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1900,
+        "recoveryWindows": 0,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 30,
+          "late": 0,
+          "seconds": 0.5000000000000364
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 15.508333333333304,
+      "distance": 197.08575706481474,
+      "draws": 65,
+      "triangles": 158878,
+      "geometries": 73,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 7.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1400,
+        "recoveryWindows": 0,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 60,
+          "late": 0,
+          "seconds": 1.0000000000000713
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 16.008333333333333,
+      "distance": 204.33917150925922,
+      "draws": 69,
+      "triangles": 157562,
+      "geometries": 74,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 7.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 900,
+        "recoveryWindows": 1,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 18,
+          "late": 0,
+          "seconds": 0.30000000000002186
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 16.508333333333304,
+      "distance": 211.65945262037033,
+      "draws": 71,
+      "triangles": 181575,
+      "geometries": 74,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 45.600000001490116,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 400,
+        "recoveryWindows": 1,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 48,
+          "late": 0,
+          "seconds": 0.8000000000000573
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 17.008333333333333,
+      "distance": 219.04660039814806,
+      "draws": 63,
+      "triangles": 167557,
+      "geometries": 74,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 45.600000001490116,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 6,
+          "late": 0,
+          "seconds": 0.10000000000000729
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 17.508333333333304,
+      "distance": 226.50061484259254,
+      "draws": 62,
+      "triangles": 161534,
+      "geometries": 75,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 45.600000001490116,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 36,
+          "late": 0,
+          "seconds": 0.6000000000000434
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 18.008333333333333,
+      "distance": 234.02149595370363,
+      "draws": 63,
+      "triangles": 159815,
+      "geometries": 75,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 45.600000001490116,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 66,
+          "late": 0,
+          "seconds": 1.100000000000079
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 18.508333333333304,
+      "distance": 241.60924373148137,
+      "draws": 62,
+      "triangles": 181519,
+      "geometries": 75,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 58.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 24,
+          "late": 0,
+          "seconds": 0.40000000000002917
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 19,
+      "distance": 249.13573333333326,
+      "draws": 62,
+      "triangles": 180079,
+      "geometries": 75,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 58.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 54,
+          "late": 0,
+          "seconds": 0.8916666666667286
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 19.516666666666637,
+      "distance": 257.1145971481481,
+      "draws": 64,
+      "triangles": 180154,
+      "geometries": 76,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 58.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 4,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 12,
+          "late": 0,
+          "seconds": 0.20000000000001458
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 20,
+      "distance": 264.64333333333343,
+      "draws": 62,
+      "triangles": 171811,
+      "geometries": 76,
+      "textures": 28,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 58.399999998509884,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 4,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 41,
+          "late": 0,
+          "seconds": 0.6833333333333825
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    }
+  ],
+  "elapsed": 20.008333333334043,
+  "videoStart": null,
+  "videoEnd": null,
+  "renderedEnd": {
+    "ready": 32374.89999999851,
+    "restart": 3945.10000000149,
+    "frames": 1048,
+    "discarded": 0,
+    "draws": 62,
+    "triangles": 171811,
+    "textures": 28,
+    "geometries": 76,
+    "programs": 34,
+    "territory": "gulf",
+    "transitions": [
+      {
+        "territory": "gulf",
+        "wall": 0,
+        "at": 46625.69999999553
+      }
+    ],
+    "adaptiveChanges": 3,
+    "preset": "auto",
+    "detail": 2,
+    "residentTiles": 7,
+    "residentPacks": 3,
+    "surfaces": {
+      "active": "full",
+      "pending": false,
+      "lastLoadMs": 4323,
+      "width": 2560,
+      "height": 2048,
+      "estimatedRgbaMipBytes": 27962027,
+      "gulfAtlas": true,
+      "gulfAtlasPending": false
+    },
+    "openingTerrain": {
+      "packets": 4,
+      "reused": 0
+    },
+    "fernResidency": {
+      "requested": true,
+      "ready": false,
+      "lastDemand": 264.77368706482605
+    },
+    "dogBreed": "lab",
+    "migrationFlight": null,
+    "adaptiveQuality": {
+      "level": "high",
+      "resetReason": "hunt start",
+      "stabilizing": false,
+      "stabilizationRemainingMs": 0,
+      "cooldownRemainingMs": 0,
+      "recoveryWindows": 4,
+      "recoveryTarget": null,
+      "window": {
+        "samples": 41,
+        "late": 0,
+        "seconds": 0.6833333333333825
+      },
+      "lastWindow": {
+        "samples": 73,
+        "late": 0,
+        "meanMs": 16.55,
+        "maxMs": 16.67,
+        "seconds": 1.21,
+        "pressureWindows": 0,
+        "headroomWindows": 4
+      },
+      "lastDecision": {
+        "from": "balanced",
+        "to": "high",
+        "reason": "consistent frame headroom",
+        "samples": 73,
+        "late": 0,
+        "meanMs": 16.55,
+        "maxMs": 16.67,
+        "seconds": 1.21,
+        "pressureWindows": 0,
+        "headroomWindows": 4
+      }
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "high"
+    },
+    "signs": {
+      "width": 1024,
+      "height": 448,
+      "filtering": "trilinear mipmaps",
+      "requestedAnisotropy": 8,
+      "visible": []
+    },
+    "foliage": [
+      {
+        "index": 7,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      },
+      {
+        "index": 8,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      },
+      {
+        "index": 9,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      },
+      {
+        "index": 10,
+        "outer": null,
+        "groves": [
+          "cypress / compact",
+          "tupelo / compact"
+        ],
+        "ferns": 0
+      },
+      {
+        "index": 11,
+        "outer": null,
+        "groves": [
+          "cypress / compact"
+        ],
+        "ferns": 0
+      },
+      {
+        "index": 12,
+        "outer": null,
+        "groves": [
+          "cypress / detailed"
+        ],
+        "ferns": 0
+      },
+      {
+        "index": 13,
+        "outer": null,
+        "groves": [],
+        "ferns": 0
+      }
+    ],
+    "tileTimings": [
+      {
+        "index": 7,
+        "buildMs": 802.8999999985099,
+        "unpackMs": 7,
+        "integrationPeakMs": 6.600000001490116
+      },
+      {
+        "index": 8,
+        "buildMs": 1354.2999999970198,
+        "unpackMs": 7.799999997019768,
+        "integrationPeakMs": 7.399999998509884
+      },
+      {
+        "index": 9,
+        "buildMs": 1153.3999999985099,
+        "unpackMs": 1.1000000014901161,
+        "integrationPeakMs": 0.6000000014901161
+      },
+      {
+        "index": 10,
+        "buildMs": 1044.1000000014901,
+        "unpackMs": 1.3000000044703484,
+        "integrationPeakMs": 0.6000000014901161
+      },
+      {
+        "index": 11,
+        "buildMs": 594,
+        "unpackMs": 1.8999999985098839,
+        "integrationPeakMs": 1.3999999985098839
+      },
+      {
+        "index": 12,
+        "buildMs": 796.2000000029802,
+        "unpackMs": 58.099999994039536,
+        "integrationPeakMs": 45.600000001490116
+      },
+      {
+        "index": 13,
+        "buildMs": 604.2000000029802,
+        "unpackMs": 83.20000000298023,
+        "integrationPeakMs": 58.399999998509884
+      }
+    ],
+    "wildlife": 1,
+    "wildlifeModels": {
+      "resident": 1,
+      "preparing": null,
+      "loadMs": 11632,
+      "releasedBoneTextures": 0,
+      "hits": 1,
+      "misses": 2,
+      "evictions": 0,
+      "limit": 2,
+      "models": [
+        {
+          "id": "mallard",
+          "materialTextures": 7,
+          "boneTextures": 1,
+          "prepared": {
+            "textures": 7,
+            "skeletons": 1,
+            "shaders": 8,
+            "geometries": 8,
+            "geometryTotal": 8
+          }
+        }
+      ],
+      "rigEncounters": 0,
+      "fallbackEncounters": 1,
+      "proceduralEncounters": 2,
+      "fallbackReasons": {
+        "preparing": 1
+      },
+      "rigBySpecies": {
+        "mallard": {
+          "rig": 0,
+          "fallback": 1
+        }
+      }
+    },
+    "rockResidency": {
+      "active": 1,
+      "idle": 1,
+      "evictions": 0,
+      "limit": 6
+    },
+    "trailPool": {
+      "keys": 15,
+      "idle": 19
+    },
+    "framesMs": {
+      "samples": 720,
+      "median": 16.67,
+      "p95": 16.67,
+      "p99": 16.67,
+      "max": 16.67,
+      "over16_7": 0,
+      "over20": 0,
+      "over33_3": 0,
+      "over50": 0,
+      "over100": 0,
+      "slow": 0,
+      "average": 16.63
+    },
+    "cpuMs": {
+      "samples": 720,
+      "median": 10.9,
+      "p95": 89.5,
+      "p99": 313.9,
+      "max": 1719.4,
+      "over16_7": 267,
+      "over20": 227,
+      "over33_3": 173,
+      "over50": 112,
+      "over100": 29,
+      "slow": 173,
+      "average": 30
+    },
+    "presentationMs": {
+      "samples": 720,
+      "median": 973.8,
+      "p95": 1762.1,
+      "p99": 2123.6,
+      "max": 2710.1,
+      "over16_7": 719,
+      "over20": 719,
+      "over33_3": 718,
+      "over50": 718,
+      "over100": 717,
+      "slow": 718,
+      "average": 1030.08
+    },
+    "averageFPS": 1,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 28,
+      "peakGeometries": 76,
+      "presentation": {
+        "samples": 1048,
+        "maxMs": 3478.60000000149,
+        "over20": 1047,
+        "over33_3": 1043,
+        "over50": 1043,
+        "over100": 1042,
+        "averageMs": 964.83
+      },
+      "cpu": {
+        "samples": 1049,
+        "maxMs": 3043.10000000149,
+        "over20": 354,
+        "over33_3": 268,
+        "over50": 172,
+        "over100": 40,
+        "averageMs": 36.85
+      },
+      "averageFPS": 1
+    },
+    "session": {
+      "id": null,
+      "discarded": 0,
+      "peakTextures": 28,
+      "peakGeometries": 76,
+      "presentation": {
+        "samples": 1048,
+        "maxMs": 3478.60000000149,
+        "over20": 1047,
+        "over33_3": 1043,
+        "over50": 1043,
+        "over100": 1042,
+        "averageMs": 964.83
+      },
+      "cpu": {
+        "samples": 1049,
+        "maxMs": 3043.10000000149,
+        "over20": 354,
+        "over33_3": 268,
+        "over50": 172,
+        "over100": 40,
+        "averageMs": 36.85
+      },
+      "averageFPS": 1
+    },
+    "previousHunts": [],
+    "slowFrames": [
+      {
+        "at": 1011529,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1046.9,
+        "cpuMs": 2.9,
+        "renderMs": 1.6,
+        "draws": 62,
+        "triangles": 178009,
+        "textures": 28,
+        "geometries": 75,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1013092.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1563.7,
+        "cpuMs": 10.1,
+        "renderMs": 2.6,
+        "draws": 61,
+        "triangles": 176842,
+        "textures": 28,
+        "geometries": 75,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1013782.799999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 690.1,
+        "cpuMs": 9.8,
+        "renderMs": 7.3,
+        "draws": 61,
+        "triangles": 175807,
+        "textures": 28,
+        "geometries": 75,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1014327.799999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 545,
+        "cpuMs": 2.8,
+        "renderMs": 1.6,
+        "draws": 60,
+        "triangles": 170903,
+        "textures": 28,
+        "geometries": 75,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1015396.1999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1068.4,
+        "cpuMs": 6.2,
+        "renderMs": 4.3,
+        "draws": 60,
+        "triangles": 171003,
+        "textures": 28,
+        "geometries": 75,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1016323.099999994,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 926.9,
+        "cpuMs": 4.8,
+        "renderMs": 3.4,
+        "draws": 60,
+        "triangles": 171003,
+        "textures": 28,
+        "geometries": 75,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1017785.8999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1462.8,
+        "cpuMs": 4.6,
+        "renderMs": 2.9,
+        "draws": 61,
+        "triangles": 176903,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 1,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1018593.099999994,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 807.2,
+        "cpuMs": 7.9,
+        "renderMs": 5.6,
+        "draws": 61,
+        "triangles": 176903,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1019307.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 714.6,
+        "cpuMs": 2.6,
+        "renderMs": 1.6,
+        "draws": 61,
+        "triangles": 176903,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1019907.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 600,
+        "cpuMs": 8.4,
+        "renderMs": 7.2,
+        "draws": 62,
+        "triangles": 177587,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1020428.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 521,
+        "cpuMs": 3.1,
+        "renderMs": 1.9,
+        "draws": 62,
+        "triangles": 177587,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1020914.299999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 485.6,
+        "cpuMs": 2.6,
+        "renderMs": 1.5,
+        "draws": 62,
+        "triangles": 177242,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1021575.099999994,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 660.8,
+        "cpuMs": 6.7,
+        "renderMs": 1.5,
+        "draws": 62,
+        "triangles": 177242,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1022124.1999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 549.1,
+        "cpuMs": 2.8,
+        "renderMs": 1.7,
+        "draws": 62,
+        "triangles": 177242,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1022920.1999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 796,
+        "cpuMs": 7.9,
+        "renderMs": 5.4,
+        "draws": 63,
+        "triangles": 179857,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1024115.799999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1195.6,
+        "cpuMs": 96.4,
+        "renderMs": 82.5,
+        "draws": 65,
+        "triangles": 180678,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1024893.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 777.9,
+        "cpuMs": 75,
+        "renderMs": 68.6,
+        "draws": 65,
+        "triangles": 180678,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1026318.1999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1424.5,
+        "cpuMs": 4.5,
+        "renderMs": 3.7,
+        "draws": 65,
+        "triangles": 180678,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1026972.5,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 654.3,
+        "cpuMs": 45.5,
+        "renderMs": 1.8,
+        "draws": 64,
+        "triangles": 180154,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1027866.5,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 894,
+        "cpuMs": 49.2,
+        "renderMs": 43.8,
+        "draws": 64,
+        "triangles": 179833,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1029331.299999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1464.8,
+        "cpuMs": 18.8,
+        "renderMs": 3.6,
+        "draws": 64,
+        "triangles": 179167,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1030705.5,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1374.2,
+        "cpuMs": 18.9,
+        "renderMs": 17.9,
+        "draws": 64,
+        "triangles": 178822,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1032530.099999994,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1824.6,
+        "cpuMs": 6.9,
+        "renderMs": 5.6,
+        "draws": 65,
+        "triangles": 179506,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1033397.799999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 867.7,
+        "cpuMs": 17.1,
+        "renderMs": 15.9,
+        "draws": 65,
+        "triangles": 178816,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1034017.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 619.9,
+        "cpuMs": 7.5,
+        "renderMs": 5.8,
+        "draws": 64,
+        "triangles": 178132,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1034726.099999994,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 708.4,
+        "cpuMs": 20,
+        "renderMs": 16.3,
+        "draws": 64,
+        "triangles": 177847,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1035818.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1092.6,
+        "cpuMs": 6.9,
+        "renderMs": 6,
+        "draws": 64,
+        "triangles": 177526,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1036697,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 878.3,
+        "cpuMs": 20.3,
+        "renderMs": 17,
+        "draws": 64,
+        "triangles": 177526,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1037816.5,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1119.5,
+        "cpuMs": 16,
+        "renderMs": 13.6,
+        "draws": 64,
+        "triangles": 177426,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1038582.299999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 765.8,
+        "cpuMs": 8.4,
+        "renderMs": 7,
+        "draws": 64,
+        "triangles": 177426,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1039320.3999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 738.1,
+        "cpuMs": 3.9,
+        "renderMs": 2.7,
+        "draws": 64,
+        "triangles": 176736,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1039977.799999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 657.4,
+        "cpuMs": 7.5,
+        "renderMs": 5.9,
+        "draws": 63,
+        "triangles": 176052,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1040608.5,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 630.7,
+        "cpuMs": 3.9,
+        "renderMs": 1.7,
+        "draws": 63,
+        "triangles": 175891,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1041275.299999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 666.8,
+        "cpuMs": 8.9,
+        "renderMs": 5.5,
+        "draws": 63,
+        "triangles": 175891,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1042128,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 852.7,
+        "cpuMs": 8.5,
+        "renderMs": 6.7,
+        "draws": 63,
+        "triangles": 175891,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1042908.5,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 780.5,
+        "cpuMs": 23.8,
+        "renderMs": 1.5,
+        "draws": 63,
+        "triangles": 175891,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1044172.799999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1264.3,
+        "cpuMs": 85.5,
+        "renderMs": 70.4,
+        "draws": 63,
+        "triangles": 175570,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1045419.8999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1247.1,
+        "cpuMs": 2.7,
+        "renderMs": 1.3,
+        "draws": 63,
+        "triangles": 174880,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1046068.3999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 648.5,
+        "cpuMs": 36.4,
+        "renderMs": 28.4,
+        "draws": 63,
+        "triangles": 174535,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1046810.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 742.3,
+        "cpuMs": 16,
+        "renderMs": 4.9,
+        "draws": 63,
+        "triangles": 173869,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1048278.8999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1468.2,
+        "cpuMs": 47.8,
+        "renderMs": 46.1,
+        "draws": 63,
+        "triangles": 173548,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1050120.599999994,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1841.7,
+        "cpuMs": 32.8,
+        "renderMs": 16.1,
+        "draws": 63,
+        "triangles": 173203,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1051319.8999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1199.3,
+        "cpuMs": 18.3,
+        "renderMs": 16.6,
+        "draws": 63,
+        "triangles": 172353,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1052712.799999997,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1392.9,
+        "cpuMs": 93.2,
+        "renderMs": 44.5,
+        "draws": 63,
+        "triangles": 172353,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1053912.3999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1199.6,
+        "cpuMs": 13.9,
+        "renderMs": 8.7,
+        "draws": 63,
+        "triangles": 172032,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1055183.8999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1271.5,
+        "cpuMs": 66.9,
+        "renderMs": 55.6,
+        "draws": 63,
+        "triangles": 172032,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1056227.6999999955,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1043.8,
+        "cpuMs": 9.7,
+        "renderMs": 7.3,
+        "draws": 62,
+        "triangles": 171811,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      },
+      {
+        "at": 1057765.8999999985,
+        "hunt": 1,
+        "territory": "gulf",
+        "preset": "auto",
+        "detail": 2,
+        "presentationMs": 1538.2,
+        "cpuMs": 31.6,
+        "renderMs": 30.2,
+        "draws": 62,
+        "triangles": 171811,
+        "textures": 28,
+        "geometries": 76,
+        "programs": 34,
+        "textureDelta": 0,
+        "geometryDelta": 0,
+        "programDelta": 0,
+        "operations": []
+      }
+    ],
+    "operations": [
+      {
+        "at": 552922.299999997,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 9"
+      },
+      {
+        "at": 552922.299999997,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 9"
+      },
+      {
+        "at": 554026.3999999985,
+        "hunt": 1,
+        "name": "terrain-main-thread-build",
+        "detail": 10,
+        "durationMs": 1044.1
+      },
+      {
+        "at": 554369.299999997,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 3"
+      },
+      {
+        "at": 554369.3999999985,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 3"
+      },
+      {
+        "at": 554369.3999999985,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 3"
+      },
+      {
+        "at": 554369.3999999985,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 3"
+      },
+      {
+        "at": 556476.8999999985,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 10,
+        "durationMs": 0.6
+      },
+      {
+        "at": 556482.1999999955,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 10"
+      },
+      {
+        "at": 660889.8999999985,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / detail / 9"
+      },
+      {
+        "at": 680781.299999997,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 10"
+      },
+      {
+        "at": 680781.599999994,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 10"
+      },
+      {
+        "at": 681388.099999994,
+        "hunt": 1,
+        "name": "terrain-main-thread-build",
+        "detail": 11,
+        "durationMs": 594
+      },
+      {
+        "at": 682020.1999999955,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 4"
+      },
+      {
+        "at": 682020.299999997,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 4"
+      },
+      {
+        "at": 682021.5,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 4"
+      },
+      {
+        "at": 682021.5,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 4"
+      },
+      {
+        "at": 685795.599999994,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 11,
+        "durationMs": 0.3
+      },
+      {
+        "at": 685796.3999999985,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 11"
+      },
+      {
+        "at": 693190.299999997,
+        "hunt": 1,
+        "name": "auto-quality-decision",
+        "detail": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      {
+        "at": 693190.299999997,
+        "hunt": 1,
+        "name": "auto-quality",
+        "detail": "balanced → high"
+      },
+      {
+        "at": 693203.3999999985,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 11"
+      },
+      {
+        "at": 693203.799999997,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 11"
+      },
+      {
+        "at": 730775.6999999955,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "heron",
+        "durationMs": 44.5
+      },
+      {
+        "at": 747906.799999997,
+        "hunt": 1,
+        "name": "wildlife-visible",
+        "detail": "heron"
+      },
+      {
+        "at": 797731.8999999985,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / detail / 10"
+      },
+      {
+        "at": 817893.299999997,
+        "hunt": 1,
+        "name": "terrain-main-thread-build",
+        "detail": 12,
+        "durationMs": 796.2
+      },
+      {
+        "at": 817924.599999994,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 5"
+      },
+      {
+        "at": 817924.799999997,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 5"
+      },
+      {
+        "at": 817924.799999997,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 5"
+      },
+      {
+        "at": 817929.5,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 5"
+      },
+      {
+        "at": 817929.6999999955,
+        "hunt": 1,
+        "name": "terrain-slice",
+        "detail": 12,
+        "durationMs": 5.2
+      },
+      {
+        "at": 819167.599999994,
+        "hunt": 1,
+        "name": "terrain-slice",
+        "detail": 12,
+        "durationMs": 45.7
+      },
+      {
+        "at": 821315.099999994,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 12,
+        "durationMs": 7.2
+      },
+      {
+        "at": 821316,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 12"
+      },
+      {
+        "at": 821316.1999999955,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 12"
+      },
+      {
+        "at": 821316.3999999985,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 12"
+      },
+      {
+        "at": 934292.8999999985,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / detail / 11"
+      },
+      {
+        "at": 953378.8999999985,
+        "hunt": 1,
+        "name": "terrain-main-thread-build",
+        "detail": 13,
+        "durationMs": 604.2
+      },
+      {
+        "at": 954412.5,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / ground / 6"
+      },
+      {
+        "at": 954412.6999999955,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / water / 6"
+      },
+      {
+        "at": 954412.799999997,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / detail / 6"
+      },
+      {
+        "at": 954412.799999997,
+        "hunt": 1,
+        "name": "geometry-dispose",
+        "detail": "gulf / solid / 6"
+      },
+      {
+        "at": 956268.299999997,
+        "hunt": 1,
+        "name": "terrain-slice",
+        "detail": 13,
+        "durationMs": 58.4
+      },
+      {
+        "at": 958012.799999997,
+        "hunt": 1,
+        "name": "terrain-ready",
+        "detail": 13,
+        "durationMs": 24.2
+      },
+      {
+        "at": 958474.5,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / ground / 13"
+      },
+      {
+        "at": 958477.1999999955,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / water / 13"
+      },
+      {
+        "at": 958492.099999994,
+        "hunt": 1,
+        "name": "geometry-upload",
+        "detail": "gulf / solid / 13"
+      }
+    ],
+    "startupPhases": {
+      "shellMs": 971.6,
+      "workerRequestMs": null,
+      "workerReadyMs": null,
+      "manifestReadyMs": null,
+      "verificationStartMs": null,
+      "verificationReadyMs": null,
+      "verificationMissingMs": null,
+      "controlled": false,
+      "navigationType": "navigate",
+      "responseStartMs": 392.4,
+      "introOpenMs": null,
+      "introCloseMs": null,
+      "moduleRequestMs": 972.9,
+      "moduleMs": 5510.9,
+      "rendererReadyMs": 7600.8,
+      "firstSceneSubmitMs": 11808,
+      "readyMs": 32374.9,
+      "opener": []
+    },
+    "restartTrace": {
+      "inputAt": 41501.59999999404,
+      "handlerAt": 42680.59999999404,
+      "before": {
+        "geometries": 38,
+        "textures": 18,
+        "programs": 19
+      },
+      "firstFrameSubmittedMs": 5124.1,
+      "firstFrameCpuMs": 3043.1,
+      "firstRenderMs": 3025.5,
+      "after": {
+        "geometries": 48,
+        "textures": 19,
+        "programs": 23
+      },
+      "firstOperations": [
+        {
+          "at": 42708.89999999851,
+          "hunt": 1,
+          "name": "hunt-trail-reset",
+          "detail": "state and replay setup",
+          "durationMs": 28
+        },
+        {
+          "at": 43206.79999999702,
+          "hunt": 1,
+          "name": "audio-initialize",
+          "detail": "Web Audio",
+          "durationMs": 490.6
+        },
+        {
+          "at": 43222.39999999851,
+          "hunt": 1,
+          "name": "hunt-scene-entry",
+          "detail": "HUD and gesture audio",
+          "durationMs": 513.3
+        },
+        {
+          "at": 43397,
+          "hunt": 1,
+          "name": "hunt-opening-entities",
+          "detail": "trail entity population",
+          "durationMs": 174.6
+        },
+        {
+          "at": 43404.19999999553,
+          "hunt": 1,
+          "name": "audio-decode-start",
+          "detail": "instruments"
+        },
+        {
+          "at": 43596.79999999702,
+          "hunt": 1,
+          "name": "wildlife-art",
+          "detail": "mallard",
+          "durationMs": 0.7
+        },
+        {
+          "at": 43596.89999999851,
+          "hunt": 1,
+          "name": "wildlife-fallback",
+          "detail": {
+            "species": "mallard",
+            "reason": "preparing"
+          }
+        },
+        {
+          "at": 43596.89999999851,
+          "hunt": 1,
+          "name": "wildlife-visible",
+          "detail": "mallard"
+        }
+      ],
+      "nextAnimationCallbackMs": 5695.2,
+      "firstPresentationIntervalMs": 586.7
+    },
+    "capabilities": {
+      "longTasks": true,
+      "namedResourceHooks": true,
+      "gpuExecutionTime": null
+    },
+    "longTasksSupported": true,
+    "longTasks": [
+      {
+        "at": 999817.3999999985,
+        "duration": 67
+      },
+      {
+        "at": 1000210.099999994,
+        "duration": 62
+      },
+      {
+        "at": 1000730.299999997,
+        "duration": 152
+      },
+      {
+        "at": 1002016.1999999955,
+        "duration": 72
+      },
+      {
+        "at": 1002786.799999997,
+        "duration": 121
+      },
+      {
+        "at": 1002908.099999994,
+        "duration": 73
+      },
+      {
+        "at": 1004828.8999999985,
+        "duration": 363
+      },
+      {
+        "at": 1006108.299999997,
+        "duration": 66
+      },
+      {
+        "at": 1007116.5,
+        "duration": 73
+      },
+      {
+        "at": 1007813.3999999985,
+        "duration": 56
+      },
+      {
+        "at": 1010091.3999999985,
+        "duration": 79
+      },
+      {
+        "at": 1012188.5,
+        "duration": 204
+      },
+      {
+        "at": 1016809.799999997,
+        "duration": 214
+      },
+      {
+        "at": 1017024.3999999985,
+        "duration": 59
+      },
+      {
+        "at": 1024017.6999999955,
+        "duration": 104
+      },
+      {
+        "at": 1024818.599999994,
+        "duration": 75
+      },
+      {
+        "at": 1025828.6999999955,
+        "duration": 87
+      },
+      {
+        "at": 1026926.799999997,
+        "duration": 59
+      },
+      {
+        "at": 1027816.299999997,
+        "duration": 66
+      },
+      {
+        "at": 1027979.099999994,
+        "duration": 211
+      },
+      {
+        "at": 1028190.1999999955,
+        "duration": 115
+      },
+      {
+        "at": 1029312.099999994,
+        "duration": 57
+      },
+      {
+        "at": 1034705.6999999955,
+        "duration": 61
+      },
+      {
+        "at": 1037130.1999999955,
+        "duration": 198
+      },
+      {
+        "at": 1044086.799999997,
+        "duration": 124
+      },
+      {
+        "at": 1048231,
+        "duration": 53
+      },
+      {
+        "at": 1050328.1999999955,
+        "duration": 94
+      },
+      {
+        "at": 1050422.599999994,
+        "duration": 77
+      },
+      {
+        "at": 1052612,
+        "duration": 163
+      },
+      {
+        "at": 1055114.3999999985,
+        "duration": 76
+      },
+      {
+        "at": 1056217.799999997,
+        "duration": 68
+      },
+      {
+        "at": 1057226.3999999985,
+        "duration": 85
+      }
+    ],
+    "audio": {
+      "voices": 0,
+      "buffers": 1,
+      "beds": 7,
+      "decodedBytes": 6040976
+    },
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "66c529e"
+    },
+    "cameraMotion": {
+      "frames": 1049,
+      "gaps": 0,
+      "peakYawDegS": 2.663270007458879,
+      "peakAccelDegS2": 0.7577174091797189,
+      "peakAlignmentDeg": 0.37197216339786493,
+      "peakLateralM": 0.20697378639373554,
+      "bends": 1,
+      "bendSeconds": 12.791666666667005,
+      "peakDegPerM": 0.20573349902375393,
+      "turnTargetSamples": 186,
+      "outsideFrame": 0,
+      "recent": [
+        {
+          "time": 14.050000000000276,
+          "distance": 176.2905953333373,
+          "comfort": true,
+          "alignmentDeg": 0.1523916257621652,
+          "pathDeg": 9.650370341158135,
+          "yawDeg": 9.8027619669203,
+          "yawDegS": 1.4654620134758645,
+          "accelDegS2": -0.4470447039252597,
+          "lateralM": 0.10687255898096715,
+          "curveDegM": 0.10816218038529456,
+          "bendSeconds": 11.175000000000255,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.15000000000028,
+          "distance": 177.7011713333374,
+          "comfort": true,
+          "alignmentDeg": 0.146051860569605,
+          "pathDeg": 9.800634872951246,
+          "yawDeg": 9.94668673352085,
+          "yawDegS": 1.420450740473374,
+          "accelDegS2": -0.45227462506932253,
+          "lateralM": 0.13130333770990554,
+          "curveDegM": 0.10482548289617624,
+          "bendSeconds": 11.275000000000258,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.25000000000028,
+          "distance": 179.11395000000414,
+          "comfort": true,
+          "alignmentDeg": 0.13968351390582015,
+          "pathDeg": 9.946396903012738,
+          "yawDeg": 10.08608041691856,
+          "yawDegS": 1.3749288964195479,
+          "accelDegS2": -0.4572915558451496,
+          "lateralM": 0.14978784998738837,
+          "curveDegM": 0.10146103205154926,
+          "bendSeconds": 11.37500000000026,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.350000000000282,
+          "distance": 180.5289313333376,
+          "comfort": true,
+          "alignmentDeg": 0.13328960624043823,
+          "pathDeg": 10.087603597214367,
+          "yawDeg": 10.220893203454803,
+          "yawDegS": 1.3289178024905455,
+          "accelDegS2": -0.46209513084891374,
+          "lateralM": 0.16375983866792976,
+          "curveDegM": 0.09807047824530142,
+          "bendSeconds": 11.47500000000026,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.450000000000284,
+          "distance": 181.94611533333773,
+          "comfort": true,
+          "alignmentDeg": 0.12687313503674977,
+          "pathDeg": 10.224204278431678,
+          "yawDeg": 10.35107741346843,
+          "yawDegS": 1.282438810808527,
+          "accelDegS2": -0.46668507833793327,
+          "lateralM": 0.1743197774477807,
+          "curveDegM": 0.09465546450086706,
+          "bendSeconds": 11.575000000000262,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.550000000000285,
+          "distance": 183.36550200000448,
+          "comfort": true,
+          "alignmentDeg": 0.12043707397591043,
+          "pathDeg": 10.356150429903678,
+          "yawDeg": 10.476587503879589,
+          "yawDegS": 1.235513295866657,
+          "accelDegS2": -0.47106120719451317,
+          "lateralM": 0.18230081823428645,
+          "curveDegM": 0.09121762580369049,
+          "bendSeconds": 11.675000000000264,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.650000000000286,
+          "distance": 184.78709133333794,
+          "comfort": true,
+          "alignmentDeg": 0.11398437235693885,
+          "pathDeg": 10.483395697636086,
+          "yawDeg": 10.597380069993024,
+          "yawDegS": 1.18816264727076,
+          "accelDegS2": -0.47522339320913076,
+          "lateralM": 0.18833275992667686,
+          "curveDegM": 0.08775858853528486,
+          "bendSeconds": 11.775000000000265,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.750000000000288,
+          "distance": 186.21088333333805,
+          "comfort": true,
+          "alignmentDeg": 0.10751795466669148,
+          "pathDeg": 10.605895891984089,
+          "yawDeg": 10.71341384665078,
+          "yawDegS": 1.1404082637753992,
+          "accelDegS2": -0.47917156648525755,
+          "lateralM": 0.19289160344968947,
+          "curveDegM": 0.0842799700070348,
+          "bendSeconds": 11.875000000000266,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.85000000000029,
+          "distance": 187.63687800000483,
+          "comfort": true,
+          "alignmentDeg": 0.10104072031393631,
+          "pathDeg": 10.723608988549099,
+          "yawDeg": 10.824649708863037,
+          "yawDegS": 1.0922715485881365,
+          "accelDegS2": -0.48290569875856926,
+          "lateralM": 0.19633710326889298,
+          "curveDegM": 0.08078337809144985,
+          "bendSeconds": 11.975000000000268,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 14.95000000000029,
+          "distance": 189.06507533333826,
+          "comfort": true,
+          "alignmentDeg": 0.09455554352095474,
+          "pathDeg": 10.836495128522035,
+          "yawDeg": 10.93105067204299,
+          "yawDegS": 1.0437739059334843,
+          "accelDegS2": -0.48642579109393413,
+          "lateralM": 0.19894115601378104,
+          "curveDegM": 0.07727041094821417,
+          "bendSeconds": 12.07500000000027,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 15.050000000000349,
+          "distance": 190.49553433333838,
+          "comfort": true,
+          "alignmentDeg": 0.08806500579946216,
+          "pathDeg": 10.944520970009986,
+          "yawDeg": 11.032585975809447,
+          "yawDegS": 0.9950719410529203,
+          "accelDegS2": -0.4865481194596645,
+          "lateralM": 0.20090925674028504,
+          "curveDegM": 0.07374251116096568,
+          "bendSeconds": 12.175000000000328,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 15.150000000000352,
+          "distance": 191.92860900000514,
+          "comfort": true,
+          "alignmentDeg": 0.0815703292521266,
+          "pathDeg": 11.047675211621993,
+          "yawDeg": 11.129245540874118,
+          "yawDegS": 0.9462057710367829,
+          "accelDegS2": -0.4901420913196273,
+          "lateralM": 0.20239671527092673,
+          "curveDegM": 0.0702003803322442,
+          "bendSeconds": 12.27500000000033,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 15.250000000000353,
+          "distance": 193.36435833333857,
+          "comfort": true,
+          "alignmentDeg": 0.07507405726208954,
+          "pathDeg": 11.145924014482683,
+          "yawDeg": 11.220998071744772,
+          "yawDegS": 0.896992528688072,
+          "accelDegS2": -0.4935246813755896,
+          "lateralM": 0.20352091224447544,
+          "curveDegM": 0.06664543607547604,
+          "bendSeconds": 12.375000000000332,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 15.350000000000355,
+          "distance": 194.80278233333868,
+          "comfort": true,
+          "alignmentDeg": 0.0685789822186815,
+          "pathDeg": 11.23923111388226,
+          "yawDeg": 11.307810096100942,
+          "yawDegS": 0.8474533939173701,
+          "accelDegS2": -0.49669517205052016,
+          "lateralM": 0.2043705620392764,
+          "curveDegM": 0.06307923449878974,
+          "bendSeconds": 12.475000000000334,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 15.450000000000356,
+          "distance": 196.24388100000544,
+          "comfort": true,
+          "alignmentDeg": 0.06208787813836282,
+          "pathDeg": 11.3275623857056,
+          "yawDeg": 11.389650263843961,
+          "yawDegS": 0.7976096194593383,
+          "accelDegS2": -0.4996528260905544,
+          "lateralM": 0.20501271354011918,
+          "curveDegM": 0.059503324972609524,
+          "bendSeconds": 12.575000000000335,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 15.550000000000358,
+          "distance": 197.68765433333888,
+          "comfort": true,
+          "alignmentDeg": 0.05560350122387008,
+          "pathDeg": 11.410885853302153,
+          "yawDeg": 11.466489354526024,
+          "yawDegS": 0.7474825335195747,
+          "accelDegS2": -0.5023968751894736,
+          "lateralM": 0.20549804120400683,
+          "curveDegM": 0.05591925029877205,
+          "bendSeconds": 12.675000000000336,
+          "targets": 3,
+          "outside": 0
+        },
+        {
+          "time": 15.65000000000036,
+          "distance": 199.134102333339,
+          "comfort": true,
+          "alignmentDeg": 0.04912859052572846,
+          "pathDeg": 11.489171694571771,
+          "yawDeg": 11.538300285097499,
+          "yawDegS": 0.6970935433399525,
+          "accelDegS2": -0.5049265117904432,
+          "lateralM": 0.20586484396165172,
+          "curveDegM": 0.05232854694905349,
+          "bendSeconds": 12.775000000000338,
+          "targets": 4,
+          "outside": 0
+        },
+        {
+          "time": 15.75000000000036,
+          "distance": 200.5832250000058,
+          "comfort": true,
+          "alignmentDeg": 0.04266586869726457,
+          "pathDeg": 11.56239224936738,
+          "yawDeg": 11.605058118064644,
+          "yawDegS": 0.646464139670893,
+          "accelDegS2": -0.5072408799718428,
+          "lateralM": 0.2061420675222012,
+          "curveDegM": 0.048732745368566845,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 15.850000000000362,
+          "distance": 202.03502233333924,
+          "comfort": true,
+          "alignmentDeg": 0.03621804283307698,
+          "pathDeg": 11.630522027309915,
+          "yawDeg": 11.666740070142993,
+          "yawDegS": 0.5956159020678478,
+          "accelDegS2": -0.5093390678158711,
+          "lateralM": 0.20635158858201286,
+          "curveDegM": 0.04513337033919705,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 15.950000000000363,
+          "distance": 203.48949433333937,
+          "comfort": true,
+          "alignmentDeg": 0.029787805380913968,
+          "pathDeg": 11.69353771610479,
+          "yawDeg": 11.723325521485704,
+          "yawDegS": 0.544570504959321,
+          "accelDegS2": -0.5112200992217081,
+          "lateralM": 0.20650994119251131,
+          "curveDegM": 0.04153194139806815,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.050000000000423,
+          "distance": 204.94664100000617,
+          "comfort": true,
+          "alignmentDeg": 0.02337783511688407,
+          "pathDeg": 11.751418190442845,
+          "yawDeg": 11.774796025559729,
+          "yawDegS": 0.4933497244014121,
+          "accelDegS2": -0.5128829282608031,
+          "lateralM": 0.20662962152094266,
+          "curveDegM": 0.03792997330578651,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.150000000000425,
+          "distance": 206.40646233333962,
+          "comfort": true,
+          "alignmentDeg": 0.01699079817318395,
+          "pathDeg": 11.804144521561792,
+          "yawDeg": 11.821135319734976,
+          "yawDegS": 0.44197544546945733,
+          "accelDegS2": -0.5143264325300193,
+          "lateralM": 0.20672007396734382,
+          "curveDegM": 0.034328976559021625,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.250000000000426,
+          "distance": 207.86895833333978,
+          "comfort": true,
+          "alignmentDeg": 0.010629349107669621,
+          "pathDeg": 11.851699987536977,
+          "yawDeg": 11.862329336644645,
+          "yawDegS": 0.39046967018982426,
+          "accelDegS2": -0.5155494081537906,
+          "lateralM": 0.2067884364557082,
+          "curveDegM": 0.030730457941801573,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.350000000000428,
+          "distance": 209.33412900000656,
+          "comfort": true,
+          "alignmentDeg": 0.004296132004426986,
+          "pathDeg": 11.894070084362626,
+          "yawDeg": 11.898366216367053,
+          "yawDegS": 0.3388545259414421,
+          "accelDegS2": -0.5165505655475978,
+          "lateralM": 0.20684010371293926,
+          "curveDegM": 0.027135921109750306,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.45000000000043,
+          "distance": 210.80197433333998,
+          "comfort": true,
+          "alignmentDeg": -0.0020062184060225083,
+          "pathDeg": 11.93124253787685,
+          "yawDeg": 11.929236319470828,
+          "yawDegS": 0.2871522742469188,
+          "accelDegS2": -0.5173285257596983,
+          "lateralM": 0.20687915298591997,
+          "curveDegM": 0.02354686720132509,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.55000000000043,
+          "distance": 212.2724943333401,
+          "comfort": true,
+          "alignmentDeg": -0.00827507561783805,
+          "pathDeg": 11.963207316575309,
+          "yawDeg": 11.95493224095747,
+          "yawDegS": 0.2353853198600215,
+          "accelDegS2": -0.5178818181410377,
+          "lateralM": 0.20690866579155553,
+          "curveDegM": 0.01996479546999524,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.650000000000432,
+          "distance": 213.74568900000685,
+          "comfort": true,
+          "alignmentDeg": -0.01450782022375068,
+          "pathDeg": 11.989956645349945,
+          "yawDeg": 11.975448825126193,
+          "yawDegS": 0.1835762200789134,
+          "accelDegS2": -0.5182088779293315,
+          "lateralM": 0.20693097109021874,
+          "curveDegM": 0.01639120393117988,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.750000000000433,
+          "distance": 215.2215583333403,
+          "comfort": true,
+          "alignmentDeg": -0.020701838803139784,
+          "pathDeg": 12.011485020180157,
+          "yawDeg": 11.990783181377017,
+          "yawDegS": 0.13174769416158155,
+          "accelDegS2": -0.5183080461345257,
+          "lateralM": 0.20694782907229659,
+          "curveDegM": 0.012827590017660075,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.850000000000435,
+          "distance": 216.70010233334042,
+          "comfort": true,
+          "alignmentDeg": -0.026854522835741697,
+          "pathDeg": 12.027789223794768,
+          "yawDeg": 12.000934700959027,
+          "yawDegS": 0.07992263278868675,
+          "accelDegS2": -0.5181775693728091,
+          "lateralM": 0.20696057006106527,
+          "curveDegM": 0.00927545123710066,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 16.950000000000436,
+          "distance": 218.1813210000072,
+          "comfort": true,
+          "alignmentDeg": -0.03296326765227653,
+          "pathDeg": 12.038868342313618,
+          "yawDeg": 12.005905074661342,
+          "yawDegS": 0.028124107455614205,
+          "accelDegS2": -0.5178156006280122,
+          "lateralM": 0.20697019949322626,
+          "curveDegM": 0.0057362858252294445,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.050000000000495,
+          "distance": 219.66521433334063,
+          "comfort": true,
+          "alignmentDeg": -0.03902547143363261,
+          "pathDeg": 12.044723782868,
+          "yawDeg": 12.005698311434365,
+          "yawDegS": -0.02362462030197765,
+          "accelDegS2": -0.5172202016446671,
+          "lateralM": 0.19305724876349917,
+          "curveDegM": 0.0022115933881869695,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.150000000000496,
+          "distance": 221.15178233334078,
+          "comfort": true,
+          "alignmentDeg": -0.04503853426984371,
+          "pathDeg": 12.045359292189309,
+          "yawDeg": 12.000320757919464,
+          "yawDegS": -0.07530008994347757,
+          "accelDegS2": -0.516389345939356,
+          "lateralM": 0.15281267430854117,
+          "curveDegM": -0.0012971244724885003,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.250000000000497,
+          "distance": 222.64102500000757,
+          "comfort": true,
+          "alignmentDeg": -0.050999857290148484,
+          "pathDeg": 12.040780976145205,
+          "yawDeg": 11.989781118855056,
+          "yawDegS": -0.1268786333089164,
+          "accelDegS2": -0.5153209221612844,
+          "lateralM": 0.08993687601278055,
+          "curveDegM": -0.0047883635588093125,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.3500000000005,
+          "distance": 224.13294233334102,
+          "comfort": true,
+          "alignmentDeg": -0.05690684187539293,
+          "pathDeg": 12.030997320192387,
+          "yawDeg": 11.974090478316995,
+          "yawDegS": -0.1783363664897555,
+          "accelDegS2": -0.5140127406989284,
+          "lateralM": 0.021016414045879728,
+          "curveDegM": -0.008260616505764207,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.4500000000005,
+          "distance": 225.62753433334117,
+          "comfort": true,
+          "alignmentDeg": -0.06275688896375657,
+          "pathDeg": 12.016019210704776,
+          "yawDeg": 11.95326232174102,
+          "yawDegS": -0.22964918224584013,
+          "accelDegS2": -0.5124625381569868,
+          "lateralM": -0.03429841010731516,
+          "curveDegM": -0.01171237224779438,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.5500000000005,
+          "distance": 227.12480100000798,
+          "comfort": true,
+          "alignmentDeg": -0.06854739846045914,
+          "pathDeg": 11.995859957125383,
+          "yawDeg": 11.927312558664923,
+          "yawDegS": -0.2807927430900784,
+          "accelDegS2": -0.5106679851881729,
+          "lateralM": -0.07644139132035943,
+          "curveDegM": -0.015142115528810347,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.650000000000507,
+          "distance": 228.62474233334143,
+          "comfort": true,
+          "alignmentDeg": -0.07427576876243926,
+          "pathDeg": 11.970535314879687,
+          "yawDeg": 11.896259546117246,
+          "yawDegS": -0.33174247516173866,
+          "accelDegS2": -0.5086266945597402,
+          "lateralM": -0.10832308945655655,
+          "curveDegM": -0.01854832646223438,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.750000000000508,
+          "distance": 230.1273583333416,
+          "comfort": true,
+          "alignmentDeg": -0.0799393964080641,
+          "pathDeg": 11.940063508977719,
+          "yawDeg": 11.860124112569654,
+          "yawDegS": -0.3824735629579248,
+          "accelDegS2": -0.5063362304966921,
+          "lateralM": -0.1324213656109774,
+          "curveDegM": -0.021929480147446057,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.85000000000051,
+          "distance": 231.63264900000834,
+          "comfort": true,
+          "alignmentDeg": -0.08553567586181225,
+          "pathDeg": 11.904465258221526,
+          "yawDeg": 11.818929582359713,
+          "yawDegS": -0.43296094504125787,
+          "accelDegS2": -0.5037941182138782,
+          "lateralM": -0.150634662601407,
+          "curveDegM": -0.02528404634893469,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 17.95000000000051,
+          "distance": 233.14061433334177,
+          "comfort": true,
+          "alignmentDeg": -0.0910619994441917,
+          "pathDeg": 11.863763799924048,
+          "yawDeg": 11.772701800479856,
+          "yawDegS": -0.4831793108445642,
+          "accelDegS2": -0.5009978560759066,
+          "lateralM": -0.1643999930216744,
+          "curveDegM": -0.028610489244323644,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.05000000000057,
+          "distance": 234.6512543333419,
+          "comfort": true,
+          "alignmentDeg": -0.09651575741537098,
+          "pathDeg": 11.817984915035023,
+          "yawDeg": 11.721469157619651,
+          "yawDegS": -0.5331030986301998,
+          "accelDegS2": -0.49794492733340173,
+          "lateralM": -0.1748036072345449,
+          "curveDegM": -0.03190726724731145,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.15000000000057,
+          "distance": 236.16456900000867,
+          "comfort": true,
+          "alignmentDeg": -0.1018943382221508,
+          "pathDeg": 11.767156953559148,
+          "yawDeg": 11.665262615336998,
+          "yawDegS": -0.5827064947383575,
+          "accelDegS2": -0.49463281260346775,
+          "lateralM": -0.18266648980647004,
+          "curveDegM": -0.03517283291137495,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.250000000000572,
+          "distance": 237.68055833334213,
+          "comfort": true,
+          "alignmentDeg": -0.10719512891623251,
+          "pathDeg": 11.711310860141321,
+          "yawDeg": 11.604115731225088,
+          "yawDegS": -0.6319634342222559,
+          "accelDegS2": -0.4910590056650175,
+          "lateralM": -0.18860912862260037,
+          "curveDegM": -0.038405632919922855,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.350000000000573,
+          "distance": 239.19922233334225,
+          "comfort": true,
+          "alignmentDeg": -0.1124155157516581,
+          "pathDeg": 11.65048019968407,
+          "yawDeg": 11.538064683932411,
+          "yawDegS": -0.6808476029229743,
+          "accelDegS2": -0.4872210268723554,
+          "lateralM": -0.19310047842171563,
+          "curveDegM": -0.04160410816831756,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.450000000000575,
+          "distance": 240.72056100000904,
+          "comfort": true,
+          "alignmentDeg": -0.11755288496889824,
+          "pathDeg": 11.584701182852074,
+          "yawDeg": 11.467148297883176,
+          "yawDegS": -0.7293324411312572,
+          "accelDegS2": -0.4831164401413538,
+          "lateralM": -0.19649496757711682,
+          "curveDegM": -0.04476669394296335,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.550000000000576,
+          "distance": 242.24457433334248,
+          "comfort": true,
+          "alignmentDeg": -0.12260462377184685,
+          "pathDeg": 11.51401269130952,
+          "yawDeg": 11.391408067537673,
+          "yawDegS": -0.7773911488745495,
+          "accelDegS2": -0.4787428691911606,
+          "lateralM": -0.19906046729131943,
+          "curveDegM": -0.04789182020236013,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.65833333333391,
+          "distance": 243.8986070648241,
+          "comfort": true,
+          "alignmentDeg": -0.12797768145463181,
+          "pathDeg": 11.43194157424645,
+          "yawDeg": 11.303963892791817,
+          "yawDegS": -0.828942513456024,
+          "accelDegS2": -0.355174006685229,
+          "lateralM": -0.20093190645622494,
+          "curveDegM": -0.05123327482443976,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.758333333333912,
+          "distance": 245.42819262037978,
+          "comfort": true,
+          "alignmentDeg": -0.13284264275992108,
+          "pathDeg": 11.351161704427794,
+          "yawDeg": 11.218319061667872,
+          "yawDegS": -0.8760263639840783,
+          "accelDegS2": -0.4687574033469813,
+          "lateralM": -0.17606629838523835,
+          "curveDegM": -0.05427529675423191,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.858333333333913,
+          "distance": 246.96045284260214,
+          "comfort": true,
+          "alignmentDeg": -0.1376139372795111,
+          "pathDeg": 11.265609320380165,
+          "yawDeg": 11.127995383100654,
+          "yawDegS": -0.9226000234000314,
+          "accelDegS2": -0.463540437336198,
+          "lateralM": -0.13659017590548417,
+          "curveDegM": -0.057274989422105786,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 18.958333333333915,
+          "distance": 248.49538773149118,
+          "comfort": true,
+          "alignmentDeg": -0.14228897055848125,
+          "pathDeg": 11.175334460357577,
+          "yawDeg": 11.033045489799095,
+          "yawDegS": -0.9686358032446827,
+          "accelDegS2": -0.45804578991192496,
+          "lateralM": -0.10359672243755247,
+          "curveDegM": -0.06023076625619407,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.058333333333973,
+          "distance": 250.03299728704687,
+          "comfort": true,
+          "alignmentDeg": -0.146865157244148,
+          "pathDeg": 11.080389951485841,
+          "yawDeg": 10.933524794241695,
+          "yawDegS": -1.0141058299999741,
+          "accelDegS2": -0.45227167789167394,
+          "lateralM": -0.0783297479748668,
+          "curveDegM": -0.06314103851544585,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.158333333333974,
+          "distance": 251.57328150926926,
+          "comfort": true,
+          "alignmentDeg": -0.1513399233355217,
+          "pathDeg": 10.980831429549948,
+          "yawDeg": 10.829491506214426,
+          "yawDegS": -1.0589820619642833,
+          "accelDegS2": -0.44621649456041046,
+          "lateralM": -0.05920314508511226,
+          "curveDegM": -0.06600421627565677,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.258333333333976,
+          "distance": 253.11624039815828,
+          "comfort": true,
+          "alignmentDeg": -0.1557107086496247,
+          "pathDeg": 10.876717357186633,
+          "yawDeg": 10.721006648537008,
+          "yawDegS": -1.103236308275543,
+          "accelDegS2": -0.43987883349783446,
+          "lateralM": -0.04474500100938106,
+          "curveDegM": -0.06881870954114032,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.358333333333977,
+          "distance": 254.66187395371395,
+          "comfort": true,
+          "alignmentDeg": -0.15997496950329848,
+          "pathDeg": 10.768109040268943,
+          "yawDeg": 10.608134070765644,
+          "yawDegS": -1.1468402500138708,
+          "accelDegS2": -0.4332575073392459,
+          "lateralM": -0.033817562095621145,
+          "curveDegM": -0.07158292948340558,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.45833333333398,
+          "distance": 256.21018217593627,
+          "comfort": true,
+          "alignmentDeg": -0.16413018160988446,
+          "pathDeg": 10.655070642265592,
+          "yawDeg": 10.490940460655708,
+          "yawDegS": -1.1897654635194892,
+          "accelDegS2": -0.4263515713740685,
+          "lateralM": -0.02555876497986498,
+          "curveDegM": -0.07429528980763243,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.55833333333398,
+          "distance": 257.7611650648253,
+          "comfort": true,
+          "alignmentDeg": -0.16817384318708853,
+          "pathDeg": 10.537669196354747,
+          "yawDeg": 10.36949535316766,
+          "yawDegS": -1.231983445867155,
+          "accelDegS2": -0.41916034475682873,
+          "lateralM": -0.01931689912743395,
+          "curveDegM": -0.07695420824707189,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.65833333333398,
+          "distance": 259.31482262038105,
+          "comfort": true,
+          "alignmentDeg": -0.17210347827181555,
+          "pathDeg": 10.415974615069603,
+          "yawDeg": 10.243871136797786,
+          "yawDegS": -1.2734656425293516,
+          "accelDegS2": -0.4116834322565721,
+          "lateralM": -0.014599398303630329,
+          "curveDegM": -0.07955810818491066,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.758333333333983,
+          "distance": 260.87115484260346,
+          "comfort": true,
+          "alignmentDeg": -0.17591664023728085,
+          "pathDeg": 10.290059697252183,
+          "yawDeg": 10.114143057014902,
+          "yawDegS": -1.314183477217843,
+          "accelDegS2": -0.40392074602888683,
+          "lateralM": -0.011033987873495299,
+          "curveDegM": -0.08210542040238582,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.858333333333984,
+          "distance": 262.4301617314925,
+          "comfort": true,
+          "alignmentDeg": -0.17961091550503888,
+          "pathDeg": 10.16000013209158,
+          "yawDeg": 9.980389216586541,
+          "yawDegS": -1.35410838389882,
+          "accelDegS2": -0.3958725275656794,
+          "lateralM": -0.008339308638249499,
+          "curveDegM": -0.0845945849513005,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        },
+        {
+          "time": 19.958333333333986,
+          "distance": 263.99184328704825,
+          "comfort": true,
+          "alignmentDeg": -0.18318392744428735,
+          "pathDeg": 10.02587450002412,
+          "yawDeg": 9.842690572579833,
+          "yawDegS": -1.393211840920474,
+          "accelDegS2": -0.387539368310817,
+          "lateralM": -0.0063027138837730146,
+          "curveDegM": -0.08702405314830647,
+          "bendSeconds": 0,
+          "targets": 0,
+          "outside": 0
+        }
+      ],
+      "bendsPerMinute": 2.998750520616303,
+      "peakAccelAt": 0.05833333333333333
+    },
+    "courseHistory": {
+      "completed": [],
+      "deaths": {},
+      "byAppearance": {},
+      "byType": {},
+      "byEncounter": {}
+    },
+    "activeHunt": {
+      "ruleset": "migration-30-wildcard-solo-1",
+      "course": "migration-30-wildcard-solo-1",
+      "difficultyVersion": "wildcard-local-r2",
+      "replayVersion": null,
+      "rankedEligible": false,
+      "seed": 7,
+      "elapsed": 20.016666666666666,
+      "speed": 15.645791111111109,
+      "stage": 2,
+      "endlessElapsed": null,
+      "endlessPhase": null,
+      "pressure": {
+        "phase": "Great Migration",
+        "gateChance": 0.55,
+        "relief": 0.12,
+        "decisionGap": 1.22,
+        "gateGap": 1.6,
+        "forkScale": 1
+      },
+      "encounteredPatterns": {
+        "course": "migration-30-wildcard-solo-1",
+        "seed": 7,
+        "revision": 2,
+        "stages": {
+          "1": {
+            "rows": 9,
+            "vertical": 1,
+            "choices": 1,
+            "recovery": 0,
+            "minimumReserve": 1.182028694578715
+          },
+          "2": {
+            "rows": 3,
+            "vertical": 1,
+            "choices": 0,
+            "recovery": 0,
+            "minimumReserve": 0.7675424743672696
+          }
+        },
+        "recentRows": [
+          {
+            "id": 6,
+            "at": 142.24397427082215,
+            "time": 11.587046526516788,
+            "stage": 1,
+            "pattern": "single",
+            "primary": 1,
+            "exits": [
+              1
+            ],
+            "designs": [
+              "wrack"
+            ],
+            "gapSeconds": 1.6370234782574702,
+            "reserveSeconds": 1.378658388845041,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 7,
+            "at": 164.20092610251234,
+            "time": 13.186429918617943,
+            "stage": 1,
+            "pattern": "single",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "designs": [
+              "planks"
+            ],
+            "gapSeconds": 1.5993833921011547,
+            "reserveSeconds": 1.182028694578715,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 8,
+            "at": 186.77437121381334,
+            "time": 14.789533889084124,
+            "stage": 1,
+            "pattern": "forked-timber",
+            "primary": 1,
+            "exits": [
+              1,
+              -1,
+              0
+            ],
+            "designs": [
+              "leaning-tree"
+            ],
+            "gapSeconds": 1.6031039704661811,
+            "reserveSeconds": 1.1911891101664762,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 9,
+            "at": 210.6482226949627,
+            "time": 16.439533889084124,
+            "stage": 2,
+            "pattern": "timber-chute",
+            "primary": 1,
+            "exits": [
+              1
+            ],
+            "gate": "slide",
+            "designs": [
+              "moss",
+              "pile",
+              "crown"
+            ],
+            "gapSeconds": 1.6500000000000004,
+            "reserveSeconds": 0.7675424743672696,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 10,
+            "at": 235.60981030441314,
+            "time": 18.113361999218018,
+            "stage": 2,
+            "pattern": "single",
+            "primary": -1,
+            "exits": [
+              -1
+            ],
+            "designs": [
+              "tree"
+            ],
+            "gapSeconds": 1.6738281101338934,
+            "reserveSeconds": 1.1020644569067615,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 11,
+            "at": 259.44976092445523,
+            "time": 19.667010418770978,
+            "stage": 2,
+            "pattern": "single",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "designs": [
+              "fence"
+            ],
+            "gapSeconds": 1.5536484195529603,
+            "reserveSeconds": 1.1589185079977842,
+            "reserveKind": "lateral",
+            "flags": []
+          }
+        ],
+        "watch": {},
+        "passageRows": {},
+        "rows": 12,
+        "obstacles": {
+          "stream": 1,
+          "log": 2,
+          "fence": 2,
+          "root": 1,
+          "rock": 1,
+          "drift": 1,
+          "leaning-tree": 1,
+          "branch": 1,
+          "tree": 2,
+          "fallen": 1
+        },
+        "appearances": {
+          "stream": 1,
+          "planks": 2,
+          "fence": 2,
+          "root": 1,
+          "rock": 1,
+          "wrack": 1,
+          "leaning-tree": 1,
+          "moss": 1,
+          "pile": 1,
+          "crown": 1,
+          "tree": 1
+        },
+        "families": {
+          "opening": 1,
+          "creek-crossing": 1,
+          "single": 8,
+          "forked-timber": 1,
+          "timber-chute": 1
+        },
+        "patterns": {
+          "opening": 1,
+          "creek-crossing": 1,
+          "single": 8,
+          "forked-timber": 1,
+          "timber-chute": 1
+        },
+        "repeatedPatterns": 6,
+        "jumpOpportunities": 8,
+        "slideOpportunities": 2,
+        "gates": {
+          "jump": 1,
+          "slide": 1
+        },
+        "routeCounts": {
+          "1": 11,
+          "3": 1
+        },
+        "choices": 1,
+        "mixedChoices": 0,
+        "recoveryRows": 0,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "primarySweeps": 1,
+        "consecutiveSweeps": 0,
+        "primarySteps": {
+          "stay": 5,
+          "L": 2,
+          "R": 4,
+          "LL": 1
+        },
+        "mandatory": {
+          "sequences": {},
+          "lateralRows": 0,
+          "maxLateralRows": 0,
+          "consecutiveSweeps": 0
+        },
+        "accepted": {
+          "moves": {
+            "jump": 1,
+            "left": 4,
+            "right": 4,
+            "slide": 1
+          },
+          "maxConsecutiveLateral": 5,
+          "sweepReversals": 0
+        },
+        "openingLateral": {
+          "samples": 12,
+          "minimumSeconds": 0.7675424743672696,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0
+        },
+        "reaction": {
+          "samples": 0,
+          "minimumSeconds": null,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0,
+          "meanSeconds": null
+        }
+      },
+      "generatedPatterns": {
+        "rows": 22,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "earliestModeledReserve": null,
+        "generatedThrough": 35.543822827417685
+      },
+      "pickupRules": "treats and retrieves"
+    },
+    "lastCompletedHunt": null,
+    "idlePreviewRuleset": null,
+    "fairness": {
+      "ruleset": "migration-30-wildcard-solo-1",
+      "course": "migration-30-wildcard-solo-1",
+      "difficultyVersion": "wildcard-local-r2",
+      "replayVersion": null,
+      "rankedEligible": false,
+      "seed": 7,
+      "elapsed": 20.016666666666666,
+      "speed": 15.645791111111109,
+      "stage": 2,
+      "endlessElapsed": null,
+      "endlessPhase": null,
+      "pressure": {
+        "phase": "Great Migration",
+        "gateChance": 0.55,
+        "relief": 0.12,
+        "decisionGap": 1.22,
+        "gateGap": 1.6,
+        "forkScale": 1
+      },
+      "encounteredPatterns": {
+        "course": "migration-30-wildcard-solo-1",
+        "seed": 7,
+        "revision": 2,
+        "stages": {
+          "1": {
+            "rows": 9,
+            "vertical": 1,
+            "choices": 1,
+            "recovery": 0,
+            "minimumReserve": 1.182028694578715
+          },
+          "2": {
+            "rows": 3,
+            "vertical": 1,
+            "choices": 0,
+            "recovery": 0,
+            "minimumReserve": 0.7675424743672696
+          }
+        },
+        "recentRows": [
+          {
+            "id": 6,
+            "at": 142.24397427082215,
+            "time": 11.587046526516788,
+            "stage": 1,
+            "pattern": "single",
+            "primary": 1,
+            "exits": [
+              1
+            ],
+            "designs": [
+              "wrack"
+            ],
+            "gapSeconds": 1.6370234782574702,
+            "reserveSeconds": 1.378658388845041,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 7,
+            "at": 164.20092610251234,
+            "time": 13.186429918617943,
+            "stage": 1,
+            "pattern": "single",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "designs": [
+              "planks"
+            ],
+            "gapSeconds": 1.5993833921011547,
+            "reserveSeconds": 1.182028694578715,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 8,
+            "at": 186.77437121381334,
+            "time": 14.789533889084124,
+            "stage": 1,
+            "pattern": "forked-timber",
+            "primary": 1,
+            "exits": [
+              1,
+              -1,
+              0
+            ],
+            "designs": [
+              "leaning-tree"
+            ],
+            "gapSeconds": 1.6031039704661811,
+            "reserveSeconds": 1.1911891101664762,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 9,
+            "at": 210.6482226949627,
+            "time": 16.439533889084124,
+            "stage": 2,
+            "pattern": "timber-chute",
+            "primary": 1,
+            "exits": [
+              1
+            ],
+            "gate": "slide",
+            "designs": [
+              "moss",
+              "pile",
+              "crown"
+            ],
+            "gapSeconds": 1.6500000000000004,
+            "reserveSeconds": 0.7675424743672696,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 10,
+            "at": 235.60981030441314,
+            "time": 18.113361999218018,
+            "stage": 2,
+            "pattern": "single",
+            "primary": -1,
+            "exits": [
+              -1
+            ],
+            "designs": [
+              "tree"
+            ],
+            "gapSeconds": 1.6738281101338934,
+            "reserveSeconds": 1.1020644569067615,
+            "reserveKind": "lateral",
+            "flags": []
+          },
+          {
+            "id": 11,
+            "at": 259.44976092445523,
+            "time": 19.667010418770978,
+            "stage": 2,
+            "pattern": "single",
+            "primary": 0,
+            "exits": [
+              0
+            ],
+            "designs": [
+              "fence"
+            ],
+            "gapSeconds": 1.5536484195529603,
+            "reserveSeconds": 1.1589185079977842,
+            "reserveKind": "lateral",
+            "flags": []
+          }
+        ],
+        "watch": {},
+        "passageRows": {},
+        "rows": 12,
+        "obstacles": {
+          "stream": 1,
+          "log": 2,
+          "fence": 2,
+          "root": 1,
+          "rock": 1,
+          "drift": 1,
+          "leaning-tree": 1,
+          "branch": 1,
+          "tree": 2,
+          "fallen": 1
+        },
+        "appearances": {
+          "stream": 1,
+          "planks": 2,
+          "fence": 2,
+          "root": 1,
+          "rock": 1,
+          "wrack": 1,
+          "leaning-tree": 1,
+          "moss": 1,
+          "pile": 1,
+          "crown": 1,
+          "tree": 1
+        },
+        "families": {
+          "opening": 1,
+          "creek-crossing": 1,
+          "single": 8,
+          "forked-timber": 1,
+          "timber-chute": 1
+        },
+        "patterns": {
+          "opening": 1,
+          "creek-crossing": 1,
+          "single": 8,
+          "forked-timber": 1,
+          "timber-chute": 1
+        },
+        "repeatedPatterns": 6,
+        "jumpOpportunities": 8,
+        "slideOpportunities": 2,
+        "gates": {
+          "jump": 1,
+          "slide": 1
+        },
+        "routeCounts": {
+          "1": 11,
+          "3": 1
+        },
+        "choices": 1,
+        "mixedChoices": 0,
+        "recoveryRows": 0,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "primarySweeps": 1,
+        "consecutiveSweeps": 0,
+        "primarySteps": {
+          "stay": 5,
+          "L": 2,
+          "R": 4,
+          "LL": 1
+        },
+        "mandatory": {
+          "sequences": {},
+          "lateralRows": 0,
+          "maxLateralRows": 0,
+          "consecutiveSweeps": 0
+        },
+        "accepted": {
+          "moves": {
+            "jump": 1,
+            "left": 4,
+            "right": 4,
+            "slide": 1
+          },
+          "maxConsecutiveLateral": 5,
+          "sweepReversals": 0
+        },
+        "openingLateral": {
+          "samples": 12,
+          "minimumSeconds": 0.7675424743672696,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0
+        },
+        "reaction": {
+          "samples": 0,
+          "minimumSeconds": null,
+          "requiredSeconds": 0.42,
+          "belowWindow": 0,
+          "meanSeconds": null
+        }
+      },
+      "generatedPatterns": {
+        "rows": 22,
+        "rejectedCandidates": 0,
+        "fallbackRows": 0,
+        "earliestModeledReserve": null,
+        "generatedThrough": 35.543822827417685
+      },
+      "pickupRules": "treats and retrieves",
+      "wilderness": {
+        "maxSections": 0,
+        "tested": 0,
+        "culled": 0,
+        "visible": 0,
+        "slots": 0
+      },
+      "lane": 0,
+      "movement": {
+        "x": -8.220545997651793e-15,
+        "jump": 0,
+        "slide": 0
+      },
+      "recentInputs": [
+        {
+          "move": "jump",
+          "tick": 338,
+          "elapsed": 2.8166666666666638,
+          "lane": 0,
+          "x": 0,
+          "jump": 0.92,
+          "slide": 0,
+          "eventAt": 116906.39999999851,
+          "queuedAt": 116914.5,
+          "acceptedAt": 116918.09999999404,
+          "submittedAt": 116931.39999999851
+        },
+        {
+          "move": "left",
+          "tick": 460,
+          "elapsed": 3.8333333333333304,
+          "lane": -1,
+          "x": 0,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 141468.8999999985,
+          "queuedAt": 141474.69999999553,
+          "acceptedAt": 141475.3999999985,
+          "submittedAt": 141492.29999999702
+        },
+        {
+          "move": "right",
+          "tick": 661,
+          "elapsed": 5.508333333333359,
+          "lane": 0,
+          "x": -2.299999999999999,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 186635.29999999702,
+          "queuedAt": 186666.09999999404,
+          "acceptedAt": 186666.29999999702,
+          "submittedAt": 186676.29999999702
+        },
+        {
+          "move": "right",
+          "tick": 1062,
+          "elapsed": 8.849999999999952,
+          "lane": 1,
+          "x": -1.3728468081790553e-37,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 365736.19999999553,
+          "queuedAt": 365777.59999999404,
+          "acceptedAt": 365777.59999999404,
+          "submittedAt": 365796
+        },
+        {
+          "move": "left",
+          "tick": 1456,
+          "elapsed": 12.133333333333326,
+          "lane": 0,
+          "x": 2.299999999999999,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 551999.6999999955,
+          "queuedAt": 552005.8999999985,
+          "acceptedAt": 552006,
+          "submittedAt": 552011.5
+        },
+        {
+          "move": "right",
+          "tick": 1647,
+          "elapsed": 13.724999999999959,
+          "lane": 1,
+          "x": 2.1934529561444814e-17,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 646211.3999999985,
+          "queuedAt": 646211.599999994,
+          "acceptedAt": 646214,
+          "submittedAt": 646315.799999997
+        },
+        {
+          "move": "slide",
+          "tick": 1921,
+          "elapsed": 16.008333333333333,
+          "lane": 1,
+          "x": 2.299999999999999,
+          "jump": 0,
+          "slide": 0.87,
+          "eventAt": 787824.099999994,
+          "queuedAt": 787824.299999997,
+          "acceptedAt": 787824.599999994,
+          "submittedAt": 787873.6999999955
+        },
+        {
+          "move": "left",
+          "tick": 2037,
+          "elapsed": 16.974999999999945,
+          "lane": 0,
+          "x": 2.299999999999999,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 860623.5,
+          "queuedAt": 860623.599999994,
+          "acceptedAt": 860623.799999997,
+          "submittedAt": 860630.599999994
+        },
+        {
+          "move": "left",
+          "tick": 2057,
+          "elapsed": 17.14166666666666,
+          "lane": -1,
+          "x": 0.1405288062087652,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 869105.1999999955,
+          "queuedAt": 869105.5,
+          "acceptedAt": 869105.6999999955,
+          "submittedAt": 869108.599999994
+        },
+        {
+          "move": "right",
+          "tick": 2238,
+          "elapsed": 18.649999999999963,
+          "lane": 0,
+          "x": -2.299999999999999,
+          "jump": 0,
+          "slide": 0,
+          "eventAt": 972917.8999999985,
+          "queuedAt": 972918.099999994,
+          "acceptedAt": 972918.1999999955,
+          "submittedAt": 972923.5
+        }
+      ],
+      "fatal": null,
+      "nearbyHazards": [
+        {
+          "type": "fence",
+          "lane": 1,
+          "ahead": -5.454298445915242,
+          "pattern": "single",
+          "rowId": 11
+        },
+        {
+          "type": "rock",
+          "lane": -1,
+          "ahead": 18.944331886058364,
+          "pattern": "single",
+          "rowId": 12
+        },
+        {
+          "type": "stream",
+          "lane": 0,
+          "ahead": 43.317028226988725,
+          "pattern": "creek-crossing",
+          "rowId": 13
+        },
+        {
+          "type": "root",
+          "lane": -1,
+          "ahead": 71.53374975695561,
+          "pattern": "single",
+          "rowId": 14
+        },
+        {
+          "type": "log",
+          "lane": -1,
+          "ahead": 98.77663587612898,
+          "pattern": "single",
+          "rowId": 15
+        }
+      ]
+    }
+  }
+}

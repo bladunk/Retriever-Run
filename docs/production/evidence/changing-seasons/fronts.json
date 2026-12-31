@@ -1,0 +1,78 @@
+{
+  "runtime": "65b66fe",
+  "measure": "routeWeatherAt(seconds,seed).to.name",
+  "firstSeed": 1,
+  "lastSeed": 4096,
+  "targets": {
+    "27": {
+      "Overcast": 657,
+      "Morning fog": 710,
+      "Partly cloudy": 705,
+      "River mist": 653,
+      "Heavy rain": 708,
+      "Light rain": 663
+    },
+    "81": {
+      "Heavy rain": 639,
+      "Light rain": 1338,
+      "River mist": 743,
+      "Partly cloudy": 677,
+      "Clear skies": 699
+    },
+    "162": {
+      "Light rain": 682,
+      "Partly cloudy": 648,
+      "Overcast": 710,
+      "Windy": 1388,
+      "Clear skies": 668
+    },
+    "270": {
+      "River mist": 635,
+      "Windy": 665,
+      "Partly cloudy": 704,
+      "Light rain": 697,
+      "Clear skies": 692,
+      "Overcast": 703
+    },
+    "351": {
+      "River mist": 694,
+      "Clear skies": 690,
+      "Light snow": 682,
+      "Overcast": 690,
+      "Sleet": 661,
+      "Partly cloudy": 679
+    },
+    "405": {
+      "Alpine sunbreak": 1003,
+      "High-country snow": 1011,
+      "Cold river mist": 550,
+      "Drifting snow": 523,
+      "Partly cloudy": 536,
+      "Light snow": 473
+    },
+    "459": {
+      "Light snow": 534,
+      "High-country snow": 989,
+      "Partly cloudy": 504,
+      "Alpine sunbreak": 1027,
+      "Drifting snow": 538,
+      "Cold river mist": 504
+    },
+    "540": {
+      "Drifting snow": 486,
+      "Alpine sunbreak": 1007,
+      "High-country snow": 1036,
+      "Partly cloudy": 530,
+      "Light snow": 533,
+      "Cold river mist": 504
+    },
+    "621": {
+      "High-country snow": 1007,
+      "Drifting snow": 528,
+      "Alpine sunbreak": 980,
+      "Light snow": 532,
+      "Cold river mist": 502,
+      "Partly cloudy": 547
+    }
+  }
+}

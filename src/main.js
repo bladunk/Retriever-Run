@@ -785,7 +785,7 @@ function initialize() {
       const skyEvent = !inspecting && skyDiscovery(discoveriesPlan,display.elapsed)
       const strength = inspecting ? Number(Boolean(studio.nature)) : discoveryStrength(skyEvent,display.elapsed)
       const weather = atmosphere.update(display.elapsed, visualTime, reduceMotion() ? .34 : preset.weather, distance,
-        inspecting ? studio.lighting : 'route', inspecting ? studio.nature : skyEvent?.effect, strength)
+        inspecting ? studio.lighting : 'route', inspecting ? studio.nature : skyEvent?.effect, strength, signSeed)
       if (idle) titleWeather = weather
       setRockWeather(weather)
       trailPose = {
@@ -823,6 +823,7 @@ function initialize() {
       const region = regionAt(display.elapsed)
       leaves(region.index, distance, visualTime, weather, preset.detail, reduceMotion())
       camera.updateMatrixWorld()
+      terrain.cull(camera)
       if (cameraMotion && mode === 'running' && !inspecting && !replaying)
         cameraMotion.sample(ms, display.elapsed, distance, follow, camera, entities, comfort, huntPatterns)
       if (mode === 'running' && !diagnosticsRequested) {

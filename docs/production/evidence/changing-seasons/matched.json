@@ -1,0 +1,572 @@
+[
+  {
+    "to": "Cypress",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 26,
+      "inputs": 4,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 188308.0,
+      "medianDraws": 70.0,
+      "over180k": 27,
+      "over100": 0,
+      "peakAt": 30.7,
+      "draws": 73,
+      "triangles": 199653,
+      "geometries": 58,
+      "textures": 20,
+      "programs": 22
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 165307.5,
+      "medianDraws": 70.5,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 30.7,
+      "draws": 75,
+      "triangles": 175680,
+      "geometries": 72,
+      "textures": 26,
+      "programs": 26
+    }
+  },
+  {
+    "to": "Delta",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 56,
+      "inputs": 4,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 160527.0,
+      "medianDraws": 71.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 59.1,
+      "draws": 75,
+      "triangles": 179993,
+      "geometries": 72,
+      "textures": 20,
+      "programs": 25
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 139721.5,
+      "medianDraws": 68.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 58.7,
+      "draws": 71,
+      "triangles": 149661,
+      "geometries": 88,
+      "textures": 26,
+      "programs": 29
+    }
+  },
+  {
+    "to": "Flooded Timber",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 86.5,
+      "inputs": 4,
+      "seed": 31
+    },
+    "first": 20,
+    "last": 49,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 163302.0,
+      "medianDraws": 75.0,
+      "over180k": 3,
+      "over100": 0,
+      "peakAt": 90.7,
+      "draws": 79,
+      "triangles": 180303,
+      "geometries": 71,
+      "textures": 18,
+      "programs": 26
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 146541.5,
+      "medianDraws": 74.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 90.5,
+      "draws": 80,
+      "triangles": 164723,
+      "geometries": 97,
+      "textures": 26,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Ozarks",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 116,
+      "inputs": 5,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 163057.5,
+      "medianDraws": 68.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 120.0,
+      "draws": 73,
+      "triangles": 178369,
+      "geometries": 75,
+      "textures": 23,
+      "programs": 27
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 141579.0,
+      "medianDraws": 65.5,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 118.8,
+      "draws": 70,
+      "triangles": 148485,
+      "geometries": 99,
+      "textures": 26,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Farm",
+    "take": {
+      "fps": 10,
+      "seconds": 10,
+      "from": 144,
+      "inputs": 9,
+      "seed": 31
+    },
+    "first": 45,
+    "last": 74,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 158569.5,
+      "medianDraws": 76.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 149.3,
+      "draws": 80,
+      "triangles": 169077,
+      "geometries": 79,
+      "textures": 19,
+      "programs": 30
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 136363.5,
+      "medianDraws": 70.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 149,
+      "draws": 77,
+      "triangles": 151120,
+      "geometries": 99,
+      "textures": 24,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Platte",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 177,
+      "inputs": 7,
+      "seed": 31
+    },
+    "first": 15,
+    "last": 44,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 131921.5,
+      "medianDraws": 69.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 180.3,
+      "draws": 73,
+      "triangles": 141962,
+      "geometries": 67,
+      "textures": 19,
+      "programs": 26
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 117400.0,
+      "medianDraws": 64.5,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 180.3,
+      "draws": 70,
+      "triangles": 129903,
+      "geometries": 99,
+      "textures": 24,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Sandhills",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 206,
+      "inputs": 5,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 122154.0,
+      "medianDraws": 58.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 209.2,
+      "draws": 63,
+      "triangles": 131380,
+      "geometries": 68,
+      "textures": 21,
+      "programs": 26
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 110779.0,
+      "medianDraws": 55.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 209.2,
+      "draws": 60,
+      "triangles": 114904,
+      "geometries": 102,
+      "textures": 24,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Potholes",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 237,
+      "inputs": 6,
+      "seed": 31
+    },
+    "first": 15,
+    "last": 44,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 128522.5,
+      "medianDraws": 62.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 240.7,
+      "draws": 64,
+      "triangles": 138640,
+      "geometries": 69,
+      "textures": 16,
+      "programs": 25
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 125916.5,
+      "medianDraws": 60.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 239.8,
+      "draws": 63,
+      "triangles": 133563,
+      "geometries": 106,
+      "textures": 24,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Northern Dakota",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 266,
+      "inputs": 6,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 138141.0,
+      "medianDraws": 65.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 269.4,
+      "draws": 68,
+      "triangles": 148806,
+      "geometries": 66,
+      "textures": 18,
+      "programs": 27
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 127402.0,
+      "medianDraws": 61.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 269.4,
+      "draws": 64,
+      "triangles": 138552,
+      "geometries": 103,
+      "textures": 24,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Manitoba",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 298,
+      "inputs": 5,
+      "seed": 31
+    },
+    "first": 5,
+    "last": 34,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 142430.5,
+      "medianDraws": 63.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 299.6,
+      "draws": 67,
+      "triangles": 153201,
+      "geometries": 63,
+      "textures": 18,
+      "programs": 25
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 127452.0,
+      "medianDraws": 59.5,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 299.6,
+      "draws": 62,
+      "triangles": 136142,
+      "geometries": 104,
+      "textures": 24,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Parklands",
+    "take": {
+      "fps": 10,
+      "seconds": 10,
+      "from": 322,
+      "inputs": 7,
+      "seed": 31
+    },
+    "first": 65,
+    "last": 94,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 145525.0,
+      "medianDraws": 67.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 330.8,
+      "draws": 69,
+      "triangles": 155248,
+      "geometries": 77,
+      "textures": 17,
+      "programs": 27
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 126567.0,
+      "medianDraws": 62.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 329.7,
+      "draws": 65,
+      "triangles": 133147,
+      "geometries": 106,
+      "textures": 24,
+      "programs": 30
+    }
+  },
+  {
+    "to": "Boreal",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 356,
+      "inputs": 7,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 160162.0,
+      "medianDraws": 61.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 361.0,
+      "draws": 66,
+      "triangles": 175852,
+      "geometries": 67,
+      "textures": 17,
+      "programs": 24
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 136128.5,
+      "medianDraws": 62.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 360.9,
+      "draws": 66,
+      "triangles": 145602,
+      "geometries": 107,
+      "textures": 24,
+      "programs": 31
+    }
+  },
+  {
+    "to": "Foothills",
+    "take": {
+      "fps": 10,
+      "seconds": 6,
+      "from": 386,
+      "inputs": 7,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 152975.5,
+      "medianDraws": 71.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 388.9,
+      "draws": 79,
+      "triangles": 177181,
+      "geometries": 74,
+      "textures": 18,
+      "programs": 26
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 129120.0,
+      "medianDraws": 68.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 388.8,
+      "draws": 75,
+      "triangles": 136665,
+      "geometries": 106,
+      "textures": 24,
+      "programs": 32
+    }
+  },
+  {
+    "to": "Rockies",
+    "take": {
+      "fps": 10,
+      "seconds": 10,
+      "from": 416,
+      "inputs": 9,
+      "seed": 31
+    },
+    "first": 25,
+    "last": 54,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 153657.5,
+      "medianDraws": 66.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 419.8,
+      "draws": 71,
+      "triangles": 163691,
+      "geometries": 69,
+      "textures": 16,
+      "programs": 26
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 130653.0,
+      "medianDraws": 62.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 418.6,
+      "draws": 66,
+      "triangles": 139903,
+      "geometries": 111,
+      "textures": 24,
+      "programs": 33
+    }
+  },
+  {
+    "to": "Endless",
+    "take": {
+      "fps": 10,
+      "seconds": 7,
+      "from": 445,
+      "inputs": 7,
+      "seed": 31
+    },
+    "first": 35,
+    "last": 64,
+    "original": {
+      "frames": 30,
+      "medianTriangles": 133488.0,
+      "medianDraws": 62.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 450.9,
+      "draws": 68,
+      "triangles": 141969,
+      "geometries": 72,
+      "textures": 16,
+      "programs": 25
+    },
+    "candidate": {
+      "frames": 30,
+      "medianTriangles": 120790.0,
+      "medianDraws": 59.0,
+      "over180k": 0,
+      "over100": 0,
+      "peakAt": 448.7,
+      "draws": 66,
+      "triangles": 125026,
+      "geometries": 114,
+      "textures": 24,
+      "programs": 33
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "seed": 7,
+  "seconds": 613,
+  "distance": 16324.299184206742,
+  "tiles": 7,
+  "weather": "Drifting snow",
+  "draws": 69,
+  "triangles": 163239,
+  "geometries": 62,
+  "textures": 19,
+  "drawingBuffer": {
+    "width": 320,
+    "height": 568,
+    "scale": 1,
+    "devicePixelRatio": 1,
+    "preset": "balanced"
+  },
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "5bd72d3"
+  }
+}

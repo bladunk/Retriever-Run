@@ -1004,7 +1004,7 @@ try {
     const length = option('seconds', 3.5)
     const requested = option('from-seconds', 449)
     assert.ok([10, 12, 15, 24, 30, 60].includes(fps))
-    assert.ok(Number.isFinite(length) && length > 0 && length <= 165)
+    assert.ok(Number.isFinite(length) && length > 0 && length <= 900)
     const ticksPerFrame = 120 / fps
     const from = Array.from({length:19}, (_,index) => requested + index/2).find(time => {
       const { pose } = simulateMastery(seed,time,{gauntlet:true,wildcard})
@@ -1043,10 +1043,16 @@ try {
         if (args.includes('motion-costs')) costs.push(await page.evaluate(() => {
           const { draws, triangles, geometries, textures, programs } = window.retrieverPerformance()
           const { ticks, elapsed, distance } = window.retrieverSimulationState()
-          return { ticks,elapsed,distance,draws,triangles,geometries,textures,programs }
+          const weather = document.querySelector('#weather')?.textContent
+          return { ticks,elapsed,distance,draws,triangles,geometries,textures,programs,weather }
         }))
-        if (index%(fps*5)===0) console.log('Portrait frame',index)
+        if (index%(fps*5)===0) {
+          console.log('Portrait frame',index)
+          if (costs.length && index%(fps*30)===0)
+            await writeFile(resolve(output,'costs.json'),JSON.stringify(costs)+'\n')
+        }
       }
+      if (args.includes('gl-trace')) await writeFile(resolve(output,'gl.json'),JSON.stringify(await page.evaluate(() => window.glTrace))+'\n')
       if (costs.length) await writeFile(resolve(output,'costs.json'),JSON.stringify(costs)+'\n')
       const data = await page.evaluate(() => ({
         driver:(gl => gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER))(document.querySelector('#trail').getContext('webgl2')),

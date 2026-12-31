@@ -1,0 +1,80 @@
+{
+  "Flooded Timber / Main": {
+    "frames": 30,
+    "medianTriangles": 174509.0,
+    "medianDraws": 77.0,
+    "over180k": 8,
+    "over100": 0,
+    "peakAt": 99.7,
+    "draws": 82,
+    "triangles": 194268,
+    "geometries": 72,
+    "textures": 25,
+    "programs": 28
+  },
+  "Flooded Timber / First pass": {
+    "frames": 30,
+    "medianTriangles": 156703.5,
+    "medianDraws": 77.0,
+    "over180k": 0,
+    "over100": 0,
+    "peakAt": 99.7,
+    "draws": 80,
+    "triangles": 172712,
+    "geometries": 72,
+    "textures": 19,
+    "programs": 28
+  },
+  "Flooded Timber / Revised": {
+    "frames": 30,
+    "medianTriangles": 158688.5,
+    "medianDraws": 80.0,
+    "over180k": 0,
+    "over100": 0,
+    "peakAt": 99.7,
+    "draws": 83,
+    "triangles": 172840,
+    "geometries": 97,
+    "textures": 26,
+    "programs": 30
+  },
+  "Rockies / Main": {
+    "frames": 30,
+    "medianTriangles": 137890.5,
+    "medianDraws": 59.0,
+    "over180k": 0,
+    "over100": 0,
+    "peakAt": 439.7,
+    "draws": 63,
+    "triangles": 146438,
+    "geometries": 67,
+    "textures": 16,
+    "programs": 24
+  },
+  "Rockies / First pass": {
+    "frames": 30,
+    "medianTriangles": 121318.5,
+    "medianDraws": 56.0,
+    "over180k": 0,
+    "over100": 0,
+    "peakAt": 439.4,
+    "draws": 60,
+    "triangles": 126788,
+    "geometries": 67,
+    "textures": 22,
+    "programs": 24
+  },
+  "Rockies / Revised": {
+    "frames": 30,
+    "medianTriangles": 123195.0,
+    "medianDraws": 59.0,
+    "over180k": 0,
+    "over100": 0,
+    "peakAt": 438.5,
+    "draws": 62,
+    "triangles": 129885,
+    "geometries": 111,
+    "textures": 24,
+    "programs": 33
+  }
+}

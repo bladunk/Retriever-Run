@@ -413,7 +413,9 @@ export function buildTile(index, seed = 0) {
           key === 'platte' && (ground<-.37 || i>3 || Math.abs(x)<18+21*valleyOpening(at)) ||
           key === 'prairie' && i===0 && index%3!==0) continue
       const stunting = colors.index>=12 ? 1-.036*Math.min(14,Math.max(0,ground)) : 1
-      const height = colors.treeScale * stunting * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
+      const stand = expeditionBlend(at)
+      const scale = T.MathUtils.lerp(stand.from.treeScale,stand.to.treeScale,stand.blend)
+      const height = scale * stunting * (key === 'flyway' ? 1.22 : 1) * (i % 5 === 3 ? between(4.1, 6.3) : between(6.0, northern ? 13.9 : 11.9))
       const heading = headingAt(at)
       // Fixed two-batch partition, independent of camera and graphics level.
       const kind = colors.index>=12 ? Number(Math.abs(x)>14 || i%5===4)
@@ -630,6 +632,8 @@ export function buildTile(index, seed = 0) {
     if (y < (marsh ? -1.06 : -.72) || marsh && y > .38 && i % 3) continue
     const heading = headingAt(at)
     reeds.push(centerAt(at) - base + x + (Math.cos(heading)-1)*innerOffset(x), y - .020, start - at - Math.sin(heading)*innerOffset(x))
+    const fringe = expeditionBlend(at)
+    vegetationTint.setHex(fringe.from.grass).lerp(otherTint.setHex(fringe.to.grass),fringe.blend)
     tint.setHex(0xf4e6c3).lerp(vegetationTint, .42 + random() * .32).toArray(reeds, reeds.length)
     if (i % 7 === 0) habitats.push({ distance: at, side, lateral: x, depth: waterline - y,
       kind: y < waterline ? 'shallow-water' : colors.habitats[1] })

@@ -32,10 +32,13 @@ export function expeditionBlend(distance) {
 }
 
 export function atmosphereBlend(seconds) {
+  // Skylight and water anticipate the shorter soil blend. Keep
+  // the midpoint on the original sign.
+  const halfWidth = 6
   const region = regionAt(seconds)
-  const next = expeditionRegions[region.index + Number(seconds >= region.seconds + transitionSeconds)]
-  if (next?.index && Math.abs(seconds - next.seconds) < transitionSeconds) {
-    return blending(expeditionRegions[next.index - 1], next, (seconds - next.seconds + transitionSeconds) / (2 * transitionSeconds))
+  const next = expeditionRegions[region.index + Number(seconds >= region.seconds + halfWidth)]
+  if (next?.index && Math.abs(seconds - next.seconds) < halfWidth) {
+    return blending(expeditionRegions[next.index - 1], next, (seconds - next.seconds + halfWidth) / (2 * halfWidth))
   }
   return blending(region, region, 0)
 }

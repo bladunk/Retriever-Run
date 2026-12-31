@@ -64,7 +64,7 @@ export const horizonShader = `
     // Preserve the snowline in bad weather, and let sky color drive haze.
     float luma = dot(art,vec3(.2126,.7152,.0722));
     art = mix(art,vec3(.84,.96,1.04)*luma, overcast*.65);
-    float light = mix(.81,.99,highland) - overcast * mix(.57,.10,highland);
+    float light = mix(.81,.99,highland) - overcast * mix(.57,.38,highland);
     art *= mix(vec3(1.),vec3(.93,1.02,1.09),highland);
     return mix(sky,art,mask*light);
   }

@@ -150,10 +150,10 @@ export function createNorthernHorizon(scene) {
     return { mountain, geometries }
   })
   let wasVisible = false
-  return (distance, northern, snow, color, detail, finish, vista = 0) => {
+  return (distance, northern, snow, color, detail, finish, vista = 0, cloud = 0) => {
     haze.value.copy(color)
     frost.value = snow
-    amount.value = northern
+    amount.value = northern*(1-.24*cloud)
     const {from,to,blend} = alpineView(distance)
     const exposure = .54*T.MathUtils.lerp(from.ridge,to.ridge,blend)
     for (const [index, { mountain: ridge, geometries }] of mountains.entries()) {
@@ -161,7 +161,10 @@ export function createNorthernHorizon(scene) {
       ridge.material.uniforms.horizonDetail.value = Number(detail > .80)
       ridge.material.uniforms.finish.value = finish
       ridge.visible = northern > 0
-      ridge.scale.y = 1 - vista * (index ? .59 : .72)
+      // Pull the wooded bench forward without raising its silhouette
+      // across the atlas. Keep its centre fixed to the valley, not steering.
+      const depth = index ? .72 : 1
+      ridge.scale.set(depth, depth*(1-vista*(index ? .56 : .72)), depth)
       ridge.material.uniforms.exposure.value = exposure
       // The valley stays on its world bearing through the alpine bands.
       const origin = horizonPosition(distance, index)

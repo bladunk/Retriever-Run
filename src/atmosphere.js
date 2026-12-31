@@ -2,7 +2,8 @@ import { flywayLight, daylight } from './sunlight.js'
 import * as T from 'three'
 import { waterProfiles } from './landscape-surfaces.js'
 import { seededRandom } from './trail.js'
-import { atmosphereBlend, blendProperty, expeditionRegions, northLevel, snowLevel } from './expedition.js'
+import { atmosphereBlend, blendProperty, northLevel, snowLevel } from './expedition.js'
+import { alpineView } from './alpine-landscape.js'
 import { createNorthernHorizon } from './northern-horizon.js'
 import { createSouthernHorizon } from './southern-horizon.js'
 
@@ -30,6 +31,7 @@ const states = [
 }))
 const reviewLights = { dawn: states[0], overcast: states[1], mist: states[2], rain: states[4], snow: states[6] }
 
+// Retain the original survey clock for historical weather studies.
 const weatherInterval = 34
 const transition = 12
 
@@ -40,24 +42,46 @@ export function weatherAt(time) {
   return { from: states[(Math.max(0, index - 1)) % states.length], to: states[index % states.length], blend }
 }
 
-const mountainWeather = [
-  { ...states[6], name: 'High-country snow', snow: .65 },
-  { ...states[0], name: 'Alpine sunbreak', cloud: .24, wind: .21, light: 1.56 },
-  { ...states[5], name: 'Drifting snow', cloud: .62, snow: .38, wind: .78 },
-  { ...states[2], name: 'Cold river mist', fog: .020, cloud: .57, snow: .08 },
-]
-const mountainArrival = expeditionRegions.at(-1).seconds
+const [dawn, grey, mist, shower, storm, gust, snow, sleet] = states
+const clear = { ...dawn, name:'Clear skies', sky:new T.Color(0x397bb5), horizon:new T.Color(0xc3d4d9),
+  sun:new T.Color(0xffebc5), light:1.58, cloud:.07, fog:.008 }
+const broken = { ...clear, name:'Partly cloudy', cloud:.42, light:1.21, wind:.41, fog:.012 }
+const river = { ...mist, name:'River mist', fog:.023, cloud:.53 }
+const flurry = { ...snow, name:'Light snow', snow:.36, cloud:.57, wind:.42 }
+const summitSnow = { ...snow, name:'High-country snow', snow:.83, wind:.53 }
+const thaw = { ...clear, name:'Alpine sunbreak', cloud:.24, wind:.21, light:1.56 }
+const spindrift = { ...gust, name:'Drifting snow', cloud:.62, snow:.48, wind:.78 }
+const glen = { ...river, name:'Cold river mist', fog:.020, snow:.06 }
 
-export function routeWeatherAt(time) {
-  if (time < mountainArrival) return weatherAt(time)
-  const elapsed = time - mountainArrival
-  const phaseLength = 37
-  const index = Math.floor(elapsed / phaseLength)
-  return {
-    from: index ? mountainWeather[(index - 1) % mountainWeather.length] : weatherAt(mountainArrival).to,
-    to: mountainWeather[index % mountainWeather.length],
-    blend: T.MathUtils.smoothstep(elapsed % phaseLength, 0, transition),
-  }
+// Visual fronts run on their own clock. Sample by cell, never by render
+// count or course RNG. Repeated entries are regional weights, not forecasts.
+const lowlands = [mist,river,grey,shower,storm,broken]
+const riverCountry = [shower,storm,river,broken,shower,clear]
+const plains = [clear,broken,gust,gust,grey,shower]
+const lakeCountry = [river,grey,broken,gust,shower,clear]
+const shield = [flurry,broken,grey,sleet,river,clear]
+const divide = [summitSnow,thaw,spindrift,glen,broken,flurry,thaw,summitSnow]
+const interval = 27
+
+function front(index,seed) {
+  if (index <= 0) return dawn
+  const time = index*interval
+  const options = time < 75 ? lowlands : time < 150 ? riverCountry : time < 254 ? plains
+    : time < 335 ? lakeCountry : time < 405 ? shield : divide
+  const hash = Math.imul(seed ^ Math.imul(index,0x9e3779b1),0x85ebca6b)
+  const roll = Math.imul(hash ^ (hash >>> 16),0xc2b2ae35) >>> 0
+  // Stagger neighbouring cells to avoid long runs of the same plateau.
+  const pick = Math.floor(roll / 4294967296 * options.length)
+  return options[(pick + index) % options.length]
+}
+
+export function routeWeatherAt(time, seed = 7) {
+  const index = Math.floor(time / interval)
+  const phase = time - index*interval
+  const arrival = 2.4 * Math.sin(index*7.79 + (seed & 255))
+  const duration = 14 + 3 * Math.cos(index*2.8 + (seed & 127))
+  return { from:front(index-1,seed), to:front(index,seed),
+    blend:T.MathUtils.smoothstep(phase,3+arrival,3+arrival+duration) }
 }
 
 const skyVertex = `
@@ -169,7 +193,7 @@ function precipitation(scene, snow) {
   const attr = new T.BufferAttribute(positions, 3)
   attr.setUsage(T.DynamicDrawUsage)
   geometry.setAttribute('position', attr)
-  const material = snow ? new T.PointsMaterial({ color: 0xd8e4e0, size: .047, transparent: true, opacity: .58, depthWrite: false })
+  const material = snow ? new T.PointsMaterial({ color: 0xd8e4e0, size: .067, transparent: true, opacity: .58, depthWrite: false })
     : new T.LineBasicMaterial({ color: 0xc1d5dc, transparent: true, opacity: .25, depthWrite: false })
   const model = snow ? new T.Points(geometry, material) : new T.LineSegments(geometry, material)
   model.frustumCulled = false
@@ -178,20 +202,23 @@ function precipitation(scene, snow) {
     const count = Math.floor(max * amount * budget)
     model.visible = count > 0
     if (!count) return
-    material.opacity = snow ? .50 + amount * .08 : .16 + amount * .072
+    material.opacity = snow ? .46 + amount * .12 : .18 + amount * .075
     const modulo = (value) => ((value % 1) + 1) % 1
     for (let i = 0; i < count; i++) {
       const n = i * 3
       const k = n * vertices
       const speed = snow ? .085 : .63
-      const x = (modulo(seeds[n] + time * wind * (snow ? .048 : .069)) - .5) * 25
-      const y = modulo(seeds[n + 1] - time * speed) * 10 - .05
-      const z = modulo(seeds[n + 2] + time * (snow ? .048 : .125)) * -31 + 7
+      // Bend only the current fall. Multiplying the entire run clock by
+      // changing wind makes all drops race sideways as a front arrives.
+      const fall = modulo(seeds[n + 1] - time * speed * (.89 + .22*seeds[n]))
+      const x = (seeds[n] - .5) * 19 + (.5-fall)*wind*(snow ? 6 : 3.6)
+      const y = fall * 10 - .05
+      const z = modulo(seeds[n + 2] - time * (snow ? .089 : .125)) * -26 + 5
       positions[k] = x + (snow ? Math.sin(time * 1.8 + i * .75) * .38 : 0)
       positions[k + 1] = y
       positions[k + 2] = z
       if (!snow) {
-        positions[k + 3] = x + wind * .14
+        positions[k + 3] = x - wind * .12
         positions[k + 4] = y + .27 + seeds[n + 1] * .16
         positions[k + 5] = z - .072
       }
@@ -235,9 +262,9 @@ export function createAtmosphere(scene) {
   const result = { sun:dawnDirection, name: '', wind: 0, wet: 0, rain: 0, frost: 0, sky: new T.Color(), zenith: new T.Color(),
     light: new T.Color(), waterTint: new T.Color(), waterProfile: new T.Vector4() }
   return {
-    update(elapsed, time, budget, distance = 0, lighting = 'route', effect, strength = 0) {
+    update(elapsed, time, budget, distance = 0, lighting = 'route', effect, strength = 0, seed = 7) {
       const override = reviewLights[lighting]
-      const { from, to, blend } = override ? { from:override, to:override, blend:0 } : routeWeatherAt(elapsed)
+      const { from, to, blend } = override ? { from:override, to:override, blend:0 } : routeWeatherAt(elapsed,seed)
       const lerp = (key) => T.MathUtils.lerp(from[key], to[key], blend)
       const uniforms = sky.material.uniforms
       uniforms.zenith.value.copy(from.sky).lerp(to.sky, blend)
@@ -246,9 +273,10 @@ export function createAtmosphere(scene) {
       const region = atmosphereBlend(elapsed)
       const tint = (target, key, influence) => target.lerp(tone.setHex(region.from[key])
         .lerp(accent.setHex(region.to[key]), region.blend), influence)
-      tint(uniforms.zenith.value, 'sky', .76)
-      tint(uniforms.horizon.value, 'horizon', .70)
-      tint(uniforms.sunColor.value, 'sun', .64)
+      const cloud = lerp('cloud')
+      tint(uniforms.zenith.value, 'sky', .66 - .34*cloud)
+      tint(uniforms.horizon.value, 'horizon', .72 - .34*cloud)
+      tint(uniforms.sunColor.value, 'sun', .68 - .42*cloud)
       const night = effect === 'aurora' ? strength : 0
       const sunbreak = effect === 'sunbreak' ? strength : 0
       uniforms.night.value = night
@@ -256,13 +284,17 @@ export function createAtmosphere(scene) {
       uniforms.zenith.value.lerp(nightSky,night)
       uniforms.horizon.value.lerp(nightHorizon,night)
       uniforms.sunColor.value.lerp(peach,sunbreak*.85).lerp(moon,night)
-      result.frost = snowLevel(region)
+      const alpine = alpineView(distance)
+      const melt = T.MathUtils.lerp(alpine.from.thaw,alpine.to.thaw,alpine.blend)
+      const ice = T.MathUtils.lerp(alpine.from.ice,alpine.to.ice,alpine.blend)
+      const snowfall = lerp('snow')*(1-.89*night)
+      result.frost = Math.min(1, snowLevel(region)*(1-.49*melt) + .18*snowfall + .06*ice)
       southernHorizon(distance, region, uniforms.horizon.value)
       const summit = T.MathUtils.lerp(Number(region.from.kind === 'alpine'), Number(region.to.kind === 'alpine'), region.blend)
       const vista = updateHorizon(region, distance)
-      horizon(distance, northLevel(region), result.frost, uniforms.horizon.value, budget, summit, vista)
+      horizon(distance, northLevel(region), result.frost, uniforms.horizon.value, budget, summit, vista, cloud)
       const lightness = T.MathUtils.lerp(daylight[region.from.index], daylight[region.to.index], region.blend)
-      uniforms.cloud.value = T.MathUtils.clamp(lerp('cloud') - lightness * .24 - sunbreak*.49, .05, .99)
+      uniforms.cloud.value = T.MathUtils.clamp(cloud - lightness * .20 - sunbreak*.49, .05, .99)
       result.waterProfile.fromArray(waterProfiles[region.from.key]).lerp(atmosphereWater.fromArray(waterProfiles[region.to.key]), region.blend)
       uniforms.clock.value = time
       uniforms.skyDetail.value = budget > .53 ? 1 : 0
@@ -271,8 +303,16 @@ export function createAtmosphere(scene) {
       result.zenith.copy(uniforms.zenith.value)
       result.light.copy(uniforms.sunColor.value)
       result.waterTint.setHex(region.from.waterTint).lerp(tone.setHex(region.to.waterTint), region.blend)
+      result.waterTint.lerp(tone.setHex(0x226b70),melt*.46).lerp(accent.setHex(0x79baca),ice*.34)
+      result.cloud = uniforms.cloud.value
+      // Broad cloud umbra moving over world metres. Share the same phase
+      // with the field shader and sample it at the runner for the key light.
+      result.cloudPhase = distance*.032 - time*.17
+      result.cloudShade = 4*result.cloud*(1-result.cloud)*(1-night)
+      const shadow = (.5+.5*Math.sin(result.cloudPhase))*result.cloudShade
       const humidity = T.MathUtils.clamp((lerp('fog')-.012)*54,0,1)
       result.direct = (.22 + .78*(1-uniforms.cloud.value))*(1-.90*night)
+      result.direct *= 1 - .24*shadow
       const begin = air[region.from.key], end = air[region.to.key]
       result.warmth = T.MathUtils.lerp(begin[0],end[0],region.blend)
       const damp = T.MathUtils.lerp(begin[1],end[1],region.blend)
@@ -306,16 +346,17 @@ export function createAtmosphere(scene) {
       front.intensity = .90 - .30*result.direct + shade*.16
       fill.color.lerp(bounce.setHex(0xa9cefa),.20*result.direct)
       sun.intensity *= 1 + .30*result.direct
-      sun.intensity = T.MathUtils.lerp(sun.intensity + .66*sunbreak,.82,night)
+      sun.intensity = T.MathUtils.lerp(sun.intensity*(1-.19*shadow) + .66*sunbreak,.82,night)
       result.rain = lerp('rain') * (1 - result.frost) * (1-Math.max(night,sunbreak))
       result.wind = lerp('wind')
-      result.wet = Math.min(1, result.rain + lerp('snow') * .24)
+      result.snow = snowfall
+      result.wet = Math.min(1, result.rain + snowfall * .18)
       result.twilight = night
       result.southern = T.MathUtils.lerp(Number(region.from.index < 5), Number(region.to.index < 5), region.blend)
       uniforms.southernSky.value = result.southern
       result.name = night > .6 ? 'Aurora twilight' : sunbreak > .6 ? 'Eastern slopes sunbreak' : blend > .5 ? to.name : from.name
       rain(result.rain, time, result.wind, budget)
-      snow(Math.max(lerp('snow') * .56, result.frost * .10)*(1-.89*night), time, result.wind, budget)
+      snow(snowfall, time, result.wind, budget)
       return result
     },
   }

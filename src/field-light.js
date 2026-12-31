@@ -11,6 +11,7 @@ const uniforms = {
   canopyMap: { value:texture },
   fieldOrigin: { value:new T.Vector2() },
   openLight: { value:new T.Vector4() },
+  cloudCover: { value:new T.Vector2() },
   airLight: { value:new T.Color() },
 }
 
@@ -24,6 +25,7 @@ export function installSunlight(index, slot, seedAt) {
 export function moveSunlight(distance, weather, detail) {
   uniforms.fieldOrigin.value.set(centerAt(distance),wrap(distance,period))
   uniforms.openLight.value.set(weather.direct ?? 0, weather.mist ?? 0, detail, weather.warmth ?? 0)
+  uniforms.cloudCover.value.set(weather.cloudPhase ?? 0,weather.cloudShade ?? 0)
   if (weather.sky) uniforms.airLight.value.copy(weather.sky)
 }
 
@@ -50,6 +52,8 @@ export function receiveSunlight(shader) {
     uniform sampler2D canopyMap;
     uniform vec4 openLight;
     uniform vec3 airLight;
+    uniform vec2 cloudCover;
+    uniform vec2 fieldOrigin;
     varying vec3 sunCoord;
   ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
     vec2 fieldUV = sunCoord.xy * vec2(${density/width},${1/period}) + vec2(.5,0.);
@@ -69,6 +73,12 @@ export function receiveSunlight(shader) {
     vec3 sunPool = reflected * vec3(.26,.16,.08)*openLight.x*facingSky;
     vec3 shelter = vec3(.72,.61,.44) * (.4+.60*openLight.x);
     outgoingLight *= vec3(1.) + sunPool - canopy*(shelter+sunPool)*(.58+.42*facingSky);
+    if (openLight.z > .5 && cloudCover.y > .05) {
+      // Local receiver Z restores continuous distance across the mask wrap.
+      float front = cloudCover.x + .032*(sunCoord.y-fieldOrigin.y) + .041*sunCoord.x;
+      float shade = smoothstep(-.64,.79,sin(front)+.23*cos(front*2.31));
+      outgoingLight *= 1. - .12*cloudCover.y*shade*facingSky;
+    }
     float lowMist = (1.-smoothstep(.35,4.,sunCoord.z))*smoothstep(16.,73.,vViewPosition.z);
     outgoingLight += airLight * (lowMist * openLight.y);
     // Floor the diffuse bounce in dense cover. Prevent a dark patch
