@@ -1,6 +1,7 @@
 import { bankSurface, installBank } from './bank-water.js'
 import { installSunlight, moveSunlight } from './field-light.js'
 import * as T from 'three'
+import { plantBatch, showBatch } from './grove-visibility.js'
 import { fitGrove } from './canopy.js'
 import { createChimneySmoke, updateChimneySmoke } from './chimney-smoke.js'
 import { gulfGeometry } from './gulf-models.js'
@@ -9,7 +10,7 @@ import { gulfReady, prepareGulfSurfaces, regionalSurfaceResidency } from './gulf
 import { cornModel } from './corn.js'
 import { environmentAssets, fernTerritories } from './environment-assets.js'
 import { landscapeProfiles } from './migration-landscapes.js'
-import { expeditionRegions, regionAtDistance } from './expedition.js'
+import { expeditionBlend, expeditionRegions, regionAtDistance } from './expedition.js'
 import { fieldAtlasShader } from './field-atlas-shader.js'
 import { landscapeMap, landscapeReady, updateLandscapeQuality, landscapeResidency } from './landscape-atlas.js'
 import { fieldMaterials } from './materials.js'
@@ -231,15 +232,22 @@ function batch(geometry, material, capacity) {
   return mesh
 }
 
-function updateBatch(mesh) {
+function updateBatch(mesh, cull = true) {
+  if (mesh.userData.planted) mesh.userData.planted.count = mesh.count
   if (!mesh.count) return
   mesh.instanceMatrix.needsUpdate = true
   mesh.instanceColor.needsUpdate = true
   mesh.computeBoundingSphere()
+  if (cull) plantBatch(mesh)
 }
 
 export function createTerrain(scene, showSign, probe) {
+  const frustum = new T.Frustum()
+  const view = new T.Matrix4()
   const tint = new T.Color()
+  const leafTint = new T.Color()
+  const russet = new T.Color(0xffbe79)
+  const cool = new T.Color(0xc6e7ff)
   const tiles = Array.from({ length: 7 }, () => {
     const root = new T.Group()
     const ground = new T.Mesh(new T.BufferGeometry(), terrainMaterial)
@@ -381,9 +389,19 @@ export function createTerrain(scene, showSign, probe) {
       }
       dummy.updateMatrix()
       batch.setMatrixAt(batch.count, dummy.matrix)
-      batch.setColorAt(batch.count++, tint.setHex(fieldTints[packet.trees[at + 5]]).multiplyScalar(outer ? .83 : 1))
+      // Broken autumn patches across the hardwoods and aspen belt.
+      // Sample planted metres once, never elapsed time or camera distance.
+      const d = packet.index * segmentLength - dummy.position.z
+      const zone = expeditionBlend(d)
+      const latitude = T.MathUtils.lerp(zone.from.index,zone.to.index,zone.blend)
+      const autumn = Math.max(0,1-Math.abs(latitude-4)*.64,1-Math.abs(latitude-11))
+      const patch = .5 + .5*Math.sin(.083*d + .21*dummy.position.x)
+      leafTint.setHex(fieldTints[packet.trees[at + 5]])
+        .lerp(russet,.49*autumn*patch).lerp(cool,.43*T.MathUtils.smoothstep(latitude,11,13))
+      batch.setColorAt(batch.count++,leafTint.multiplyScalar(outer ? .83 : 1))
     }
-    for (const mesh of [tile.trees, ...tile.forest]) updateBatch(mesh)
+    updateBatch(tile.trees,false)
+    for (const mesh of tile.forest) updateBatch(mesh)
     yield
     for (const [index, mesh] of tile.crops.entries()) {
       mesh.geometry = cropGeometries[packet.harvested ? 2 : index]
@@ -416,7 +434,6 @@ export function createTerrain(scene, showSign, probe) {
         tile.tufts.setMatrixAt(n, dummy.matrix)
         tile.tufts.setColorAt(n, tint.setHex(0xe5e6c6).multiplyScalar(.75 + .065 * (n % 5)))
       }
-      updateBatch(tile.tufts)
     } else if (grasses) {
       tile.tufts.geometry = grasses.models[packet.territory === 'farm' || packet.territory === 'prairie' ? 0 : 1]
       tile.tufts.material = grasses.material
@@ -429,9 +446,9 @@ export function createTerrain(scene, showSign, probe) {
         tile.tufts.setMatrixAt(n, dummy.matrix)
         tile.tufts.setColorAt(n, tint.setHex(fieldTints[n % 3]))
       }
-      updateBatch(tile.tufts)
     }
     yield
+    updateBatch(tile.tufts)
     const fern = fernTerritories.has(packet.territory) ? environmentAssets.get('ferns') : null
     tile.ferns.geometry = fern?.models[0] ?? vegetation[0][0]
     tile.ferns.material = fern?.material ?? reedMaterial
@@ -446,7 +463,7 @@ export function createTerrain(scene, showSign, probe) {
       tile.ferns.setMatrixAt(tile.ferns.count, dummy.matrix)
       tile.ferns.setColorAt(tile.ferns.count++, tint.setHex(0xe1e0c4))
     }
-    updateBatch(tile.ferns)
+    updateBatch(tile.ferns,false)
     tile.usesFernPack = Boolean(fern)
     tile.plantType = packet.plantType
     tile.gulf = gulf
@@ -467,6 +484,7 @@ export function createTerrain(scene, showSign, probe) {
     tile.reeds.count = tile.reedTotal
     tile.reeds.computeBoundingSphere()
     tile.reeds.boundingSphere.radius += .65
+    if (tile.reedTotal) plantBatch(tile.reeds)
     tile.hasChimney = Boolean(packet.chimney)
     if (packet.chimney) tile.smoke.position.fromArray(packet.chimney)
     tile.sign = packet.sign
@@ -608,6 +626,17 @@ export function createTerrain(scene, showSign, probe) {
       terrainSeed = value >>> 0
       for (const tile of tiles) if (tile.index !== null && tile.index < 3 && tile.fauna) tile.encounter = planEncounter(tile.fauna, terrainSeed)
     },
+    cull(camera) {
+      frustum.setFromProjectionMatrix(view.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+      for (const tile of tiles) {
+        if (!tile.root.visible) continue
+        const offset = tile.root.position
+        for (const grove of tile.forest) showBatch(grove,frustum,offset,true)
+        showBatch(tile.tufts,frustum,offset,false)
+        showBatch(tile.reeds,frustum,offset,false,tile.reedLimit)
+        for (const crop of tile.crops) showBatch(crop,frustum,offset,false)
+      }
+    },
     encounters() {
       activeEncounters.length = 0
       for (const tile of tiles) {
@@ -738,20 +767,20 @@ export function createTerrain(scene, showSign, probe) {
         tile.trees.visible = tile.trees.count > 0 && tileStart < 113
         for (const [index, grove] of tile.forest.entries()) {
           const range = detail === 0 ? 64 : detail === 1 ? 86 : 106
-          grove.visible = grove.count > 0 && tileStart < range + (tile.swamp ? index === 1 ? 19 : -9 : 0)
+          grove.visible = grove.userData.planted?.count > 0 && tileStart < range + (tile.swamp ? index === 1 ? 19 : -9 : 0)
         }
-        tile.crops[0].visible = tile.crops[0].count > 0 && tileStart < range[1] + 2
-        tile.crops[1].visible = tile.crops[1].count > 0 &&
+        tile.crops[0].visible = tile.crops[0].userData.planted?.count > 0 && tileStart < range[1] + 2
+        tile.crops[1].visible = tile.crops[1].userData.planted?.count > 0 &&
           tileStart + segmentLength + 2 > range[0] && tileStart < range[3] + 2
         tile.ferns.visible = detail > 0 && fernGPU.ready() && tile.ferns.count > 0 && tileStart < 49
-        tile.tufts.visible = tile.tufts.count > 0 && (tile.gulf || tile.swamp || tile.layeredGrass ? tileStart < (detail > 0 ? 44 : 18)
+        tile.tufts.visible = tile.tufts.userData.planted?.count > 0 && (tile.gulf || tile.swamp || tile.layeredGrass ? tileStart < (detail > 0 ? 44 : 18)
           : detail > 0 && tileStart < 38)
         if (tile.gulf) tile.tufts.geometry = southernModel(detail > 1 && tileStart < 16 ? 'TidalCordgrass' : 'SaltFlatGrass')
         const richPlants = i - center <= (detail === 0 ? 0 : 1) ? 1 : 0
         tile.reeds.geometry = tile.gulf
           ? gulfGeometry(richPlants && detail > 0 ? 'CattailLOD0' : 'CattailLOD1')
           : vegetation[tile.plantType][richPlants]
-        tile.reeds.count = Math.min(tile.reedTotal, i - center < 2 ? nearCount[detail] : farCount[detail])
+        tile.reedLimit = tile.reeds.count = Math.min(tile.reedTotal, i - center < 2 ? nearCount[detail] : farCount[detail])
       }
       if (requestedEnvironment && !usesHabitatPack && !grassGPU.busy() && !treeGPU.busy() && tiles.every(tile => !tile.usesEnvironmentPack)) {
         const started = probe?.stamp()

@@ -1,7 +1,8 @@
+import { expeditionBlend } from './expedition.js'
 import { growTree } from './living-tree.js'
 import { landscapeProfiles } from './migration-landscapes.js'
 import * as T from 'three'
-import { seededRandom } from './trail.js'
+import { seededRandom, segmentLength } from './trail.js'
 
 export const forestProfiles = Object.fromEntries(landscapeProfiles.map(region => [region.key, region.species]))
 
@@ -15,6 +16,17 @@ const northernStands = {
 }
 
 export function forestProfileAt(territory, tile) {
+  // A mixed fringe uses the outer batch to introduce the adjoining
+  // woodland. Retain local near-bank crowns and specialised swamp models.
+  const zone = expeditionBlend((tile+.5)*segmentLength)
+  if (zone.blend > .12 && zone.blend < .88) {
+    const edge = zone.to.key
+    if (edge === 'boreal') return territory === edge ? ['blackSpruce','birch'] : ['aspen','blackSpruce']
+    if (edge === 'parklands') return ['aspen','willow']
+    if (edge === 'ozark') return ['whiteOak','bottomlandOak']
+    if (edge === 'farm') return ['hickory','cottonwood']
+    if (edge === 'foothills') return ['fir','jackPine']
+  }
   const stands = northernStands[territory]
   return stands?.[Math.abs(tile) % stands.length] ?? forestProfiles[territory]
 }

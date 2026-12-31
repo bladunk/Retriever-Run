@@ -9,6 +9,7 @@ import { puddleWidths, puddleLengths, puddleMargin } from './puddle-art.js'
 
 const uniforms = T.UniformsUtils.clone(T.UniformsLib.fog)
 Object.assign(uniforms, { ...skyline,
+  bankRain: { value:0 }, bankCloud: { value:0 },
   waterClock: { value: 0 }, waterDetail: { value: 1 }, waterWeather: { value: 0 }, waterFrost: { value: 0 },
   waterTint: { value: new T.Color(.049, .109, .113) },
   worldOrigin: { value: new T.Vector2() }, waterSky: { value: new T.Color(0xb4c3ba) },
@@ -131,7 +132,7 @@ export const marshWater = new T.ShaderMaterial({
       vec2 drift = p + vec2(.49 * sin(p.x*.64 + p.y*.38), .44 * cos(p.y*.59-p.x*.73));
       drift += southernWater * vec2(.88 * sin(p.y*.19-p.x*.24),.73*cos(p.x*.11+p.y*.17));
       float broad = sin(dot(drift, flow) * 2.23 + waterClock * (.85 + waterProfile.y * 2.6));
-      float crossWave = sin(dot(drift, vec2(-2.1, 3.8)) + waterClock * (1.1 + waterWind * 2.15) + broad * .58);
+      float crossWave = sin(dot(drift, vec2(-2.1, 3.8)) + waterClock * 1.65 + waterWind * 1.5 + broad * .58);
       float ripple = 0.;
       if (waterDetail > .5) {
         float rippleFade = 1. - smoothstep(.11, .28, max(length(dFdx(p)), length(dFdy(p))));
@@ -297,6 +298,8 @@ export const marshWater = new T.ShaderMaterial({
 })
 
 export function updateMarshWater(time, center, distance, weather, detail) {
+  uniforms.bankRain.value = weather.rain ?? 0
+  uniforms.bankCloud.value = weather.cloud ?? 0
   uniforms.waterClock.value = time
   uniforms.waterDetail.value = detail
   uniforms.waterWeather.value = weather.wet
