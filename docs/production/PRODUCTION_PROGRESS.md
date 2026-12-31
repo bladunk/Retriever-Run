@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Assignment 16 · [Changing Seasons](CHANGING_SEASONS.md)** is [draft #84](https://github.com/bladunk/Retriever-Run/pull/84) directly against merged main `325189e` (#83). Codex owns `codex/changing-seasons-16`, runtime `0426133`, capture and survey tools `239e480`. Keep the two stand batches, per-instance wind bounds, terrain slot limits, 3.08 m floor, shared sky/water bearing, seeded front clock, regional soil and atmosphere blends and independent discovery schedule. Preserve the nine Endless bands. No changes to release/version, scoring, replay, save schema, services or production.
+
+The [stand isolation](evidence/changing-seasons/stands.json) measures the culling effect against main. The [assignment report](CHANGING_SEASONS.md) tracks motion evidence, first-pass deficiencies and remaining phone review. Run the local checks before integration. Physical iPhone profiling, save-backed upgrade and rollback and owner approval remain open.
+
+### Historical Assignment 15 handoff
+
 **Assignment 15 · [Northern Frontier](NORTHERN_FRONTIER.md)** is [draft #83](https://github.com/bladunk/Retriever-Run/pull/83) directly against main `7424bc9`, which includes both [Ozark Majesty](OZARK_MAJESTY.md) and [Heartland](HEARTLAND.md). Codex owns `codex/northern-frontier-15`, runtime `bb29bad`. [Matched HUD footage](evidence/northern-frontier/comparison.mp4) · [Mountain iterations](evidence/northern-frontier/basin.jpg) · [Alpine benchmarks](evidence/northern-frontier/labs.jpg) · [Gauntlet parity](evidence/northern-frontier/parity.json). No merge, release, backend change or activation.
 
 Keep the northern world-space shelves, stable outer tree mesh, two foliage batches per tile, fixed trail floor, existing sky and water atlas, separate hazard water and seeded scenery clocks. No new downloads. The first pass obscured the Rockies with a smooth white ridge. Preserve the lowered intermediate range. All 69 test files, [10,000 sessions and 100,020 obstacle windows](evidence/northern-frontier/regression.json) passed locally, with production build, manifest, offline retry and repair, three-lane sightline, contact and two-hour simulation checks. Follow the Assignment 15 report for acceptance and Assignment 16 priorities. Physical Safari review and save-backed upgrade and rollback rehearsal remain open.

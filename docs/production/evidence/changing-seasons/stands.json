@@ -1,0 +1,191 @@
+[
+  {
+    "time": 342.2,
+    "seed": 31,
+    "distance": 8465.833224479999,
+    "before": 39151,
+    "after": 30139,
+    "batches": [
+      {
+        "tile": 281,
+        "species": "aspen",
+        "before": 5388,
+        "after": 0
+      },
+      {
+        "tile": 282,
+        "species": "birch",
+        "before": 6286,
+        "after": 4490
+      },
+      {
+        "tile": 283,
+        "species": "goldenAspen",
+        "before": 4490,
+        "after": 4490
+      },
+      {
+        "tile": 284,
+        "species": "aspen",
+        "before": 7184,
+        "after": 7184
+      },
+      {
+        "tile": 284,
+        "species": "birch",
+        "before": 2285,
+        "after": 914
+      },
+      {
+        "tile": 285,
+        "species": "goldenAspen",
+        "before": 10776,
+        "after": 10776
+      },
+      {
+        "tile": 285,
+        "species": "birch",
+        "before": 2742,
+        "after": 2285
+      }
+    ]
+  },
+  {
+    "time": 368.2,
+    "seed": 31,
+    "distance": 9218.23549328,
+    "before": 48510,
+    "after": 27018,
+    "batches": [
+      {
+        "tile": 306,
+        "species": "blackSpruce",
+        "before": 8200,
+        "after": 0
+      },
+      {
+        "tile": 306,
+        "species": "birch",
+        "before": 5027,
+        "after": 0
+      },
+      {
+        "tile": 307,
+        "species": "fir",
+        "before": 4920,
+        "after": 1640
+      },
+      {
+        "tile": 307,
+        "species": "spruce",
+        "before": 3267,
+        "after": 594
+      },
+      {
+        "tile": 308,
+        "species": "blackSpruce",
+        "before": 6560,
+        "after": 6560
+      },
+      {
+        "tile": 308,
+        "species": "jackPine",
+        "before": 4158,
+        "after": 3564
+      },
+      {
+        "tile": 309,
+        "species": "fir",
+        "before": 9840,
+        "after": 9840
+      },
+      {
+        "tile": 309,
+        "species": "blackSpruce",
+        "before": 3267,
+        "after": 1782
+      },
+      {
+        "tile": 310,
+        "species": "blackSpruce",
+        "before": 1640,
+        "after": 1640
+      },
+      {
+        "tile": 310,
+        "species": "snag",
+        "before": 1631,
+        "after": 1398
+      }
+    ]
+  },
+  {
+    "time": 613,
+    "seed": 7,
+    "distance": 16324.299184206742,
+    "before": 20085,
+    "after": 8334,
+    "batches": [
+      {
+        "tile": 543,
+        "species": "spruce",
+        "before": 4100,
+        "after": 0
+      },
+      {
+        "tile": 543,
+        "species": "jackPine",
+        "before": 1782,
+        "after": 0
+      },
+      {
+        "tile": 544,
+        "species": "lodgepole",
+        "before": 820,
+        "after": 0
+      },
+      {
+        "tile": 544,
+        "species": "fir",
+        "before": 2079,
+        "after": 594
+      },
+      {
+        "tile": 545,
+        "species": "snowPine",
+        "before": 869,
+        "after": 869
+      },
+      {
+        "tile": 545,
+        "species": "lodgepole",
+        "before": 2673,
+        "after": 1188
+      },
+      {
+        "tile": 546,
+        "species": "fir",
+        "before": 2460,
+        "after": 2460
+      },
+      {
+        "tile": 546,
+        "species": "snowPine",
+        "before": 2376,
+        "after": 891
+      },
+      {
+        "tile": 547,
+        "species": "snowPine",
+        "before": 1738,
+        "after": 1738
+      },
+      {
+        "tile": 547,
+        "species": "spruce",
+        "before": 1188,
+        "after": 594
+      }
+    ]
+  }
+]
