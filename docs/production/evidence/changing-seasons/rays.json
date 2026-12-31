@@ -1,0 +1,619 @@
+{
+  "base": "325189e",
+  "runtime": "65b66fe",
+  "command": "node scripts/forest-rays.mjs ../main <seed> --migration",
+  "seconds": 480,
+  "note": "Three Comfort lanes and two mesh settings. Counts repeat targets over the six passes. Static obstacle centres only. The tree column includes leaf cards, detail and solid geometry. Minimum margin in seconds.",
+  "main": {
+    "total": {
+      "items": 12396,
+      "rays": 178866,
+      "tree": 168,
+      "clipped": 0,
+      "neverClear": 12,
+      "minMargin": -0.41000000000000003
+    },
+    "seed": {
+      "7": {
+        "items": 4290,
+        "rays": 62100,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8040054478917569
+      },
+      "17": {
+        "items": 4050,
+        "rays": 58398,
+        "tree": 168,
+        "clipped": 0,
+        "neverClear": 12,
+        "minMargin": -0.41000000000000003
+      },
+      "31": {
+        "items": 4056,
+        "rays": 58368,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8079460186758525
+      }
+    },
+    "lane": {
+      "-1": {
+        "items": 4132,
+        "rays": 59622,
+        "tree": 56,
+        "clipped": 0,
+        "neverClear": 4,
+        "minMargin": -0.41000000000000003
+      },
+      "0": {
+        "items": 4132,
+        "rays": 59622,
+        "tree": 56,
+        "clipped": 0,
+        "neverClear": 4,
+        "minMargin": -0.41000000000000003
+      },
+      "1": {
+        "items": 4132,
+        "rays": 59622,
+        "tree": 56,
+        "clipped": 0,
+        "neverClear": 4,
+        "minMargin": -0.41000000000000003
+      }
+    },
+    "key": {
+      "boreal": {
+        "items": 882,
+        "rays": 12384,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8079460186758525
+      },
+      "cypress": {
+        "items": 528,
+        "rays": 7782,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8043506762831882
+      },
+      "dakota": {
+        "items": 852,
+        "rays": 12192,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8133026167639514
+      },
+      "farm": {
+        "items": 894,
+        "rays": 13548,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8291851625579512
+      },
+      "flyway": {
+        "items": 558,
+        "rays": 8208,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.82377810151647
+      },
+      "foothills": {
+        "items": 882,
+        "rays": 12438,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8104700564219229
+      },
+      "gulf": {
+        "items": 372,
+        "rays": 5562,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8215299432647101
+      },
+      "manitoba": {
+        "items": 816,
+        "rays": 11652,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8326011768984813
+      },
+      "mountain": {
+        "items": 1752,
+        "rays": 24714,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8100019139738379
+      },
+      "ozark": {
+        "items": 732,
+        "rays": 10836,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8041532503723261
+      },
+      "parklands": {
+        "items": 864,
+        "rays": 12204,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8131060967180475
+      },
+      "platte": {
+        "items": 966,
+        "rays": 14442,
+        "tree": 168,
+        "clipped": 0,
+        "neverClear": 12,
+        "minMargin": -0.41000000000000003
+      },
+      "prairie": {
+        "items": 852,
+        "rays": 12132,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8302297424266272
+      },
+      "sandhills": {
+        "items": 786,
+        "rays": 11040,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8040054478917569
+      },
+      "timber": {
+        "items": 660,
+        "rays": 9732,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8072272564272425
+      }
+    },
+    "high": {
+      "false": {
+        "items": 6198,
+        "rays": 89433,
+        "tree": 84,
+        "clipped": 0,
+        "neverClear": 6,
+        "minMargin": -0.41000000000000003
+      },
+      "true": {
+        "items": 6198,
+        "rays": 89433,
+        "tree": 84,
+        "clipped": 0,
+        "neverClear": 6,
+        "minMargin": -0.41000000000000003
+      }
+    },
+    "exceptions": [
+      {
+        "after": false,
+        "high": false,
+        "seed": 17,
+        "key": "platte",
+        "lane": -1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": false,
+        "high": false,
+        "seed": 17,
+        "key": "platte",
+        "lane": 0,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": false,
+        "high": false,
+        "seed": 17,
+        "key": "platte",
+        "lane": 1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": false,
+        "high": true,
+        "seed": 17,
+        "key": "platte",
+        "lane": -1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": false,
+        "high": true,
+        "seed": 17,
+        "key": "platte",
+        "lane": 0,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": false,
+        "high": true,
+        "seed": 17,
+        "key": "platte",
+        "lane": 1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      }
+    ]
+  },
+  "candidate": {
+    "total": {
+      "items": 12396,
+      "rays": 178866,
+      "tree": 168,
+      "clipped": 0,
+      "neverClear": 12,
+      "minMargin": -0.41000000000000003
+    },
+    "seed": {
+      "7": {
+        "items": 4290,
+        "rays": 62100,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8040054478917569
+      },
+      "17": {
+        "items": 4050,
+        "rays": 58398,
+        "tree": 168,
+        "clipped": 0,
+        "neverClear": 12,
+        "minMargin": -0.41000000000000003
+      },
+      "31": {
+        "items": 4056,
+        "rays": 58368,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8079460186758525
+      }
+    },
+    "lane": {
+      "-1": {
+        "items": 4132,
+        "rays": 59622,
+        "tree": 56,
+        "clipped": 0,
+        "neverClear": 4,
+        "minMargin": -0.41000000000000003
+      },
+      "0": {
+        "items": 4132,
+        "rays": 59622,
+        "tree": 56,
+        "clipped": 0,
+        "neverClear": 4,
+        "minMargin": -0.41000000000000003
+      },
+      "1": {
+        "items": 4132,
+        "rays": 59622,
+        "tree": 56,
+        "clipped": 0,
+        "neverClear": 4,
+        "minMargin": -0.41000000000000003
+      }
+    },
+    "key": {
+      "boreal": {
+        "items": 882,
+        "rays": 12384,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8079460186758525
+      },
+      "cypress": {
+        "items": 528,
+        "rays": 7782,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8043506762831882
+      },
+      "dakota": {
+        "items": 852,
+        "rays": 12192,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8133026167639514
+      },
+      "farm": {
+        "items": 894,
+        "rays": 13548,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8291851625579512
+      },
+      "flyway": {
+        "items": 558,
+        "rays": 8208,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.82377810151647
+      },
+      "foothills": {
+        "items": 882,
+        "rays": 12438,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8104700564219229
+      },
+      "gulf": {
+        "items": 372,
+        "rays": 5562,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8215299432647101
+      },
+      "manitoba": {
+        "items": 816,
+        "rays": 11652,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8326011768984813
+      },
+      "mountain": {
+        "items": 1752,
+        "rays": 24714,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8100019139738379
+      },
+      "ozark": {
+        "items": 732,
+        "rays": 10836,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8041532503723261
+      },
+      "parklands": {
+        "items": 864,
+        "rays": 12204,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8131060967180475
+      },
+      "platte": {
+        "items": 966,
+        "rays": 14442,
+        "tree": 168,
+        "clipped": 0,
+        "neverClear": 12,
+        "minMargin": -0.41000000000000003
+      },
+      "prairie": {
+        "items": 852,
+        "rays": 12132,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8302297424266272
+      },
+      "sandhills": {
+        "items": 786,
+        "rays": 11040,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8040054478917569
+      },
+      "timber": {
+        "items": 660,
+        "rays": 9732,
+        "tree": 0,
+        "clipped": 0,
+        "neverClear": 0,
+        "minMargin": 0.8072272564272425
+      }
+    },
+    "high": {
+      "false": {
+        "items": 6198,
+        "rays": 89433,
+        "tree": 84,
+        "clipped": 0,
+        "neverClear": 6,
+        "minMargin": -0.41000000000000003
+      },
+      "true": {
+        "items": 6198,
+        "rays": 89433,
+        "tree": 84,
+        "clipped": 0,
+        "neverClear": 6,
+        "minMargin": -0.41000000000000003
+      }
+    },
+    "exceptions": [
+      {
+        "after": true,
+        "high": false,
+        "seed": 17,
+        "key": "platte",
+        "lane": -1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": true,
+        "high": false,
+        "seed": 17,
+        "key": "platte",
+        "lane": 0,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": true,
+        "high": false,
+        "seed": 17,
+        "key": "platte",
+        "lane": 1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": true,
+        "high": true,
+        "seed": 17,
+        "key": "platte",
+        "lane": -1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": true,
+        "high": true,
+        "seed": 17,
+        "key": "platte",
+        "lane": 0,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      },
+      {
+        "after": true,
+        "high": true,
+        "seed": 17,
+        "key": "platte",
+        "lane": 1,
+        "comfort": true,
+        "peakYaw": 0.10970634687785398,
+        "peakStep": 0.0018284391146308997,
+        "peakAt": 342.43333333333334,
+        "items": 41,
+        "rays": 622,
+        "tree": 28,
+        "clipped": 0,
+        "neverClear": 2,
+        "minMargin": -0.41000000000000003
+      }
+    ]
+  }
+}

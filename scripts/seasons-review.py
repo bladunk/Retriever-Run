@@ -1,6 +1,7 @@
 """Assemble 10 Hz Chromium HUD frames, with no motion interpolation.
 Run from the repository root with the parent of the QA folders as argv[1].
 """
+import csv
 import json
 import statistics
 import subprocess
@@ -70,17 +71,46 @@ def costs(rows):
                 **{k:max(r[k] for r in rows) for k in ('draws','triangles','geometries','textures','programs')})
 
 
+def budget_plot(rows):
+    # Per-second maxima keep short spikes visible. Preserve all ten samples
+    # per second in the CSV so the maxima can be inspected independently.
+    sheet = Image.new('RGB',(1450,608),ink)
+    draw = ImageDraw.Draw(sheet)
+    label(sheet,20,16,'Balanced   /   Gulf Coast to the second glacial shore',True)
+    label(sheet,20,45,'Seed 31     •     Peak in each second     •     Coral marks a review crossing     •     Clock in seconds')
+    for j,(field,title,limit) in enumerate([('triangles','Triangles',180000),('draws','Draws',100),
+                                            ('geometries','Geometries',130),('textures','Textures',34)]):
+        y = 189 + j*122
+        label(sheet,20,y-65,title,True)
+        label(sheet,20,y-39,f'{limit:,} limit' if j>1 else f'{limit:,} review')
+        for t in range(0,635,30):
+            x = 150 + t*2
+            draw.line((x,y-110,x,y),fill=gold if t==450 else '#315051')
+            if j==3:
+                label(sheet,x-8,y+6,str(t))
+        draw.line((150,y-92,1420,y-92),fill=gold)
+        draw.line((150,y,1420,y),fill='#315051')
+        for i in range(0,len(rows),10):
+            value = max(r[field] for r in rows[i:i+10])
+            x = 150 + i//5
+            draw.line((x,y-round(92*value/limit),x,y-1),width=2,fill='#ff7c62' if value>limit else '#77c6b1')
+    label(sheet,150,586,'Gulf Coast')
+    label(sheet,1050,586,'Endless')
+    sheet.save(out/'budget.png')
+
+
 def comparison():
     # Main starts at a neutral pose, the candidate plays through from zero.
     # Match by world clock, not by the nearest screenshot number.
     record = []
-    for j,start in enumerate([26,56,86,116,141,176,206,236,266,296,321,356,386,416,446]):
+    for j,start in enumerate([26,56,86,116,141,176,206,236,266,296,321,356,386,416,445]):
         folder = f'b{start}'
         take = load(folder,'take')
         data = load(folder)
         assert take['seed']==31 and take['fps']==10
         center = 30*(j+1)
         first = max(0,min(len(data)-30,round((center-take['from'])*10)-15))
+        assert data[first]['elapsed'] < center < data[first+29]['elapsed']
         for i in range(first,first+30):
             t = data[i]['elapsed']
             at = round(t*10)-1
@@ -135,7 +165,7 @@ if 'iterations' in sys.argv:
     passes = []
     clips = {}
     for key,time in [('Flooded Timber',98),('Rockies',429)]:
-        for tag,folder in [('Main',f'p{time}'),('First pass',f'first{time}'),('Final',film)]:
+        for tag,folder in [('Main',f'p{time}'),('First pass',f'first{time}'),('Revised',film)]:
             take = load('p'+str(time),'take')
             start = round(take['from']*10) if folder==film else 0
             clip = load(folder)[start:start+30]
@@ -150,11 +180,32 @@ if 'run' in sys.argv:
     assert len(rows)==6350 and motion['state']['ticks']==76200
     assert motion['hunt']['discarded']==0 and motion['executed']==len(motion['inputs'])
     assert all(r['ticks']==(i+1)*12 and (not i or r['distance']>rows[i-1]['distance']) for i,r in enumerate(rows))
+    assert all(abs(r['elapsed']-(i+1)/10)<.001 for i,r in enumerate(rows))
+    assert all(r['geometries']<=130 and r['textures']<=34 for r in rows)
+    with (out/'frames.csv').open('w',newline='') as stream:
+        writer = csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    budget_plot(rows)
     write('run',dict(take=load(film,'take'),motion=motion,all=costs(rows),
                      northern=costs(rows[2930:4580]),regions={key:costs(rows[j*300:(j+1)*300 if j<15 else None])
-                                                         for j,key in enumerate(keys)},frames=rows))
-    encode('migration','320x568',(frame(film,i) for i in range(4600)),24)
+                                                         for j,key in enumerate(keys)},frames='frames.csv'))
     encode('endless','320x568',(frame(film,i) for i in range(4500,6350)),22)
+    # Sample each distance band at the same offset from its leading edge.
+    bands = ['Glacial shore','High spruce valley','Scree pass','Icefield overlook',
+             'Larch basin','Western cirque','Braided meltwater','Granite gorge',
+             'Subalpine meadow','Glacial shore again']
+    cells = []
+    for n,band in enumerate(bands):
+        target = rows[4499]['distance'] + 570*n + 200
+        i = next(index for index,row in enumerate(rows) if row['distance']>=target)
+        cells.append((band,f"{(i+1)/10:.1f} s    •    "+rows[i]['weather'],frame(film,i)))
+    gallery('bands',cells,5)
+
+if 'passage' in sys.argv:
+    rows = load(film)
+    assert len(rows)>=4730 and all(r['ticks']==(i+1)*12 for i,r in enumerate(rows))
+    encode('migration','320x568',(frame(film,i) for i in range(4600)),24)
     moments=[9,40,60,98,129,148,180,215,244,274,311,340,368,402,447]
     encode('highlights','320x568',(frame(film,i) for t in moments for i in range(t*10,t*10+60)))
     encode('comparison','676x642',comparison())
@@ -171,3 +222,16 @@ if 'edges' in sys.argv:
         assert len(load(folder))==100 and motion['hunt']['discarded']==0
     encode('ozark','320x568',(frame(folder,i) for folder in clips for i in range(100)))
     write('ozark',[dict(take=load(f,'take'),motion=load(f,'motion'),costs=load(f)) for f in clips])
+
+if 'streams' in sys.argv:
+    rows = load('platte17')
+    assert load('platte17','take')['seed']==17 and len(rows)==210
+    assert load('platte17','motion')['hunt']['discarded']==0
+    cells=[]
+    for row,at in [(126,182.9766),(139,198.7163)]:
+        for lead in [1.2,.6,.1]:
+            i = min(range(len(rows)),key=lambda k:abs(rows[k]['elapsed']-at+lead))
+            r = rows[i]
+            cells.append((f"Platte   /   Row {row}",f"{r['elapsed']:.1f} s    •    {r['weather']}",frame('platte17',i)))
+    gallery('streams',cells,3)
+    encode('streams','320x568',(frame('platte17',i) for start in (18,175) for i in range(start,start+24)))

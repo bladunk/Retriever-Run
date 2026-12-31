@@ -16,7 +16,10 @@ const southern = ozark || process.argv.includes('--southern')
 const migration = process.argv.includes('--migration')
 const northern = migration || process.argv.includes('--northern')
 const heartland = process.argv.includes('--heartland')
-const duration = northern ? 480 : ozark ? 156 : southern ? 120 : heartland ? 300 : 450
+// Follow up the fixed 7 cm target separately. On crowned trails that point
+// can be below both the litter card and the visible water triangle.
+const streams = process.argv.includes('--platte-streams')
+const duration = streams ? 210 : northern ? 480 : ozark ? 156 : southern ? 120 : heartland ? 300 : 450
 // Generate once per checkout for the six lane/quality passes. Cache only
 // in the bounded regional survey. No assets are shared across checkouts.
 const packets = new Map()
@@ -61,6 +64,11 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   const {cypressModel}=await load('cypress-models')
   const {forestModel,forestProfileAt}=await load('forest-models')
   const {cameraLayout,newCameraState,updateFollow}=await load('camera')
+  const stream = streams && await load('puddle-art')
+  const crossing = streams && stream.createPuddleSurface(material,true)
+  const collision = streams && await load('collision')
+  const down = streams && new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0))
+  const samples = new Map()
   const cache=new Map()
   function grove(index) {
     if(cache.has(index)) return cache.get(index)
@@ -129,7 +137,8 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   for(let row=next();row.time<duration;row=next()){
     const lead=Math.max(row.gate?row.gate.duration/2-.05:.13,[.13,.29,.45][Math.abs(last-row.lane)])
     for(const item of row.entities) if(item.hazard && item.type!=='goose' && (!ozark || row.time>=114) && (!heartland || row.time>=150) && (!northern || migration || row.time>=295))
-      rows.push({row,item,lead,clearAt:null,seen:0,blocked:0,clipped:0})
+      if (!streams || (row.time>=180 && item.type==='stream'))
+        rows.push({row,item,lead,clearAt:null,seen:0,blocked:0,clipped:0})
     last=row.lane
   }
   let first=0
@@ -156,6 +165,21 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       target.x+=centerAt(d)
       target.z-=d
       target.y=item.type==='branch'?1.48:item.type==='stream'?.07:.58
+      if (streams) {
+        stream.preparePuddle(crossing,item)
+        const pose=collision.hazardFrame({},item,d,d)
+        crossing.position.set(pose.x+centerAt(d),pose.y,pose.z-d)
+        crossing.rotation.y=pose.angle
+        crossing.updateMatrixWorld()
+        down.ray.origin.copy(target).setY(2)
+        const [hit]=down.intersectObject(crossing,false)
+        if (!hit) throw Error('Missing stream surface at row '+row.id)
+        target.y=hit.point.y
+        const saved=samples.get(row.id) ?? {row:row.id,time:row.time,minY:Infinity,maxY:-Infinity}
+        saved.minY=Math.min(saved.minY,target.y)
+        saved.maxY=Math.max(saved.maxY,target.y)
+        samples.set(row.id,saved)
+      }
       r.seen++
       const projected=target.clone().project(camera)
       const clipped=Math.abs(projected.x)>1 || sides && Math.abs(projected.y)>1
@@ -175,6 +199,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
       else r.clearAt ??=remaining
     }
   }
+  if (streams) crossing.geometry.dispose()
   if(projection){
     for(const {flagged,row,item,lead,samples} of rows) if(flagged) {
       measures.push({seed,lane,comfort,row:row.id,type:item.type,at:row.time,deadline:row.time-lead,
@@ -185,7 +210,7 @@ async function audit(root,seed,high,after,lane=0,comfort=true) {
   for(const key of new Set(rows.map(r=>regionAt(r.row.time).key))) {
     const subset=rows.filter(r=>regionAt(r.row.time).key===key)
     const sum=f=>subset.reduce((n,r)=>n+f(r),0)
-    measures.push({after,high,seed,key,...(sides?{lane,comfort,peakYaw,peakStep,peakAt}:{}),items:subset.length,rays:sum(r=>r.seen),tree:sum(r=>r.blocked),
+    measures.push({after,high,seed,key,...(streams?{streams:[...samples.values()]}:{}),...(sides?{lane,comfort,peakYaw,peakStep,peakAt}:{}),items:subset.length,rays:sum(r=>r.seen),tree:sum(r=>r.blocked),
       clipped:sum(r=>r.clipped),neverClear:sum(r=>Number(!r.clearAt)),
       minMargin:Math.min(...subset.map(r=>(r.clearAt??0)-r.lead))})
   }
