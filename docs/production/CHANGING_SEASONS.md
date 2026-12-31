@@ -53,3 +53,18 @@ Each slot retains the original planted order and preallocated bounds. The frustu
 ## Handoff
 
 No merge, deployment, public release, live account, hosted writes or competition activation. Leave the draft unmerged to withdraw. If accepted and later reverted, revert the change as one unit on a new branch, rebuild and repeat manifest, offline, save and deterministic replay checks. There is no server or data rollback. Recheck main and combined evidence before integration.
+
+## Weather and graphics review
+
+[Five weather passages](evidence/changing-seasons/weather.mp4) · [Daylight and aurora](evidence/changing-seasons/weather.jpg) · [Four presets](evidence/changing-seasons/tiers.jpg) · [Inputs, resource peaks and WebGL calls](evidence/changing-seasons/tiers.json)
+
+Each passage in the short edit lasts three seconds. Clear Timber (seed 9, 98 s), foggy Cypress (31, 43.5 s), Timber downpour (1, 103 s), alpine snow (31, 438 s) and the aurora discovery (6, 436 s) are running HUD captures. The Cypress segment comes from the continuous run. The others begin at neutral local starts. These are seeded conditions, with different lane layouts across seeds. The preset comparisons repeat exactly the same time and seed within each row.
+
+| Peak of 30 frames | Low | Balanced | High | Auto |
+| --- | ---: | ---: | ---: | ---: |
+| Heavy rain, draws / triangles | 68 / 141,958 | 75 / 170,912 | 80 / 207,377 | 75 / 170,912 |
+| Mountain snow, draws / triangles | 55 / 104,990 | 60 / 126,788 | 64 / 139,613 | 60 / 126,788 |
+
+High submits more than 180k in Timber. Auto tracked Balanced on these short shots. All eight clips peak at or below 73 geometries and 23 textures. Rain and snow use one line or point draw per active type, with two possible during sleet. Neither contributes triangles. For the .36/.68/.95 weather budgets, full rain caps are 151/285/399 streaks. A .83 alpine shower caps at 65/124/173 points. Reduced motion keeps the .34 budget. Geometry and overdraw elsewhere still dominate. Different regional scenes do not isolate weather GPU time.
+
+The rain trace includes startup. Balanced issued 52 shader compilations, 26 links and 100 texSubImage2D calls including dynamic updates. The longest observed program-log wait was 2,118 ms and a texture update took 1,817 ms. High reached 5,080 ms on a program query. The traced software driver was contending with other work. A blocking call can include pending GPU work. Do not infer shader execution time, bytes resident or a comparable iPhone stall. Preserve asynchronous preparation and worker integration. Review first-use waits on device before adding any new material or render pass.

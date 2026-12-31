@@ -131,6 +131,7 @@ if 'weather' in sys.argv:
         r = load(folder)[14]
         cells.append((r['weather'],f"Seed {load(folder,'take')['seed']}    •    {r['elapsed']:.1f} s",frame(folder,14)))
     gallery('weather',cells,2)
+if 'iterations' in sys.argv:
     passes = []
     clips = {}
     for key,time in [('Flooded Timber',98),('Rockies',429)]:
