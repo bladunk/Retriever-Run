@@ -1,0 +1,518 @@
+{
+  "main": {
+    "mountain": {
+      "seed": 7,
+      "distance": 11096.019329333332,
+      "seconds": 433,
+      "weather": "High-country snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 76,
+      "triangles": 176798,
+      "geometries": 59,
+      "textures": 18,
+      "programs": 24
+    },
+    "foothills": {
+      "seed": 7,
+      "distance": 10226.330753333334,
+      "seconds": 403,
+      "weather": "Light rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 64,
+      "triangles": 179411,
+      "geometries": 58,
+      "textures": 24,
+      "programs": 23
+    },
+    "boreal": {
+      "seed": 7,
+      "distance": 9357.210308000002,
+      "seconds": 373,
+      "weather": "Morning fog",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 63,
+      "triangles": 193018,
+      "geometries": 59,
+      "textures": 19,
+      "programs": 24
+    },
+    "parklands": {
+      "seed": 7,
+      "distance": 8488.974548,
+      "seconds": 343,
+      "weather": "Overcast",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 69,
+      "triangles": 195081,
+      "geometries": 62,
+      "textures": 20,
+      "programs": 23
+    },
+    "manitoba": {
+      "seed": 7,
+      "distance": 7621.588702666666,
+      "seconds": 313,
+      "weather": "Overcast",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 62,
+      "triangles": 149443,
+      "geometries": 54,
+      "textures": 23,
+      "programs": 21
+    },
+    "alpine-0": {
+      "seed": 7,
+      "distance": 11907.878700000001,
+      "seconds": 461,
+      "weather": "High-country snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 62,
+      "triangles": 160513,
+      "geometries": 57,
+      "textures": 21,
+      "programs": 22
+    },
+    "alpine-1": {
+      "seed": 7,
+      "distance": 12458.7837,
+      "seconds": 480,
+      "weather": "Alpine sunbreak",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "74095e0"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 60,
+      "triangles": 159614,
+      "geometries": 64,
+      "textures": 23,
+      "programs": 23
+    }
+  },
+  "pass": {
+    "mountain": {
+      "seed": 7,
+      "distance": 11096.019329333332,
+      "seconds": 433,
+      "weather": "High-country snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "1b72048"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 70,
+      "triangles": 147564,
+      "geometries": 57,
+      "textures": 16,
+      "programs": 24
+    },
+    "foothills": {
+      "seed": 7,
+      "distance": 10226.330753333334,
+      "seconds": 403,
+      "weather": "Light rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "1b72048"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 61,
+      "triangles": 143799,
+      "geometries": 58,
+      "textures": 19,
+      "programs": 23
+    },
+    "boreal": {
+      "seed": 7,
+      "distance": 9357.210308000002,
+      "seconds": 373,
+      "weather": "Morning fog",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "1b72048"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 59,
+      "triangles": 130069,
+      "geometries": 58,
+      "textures": 20,
+      "programs": 23
+    },
+    "parklands": {
+      "seed": 7,
+      "distance": 8488.974548,
+      "seconds": 343,
+      "weather": "Overcast",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "1b72048"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 68,
+      "triangles": 168762,
+      "geometries": 61,
+      "textures": 20,
+      "programs": 23
+    },
+    "manitoba": {
+      "seed": 7,
+      "distance": 7621.588702666666,
+      "seconds": 313,
+      "weather": "Overcast",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "1b72048"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 56,
+      "triangles": 137365,
+      "geometries": 51,
+      "textures": 22,
+      "programs": 21
+    }
+  },
+  "final": {
+    "mountain": {
+      "seed": 7,
+      "distance": 11096.019329333332,
+      "seconds": 433,
+      "weather": "High-country snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 69,
+      "triangles": 146236,
+      "geometries": 56,
+      "textures": 16,
+      "programs": 23
+    },
+    "foothills": {
+      "seed": 7,
+      "distance": 10226.330753333334,
+      "seconds": 403,
+      "weather": "Light rain",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 61,
+      "triangles": 142213,
+      "geometries": 58,
+      "textures": 17,
+      "programs": 23
+    },
+    "boreal": {
+      "seed": 7,
+      "distance": 9357.210308000002,
+      "seconds": 373,
+      "weather": "Morning fog",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 59,
+      "triangles": 129652,
+      "geometries": 58,
+      "textures": 17,
+      "programs": 23
+    },
+    "parklands": {
+      "seed": 7,
+      "distance": 8488.974548,
+      "seconds": 343,
+      "weather": "Overcast",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 68,
+      "triangles": 168762,
+      "geometries": 62,
+      "textures": 19,
+      "programs": 23
+    },
+    "manitoba": {
+      "seed": 7,
+      "distance": 7621.588702666666,
+      "seconds": 313,
+      "weather": "Overcast",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 56,
+      "triangles": 137365,
+      "geometries": 51,
+      "textures": 22,
+      "programs": 21
+    },
+    "alpine-0": {
+      "seed": 7,
+      "distance": 11907.878700000001,
+      "seconds": 461,
+      "weather": "High-country snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 60,
+      "triangles": 137304,
+      "geometries": 57,
+      "textures": 24,
+      "programs": 23
+    },
+    "alpine-1": {
+      "seed": 7,
+      "distance": 12458.7837,
+      "seconds": 480,
+      "weather": "Alpine sunbreak",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "draws": 53,
+      "triangles": 123378,
+      "geometries": 55,
+      "textures": 21,
+      "programs": 23
+    }
+  },
+  "low": {
+    "mountain": {
+      "seed": 7,
+      "distance": 11096.019329333332,
+      "seconds": 433,
+      "weather": "High-country snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "draws": 64,
+      "triangles": 128469,
+      "geometries": 53,
+      "textures": 15,
+      "programs": 23
+    },
+    "boreal": {
+      "seed": 7,
+      "distance": 9357.210308000002,
+      "seconds": 373,
+      "weather": "Morning fog",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "draws": 53,
+      "triangles": 104618,
+      "geometries": 58,
+      "textures": 15,
+      "programs": 23
+    }
+  },
+  "high": {
+    "mountain": {
+      "seed": 7,
+      "distance": 11096.019329333332,
+      "seconds": 433,
+      "weather": "High-country snow",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "draws": 74,
+      "triangles": 162623,
+      "geometries": 61,
+      "textures": 19,
+      "programs": 23
+    },
+    "boreal": {
+      "seed": 7,
+      "distance": 9357.210308000002,
+      "seconds": 373,
+      "weather": "Morning fog",
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "b78ac8a"
+      },
+      "drawingBuffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "draws": 61,
+      "triangles": 144829,
+      "geometries": 60,
+      "textures": 20,
+      "programs": 24
+    }
+  }
+}

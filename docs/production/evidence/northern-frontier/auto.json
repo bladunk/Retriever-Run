@@ -1,0 +1,2119 @@
+{
+  "engine": "chromium",
+  "seed": 7,
+  "duration": 20,
+  "from": 0,
+  "wallSeconds": 764.8120164769999,
+  "offline": true,
+  "introPlays": 0,
+  "sameDocument": false,
+  "quality": "auto",
+  "executed": 10,
+  "samples": [
+    {
+      "elapsed": 0,
+      "distance": 0,
+      "draws": 54,
+      "triangles": 159308,
+      "geometries": 42,
+      "textures": 18,
+      "tiles": 4,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": true,
+        "stabilizationRemainingMs": 1200,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 0,
+          "late": 0,
+          "seconds": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 0.5000000000000007,
+      "distance": 5.527533333333332,
+      "draws": 65,
+      "triangles": 186334,
+      "geometries": 50,
+      "textures": 18,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": true,
+        "stabilizationRemainingMs": 667,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 0,
+          "late": 0,
+          "seconds": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 1,
+      "distance": 11.11013333333333,
+      "draws": 63,
+      "triangles": 173509,
+      "geometries": 50,
+      "textures": 18,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": true,
+        "stabilizationRemainingMs": 167,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 0,
+          "late": 0,
+          "seconds": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 1.5333333333333314,
+      "distance": 17.12560237037037,
+      "draws": 63,
+      "triangles": 176275,
+      "geometries": 50,
+      "textures": 23,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 10,
+          "late": 10,
+          "seconds": 0.3333333333333303
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 2,
+      "distance": 22.440533333333335,
+      "draws": 62,
+      "triangles": 172344,
+      "geometries": 52,
+      "textures": 25,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 24,
+          "late": 24,
+          "seconds": 0.7999999999999925
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 2.5333333333333314,
+      "distance": 28.57347792592593,
+      "draws": 62,
+      "triangles": 169348,
+      "geometries": 53,
+      "textures": 25,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 3,
+          "late": 3,
+          "seconds": 0.09999999999999909
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 37,
+          "meanMs": 33.33,
+          "maxMs": 33.33,
+          "seconds": 1.23,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 3.0166666666666666,
+      "distance": 34.18557725925926,
+      "draws": 66,
+      "triangles": 182943,
+      "geometries": 53,
+      "textures": 25,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 18,
+          "late": 17,
+          "seconds": 0.5833333333333285
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 37,
+          "meanMs": 33.33,
+          "maxMs": 33.33,
+          "seconds": 1.23,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 3.516666666666665,
+      "distance": 40.04534614814815,
+      "draws": 1,
+      "triangles": 1,
+      "geometries": 54,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 33,
+          "late": 32,
+          "seconds": 1.0833333333333235
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 37,
+          "meanMs": 33.33,
+          "maxMs": 33.33,
+          "seconds": 1.23,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 4,
+      "distance": 45.76213333333334,
+      "draws": 60,
+      "triangles": 135701,
+      "geometries": 58,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 2050,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 11,
+          "late": 10,
+          "seconds": 0.34999999999999726
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 4.500000000000025,
+      "distance": 51.7302,
+      "draws": 60,
+      "triangles": 135581,
+      "geometries": 59,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1550,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 26,
+          "late": 25,
+          "seconds": 0.8499999999999979
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 5,
+      "distance": 57.753333333333345,
+      "draws": 1,
+      "triangles": 1,
+      "geometries": 61,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 123.89999999850988,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1050,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 4,
+          "late": 4,
+          "seconds": 0.13333333333333575
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 5.500000000000025,
+      "distance": 63.83153333333334,
+      "draws": 63,
+      "triangles": 133634,
+      "geometries": 60,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 575,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 28,
+          "late": 9,
+          "seconds": 0.6083333333333284
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 6.008333333333334,
+      "distance": 70.06748764814813,
+      "draws": 63,
+      "triangles": 133646,
+      "geometries": 60,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 58,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 59,
+          "late": 9,
+          "seconds": 1.124999999999977
+        },
+        "lastWindow": {
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 1,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 6.508333333333359,
+      "distance": 76.25673875925926,
+      "draws": 59,
+      "triangles": 131004,
+      "geometries": 57,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 25,
+          "late": 0,
+          "seconds": 0.41666666666665136
+        },
+        "lastWindow": {
+          "samples": 64,
+          "late": 9,
+          "meanMs": 18.88,
+          "maxMs": 33.33,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 7.008333333333334,
+      "distance": 82.50105653703703,
+      "draws": 58,
+      "triangles": 130380,
+      "geometries": 57,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 0,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 55,
+          "late": 0,
+          "seconds": 0.916666666666633
+        },
+        "lastWindow": {
+          "samples": 64,
+          "late": 9,
+          "meanMs": 18.88,
+          "maxMs": 33.33,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 0
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 7.508333333333359,
+      "distance": 88.80044098148147,
+      "draws": 61,
+      "triangles": 134065,
+      "geometries": 58,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 1,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 12,
+          "late": 0,
+          "seconds": 0.19999999999999266
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 8.008333333333333,
+      "distance": 95.1548920925926,
+      "draws": 62,
+      "triangles": 135801,
+      "geometries": 57,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 1,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 42,
+          "late": 0,
+          "seconds": 0.6999999999999743
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 8.508333333333304,
+      "distance": 101.56440987037035,
+      "draws": 59,
+      "triangles": 131223,
+      "geometries": 57,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 1,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 72,
+          "late": 0,
+          "seconds": 1.199999999999957
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 9,
+      "distance": 107.9208,
+      "draws": 63,
+      "triangles": 134540,
+      "geometries": 59,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 29,
+          "late": 0,
+          "seconds": 0.47499999999998344
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 9.516666666666637,
+      "distance": 114.65777281481482,
+      "draws": 67,
+      "triangles": 137276,
+      "geometries": 59,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 17.799999997019768,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "low"
+      },
+      "adaptive": {
+        "level": "low",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 3,
+        "window": {
+          "samples": 60,
+          "late": 0,
+          "seconds": 0.9916666666666311
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "low",
+          "reason": "sustained frame pressure",
+          "samples": 37,
+          "late": 36,
+          "meanMs": 32.88,
+          "maxMs": 33.33,
+          "seconds": 1.22,
+          "pressureWindows": 2,
+          "headroomWindows": 0
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 10,
+      "distance": 121.01333333333332,
+      "draws": 69,
+      "triangles": 165758,
+      "geometries": 62,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 2133,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 16,
+          "late": 0,
+          "seconds": 0.2666666666666569
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 10.516666666666637,
+      "distance": 127.8641105925926,
+      "draws": 66,
+      "triangles": 163888,
+      "geometries": 62,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1617,
+        "recoveryWindows": 0,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 47,
+          "late": 0,
+          "seconds": 0.7833333333333046
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 11,
+      "distance": 134.32613333333336,
+      "draws": 72,
+      "triangles": 172326,
+      "geometries": 62,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1133,
+        "recoveryWindows": 1,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 3,
+          "late": 0,
+          "seconds": 0.04999999999999818
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 11.516666666666637,
+      "distance": 141.29071503703705,
+      "draws": 69,
+      "triangles": 162599,
+      "geometries": 62,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 617,
+        "recoveryWindows": 1,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 34,
+          "late": 0,
+          "seconds": 0.5666666666666459
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 12,
+      "distance": 147.85920000000002,
+      "draws": 68,
+      "triangles": 167709,
+      "geometries": 63,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 133,
+        "recoveryWindows": 1,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 63,
+          "late": 0,
+          "seconds": 1.0499999999999616
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 12.516666666666637,
+      "distance": 154.9375861481482,
+      "draws": 67,
+      "triangles": 168166,
+      "geometries": 62,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 21,
+          "late": 0,
+          "seconds": 0.34999999999998715
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 13,
+      "distance": 161.61253333333335,
+      "draws": 72,
+      "triangles": 158645,
+      "geometries": 66,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 50,
+          "late": 0,
+          "seconds": 0.8333333333333529
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.22,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 13.516666666666637,
+      "distance": 168.80472392592594,
+      "draws": 70,
+      "triangles": 156803,
+      "geometries": 66,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 9,
+          "late": 0,
+          "seconds": 0.15000000000001093
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 14.008333333333333,
+      "distance": 175.70350542592595,
+      "draws": 67,
+      "triangles": 155975,
+      "geometries": 66,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 8.5,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 39,
+          "late": 0,
+          "seconds": 0.6416666666667112
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 14.508333333333304,
+      "distance": 182.7738232037037,
+      "draws": 72,
+      "triangles": 167788,
+      "geometries": 66,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 5.400000002235174,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "balanced"
+      },
+      "adaptive": {
+        "level": "balanced",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": 4,
+        "window": {
+          "samples": 69,
+          "late": 0,
+          "seconds": 1.141666666666747
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "low",
+          "to": "balanced",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 15.008333333333333,
+      "distance": 189.89920928703702,
+      "draws": 72,
+      "triangles": 187957,
+      "geometries": 69,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 5.400000002235174,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1967,
+        "recoveryWindows": 0,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 26,
+          "late": 0,
+          "seconds": 0.43333333333336493
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 15.508333333333304,
+      "distance": 197.08575706481474,
+      "draws": 65,
+      "triangles": 166468,
+      "geometries": 69,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 5.400000002235174,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 1467,
+        "recoveryWindows": 0,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 56,
+          "late": 0,
+          "seconds": 0.9333333333334
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 16.008333333333333,
+      "distance": 204.33917150925922,
+      "draws": 69,
+      "triangles": 167912,
+      "geometries": 70,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 5.400000002235174,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 967,
+        "recoveryWindows": 1,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 14,
+          "late": 0,
+          "seconds": 0.23333333333335035
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 16.508333333333304,
+      "distance": 211.65945262037033,
+      "draws": 71,
+      "triangles": 195030,
+      "geometries": 70,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 33.19999999925494,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 467,
+        "recoveryWindows": 1,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 44,
+          "late": 0,
+          "seconds": 0.733333333333386
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 1
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 17.008333333333333,
+      "distance": 219.04660039814806,
+      "draws": 64,
+      "triangles": 185152,
+      "geometries": 70,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 33.19999999925494,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 2,
+          "late": 0,
+          "seconds": 0.03333333333333576
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 17.508333333333304,
+      "distance": 226.50061484259254,
+      "draws": 62,
+      "triangles": 169124,
+      "geometries": 71,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 33.19999999925494,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 32,
+          "late": 0,
+          "seconds": 0.5333333333333721
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 18.008333333333333,
+      "distance": 234.02149595370363,
+      "draws": 63,
+      "triangles": 170510,
+      "geometries": 71,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 33.19999999925494,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 2,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 62,
+          "late": 0,
+          "seconds": 1.0333333333334072
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 2
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 18.508333333333304,
+      "distance": 241.60924373148137,
+      "draws": 63,
+      "triangles": 195319,
+      "geometries": 71,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 68.10000000149012,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 20,
+          "late": 0,
+          "seconds": 0.33333333333335763
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 19,
+      "distance": 249.13573333333326,
+      "draws": 63,
+      "triangles": 195259,
+      "geometries": 71,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 68.10000000149012,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 3,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 50,
+          "late": 0,
+          "seconds": 0.8250000000000574
+        },
+        "lastWindow": {
+          "samples": 72,
+          "late": 0,
+          "meanMs": 16.67,
+          "maxMs": 16.67,
+          "seconds": 1.2,
+          "pressureWindows": 0,
+          "headroomWindows": 3
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 19.516666666666637,
+      "distance": 257.1145971481481,
+      "draws": 64,
+      "triangles": 186685,
+      "geometries": 72,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 68.10000000149012,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 4,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 8,
+          "late": 0,
+          "seconds": 0.13333333333334305
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    },
+    {
+      "elapsed": 20,
+      "distance": 264.64333333333343,
+      "draws": 63,
+      "triangles": 186061,
+      "geometries": 72,
+      "textures": 26,
+      "tiles": 7,
+      "packs": 3,
+      "tileSliceMs": 68.10000000149012,
+      "buffer": {
+        "width": 320,
+        "height": 568,
+        "scale": 1,
+        "devicePixelRatio": 1,
+        "preset": "high"
+      },
+      "adaptive": {
+        "level": "high",
+        "resetReason": "hunt start",
+        "stabilizing": false,
+        "stabilizationRemainingMs": 0,
+        "cooldownRemainingMs": 0,
+        "recoveryWindows": 4,
+        "recoveryTarget": null,
+        "window": {
+          "samples": 37,
+          "late": 0,
+          "seconds": 0.6166666666667112
+        },
+        "lastWindow": {
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        },
+        "lastDecision": {
+          "from": "balanced",
+          "to": "high",
+          "reason": "consistent frame headroom",
+          "samples": 73,
+          "late": 0,
+          "meanMs": 16.55,
+          "maxMs": 16.67,
+          "seconds": 1.21,
+          "pressureWindows": 0,
+          "headroomWindows": 4
+        }
+      },
+      "atlas": "full"
+    }
+  ],
+  "elapsed": 20.00833333333359,
+  "videoStart": null,
+  "videoEnd": null,
+  "hunt": {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 26,
+    "peakGeometries": 72,
+    "presentation": {
+      "samples": 1048,
+      "maxMs": 3123.5,
+      "over20": 1044,
+      "over33_3": 1044,
+      "over50": 1043,
+      "over100": 1041,
+      "averageMs": 710.2
+    },
+    "cpu": {
+      "samples": 1049,
+      "maxMs": 2990,
+      "over20": 228,
+      "over33_3": 159,
+      "over50": 77,
+      "over100": 20,
+      "averageMs": 25.48
+    },
+    "averageFPS": 1.4
+  },
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "b78ac8a"
+  }
+}

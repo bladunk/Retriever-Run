@@ -1,0 +1,23 @@
+{
+  "engine": "chromium",
+  "baseline": false,
+  "upgrade": false,
+  "disclosure": "30.66 MB to download \u00b7 30.8 MB total",
+  "interruptedAsset": "labrador.glb",
+  "injectedNetworkErrors": 0,
+  "interruption": "The download stopped. Retry to resume from your verified files.",
+  "coldReadyMsIncludingRetry": 71562,
+  "restartMs": 4210,
+  "wallFrameIntervals": {
+    "observations": 3,
+    "median": 116.60000000000582,
+    "p95": 666.5999999999913,
+    "slow": 2
+  },
+  "corruptFileRepaired": true,
+  "offlineReadyMs": 17383,
+  "offlineBuild": {
+    "version": "1.0.0-rc.14.0",
+    "id": "b78ac8a"
+  }
+}

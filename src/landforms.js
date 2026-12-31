@@ -1,6 +1,7 @@
+import { flood, escarpment } from './northern-relief.js'
 import { valleyFloor } from './ozark-valley.js'
 import { plainsHeight } from './heartland/relief.js'
-import { expeditionBlend } from './expedition.js'
+import { expeditionBlend, expeditionRegions } from './expedition.js'
 import { alpineView } from './alpine-landscape.js'
 import { drainage, shoulder } from './trail-margin.js'
 import { trailHeight } from './trail.js'
@@ -69,19 +70,20 @@ export function shoreHeight(region, distance, x) {
       const lagoon = dome((edge-opening)/(16.8+4.2*bend))*dome(.97*Math.cos(distance*.037-side))
       const reedIsland = dome((edge-15.1-4.8*bend)/4.2) * dome(1.6*Math.sin(distance*.028+side))
       const channel = dome((edge-9.4-4.2*bend)/4.6)*dome(1.5*Math.sin(distance*.046+side))
-      return [.17 - 1.94*lagoon - 1.09*channel + 1.23*reedIsland + .25*outer + ripple*.48, width*1.2]
+      const bed = .12 - 1.76*lagoon - 1.03*channel + 1.07*reedIsland + .36*outer + ripple*.66
+      return flood(region.kind,distance,x,bed,width*1.03,bend)
     }
     case 'parkland': {
       const roll = .5+.5*Math.cos(x*.093+distance*.025+1.1*bend)
-      const hill = 7.1*roll**1.34*saturate((edge-7.6)/16) + outer*(1.8+1.4*bend)
+      const hill = 9.6*roll**1.48*saturate((edge-7.6)/16) + outer*(1.8+1.4*bend)
       const kettle = 2.64*dome((edge-12.8-3.8*bend)/5.5)*dome(1.47*Math.sin(distance*.032+side))
-      return [.22 + hill - kettle + ripple*.51, width*1.22]
+      return [.13 + hill - kettle*1.22 + ripple*.86 + .51*bend, width*1.22]
     }
     case 'boreal': {
       const basin = 2.78*dome((edge-18.2-6.7*Math.sin(distance*.022+side))/8.7)*dome(1.32*Math.sin(distance*.018+side))
       const shelf = .45*Math.sin(edge*.44-distance*.092)+.65*bend
       const shield = outer*(5.1+2.6*Math.cos(distance*.028-x*.051))
-      return [.57 + shelf + shield - basin, width*1.28]
+      return flood(region.kind,distance,x,.55+shelf+shield-basin,width*1.16,bend)
     }
     case 'foothills': {
       const shoulder = saturate((edge-13)/46)**1.05 * (11 + 6*Math.sin(distance*.022+side) + 3*bend)
@@ -89,22 +91,25 @@ export function shoreHeight(region, distance, x) {
       const river = 1.62*dome((edge-bendRun)/4.3)
       const bar = .68*dome((edge-15.4+bend*2.8)/4.3) * Math.max(0,bend)
       const talus = .34*Math.sin(edge*.33-distance*.110)+.18*Math.cos(x*.78+distance*.034)
-      return [.32 + shoulder - river + bar + talus, width*1.4]
+      const rise = smooth(distance,expeditionRegions[13].marker,expeditionRegions[14].marker)
+      const terrace = smooth(edge,10,19)*(.85+.52*bend) + smooth(edge,14,34)*escarpment(distance,Math.sign(x))*.66
+      return [.18 + shoulder*(.77+.96*rise) - river*1.17 + bar + talus + terrace, width*1.12]
     }
     default: {
       const {from,to,blend} = alpineView(distance)
       const ridge = from.ridge+(to.ridge-from.ridge)*blend
       const inlet = 18.4+7.1*Math.sin(distance*.019+side)+ridge*6
-      const lake = 1.66*dome((edge-inlet)/11.3)
+      const lake = 1.54*dome((edge-inlet)/(6.7+2.4*bend))
       const bank = .73*dome((edge-6.7+bend*1.2)/2.92)
       const slopes = saturate((edge-19.5-4.1*bend)/39)**1.34*(11.7+7.4*Math.cos(distance*.021+side)+1.5*Math.sin(edge*.21+distance*.081))
-      const escarpment = .53*Math.sin(edge*.25-distance*.123) * Math.cos(x*.062 + side)
+      const outcrop = .53*Math.sin(edge*.25-distance*.123) * Math.cos(x*.062 + side)
       const cut = saturate((edge-13)/16)
       const crest = 2.4*Math.sin(distance*.112+x*.32+Math.sin(distance*.033))
         + 1.43*Math.sin(distance*.204-x*.57)+.59*Math.sin(distance*.61+edge*.45)
       const spur = slopes*(1+ridge*.81)+cut*(1.16+ridge)*crest
       const outwash = ridge<0 ? -ridge*3.7*dome((edge-11.3+3*bend)/4) : 0
-      return [-.02 + spur + bank - lake + escarpment + outwash, width*1.29]
+      const moraine = .16 + spur + smooth(edge,16,41)*escarpment(distance,Math.sign(x))*.72 + bank - lake + outcrop + outwash
+      return flood(region.kind,distance,x,moraine,width*1.08,bend)
     }
   }
 }

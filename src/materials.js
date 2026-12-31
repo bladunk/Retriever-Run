@@ -151,7 +151,7 @@ export function createFieldMaterial() {
             }
             if (fieldFrost > .05) {
               float iceDust = smoothstep(.24,.56,grain.g * .9 + silt * .13) * fieldFrost;
-              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.52,.61,.66), iceDust * .34);
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.52,.61,.66), iceDust * (.34-.23*frost));
             }
           }
           if (landscapeReady > .5 && !onCrossCut) {

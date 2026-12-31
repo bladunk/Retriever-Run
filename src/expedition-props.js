@@ -122,7 +122,7 @@ export function dressNorthernBank({ add, region, index, earth, waterline, random
     }
   }
 
-  if ((feature === 'camp' || feature === 'cairn') && index % 10 === 0) {
+  if ((feature === 'camp' || feature === 'cairn' && earth(17.8,9.8)>waterline+.2) && index % 10 === 0) {
     const x = 9.8, z = -17.8, y = Math.max(-.32, earth(-z, x))
     const winter = feature === 'cairn'
     for (const dx of [-1.84, 1.84]) for (const dz of [-1.23, 1.23]) {

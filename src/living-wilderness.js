@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { expeditionRegions } from './expedition.js'
 import { placeOnTrail } from './trail.js'
 import { fieldSpecies } from './wildlife-catalog.js'
 import { encounterVisible } from './wildlife-encounters.js'
@@ -7,6 +8,12 @@ import { createWildlifeModels, livingModels } from './wildlife-models.js'
 
 import { encounterApproach, encounterPose } from './wildlife-motion.js'
 export { encounterApproach, encounterPose } from './wildlife-motion.js'
+
+// An ambient pair of skeins over the open marsh. Share the existing
+// migration slot and pose system, without creating a journal discovery.
+const skeins = { id:'delta-marsh-flight', territory:'manitoba', species:'canada-goose',
+  count:26, migration:true, ambient:true, seed:714, kind:'open',
+  distance:expeditionRegions[10].marker+492, lateral:7.4, height:10.7 }
 
 export function createLivingWilderness(scene, call, prewarmSound, probe, sightProbe, canPrepare) {
   const models = createWildlifeModels(probe, undefined, canPrepare)
@@ -44,7 +51,7 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
   }
   function prepare(event, detail) {
     const start = probe?.stamp()
-    const art = createEncounterArt(fieldSpecies[event.species],event.count,detail === 0)
+    const art = createEncounterArt(fieldSpecies[event.species],event.count,detail === 0 || event.ambient)
     probe?.operation('wildlife-art', event.species, start)
     return { event, art, seen: 0, recorded: false, sounded: false }
   }
@@ -62,6 +69,7 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
       lastVoice = -Infinity
     }
     previousTime = time
+    if (!inspecting && Math.abs(skeins.distance-distance)<120) migrationEvent = skeins
     if (migration && (migrationEvent?.id !== migration.event.id || migration.event.distance-distance < -100)) {
       retire(migration)
       migration = undefined
@@ -70,7 +78,7 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
       const ahead = migrationEvent.distance-distance
       if (ahead < 112 && ahead >= -3) {
         migration = prepare(migrationEvent,detail)
-        if (running) prewarmSound(migrationEvent.species)
+        if (running && !migrationEvent.ambient) prewarmSound(migrationEvent.species)
         scene.add(migration.art.root)
       }
     }
@@ -165,11 +173,11 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
         const visible = encounterVisible(ahead + pose.along, projected.x, projected.y, projected.z, running, event.migration)
         slot.leaderInFrame = visible
         slot.seen = visible ? slot.seen + dt : Math.max(0, slot.seen - dt)
-        if (!slot.recorded && slot.seen >= (event.migration ? .55 : .22)) {
+        if (!event.ambient && !slot.recorded && slot.seen >= (event.migration ? .55 : .22)) {
           observation(event)
           slot.recorded = true
         }
-        if (!slot.sounded && visible && (animal.family !== 'pheasant' || pose.state === 'takeoff' || pose.state === 'powered') &&
+        if (!event.ambient && !slot.sounded && visible && (animal.family !== 'pheasant' || pose.state === 'takeoff' || pose.state === 'powered') &&
           (event.migration || time - lastVoice > 3.8)) {
           slot.sounded = true
           lastVoice = time

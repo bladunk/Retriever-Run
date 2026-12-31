@@ -28,7 +28,10 @@ export function updateHorizon(region, distance) {
   // The plate is a distant cylinder. A metre of lateral movement at
   // 3.6 km is a very small angle. A yaw, however, changes the *whole* ray.
   const view = skyline.horizonView.value
-  view.set(plate, centerAt(distance)/3600, 1.06, skyline.horizonMap.value ? Math.min(1, (performance.now() - readyAt) / 480) : 0)
+  // Traverse a long valley on a fixed world bearing. A slow change in
+  // angular height is shared with the reflected ray through every turn.
+  const elevation = 1.06+passage*(.07+.082*Math.sin(distance*.0027))
+  view.set(plate, centerAt(distance)/3600, elevation, skyline.horizonMap.value ? Math.min(1, (performance.now() - readyAt) / 480) : 0)
   return view.w * passage
 }
 
@@ -61,7 +64,8 @@ export const horizonShader = `
     // Preserve the snowline in bad weather, and let sky color drive haze.
     float luma = dot(art,vec3(.2126,.7152,.0722));
     art = mix(art,vec3(.84,.96,1.04)*luma, overcast*.65);
-    float light = mix(.81,.98,highland) - overcast * mix(.57,.19,highland);
+    float light = mix(.81,.99,highland) - overcast * mix(.57,.10,highland);
+    art *= mix(vec3(1.),vec3(.93,1.02,1.09),highland);
     return mix(sky,art,mask*light);
   }
 `

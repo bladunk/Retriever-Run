@@ -1,0 +1,95 @@
+{
+  "restart": {
+    "seed": 7,
+    "quality": "balanced",
+    "cycles": 3,
+    "medium": false,
+    "samples": [
+      {
+        "id": 1,
+        "discarded": 0,
+        "peakGeometries": 57,
+        "peakTextures": 20,
+        "final": {
+          "geometries": 54,
+          "textures": 20,
+          "programs": 22,
+          "tiles": 7,
+          "wildlife": 1,
+          "pool": {
+            "keys": 6,
+            "idle": 5
+          }
+        }
+      },
+      {
+        "id": 2,
+        "discarded": 0,
+        "peakGeometries": 58,
+        "peakTextures": 21,
+        "final": {
+          "geometries": 54,
+          "textures": 21,
+          "programs": 23,
+          "tiles": 7,
+          "wildlife": 1,
+          "pool": {
+            "keys": 9,
+            "idle": 5
+          }
+        }
+      },
+      {
+        "id": 3,
+        "discarded": 0,
+        "peakGeometries": 60,
+        "peakTextures": 21,
+        "final": {
+          "geometries": 56,
+          "textures": 21,
+          "programs": 24,
+          "tiles": 7,
+          "wildlife": 2,
+          "pool": {
+            "keys": 9,
+            "idle": 5
+          }
+        }
+      }
+    ]
+  },
+  "context": {
+    "before": {
+      "mode": "running",
+      "ticks": 0,
+      "draws": 59,
+      "geometries": 46,
+      "textures": 25,
+      "tiles": 5
+    },
+    "lost": {
+      "mode": "paused",
+      "ticks": 0,
+      "draws": 59,
+      "geometries": 46,
+      "textures": 25,
+      "tiles": 5
+    },
+    "restored": {
+      "mode": "paused",
+      "ticks": 0,
+      "draws": 59,
+      "geometries": 46,
+      "textures": 25,
+      "tiles": 5
+    },
+    "resumed": {
+      "mode": "running",
+      "ticks": 62,
+      "draws": 65,
+      "geometries": 48,
+      "textures": 18,
+      "tiles": 7
+    }
+  }
+}

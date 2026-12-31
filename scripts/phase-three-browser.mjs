@@ -1027,6 +1027,7 @@ try {
       assert.ok(engine === chromium && !args.includes('frames'), 'HUD mode uses Chromium DOM capture instead of canvas frames')
       const session = await context.newCDPSession(page)
       const count = Math.round(length*fps)
+      const costs = []
       for (let index=0; index<count; index++) {
         const target = (index+1)*ticksPerFrame
         await page.evaluate(stop => {
@@ -1039,8 +1040,14 @@ try {
         assert.equal(await page.evaluate(()=>window.retrieverSimulationState().ticks),target)
         const frame = await session.send('Page.captureScreenshot',{format:'jpeg',quality:92})
         await writeFile(resolve(output,String(index).padStart(4,'0')+'.jpg'),Buffer.from(frame.data,'base64'))
+        if (args.includes('motion-costs')) costs.push(await page.evaluate(() => {
+          const { draws, triangles, geometries, textures, programs } = window.retrieverPerformance()
+          const { ticks, elapsed, distance } = window.retrieverSimulationState()
+          return { ticks,elapsed,distance,draws,triangles,geometries,textures,programs }
+        }))
         if (index%(fps*5)===0) console.log('Portrait frame',index)
       }
+      if (costs.length) await writeFile(resolve(output,'costs.json'),JSON.stringify(costs)+'\n')
       const data = await page.evaluate(() => ({
         driver:(gl => gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER))(document.querySelector('#trail').getContext('webgl2')),
         state:window.retrieverSimulationState(), executed:window.phaseThreeQA.soak.next,
@@ -1204,7 +1211,7 @@ try {
     })
     for (let checkpoint = Math.min(from+15, duration);; checkpoint = Math.min(checkpoint + 15, duration)) {
       await page.waitForFunction(value => ['over', 'paused'].includes(window.retrieverDebug?.mode) ||
-        window.retrieverDebug?.elapsed >= value, checkpoint, { timeout: 240_000 })
+        window.retrieverDebug?.elapsed >= value, checkpoint, { timeout: autoTest && args.includes('mesa') ? 1_200_000 : 240_000 })
         .catch(async error => {
           if (autoTest) console.error(await page.evaluate(() => ({ elapsed:window.retrieverDebug?.elapsed,
             ticks:window.retrieverDebug?.ticks, input:window.phaseThreeQA.soak.next,

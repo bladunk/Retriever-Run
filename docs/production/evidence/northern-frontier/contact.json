@@ -1,0 +1,167 @@
+[
+  {
+    "seed": 7,
+    "region": "manitoba",
+    "trees": 10,
+    "crops": 0,
+    "shoreGrass": 75,
+    "reeds": 300,
+    "outside": 0,
+    "gap": 0.000008777527696679499,
+    "deepest": -0.025831410102242103
+  },
+  {
+    "seed": 7,
+    "region": "parklands",
+    "trees": 41,
+    "crops": 0,
+    "shoreGrass": 123,
+    "reeds": 302,
+    "outside": 0,
+    "gap": 0.0005254574956694569,
+    "deepest": -0.028465943987157516
+  },
+  {
+    "seed": 7,
+    "region": "boreal",
+    "trees": 55,
+    "crops": 0,
+    "shoreGrass": 83,
+    "reeds": 272,
+    "outside": 0,
+    "gap": 0.0000035989644047162983,
+    "deepest": -0.03092368543205737
+  },
+  {
+    "seed": 7,
+    "region": "foothills",
+    "trees": 37,
+    "crops": 0,
+    "shoreGrass": 89,
+    "reeds": 224,
+    "outside": 0,
+    "gap": 0.00035800300507560223,
+    "deepest": -0.02622340899212361
+  },
+  {
+    "seed": 7,
+    "region": "mountain",
+    "trees": 25,
+    "crops": 0,
+    "shoreGrass": 105,
+    "reeds": 321,
+    "outside": 0,
+    "gap": 0.00001680705641149416,
+    "deepest": -0.03263679789881735
+  },
+  {
+    "seed": 17,
+    "region": "manitoba",
+    "trees": 10,
+    "crops": 0,
+    "shoreGrass": 84,
+    "reeds": 307,
+    "outside": 0,
+    "gap": 0.000009890115244104436,
+    "deepest": -0.02911320202600365
+  },
+  {
+    "seed": 17,
+    "region": "parklands",
+    "trees": 43,
+    "crops": 0,
+    "shoreGrass": 127,
+    "reeds": 321,
+    "outside": 0,
+    "gap": 0.00003948984561930047,
+    "deepest": -0.02947722273932385
+  },
+  {
+    "seed": 17,
+    "region": "boreal",
+    "trees": 64,
+    "crops": 0,
+    "shoreGrass": 79,
+    "reeds": 284,
+    "outside": 0,
+    "gap": 0.000010254997548031497,
+    "deepest": -0.025275267637297816
+  },
+  {
+    "seed": 17,
+    "region": "foothills",
+    "trees": 43,
+    "crops": 0,
+    "shoreGrass": 94,
+    "reeds": 203,
+    "outside": 0,
+    "gap": 0.000013389770622040942,
+    "deepest": -0.025515036180607353
+  },
+  {
+    "seed": 17,
+    "region": "mountain",
+    "trees": 21,
+    "crops": 0,
+    "shoreGrass": 91,
+    "reeds": 308,
+    "outside": 0,
+    "gap": 0.00002089996105070213,
+    "deepest": -0.03849545769576679
+  },
+  {
+    "seed": 31,
+    "region": "manitoba",
+    "trees": 6,
+    "crops": 0,
+    "shoreGrass": 65,
+    "reeds": 297,
+    "outside": 0,
+    "gap": 0.0000024036244568037546,
+    "deepest": -0.02585993982378909
+  },
+  {
+    "seed": 31,
+    "region": "parklands",
+    "trees": 48,
+    "crops": 0,
+    "shoreGrass": 139,
+    "reeds": 315,
+    "outside": 0,
+    "gap": 0.001334564724878362,
+    "deepest": -0.029253050016549764
+  },
+  {
+    "seed": 31,
+    "region": "boreal",
+    "trees": 52,
+    "crops": 0,
+    "shoreGrass": 86,
+    "reeds": 277,
+    "outside": 0,
+    "gap": 0.000004376631686398014,
+    "deepest": -0.026130309138672203
+  },
+  {
+    "seed": 31,
+    "region": "foothills",
+    "trees": 35,
+    "crops": 0,
+    "shoreGrass": 98,
+    "reeds": 219,
+    "outside": 0,
+    "gap": 0.0005928037095870309,
+    "deepest": -0.026739001625060155
+  },
+  {
+    "seed": 31,
+    "region": "mountain",
+    "trees": 21,
+    "crops": 0,
+    "shoreGrass": 104,
+    "reeds": 314,
+    "outside": 0,
+    "gap": 0.00006112000377811455,
+    "deepest": -0.04620029681824178
+  }
+]

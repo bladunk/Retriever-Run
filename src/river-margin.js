@@ -26,6 +26,8 @@ const ecotones = {
 // Rooted cards, no orientation to camera. Build packed arrays directly in
 // the terrain worker, merging into the existing near and distant draws.
 export function riverMargin(index, seed, key, earth, landmark, sign, distant) {
+  // The 3D outer stands replace the giant flat treelines.
+  if (distant && (key==='boreal' || key==='mountain' || key==='foothills')) return
   const random = seededRandom(seed ^ Math.imul(index+913,0xa2c79) ^ Number(distant))
   const start = index*segmentLength
   const [dry,rush,floor,forest,growth,density,groves] = ecotones[key]

@@ -4,7 +4,7 @@ export function growTree({kind, form, compact, slope, conifer, valley, spread, t
   random, vertex, indices, spray, crownCluster}) {
   const swamp = kind === 'cypress'
   const flood = swamp || kind === 'tupelo'
-  const pale = kind === 'aspen' || kind === 'birch'
+  const pale = kind === 'goldenAspen' || kind === 'aspen' || kind === 'birch'
   const oak = kind==='sycamore' || kind.endsWith('Oak') || kind === 'oak'
   const willow = kind === 'willow'
   const radius = (swamp ? .038 : flood ? .035 : pale ? .016 : conifer ? .022 : oak ? .034 : .026) * (form ? 1.10 : .95)
@@ -78,6 +78,22 @@ export function growTree({kind, form, compact, slope, conifer, valley, spread, t
     limb(p,q,offset(q,a+.35,.043,random()*.056-.023),a,radius*.34)
   }
 
+  if (conifer && slope) {
+    // Back stands keep a solid tapered stem and asymmetric needle fans.
+    // Skip hidden twig cylinders and most of the inner crown volumes.
+    for (let i=0;i<11;i++) {
+      const t = (i+random()*.63)/11
+      const a = phase+i*2.4
+      const p = axis(.23+t*.71)
+      const span = spread*(.97-.82*t)*(.69+random()*.45)
+      const tip = offset(p,a,span*.62,-.13*span)
+      const tone = foliage[i%3]
+      if (i%3===0) crownCluster(...tip,span*.81,span*.76,.085,a,tone)
+      spray(...tip,span*.98,span*.74,a,-.47,tone,5,.58)
+      spray(...tip,span*.87,span*.91,a+.89,.31,tone,5,-.67)
+    }
+    return
+  }
   if (!foliage.length || slope) {
     // Same attachment and shading as the hero forms, even at the back
     // of the stand. The tier is fixed at generation, never popped in.
@@ -147,18 +163,18 @@ export function growTree({kind, form, compact, slope, conifer, valley, spread, t
   if (conifer) {
     // Stagger the boughs vertically instead of stacking horizontal skirts.
     // Spruce hangs from long leaders, jack pine forks upwards into tufts.
-    const pine = kind === 'jackPine'
+    const pine = kind === 'jackPine' || kind === 'lodgepole'
     const low = pine ? .37 : kind === 'fir' ? .15 : .21
     const count = compact ? 13 : 19
     for (let i=0;i<count;i++) {
       const t = (i+random()*.65)/count
       const a = phase+i*2.4+random()*.61
       const base = axis(low+t*(.94-low))
-      const reach = spread*(pine ? .81 : .96)*(.78+random()*.34)*(1-t)**(pine ? .46 : .78)
+      const reach = spread*(pine ? .81 : .96)*(.64+random()*.54)*(1-t)**(pine ? .41 : .63)
       const drape = (pine ? .023 : kind === 'blackSpruce' ? -.072 : -.047)*(1-t)
       const mid = offset(base,a+.22,reach*.52,drape)
       const end = offset(mid,a-.23,reach*.48,.022+random()*.054)
-      const w = reach*.53+.024
+      const w = reach*.53+.029
       const tint = foliage[i%3]
       limb(base,mid,end,a,.011*(1-t)+.002)
       if (!(i%2) || i===count-1) crownCluster(...mid,w*1.10,w*.81,w*.57,a,tint)
@@ -169,8 +185,8 @@ export function growTree({kind, form, compact, slope, conifer, valley, spread, t
         spray(...tip,w*1.33,w*(j ? .71 : .97),yaw,j ? -.39+random()*.34 : .32,
           foliage[(i+j+3)%3],6,j*(.52+random()*.40))
       }
-      if (!compact || i%2===1) {
-        spray(...mid,w*1.22,w*.74,a+.54,.72,kind==='snowPine' ? 0xbccbc8 : tint,7,-.52)
+      if (!compact || i%2===1 || kind==='snowPine') {
+        spray(...mid,w*1.22,w*.74,a+.54,kind==='snowPine' ? -.18 : .72,kind==='snowPine' ? 0xe8f4fc : tint,7,-.52)
       }
     }
     return
