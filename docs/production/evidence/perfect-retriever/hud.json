@@ -1,0 +1,610 @@
+{
+  "take": {
+    "fps": 10,
+    "seconds": 5,
+    "from": 0,
+    "inputs": 2,
+    "seed": 31
+  },
+  "costs": [
+    {
+      "ticks": 12,
+      "elapsed": 0.09999999999999999,
+      "distance": 1.1011013333333335,
+      "draws": 59,
+      "triangles": 163726,
+      "geometries": 47,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 24,
+      "elapsed": 0.19999999999999998,
+      "distance": 2.204405333333333,
+      "draws": 58,
+      "triangles": 162676,
+      "geometries": 47,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 36,
+      "elapsed": 0.3000000000000001,
+      "distance": 3.3099119999999997,
+      "draws": 58,
+      "triangles": 161701,
+      "geometries": 47,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 48,
+      "elapsed": 0.4000000000000004,
+      "distance": 4.417621333333333,
+      "draws": 62,
+      "triangles": 169629,
+      "geometries": 50,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 60,
+      "elapsed": 0.5000000000000007,
+      "distance": 5.527533333333332,
+      "draws": 62,
+      "triangles": 168494,
+      "geometries": 50,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 72,
+      "elapsed": 0.6000000000000003,
+      "distance": 6.639648,
+      "draws": 62,
+      "triangles": 167904,
+      "geometries": 50,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 84,
+      "elapsed": 0.7,
+      "distance": 7.753965333333331,
+      "draws": 62,
+      "triangles": 167904,
+      "geometries": 50,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 96,
+      "elapsed": 0.7999999999999996,
+      "distance": 8.87048533333333,
+      "draws": 63,
+      "triangles": 168470,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 108,
+      "elapsed": 0.8999999999999992,
+      "distance": 9.989207999999998,
+      "draws": 63,
+      "triangles": 168045,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 120,
+      "elapsed": 1,
+      "distance": 11.11013333333333,
+      "draws": 63,
+      "triangles": 167510,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 132,
+      "elapsed": 1.0999999999999996,
+      "distance": 12.233261333333331,
+      "draws": 63,
+      "triangles": 166985,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 144,
+      "elapsed": 1.1999999999999993,
+      "distance": 13.358591999999998,
+      "draws": 63,
+      "triangles": 166740,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 156,
+      "elapsed": 1.299999999999999,
+      "distance": 14.48612533333333,
+      "draws": 62,
+      "triangles": 164921,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 168,
+      "elapsed": 1.3999999999999986,
+      "distance": 15.615861333333331,
+      "draws": 62,
+      "triangles": 164391,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 180,
+      "elapsed": 1.4999999999999982,
+      "distance": 16.747799999999998,
+      "draws": 61,
+      "triangles": 166662,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 192,
+      "elapsed": 1.5999999999999979,
+      "distance": 17.881941333333334,
+      "draws": 61,
+      "triangles": 166217,
+      "geometries": 51,
+      "textures": 21,
+      "programs": 22,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 204,
+      "elapsed": 1.6999999999999975,
+      "distance": 19.01828533333333,
+      "draws": 64,
+      "triangles": 166638,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 216,
+      "elapsed": 1.7999999999999972,
+      "distance": 20.156832,
+      "draws": 63,
+      "triangles": 165329,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 228,
+      "elapsed": 1.8999999999999968,
+      "distance": 21.297581333333333,
+      "draws": 63,
+      "triangles": 164894,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 240,
+      "elapsed": 2,
+      "distance": 22.440533333333335,
+      "draws": 62,
+      "triangles": 161104,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 252,
+      "elapsed": 2.0999999999999996,
+      "distance": 23.585688,
+      "draws": 62,
+      "triangles": 160509,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 264,
+      "elapsed": 2.1999999999999993,
+      "distance": 24.733045333333333,
+      "draws": 62,
+      "triangles": 160114,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 276,
+      "elapsed": 2.299999999999999,
+      "distance": 25.882605333333334,
+      "draws": 61,
+      "triangles": 147551,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 288,
+      "elapsed": 2.3999999999999986,
+      "distance": 27.034368,
+      "draws": 62,
+      "triangles": 156163,
+      "geometries": 54,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 300,
+      "elapsed": 2.4999999999999982,
+      "distance": 28.188333333333336,
+      "draws": 62,
+      "triangles": 156263,
+      "geometries": 54,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 312,
+      "elapsed": 2.599999999999998,
+      "distance": 29.344501333333334,
+      "draws": 62,
+      "triangles": 155228,
+      "geometries": 54,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 324,
+      "elapsed": 2.6999999999999975,
+      "distance": 30.502872000000004,
+      "draws": 64,
+      "triangles": 166738,
+      "geometries": 57,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 336,
+      "elapsed": 2.799999999999997,
+      "distance": 31.663445333333335,
+      "draws": 64,
+      "triangles": 166838,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 348,
+      "elapsed": 2.899999999999997,
+      "distance": 32.826221333333336,
+      "draws": 63,
+      "triangles": 166393,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 360,
+      "elapsed": 3,
+      "distance": 33.991200000000006,
+      "draws": 63,
+      "triangles": 166048,
+      "geometries": 53,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 372,
+      "elapsed": 3.0999999999999996,
+      "distance": 35.15838133333334,
+      "draws": 65,
+      "triangles": 168530,
+      "geometries": 55,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 384,
+      "elapsed": 3.1999999999999993,
+      "distance": 36.327765333333346,
+      "draws": 64,
+      "triangles": 168340,
+      "geometries": 55,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 396,
+      "elapsed": 3.299999999999999,
+      "distance": 37.499352,
+      "draws": 64,
+      "triangles": 167290,
+      "geometries": 55,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 408,
+      "elapsed": 3.3999999999999986,
+      "distance": 38.67314133333334,
+      "draws": 65,
+      "triangles": 166489,
+      "geometries": 55,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 420,
+      "elapsed": 3.4999999999999982,
+      "distance": 39.849133333333334,
+      "draws": 68,
+      "triangles": 166543,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 432,
+      "elapsed": 3.599999999999998,
+      "distance": 41.027328000000004,
+      "draws": 67,
+      "triangles": 165514,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 444,
+      "elapsed": 3.6999999999999975,
+      "distance": 42.207725333333336,
+      "draws": 68,
+      "triangles": 166168,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 456,
+      "elapsed": 3.799999999999997,
+      "distance": 43.39032533333334,
+      "draws": 68,
+      "triangles": 168128,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 468,
+      "elapsed": 3.899999999999997,
+      "distance": 44.57512800000001,
+      "draws": 68,
+      "triangles": 167723,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 480,
+      "elapsed": 4,
+      "distance": 45.76213333333334,
+      "draws": 67,
+      "triangles": 167083,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 492,
+      "elapsed": 4.100000000000005,
+      "distance": 46.951341333333346,
+      "draws": 68,
+      "triangles": 168743,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 504,
+      "elapsed": 4.20000000000001,
+      "distance": 48.142752,
+      "draws": 69,
+      "triangles": 170455,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 516,
+      "elapsed": 4.300000000000015,
+      "distance": 49.33636533333334,
+      "draws": 69,
+      "triangles": 170110,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 528,
+      "elapsed": 4.40000000000002,
+      "distance": 50.532181333333334,
+      "draws": 69,
+      "triangles": 169865,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 540,
+      "elapsed": 4.500000000000025,
+      "distance": 51.7302,
+      "draws": 68,
+      "triangles": 168159,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 552,
+      "elapsed": 4.60000000000003,
+      "distance": 52.930421333333335,
+      "draws": 67,
+      "triangles": 163566,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 564,
+      "elapsed": 4.700000000000035,
+      "distance": 54.132845333333336,
+      "draws": 66,
+      "triangles": 153493,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 576,
+      "elapsed": 4.80000000000004,
+      "distance": 55.337472000000005,
+      "draws": 65,
+      "triangles": 152769,
+      "geometries": 56,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 588,
+      "elapsed": 4.900000000000045,
+      "distance": 56.54430133333334,
+      "draws": 66,
+      "triangles": 163227,
+      "geometries": 57,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    },
+    {
+      "ticks": 600,
+      "elapsed": 5,
+      "distance": 57.753333333333345,
+      "draws": 66,
+      "triangles": 163037,
+      "geometries": 57,
+      "textures": 21,
+      "programs": 23,
+      "weather": "Autumn sunrise"
+    }
+  ],
+  "motion": {
+    "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "state": {
+      "ticks": 600,
+      "mode": "running",
+      "elapsed": 5,
+      "distance": 57.753333333333345
+    },
+    "executed": 2,
+    "hunt": {
+      "id": 1,
+      "discarded": 0,
+      "peakTextures": 21,
+      "peakGeometries": 57,
+      "presentation": {
+        "samples": 56,
+        "maxMs": 16945.29999999993,
+        "over20": 55,
+        "over33_3": 55,
+        "over50": 55,
+        "over100": 55,
+        "averageMs": 6464.59
+      },
+      "cpu": {
+        "samples": 57,
+        "maxMs": 4917.899999999965,
+        "over20": 24,
+        "over33_3": 20,
+        "over50": 13,
+        "over100": 5,
+        "averageMs": 173.07
+      },
+      "averageFPS": 0.2
+    },
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "6ac0279"
+    },
+    "inputs": [
+      {
+        "at": 2.816666666666667,
+        "key": "ArrowUp"
+      },
+      {
+        "at": 3.8333333333333335,
+        "key": "ArrowLeft"
+      }
+    ]
+  }
+}

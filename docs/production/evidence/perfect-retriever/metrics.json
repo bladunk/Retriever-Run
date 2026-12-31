@@ -1,0 +1,144 @@
+{
+  "main": [
+    {
+      "breed": "lab",
+      "speed": 11,
+      "samples": 184,
+      "slipM": 6.239956079261348,
+      "slipMps": 7.487947295113617,
+      "poseCpuMs": 0.27478541666666667,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 14,
+      "samples": 183,
+      "slipM": 7.629260877925701,
+      "slipMps": 10.120652299045046,
+      "poseCpuMs": 0.250725,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 20,
+      "samples": 183,
+      "slipM": 9.843686658030814,
+      "slipMps": 15.420699951498763,
+      "poseCpuMs": 0.23492916666666666,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "boyd",
+      "speed": 11,
+      "samples": 183,
+      "slipM": 6.177500847574858,
+      "slipMps": 7.453509219369008,
+      "poseCpuMs": 0.30259166666666665,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 14,
+      "samples": 183,
+      "slipM": 7.614931946214928,
+      "slipMps": 10.101644148978886,
+      "poseCpuMs": 0.247575,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 20,
+      "samples": 183,
+      "slipM": 9.829406489455137,
+      "slipMps": 15.39832924807103,
+      "poseCpuMs": 0.26260625,
+      "bones": 54,
+      "vertices": 19726
+    }
+  ],
+  "candidate": [
+    {
+      "breed": "lab",
+      "speed": 11,
+      "samples": 169,
+      "slipM": 5.064169863510127,
+      "slipMps": 6.616382874929207,
+      "poseCpuMs": 0.25776041666666666,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 14,
+      "samples": 167,
+      "slipM": 6.126025498887517,
+      "slipMps": 8.905113473712179,
+      "poseCpuMs": 0.27756875,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 20,
+      "samples": 164,
+      "slipM": 7.753600581799872,
+      "slipMps": 13.553672041404802,
+      "poseCpuMs": 0.23979166666666665,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "boyd",
+      "speed": 11,
+      "samples": 168,
+      "slipM": 4.97967185443885,
+      "slipMps": 6.544711580119631,
+      "poseCpuMs": 0.2691604166666667,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 14,
+      "samples": 167,
+      "slipM": 6.1061300491988515,
+      "slipMps": 8.876192399661756,
+      "poseCpuMs": 0.27081041666666666,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 20,
+      "samples": 164,
+      "slipM": 7.739178929043008,
+      "slipMps": 13.528462288890546,
+      "poseCpuMs": 0.286675,
+      "bones": 54,
+      "vertices": 19726
+    }
+  ],
+  "isolatedDraws": [
+    "before labrador 0 { calls: 6, triangles: 26309, geometries: 6, textures: 2 }",
+    "before labrador 1 { calls: 6, triangles: 26309, geometries: 6, textures: 2 }",
+    "before boyd 0 { calls: 7, triangles: 36106, geometries: 11, textures: 2 }",
+    "before boyd 1 { calls: 7, triangles: 36106, geometries: 11, textures: 2 }",
+    "before pointer 0 { calls: 6, triangles: 24186, geometries: 10, textures: 2 }",
+    "before pointer 1 { calls: 6, triangles: 24186, geometries: 10, textures: 2 }",
+    "before labrador 0 { calls: 6, triangles: 26309, geometries: 10, textures: 2 }",
+    "before labrador 1 { calls: 6, triangles: 26309, geometries: 10, textures: 2 }",
+    "after labrador 0 { calls: 6, triangles: 26309, geometries: 6, textures: 2 }",
+    "after labrador 1 { calls: 6, triangles: 26309, geometries: 6, textures: 2 }",
+    "after boyd 0 { calls: 7, triangles: 36106, geometries: 11, textures: 2 }",
+    "after boyd 1 { calls: 7, triangles: 36106, geometries: 11, textures: 2 }",
+    "after pointer 0 { calls: 6, triangles: 24186, geometries: 10, textures: 2 }",
+    "after pointer 1 { calls: 6, triangles: 24186, geometries: 10, textures: 2 }",
+    "after labrador 0 { calls: 6, triangles: 26309, geometries: 10, textures: 2 }",
+    "after labrador 1 { calls: 6, triangles: 26309, geometries: 10, textures: 2 }"
+  ]
+}

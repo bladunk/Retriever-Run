@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Retriever • motion review</title>
+<style>
+body{background:#142321;color:#eddcb5;font:16px system-ui;margin:3vw}
+canvas{display:block;width:min(100%,900px);margin:1em 0}
+select,input,button{accent-color:goldenrod;padding:.4em;margin:.3em}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<h2>Retriever Run · Motion review</h2>
+<form id="controls">
+<select id="dog"><option>labrador</option><option>boyd</option><option>pointer</option></select>
+<select id="mode"><option>run</option><option>jump</option><option>slide</option><option>turn</option><option>idle</option><option>walk</option></select>
+<select id="view" aria-label="View"><option value="90">Side</option><option value="180">Front</option><option value="0">Rear</option></select>
+<label>Speed (m/s) <input id="speed" type="range" min="11" max="24" value="14"></label>
+<button type="button" id="step">+1 frame</button>
+<label>Rate <input id="rate" type="range" min="0" max="1.5" step=".05" value="1"></label>
+<label>Angle <input id="angle" type="range" min="-180" max="180" value="90"></label>
+<label>Rig <input id="bones" type="checkbox"></label>
+<label>Sun <input id="sun" type="range" min="0" max="4" step=".1" value="2"></label>
+<label>Wet <input id="wet" type="checkbox"></label>
+</form>
+<p>Set rate to zero to pause. Rig markers turn green below 10 cm. Turn mode applies lateral inputs in place.</p>
+<script type="module" src="./retriever.js"></script>
