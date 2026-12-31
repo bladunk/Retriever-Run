@@ -163,3 +163,11 @@ if 'run' in sys.argv:
         i=t*10+29
         cells.append((keys[j],f"{(i+1)/10:.1f} s    •    "+rows[i]['weather'],frame(film,i)))
     gallery('passage',cells,4)
+
+if 'edges' in sys.argv:
+    clips = ['edge116','edge141']
+    for folder in clips:
+        motion = load(folder,'motion')
+        assert len(load(folder))==100 and motion['hunt']['discarded']==0
+    encode('ozark','320x568',(frame(folder,i) for folder in clips for i in range(100)))
+    write('ozark',[dict(take=load(f,'take'),motion=load(f,'motion'),costs=load(f)) for f in clips])

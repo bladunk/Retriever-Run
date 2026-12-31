@@ -1,0 +1,2374 @@
+[
+  {
+    "take": {
+      "fps": 10,
+      "seconds": 10,
+      "from": 116,
+      "inputs": 8,
+      "seed": 31
+    },
+    "motion": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 126.00000892688183,
+        "distance": 2520.4071641570713
+      },
+      "executed": 8,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 75,
+        "presentation": {
+          "samples": 120,
+          "maxMs": 3167.1999999955297,
+          "over20": 120,
+          "over33_3": 120,
+          "over50": 119,
+          "over100": 115,
+          "averageMs": 1161.7
+        },
+        "cpu": {
+          "samples": 121,
+          "maxMs": 4581.39999999851,
+          "over20": 58,
+          "over33_3": 43,
+          "over50": 24,
+          "over100": 7,
+          "averageMs": 91.25
+        },
+        "averageFPS": 0.9
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "5bd72d3"
+      },
+      "inputs": [
+        {
+          "at": 116.93333333333334,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 118.05,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 118.21666666666667,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 119.89166666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 120.84166666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 122.59166666666667,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 124.16666666666667,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 125.11666666666666,
+          "key": "ArrowRight"
+        }
+      ]
+    },
+    "costs": [
+      {
+        "ticks": 12,
+        "elapsed": 116.10000892687395,
+        "distance": 2280.959606444943,
+        "draws": 65,
+        "triangles": 143034,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 24,
+        "elapsed": 116.20000892687403,
+        "distance": 2283.35474302322,
+        "draws": 65,
+        "triangles": 142094,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 36,
+        "elapsed": 116.30000892687411,
+        "distance": 2285.750383068164,
+        "draws": 65,
+        "triangles": 140856,
+        "geometries": 61,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 48,
+        "elapsed": 116.4000089268742,
+        "distance": 2288.146526579774,
+        "draws": 71,
+        "triangles": 157055,
+        "geometries": 68,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 60,
+        "elapsed": 116.50000892687427,
+        "distance": 2290.543173558052,
+        "draws": 69,
+        "triangles": 155207,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 72,
+        "elapsed": 116.60000892687435,
+        "distance": 2292.9403240029956,
+        "draws": 69,
+        "triangles": 154427,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 84,
+        "elapsed": 116.70000892687443,
+        "distance": 2295.337977914606,
+        "draws": 68,
+        "triangles": 146536,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 96,
+        "elapsed": 116.80000892687451,
+        "distance": 2297.736135292884,
+        "draws": 69,
+        "triangles": 148563,
+        "geometries": 67,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 108,
+        "elapsed": 116.90000892687459,
+        "distance": 2300.1347961378274,
+        "draws": 69,
+        "triangles": 145589,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 120,
+        "elapsed": 117.00000892687467,
+        "distance": 2302.533960449438,
+        "draws": 70,
+        "triangles": 144213,
+        "geometries": 64,
+        "textures": 20,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 132,
+        "elapsed": 117.10000892687475,
+        "distance": 2304.9336282277154,
+        "draws": 71,
+        "triangles": 143435,
+        "geometries": 65,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 144,
+        "elapsed": 117.20000892687483,
+        "distance": 2307.333799472659,
+        "draws": 74,
+        "triangles": 151056,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 156,
+        "elapsed": 117.30000892687491,
+        "distance": 2309.7344741842694,
+        "draws": 74,
+        "triangles": 150683,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 168,
+        "elapsed": 117.40000892687499,
+        "distance": 2312.135652362547,
+        "draws": 72,
+        "triangles": 156202,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 180,
+        "elapsed": 117.50000892687507,
+        "distance": 2314.5373340074902,
+        "draws": 72,
+        "triangles": 156984,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 192,
+        "elapsed": 117.60000892687515,
+        "distance": 2316.939519119101,
+        "draws": 71,
+        "triangles": 154703,
+        "geometries": 66,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 204,
+        "elapsed": 117.70000892687523,
+        "distance": 2319.342207697378,
+        "draws": 70,
+        "triangles": 151916,
+        "geometries": 66,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 216,
+        "elapsed": 117.80000892687531,
+        "distance": 2321.7453997423218,
+        "draws": 70,
+        "triangles": 152320,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 228,
+        "elapsed": 117.90000892687539,
+        "distance": 2324.1490952539325,
+        "draws": 67,
+        "triangles": 144163,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 240,
+        "elapsed": 118.00000892687547,
+        "distance": 2326.5532942322093,
+        "draws": 67,
+        "triangles": 141447,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 252,
+        "elapsed": 118.10000892687555,
+        "distance": 2328.957996677153,
+        "draws": 67,
+        "triangles": 138983,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 264,
+        "elapsed": 118.20000892687563,
+        "distance": 2331.3632025887637,
+        "draws": 67,
+        "triangles": 137076,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 276,
+        "elapsed": 118.3000089268757,
+        "distance": 2333.768911967041,
+        "draws": 67,
+        "triangles": 133824,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 288,
+        "elapsed": 118.40000892687578,
+        "distance": 2336.175124811985,
+        "draws": 66,
+        "triangles": 132151,
+        "geometries": 67,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 300,
+        "elapsed": 118.50000892687586,
+        "distance": 2338.5818411235955,
+        "draws": 67,
+        "triangles": 139982,
+        "geometries": 68,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 312,
+        "elapsed": 118.60000892687594,
+        "distance": 2340.9890609018726,
+        "draws": 70,
+        "triangles": 145907,
+        "geometries": 73,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 324,
+        "elapsed": 118.70000892687602,
+        "distance": 2343.3967841468166,
+        "draws": 67,
+        "triangles": 142367,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 336,
+        "elapsed": 118.8000089268761,
+        "distance": 2345.805010858427,
+        "draws": 69,
+        "triangles": 147805,
+        "geometries": 70,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 348,
+        "elapsed": 118.90000892687618,
+        "distance": 2348.213741036704,
+        "draws": 67,
+        "triangles": 144023,
+        "geometries": 70,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 360,
+        "elapsed": 119.00000892687626,
+        "distance": 2350.6229746816484,
+        "draws": 66,
+        "triangles": 142999,
+        "geometries": 71,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 372,
+        "elapsed": 119.10000892687634,
+        "distance": 2353.0327117932584,
+        "draws": 64,
+        "triangles": 138884,
+        "geometries": 71,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 384,
+        "elapsed": 119.20000892687642,
+        "distance": 2355.4429523715357,
+        "draws": 61,
+        "triangles": 128010,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 396,
+        "elapsed": 119.3000089268765,
+        "distance": 2357.8536964164796,
+        "draws": 61,
+        "triangles": 127670,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 408,
+        "elapsed": 119.40000892687658,
+        "distance": 2360.26494392809,
+        "draws": 61,
+        "triangles": 125618,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 420,
+        "elapsed": 119.50000892687666,
+        "distance": 2362.676694906367,
+        "draws": 61,
+        "triangles": 123693,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 432,
+        "elapsed": 119.60000892687674,
+        "distance": 2365.088949351311,
+        "draws": 61,
+        "triangles": 123353,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 444,
+        "elapsed": 119.70000892687682,
+        "distance": 2367.501707262921,
+        "draws": 61,
+        "triangles": 129914,
+        "geometries": 70,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 456,
+        "elapsed": 119.8000089268769,
+        "distance": 2369.914968641199,
+        "draws": 66,
+        "triangles": 135052,
+        "geometries": 70,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 468,
+        "elapsed": 119.90000892687698,
+        "distance": 2372.3287334861425,
+        "draws": 64,
+        "triangles": 139502,
+        "geometries": 72,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 480,
+        "elapsed": 120.00000892687706,
+        "distance": 2374.743001797519,
+        "draws": 67,
+        "triangles": 147118,
+        "geometries": 70,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 492,
+        "elapsed": 120.10000892687714,
+        "distance": 2377.1577421035117,
+        "draws": 67,
+        "triangles": 146788,
+        "geometries": 68,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 504,
+        "elapsed": 120.20000892687722,
+        "distance": 2379.5729229428375,
+        "draws": 67,
+        "triangles": 145780,
+        "geometries": 68,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 516,
+        "elapsed": 120.3000089268773,
+        "distance": 2381.9885443154963,
+        "draws": 67,
+        "triangles": 146029,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 528,
+        "elapsed": 120.40000892687738,
+        "distance": 2384.404606221489,
+        "draws": 66,
+        "triangles": 145021,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 540,
+        "elapsed": 120.50000892687746,
+        "distance": 2386.821108660815,
+        "draws": 65,
+        "triangles": 136033,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 552,
+        "elapsed": 120.60000892687754,
+        "distance": 2389.238051633474,
+        "draws": 64,
+        "triangles": 134330,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 564,
+        "elapsed": 120.70000892687762,
+        "distance": 2391.6554351394666,
+        "draws": 62,
+        "triangles": 132604,
+        "geometries": 69,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 576,
+        "elapsed": 120.8000089268777,
+        "distance": 2394.073259178793,
+        "draws": 65,
+        "triangles": 132317,
+        "geometries": 72,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 588,
+        "elapsed": 120.90000892687777,
+        "distance": 2396.491523751452,
+        "draws": 65,
+        "triangles": 138570,
+        "geometries": 73,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 600,
+        "elapsed": 121.00000892687785,
+        "distance": 2398.910228857444,
+        "draws": 65,
+        "triangles": 137590,
+        "geometries": 73,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 612,
+        "elapsed": 121.10000892687793,
+        "distance": 2401.3293744967705,
+        "draws": 63,
+        "triangles": 142234,
+        "geometries": 75,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 624,
+        "elapsed": 121.20000892687801,
+        "distance": 2403.74896066943,
+        "draws": 63,
+        "triangles": 141845,
+        "geometries": 71,
+        "textures": 21,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 636,
+        "elapsed": 121.30000892687809,
+        "distance": 2406.168987375422,
+        "draws": 64,
+        "triangles": 145893,
+        "geometries": 68,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 648,
+        "elapsed": 121.40000892687817,
+        "distance": 2408.589454614748,
+        "draws": 66,
+        "triangles": 145395,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 660,
+        "elapsed": 121.50000892687825,
+        "distance": 2411.0103623874074,
+        "draws": 68,
+        "triangles": 146291,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 672,
+        "elapsed": 121.60000892687833,
+        "distance": 2413.4317106934,
+        "draws": 69,
+        "triangles": 146615,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 684,
+        "elapsed": 121.70000892687841,
+        "distance": 2415.8534995327254,
+        "draws": 69,
+        "triangles": 146485,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 696,
+        "elapsed": 121.80000892687849,
+        "distance": 2418.2757289053848,
+        "draws": 69,
+        "triangles": 146155,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 708,
+        "elapsed": 121.90000892687857,
+        "distance": 2420.6983988113775,
+        "draws": 69,
+        "triangles": 143567,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 720,
+        "elapsed": 122.00000892687865,
+        "distance": 2423.121509250703,
+        "draws": 66,
+        "triangles": 134555,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 732,
+        "elapsed": 122.10000892687873,
+        "distance": 2425.5450602233623,
+        "draws": 66,
+        "triangles": 133936,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 744,
+        "elapsed": 122.20000892687881,
+        "distance": 2427.969051729355,
+        "draws": 62,
+        "triangles": 140641,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 756,
+        "elapsed": 122.30000892687889,
+        "distance": 2430.393483768681,
+        "draws": 61,
+        "triangles": 145865,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 768,
+        "elapsed": 122.40000892687897,
+        "distance": 2432.81835634134,
+        "draws": 61,
+        "triangles": 145575,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 780,
+        "elapsed": 122.50000892687905,
+        "distance": 2435.2436694473326,
+        "draws": 62,
+        "triangles": 150069,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 792,
+        "elapsed": 122.60000892687913,
+        "distance": 2437.6694230866588,
+        "draws": 62,
+        "triangles": 149379,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 804,
+        "elapsed": 122.7000089268792,
+        "distance": 2440.095617259318,
+        "draws": 63,
+        "triangles": 148044,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 816,
+        "elapsed": 122.80000892687929,
+        "distance": 2442.52225196531,
+        "draws": 63,
+        "triangles": 148044,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 828,
+        "elapsed": 122.90000892687937,
+        "distance": 2444.949327204636,
+        "draws": 64,
+        "triangles": 147182,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 840,
+        "elapsed": 123.00000892687945,
+        "distance": 2447.3768429772954,
+        "draws": 67,
+        "triangles": 148009,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 852,
+        "elapsed": 123.10000892687953,
+        "distance": 2449.8047992832876,
+        "draws": 66,
+        "triangles": 137620,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 864,
+        "elapsed": 123.2000089268796,
+        "distance": 2452.233196122613,
+        "draws": 65,
+        "triangles": 136142,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 876,
+        "elapsed": 123.30000892687968,
+        "distance": 2454.6620334952727,
+        "draws": 62,
+        "triangles": 135676,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 888,
+        "elapsed": 123.40000892687976,
+        "distance": 2457.091311401265,
+        "draws": 59,
+        "triangles": 133252,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 900,
+        "elapsed": 123.50000892687984,
+        "distance": 2459.521029840591,
+        "draws": 59,
+        "triangles": 132792,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 912,
+        "elapsed": 123.60000892687992,
+        "distance": 2461.9511888132506,
+        "draws": 58,
+        "triangles": 137412,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 924,
+        "elapsed": 123.70000892688,
+        "distance": 2464.3817883192432,
+        "draws": 60,
+        "triangles": 140998,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 936,
+        "elapsed": 123.80000892688008,
+        "distance": 2466.812828358569,
+        "draws": 60,
+        "triangles": 140078,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 948,
+        "elapsed": 123.90000892688016,
+        "distance": 2469.2443089312283,
+        "draws": 60,
+        "triangles": 139158,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 960,
+        "elapsed": 124.00000892688024,
+        "distance": 2471.676230037221,
+        "draws": 67,
+        "triangles": 143070,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 972,
+        "elapsed": 124.10000892688032,
+        "distance": 2474.108591676547,
+        "draws": 68,
+        "triangles": 141589,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 984,
+        "elapsed": 124.2000089268804,
+        "distance": 2476.5413938492056,
+        "draws": 68,
+        "triangles": 140899,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 996,
+        "elapsed": 124.30000892688048,
+        "distance": 2478.9746365551987,
+        "draws": 65,
+        "triangles": 140743,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1008,
+        "elapsed": 124.40000892688056,
+        "distance": 2481.4083197945247,
+        "draws": 62,
+        "triangles": 129630,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1020,
+        "elapsed": 124.50000892688064,
+        "distance": 2483.8424435671836,
+        "draws": 61,
+        "triangles": 128314,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1032,
+        "elapsed": 124.60000892688072,
+        "distance": 2486.277007873176,
+        "draws": 62,
+        "triangles": 135608,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1044,
+        "elapsed": 124.7000089268808,
+        "distance": 2488.712012712502,
+        "draws": 62,
+        "triangles": 134759,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1056,
+        "elapsed": 124.80000892688088,
+        "distance": 2491.1474580851614,
+        "draws": 60,
+        "triangles": 136844,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1068,
+        "elapsed": 124.90000892688096,
+        "distance": 2493.5833439911535,
+        "draws": 60,
+        "triangles": 136844,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1080,
+        "elapsed": 125.00000892688104,
+        "distance": 2496.01967043048,
+        "draws": 61,
+        "triangles": 138934,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1092,
+        "elapsed": 125.10000892688112,
+        "distance": 2498.4564374031393,
+        "draws": 61,
+        "triangles": 138574,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1104,
+        "elapsed": 125.2000089268812,
+        "distance": 2500.8936449091316,
+        "draws": 63,
+        "triangles": 139057,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1116,
+        "elapsed": 125.30000892688128,
+        "distance": 2503.3312929484573,
+        "draws": 64,
+        "triangles": 138591,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1128,
+        "elapsed": 125.40000892688136,
+        "distance": 2505.769381521117,
+        "draws": 65,
+        "triangles": 137570,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1140,
+        "elapsed": 125.50000892688143,
+        "distance": 2508.2079106271094,
+        "draws": 63,
+        "triangles": 129036,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1152,
+        "elapsed": 125.60000892688151,
+        "distance": 2510.646880266435,
+        "draws": 63,
+        "triangles": 128576,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1164,
+        "elapsed": 125.7000089268816,
+        "distance": 2513.0862904390942,
+        "draws": 63,
+        "triangles": 127886,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1176,
+        "elapsed": 125.80000892688167,
+        "distance": 2515.526141145087,
+        "draws": 63,
+        "triangles": 127426,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1188,
+        "elapsed": 125.90000892688175,
+        "distance": 2517.9664323844127,
+        "draws": 65,
+        "triangles": 134243,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 1200,
+        "elapsed": 126.00000892688183,
+        "distance": 2520.4071641570713,
+        "draws": 67,
+        "triangles": 138235,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      }
+    ]
+  },
+  {
+    "take": {
+      "fps": 10,
+      "seconds": 10,
+      "from": 144,
+      "inputs": 9,
+      "seed": 31
+    },
+    "motion": {
+      "driver": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+      "state": {
+        "ticks": 1200,
+        "mode": "running",
+        "elapsed": 154.00001478840394,
+        "distance": 3220.2780857236107
+      },
+      "executed": 9,
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 80,
+        "presentation": {
+          "samples": 127,
+          "maxMs": 2633.8000000044703,
+          "over20": 126,
+          "over33_3": 124,
+          "over50": 123,
+          "over100": 117,
+          "averageMs": 847.17
+        },
+        "cpu": {
+          "samples": 128,
+          "maxMs": 2424.7000000029802,
+          "over20": 63,
+          "over33_3": 50,
+          "over50": 35,
+          "over100": 12,
+          "averageMs": 79.36
+        },
+        "averageFPS": 1.2
+      },
+      "build": {
+        "version": "1.0.0-rc.14.0",
+        "id": "5bd72d3"
+      },
+      "inputs": [
+        {
+          "at": 145.425,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 146.36666666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 147.93333333333334,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 148.1,
+          "key": "ArrowRight"
+        },
+        {
+          "at": 149.3,
+          "key": "ArrowDown"
+        },
+        {
+          "at": 150.21666666666667,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 150.38333333333333,
+          "key": "ArrowLeft"
+        },
+        {
+          "at": 151.9,
+          "key": "ArrowUp"
+        },
+        {
+          "at": 152.85,
+          "key": "ArrowRight"
+        }
+      ]
+    },
+    "costs": [
+      {
+        "ticks": 12,
+        "elapsed": 144.10001478841295,
+        "distance": 2969.2401967248343,
+        "draws": 50,
+        "triangles": 115221,
+        "geometries": 53,
+        "textures": 19,
+        "programs": 24,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 24,
+        "elapsed": 144.20001478841286,
+        "distance": 2971.756786783002,
+        "draws": 46,
+        "triangles": 115109,
+        "geometries": 53,
+        "textures": 19,
+        "programs": 24,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 36,
+        "elapsed": 144.30001478841277,
+        "distance": 2974.273770174503,
+        "draws": 50,
+        "triangles": 115796,
+        "geometries": 54,
+        "textures": 19,
+        "programs": 24,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 48,
+        "elapsed": 144.40001478841268,
+        "distance": 2976.7911468993375,
+        "draws": 58,
+        "triangles": 133733,
+        "geometries": 60,
+        "textures": 19,
+        "programs": 24,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 60,
+        "elapsed": 144.50001478841259,
+        "distance": 2979.308916957505,
+        "draws": 58,
+        "triangles": 131409,
+        "geometries": 60,
+        "textures": 19,
+        "programs": 24,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 72,
+        "elapsed": 144.6000147884125,
+        "distance": 2981.827080349006,
+        "draws": 58,
+        "triangles": 131020,
+        "geometries": 60,
+        "textures": 19,
+        "programs": 24,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 84,
+        "elapsed": 144.7000147884124,
+        "distance": 2984.3456370738404,
+        "draws": 59,
+        "triangles": 128197,
+        "geometries": 63,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 96,
+        "elapsed": 144.8000147884123,
+        "distance": 2986.864587132008,
+        "draws": 63,
+        "triangles": 131785,
+        "geometries": 66,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 108,
+        "elapsed": 144.90001478841222,
+        "distance": 2989.383930523509,
+        "draws": 62,
+        "triangles": 130471,
+        "geometries": 63,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 120,
+        "elapsed": 145.00001478841213,
+        "distance": 2991.9036672483435,
+        "draws": 61,
+        "triangles": 123223,
+        "geometries": 63,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 132,
+        "elapsed": 145.10001478841204,
+        "distance": 2994.423797306511,
+        "draws": 61,
+        "triangles": 125233,
+        "geometries": 66,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 144,
+        "elapsed": 145.20001478841195,
+        "distance": 2996.9443206980122,
+        "draws": 63,
+        "triangles": 138514,
+        "geometries": 68,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 156,
+        "elapsed": 145.30001478841186,
+        "distance": 2999.4652374228467,
+        "draws": 62,
+        "triangles": 138962,
+        "geometries": 68,
+        "textures": 19,
+        "programs": 25,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 168,
+        "elapsed": 145.40001478841177,
+        "distance": 3001.9865474810144,
+        "draws": 64,
+        "triangles": 142069,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 180,
+        "elapsed": 145.50001478841168,
+        "distance": 3004.5082508725154,
+        "draws": 66,
+        "triangles": 149231,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 192,
+        "elapsed": 145.60001478841158,
+        "distance": 3007.0303475973496,
+        "draws": 66,
+        "triangles": 148145,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 204,
+        "elapsed": 145.7000147884115,
+        "distance": 3009.5528376555176,
+        "draws": 66,
+        "triangles": 147685,
+        "geometries": 69,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 216,
+        "elapsed": 145.8000147884114,
+        "distance": 3012.0757210470188,
+        "draws": 66,
+        "triangles": 148210,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 228,
+        "elapsed": 145.9000147884113,
+        "distance": 3014.598997771853,
+        "draws": 65,
+        "triangles": 147124,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 240,
+        "elapsed": 146.00001478841122,
+        "distance": 3017.122667830021,
+        "draws": 65,
+        "triangles": 145651,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 252,
+        "elapsed": 146.10001478841113,
+        "distance": 3019.646731221522,
+        "draws": 64,
+        "triangles": 143481,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 264,
+        "elapsed": 146.20001478841104,
+        "distance": 3022.1711879463564,
+        "draws": 62,
+        "triangles": 134641,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 276,
+        "elapsed": 146.30001478841095,
+        "distance": 3024.6960380045243,
+        "draws": 61,
+        "triangles": 132483,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 288,
+        "elapsed": 146.40001478841086,
+        "distance": 3027.2212813960255,
+        "draws": 62,
+        "triangles": 137744,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 300,
+        "elapsed": 146.50001478841077,
+        "distance": 3029.74691812086,
+        "draws": 61,
+        "triangles": 135979,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 26,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 312,
+        "elapsed": 146.60001478841068,
+        "distance": 3032.2729481790275,
+        "draws": 69,
+        "triangles": 150563,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 324,
+        "elapsed": 146.70001478841058,
+        "distance": 3034.799371570529,
+        "draws": 72,
+        "triangles": 152590,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 336,
+        "elapsed": 146.8000147884105,
+        "distance": 3037.3261882953634,
+        "draws": 72,
+        "triangles": 151398,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 348,
+        "elapsed": 146.9000147884104,
+        "distance": 3039.8533983535312,
+        "draws": 71,
+        "triangles": 148766,
+        "geometries": 71,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 360,
+        "elapsed": 147.0000147884103,
+        "distance": 3042.3810017450323,
+        "draws": 72,
+        "triangles": 149156,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 372,
+        "elapsed": 147.10001478841022,
+        "distance": 3044.9089984698667,
+        "draws": 72,
+        "triangles": 147688,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 384,
+        "elapsed": 147.20001478841013,
+        "distance": 3047.4373885280347,
+        "draws": 71,
+        "triangles": 147446,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 396,
+        "elapsed": 147.30001478841004,
+        "distance": 3049.966171919536,
+        "draws": 67,
+        "triangles": 138774,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 408,
+        "elapsed": 147.40001478840995,
+        "distance": 3052.4953486443706,
+        "draws": 66,
+        "triangles": 137661,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 420,
+        "elapsed": 147.50001478840986,
+        "distance": 3055.0249187025383,
+        "draws": 64,
+        "triangles": 136123,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Partly cloudy"
+      },
+      {
+        "ticks": 432,
+        "elapsed": 147.60001478840977,
+        "distance": 3057.5548820940394,
+        "draws": 65,
+        "triangles": 141611,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 444,
+        "elapsed": 147.70001478840967,
+        "distance": 3060.085238818874,
+        "draws": 63,
+        "triangles": 140463,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 456,
+        "elapsed": 147.80001478840958,
+        "distance": 3062.615988877042,
+        "draws": 64,
+        "triangles": 147949,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 468,
+        "elapsed": 147.9000147884095,
+        "distance": 3065.1471322685434,
+        "draws": 66,
+        "triangles": 150276,
+        "geometries": 72,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 480,
+        "elapsed": 148.0000147884094,
+        "distance": 3067.678668993378,
+        "draws": 66,
+        "triangles": 149526,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 492,
+        "elapsed": 148.1000147884093,
+        "distance": 3070.2105990515456,
+        "draws": 65,
+        "triangles": 148505,
+        "geometries": 70,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 504,
+        "elapsed": 148.20001478840922,
+        "distance": 3072.742922443047,
+        "draws": 70,
+        "triangles": 151505,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 516,
+        "elapsed": 148.30001478840913,
+        "distance": 3075.2756391678818,
+        "draws": 71,
+        "triangles": 151959,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 528,
+        "elapsed": 148.40001478840904,
+        "distance": 3077.8087492260497,
+        "draws": 71,
+        "triangles": 145647,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 540,
+        "elapsed": 148.50001478840895,
+        "distance": 3080.342252617551,
+        "draws": 71,
+        "triangles": 144433,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 552,
+        "elapsed": 148.60001478840886,
+        "distance": 3082.8761493423854,
+        "draws": 71,
+        "triangles": 143513,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 564,
+        "elapsed": 148.70001478840877,
+        "distance": 3085.4104394005535,
+        "draws": 70,
+        "triangles": 143140,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 576,
+        "elapsed": 148.80001478840867,
+        "distance": 3087.945122792055,
+        "draws": 71,
+        "triangles": 147802,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 588,
+        "elapsed": 148.90001478840858,
+        "distance": 3090.4801995168896,
+        "draws": 71,
+        "triangles": 149852,
+        "geometries": 78,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 600,
+        "elapsed": 149.0000147884085,
+        "distance": 3093.0156695750575,
+        "draws": 71,
+        "triangles": 151020,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 612,
+        "elapsed": 149.1000147884084,
+        "distance": 3095.5515329665586,
+        "draws": 73,
+        "triangles": 150810,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 624,
+        "elapsed": 149.2000147884083,
+        "distance": 3098.0877896913935,
+        "draws": 74,
+        "triangles": 150450,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 636,
+        "elapsed": 149.30001478840822,
+        "distance": 3100.6244397495607,
+        "draws": 76,
+        "triangles": 148891,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 648,
+        "elapsed": 149.40001478840813,
+        "distance": 3103.1614831410616,
+        "draws": 78,
+        "triangles": 149494,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 660,
+        "elapsed": 149.50001478840804,
+        "distance": 3105.6989198658957,
+        "draws": 77,
+        "triangles": 147233,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 672,
+        "elapsed": 149.60001478840795,
+        "distance": 3108.236749924063,
+        "draws": 76,
+        "triangles": 150633,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 684,
+        "elapsed": 149.70001478840786,
+        "distance": 3110.7749733155642,
+        "draws": 75,
+        "triangles": 142266,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 696,
+        "elapsed": 149.80001478840776,
+        "distance": 3113.313590040398,
+        "draws": 73,
+        "triangles": 137746,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 27,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 708,
+        "elapsed": 149.90001478840767,
+        "distance": 3115.8526000985657,
+        "draws": 75,
+        "triangles": 135634,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 720,
+        "elapsed": 150.00001478840758,
+        "distance": 3118.3920034899697,
+        "draws": 72,
+        "triangles": 139681,
+        "geometries": 77,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 732,
+        "elapsed": 150.1000147884075,
+        "distance": 3120.9317923458107,
+        "draws": 69,
+        "triangles": 132989,
+        "geometries": 79,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 744,
+        "elapsed": 150.2000147884074,
+        "distance": 3123.471958801652,
+        "draws": 70,
+        "triangles": 136555,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 756,
+        "elapsed": 150.3000147884073,
+        "distance": 3126.012502857493,
+        "draws": 70,
+        "triangles": 136428,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 768,
+        "elapsed": 150.40001478840722,
+        "distance": 3128.553424513334,
+        "draws": 70,
+        "triangles": 132738,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 780,
+        "elapsed": 150.50001478840713,
+        "distance": 3131.094723769175,
+        "draws": 71,
+        "triangles": 134465,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 792,
+        "elapsed": 150.60001478840704,
+        "distance": 3133.636400625016,
+        "draws": 68,
+        "triangles": 133265,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 804,
+        "elapsed": 150.70001478840695,
+        "distance": 3136.178455080857,
+        "draws": 69,
+        "triangles": 132831,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 816,
+        "elapsed": 150.80001478840686,
+        "distance": 3138.720887136698,
+        "draws": 71,
+        "triangles": 125632,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 828,
+        "elapsed": 150.90001478840676,
+        "distance": 3141.263696792539,
+        "draws": 72,
+        "triangles": 125710,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 840,
+        "elapsed": 151.00001478840667,
+        "distance": 3143.80688404838,
+        "draws": 71,
+        "triangles": 124803,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 852,
+        "elapsed": 151.10001478840658,
+        "distance": 3146.350448904221,
+        "draws": 70,
+        "triangles": 129718,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 864,
+        "elapsed": 151.2000147884065,
+        "distance": 3148.894391360062,
+        "draws": 70,
+        "triangles": 128716,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 876,
+        "elapsed": 151.3000147884064,
+        "distance": 3151.438711415903,
+        "draws": 69,
+        "triangles": 131722,
+        "geometries": 78,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 888,
+        "elapsed": 151.4000147884063,
+        "distance": 3153.983409071744,
+        "draws": 69,
+        "triangles": 134261,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 900,
+        "elapsed": 151.50001478840622,
+        "distance": 3156.5284843275854,
+        "draws": 70,
+        "triangles": 135534,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 912,
+        "elapsed": 151.60001478840613,
+        "distance": 3159.0739371834266,
+        "draws": 66,
+        "triangles": 133914,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 924,
+        "elapsed": 151.70001478840604,
+        "distance": 3161.619767639267,
+        "draws": 67,
+        "triangles": 134895,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 936,
+        "elapsed": 151.80001478840595,
+        "distance": 3164.165975695108,
+        "draws": 65,
+        "triangles": 127891,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 948,
+        "elapsed": 151.90001478840585,
+        "distance": 3166.7125613509493,
+        "draws": 70,
+        "triangles": 136731,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 960,
+        "elapsed": 152.00001478840576,
+        "distance": 3169.2595246067904,
+        "draws": 70,
+        "triangles": 136908,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 972,
+        "elapsed": 152.10001478840567,
+        "distance": 3171.8068654626313,
+        "draws": 69,
+        "triangles": 134627,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 984,
+        "elapsed": 152.20001478840558,
+        "distance": 3174.3545839184726,
+        "draws": 67,
+        "triangles": 132901,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 996,
+        "elapsed": 152.3000147884055,
+        "distance": 3176.9026799743133,
+        "draws": 67,
+        "triangles": 135007,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1008,
+        "elapsed": 152.4000147884054,
+        "distance": 3179.4511536301543,
+        "draws": 67,
+        "triangles": 134487,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1020,
+        "elapsed": 152.5000147884053,
+        "distance": 3182.0000048859956,
+        "draws": 68,
+        "triangles": 137396,
+        "geometries": 78,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1032,
+        "elapsed": 152.60001478840522,
+        "distance": 3184.5492337418364,
+        "draws": 69,
+        "triangles": 141739,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1044,
+        "elapsed": 152.70001478840513,
+        "distance": 3187.0988401976774,
+        "draws": 68,
+        "triangles": 140454,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1056,
+        "elapsed": 152.80001478840504,
+        "distance": 3189.648824253519,
+        "draws": 68,
+        "triangles": 140194,
+        "geometries": 73,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1068,
+        "elapsed": 152.90001478840495,
+        "distance": 3192.1991859093596,
+        "draws": 69,
+        "triangles": 140967,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1080,
+        "elapsed": 153.00001478840485,
+        "distance": 3194.7499251652002,
+        "draws": 68,
+        "triangles": 134277,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1092,
+        "elapsed": 153.10001478840476,
+        "distance": 3197.3010420210417,
+        "draws": 69,
+        "triangles": 136763,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1104,
+        "elapsed": 153.20001478840467,
+        "distance": 3199.8525364768825,
+        "draws": 68,
+        "triangles": 136417,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1116,
+        "elapsed": 153.30001478840458,
+        "distance": 3202.4044085327237,
+        "draws": 67,
+        "triangles": 135647,
+        "geometries": 74,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1128,
+        "elapsed": 153.4000147884045,
+        "distance": 3204.9566581885647,
+        "draws": 70,
+        "triangles": 136482,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1140,
+        "elapsed": 153.5000147884044,
+        "distance": 3207.5092854444056,
+        "draws": 72,
+        "triangles": 141997,
+        "geometries": 77,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1152,
+        "elapsed": 153.6000147884043,
+        "distance": 3210.0622903002463,
+        "draws": 73,
+        "triangles": 140651,
+        "geometries": 77,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1164,
+        "elapsed": 153.70001478840422,
+        "distance": 3212.615672756088,
+        "draws": 74,
+        "triangles": 142421,
+        "geometries": 80,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1176,
+        "elapsed": 153.80001478840413,
+        "distance": 3215.169432811929,
+        "draws": 75,
+        "triangles": 143428,
+        "geometries": 76,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1188,
+        "elapsed": 153.90001478840404,
+        "distance": 3217.7235704677696,
+        "draws": 74,
+        "triangles": 141880,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      },
+      {
+        "ticks": 1200,
+        "elapsed": 154.00001478840394,
+        "distance": 3220.2780857236107,
+        "draws": 72,
+        "triangles": 140208,
+        "geometries": 75,
+        "textures": 19,
+        "programs": 29,
+        "weather": "Light rain"
+      }
+    ]
+  }
+]
