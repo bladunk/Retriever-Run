@@ -1,0 +1,227 @@
+[
+  {
+    "label": "alpine-0",
+    "seed": 7,
+    "seconds": 461,
+    "distance": 11907.878700000001,
+    "elapsed": 460.99832252376984,
+    "weather": "High-country snow",
+    "tiles": 7,
+    "studio": false,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 60,
+    "triangles": 137304,
+    "geometries": 57,
+    "textures": 24
+  },
+  {
+    "label": "alpine-1",
+    "seed": 7,
+    "seconds": 480,
+    "distance": 12458.7837,
+    "elapsed": 479.98745458961423,
+    "weather": "Alpine sunbreak",
+    "tiles": 7,
+    "studio": false,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 53,
+    "triangles": 123378,
+    "geometries": 55,
+    "textures": 21
+  },
+  {
+    "label": "alpine-2",
+    "seed": 7,
+    "seconds": 499,
+    "distance": 13010.637567445283,
+    "elapsed": 499.00003400249034,
+    "weather": "Alpine sunbreak",
+    "tiles": 7,
+    "studio": true,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 50,
+    "triangles": 123082,
+    "geometries": 49,
+    "textures": 18
+  },
+  {
+    "label": "alpine-3",
+    "seed": 7,
+    "seconds": 518,
+    "distance": 13562.377802815841,
+    "elapsed": 518.000012493641,
+    "weather": "Drifting snow",
+    "tiles": 7,
+    "studio": true,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 64,
+    "triangles": 147473,
+    "geometries": 60,
+    "textures": 16
+  },
+  {
+    "label": "alpine-4",
+    "seed": 7,
+    "seconds": 537,
+    "distance": 14114.351869953862,
+    "elapsed": 537.0000491472922,
+    "weather": "Cold river mist",
+    "tiles": 7,
+    "studio": true,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 55,
+    "triangles": 144136,
+    "geometries": 56,
+    "textures": 17
+  },
+  {
+    "label": "alpine-5",
+    "seed": 7,
+    "seconds": 556,
+    "distance": 14666.544351504765,
+    "elapsed": 556.000078069907,
+    "weather": "Cold river mist",
+    "tiles": 7,
+    "studio": true,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 55,
+    "triangles": 132008,
+    "geometries": 58,
+    "textures": 17
+  },
+  {
+    "label": "alpine-6",
+    "seed": 7,
+    "seconds": 575,
+    "distance": 15218.941306357341,
+    "elapsed": 575.0000675315102,
+    "weather": "High-country snow",
+    "tiles": 7,
+    "studio": true,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 58,
+    "triangles": 135561,
+    "geometries": 60,
+    "textures": 16
+  },
+  {
+    "label": "alpine-7",
+    "seed": 7,
+    "seconds": 594,
+    "distance": 15771.53008698752,
+    "elapsed": 594.0000484451897,
+    "weather": "High-country snow",
+    "tiles": 7,
+    "studio": true,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 52,
+    "triangles": 116357,
+    "geometries": 53,
+    "textures": 24
+  },
+  {
+    "label": "alpine-8",
+    "seed": 7,
+    "seconds": 613,
+    "distance": 16324.299184206742,
+    "elapsed": 613.0000462027768,
+    "weather": "Alpine sunbreak",
+    "tiles": 7,
+    "studio": true,
+    "build": {
+      "version": "1.0.0-rc.14.0",
+      "id": "b78ac8a"
+    },
+    "drawingBuffer": {
+      "width": 320,
+      "height": 568,
+      "scale": 1,
+      "devicePixelRatio": 1,
+      "preset": "balanced"
+    },
+    "draws": 74,
+    "triangles": 186930,
+    "geometries": 62,
+    "textures": 21
+  }
+]

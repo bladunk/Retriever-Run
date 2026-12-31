@@ -181,7 +181,9 @@ if 'hunt' in sys.argv:
     data=load('fullrun','motion')
     costs=load('fullrun','costs')
     assert len(costs)==1650 and data['state']['ticks']==19800
-    assert all(r['ticks']==12*(i+1) for i,r in enumerate(costs))
+    assert data['state']['mode']=='running' and take['seed']==31 and take['fps']==10
+    assert all(r['ticks']==12*(i+1) and abs(r['elapsed']-293-(i+1)/10)<.001 for i,r in enumerate(costs))
+    assert all(a['distance']<b['distance'] for a,b in zip(costs,costs[1:]))
     assert max(r['geometries'] for r in costs)<=130 and max(r['textures'] for r in costs)<=34
     write('hunt',dict(take=take,motion=data,frames=costs))
     encode('hunt','320x568',(frame('fullrun',i) for i in range(1650)))
@@ -271,11 +273,15 @@ def climates():
         key=f'alpine-{j}'
         r=next(row for row in rows if row['label']==key)
         folder='final' if j<2 else 'alps'
-        assert r['tiles']==7 and abs(r['elapsed']-r['seconds'])<.01
+        if r['tiles']<7 and (src/f'alps{j}'/'report.json').is_file():
+            folder=f'alps{j}'
+            r=next(row for row in load(folder,'report')['results'] if row['label']==key)
+        # Deep preview converts the distance back to time with the course director.
+        assert r['tiles']==7 and round(r['elapsed'])==r['seconds']
         x,y=10+330*(j%3),71+598*(j//3)
         label(sheet,x,y,f"{r['seconds']} s    /    {r['weather']}")
         sheet.paste(Image.open(src/folder/(key+'.png')),(x,y+22))
-        row={k:r[k] for k in ['label','seed','seconds','distance','elapsed','weather']}
+        row={k:r[k] for k in ['label','seed','seconds','distance','elapsed','weather','tiles']}
         row['studio']=j>=2
         row.update({k:r['perf'][k] for k in ['build','drawingBuffer','draws','triangles','geometries','textures']})
         records.append(row)
@@ -287,3 +293,48 @@ if 'journey' in sys.argv:
     journey()
 if 'climates' in sys.argv:
     climates()
+
+
+def performance():
+    data=load('fullrun','costs')
+    sheet=Image.new('RGB',(1110,856),ink)
+    draw=ImageDraw.Draw(sheet)
+    label(sheet,22,15,'Submitted triangles    /    Balanced    /    Seed 31',True)
+    label(sheet,778,20,'1,650 frames    •    293.1 to 458.0 s')
+    x=lambda t: 79+6*(t-293)
+    y=lambda n: 303-(n-100000)*.002
+    for j,(t,name) in enumerate(zip([293,300,330,360,390,420,450],['ND']+regions)):
+        if j%2:
+            draw.rectangle([x(t),78,x(t+30),332],fill='#193035')
+        label(sheet,round(x(t))+2,55,name)
+        label(sheet,round(x(t))+2,343,str(t))
+    for n in range(100000,200001,20000):
+        line=gold if n==180000 else '#385055'
+        draw.line((x(293),y(n),x(458),y(n)),fill=line,width=1)
+        label(sheet,20,round(y(n))-9,str(n//1000)+'k')
+    draw.line([(x(r['elapsed']),y(r['triangles'])) for r in data],fill='#ade0d4',width=2)
+    peaks=[]
+    for r in data:
+        if r['triangles']<=180000:
+            continue
+        a,b=x(r['elapsed']),y(r['triangles'])
+        draw.ellipse((a-2,b-2,a+2,b+2),fill='#ff906f')
+        if not peaks or r['ticks']!=peaks[-1]['lastTick']+12:
+            peaks.append(dict(start=round(r['elapsed'],1),frames=0,peak=0))
+        group=peaks[-1]
+        group.update(lastTick=r['ticks'],end=round(r['elapsed'],1),frames=group['frames']+1,
+                     peak=max(group['peak'],r['triangles']))
+    write('exceedances',peaks)
+    label(sheet,20,383,'Coral marks frames above 180,000. Each frame shows the peak in that territory.',True)
+    for j,region in enumerate(regions[:5]):
+        a=300+30*j
+        row=max((r for r in data if a<=r['elapsed']<a+30),key=lambda r:r['triangles'])
+        left=20+215*j
+        label(sheet,left,426,f"{region}   /   {row['elapsed']:.1f} s")
+        label(sheet,left,455,f"{row['triangles']:,}",True)
+        sheet.paste(frame('fullrun',row['ticks']//12-1).resize((206,366),Image.Resampling.LANCZOS),(left,483))
+    sheet.save(out/'costs.png')
+
+
+if 'performance' in sys.argv:
+    performance()

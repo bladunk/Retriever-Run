@@ -4,6 +4,20 @@
 
 ## What to review
 
+[90-second scored highlight edit](evidence/northern-frontier/highlights.mp4) · [Uncut 165-second run](evidence/northern-frontier/hunt.mp4) · [12-frame overview](evidence/northern-frontier/journey.jpg) · [Hunt inputs and all counters](evidence/northern-frontier/hunt.json)
+
+For the uncut film, the fixture starts at 293 s in Northern Dakota. It follows seed 31 for 19,800 ticks, executes all 153 scripted actions, discards zero time and ends still running at 458 s and 11,820.92 m. The score changes from 14,476 to 14,478 as Stage 30 becomes Endless. The counter continues to 14,481 in the next frame. Every recorded distance increases. The film starts from a diagnostic position. Its score does not include a played first 293 seconds. The highlight edit uses nine passages from this same run with an original instrumental arranged for the review. Its last 18 seconds keep the handoff intact. The continuous film and the A/B are silent.
+
+| Film time | Simulation | Look for |
+| --- | --- | --- |
+| 00:00–00:07 | 293–300 s | Dakota gives way to a wider sky and water |
+| 00:07–00:37 | 300–330 s | Shallows, reed islands and the 00:23 flyover |
+| 00:37–01:07 | 330–360 s | Farm remnants, aspen openings and cooling light |
+| 01:07–01:37 | 360–390 s | Dark spruce, first right shore, then open water on the left |
+| 01:37–02:07 | 390–420 s | The first peaks and river bend beside tilted beds |
+| 02:07–02:37 | 420–450 s | Glacial wall, turquoise lake and final open shore |
+| 02:37–02:45 | 450–458 s | Continuous HUD and first Endless shore |
+
 [Moving comparisons](evidence/northern-frontier/comparison.mp4) · [Matched inputs](evidence/northern-frontier/matched.json) · [Detail crops](evidence/northern-frontier/detail.jpg) · [Evergreen close-ups](evidence/northern-frontier/canopy.jpg) · [Basin in motion](evidence/northern-frontier/basin.jpg) · [Alpine studies](evidence/northern-frontier/labs.jpg)
 
 Except for explicitly marked studies, these are production Vite builds, Chromium WebGL2 on Mesa llvmpipe in a private localhost Guest fixture. The portrait camera, running Labrador, three lanes, HUD and the live hazard director are in use. Diagnostic overlays and callout toasts are suppressed. Inputs are scripted at 120 Hz, with one screenshot after each 12 ticks. Playback at 10 unique frames per second shows simulation pace. Capture requires much longer in software and cannot establish device frame rate or touch latency.
@@ -14,7 +28,7 @@ Except for explicitly marked studies, these are production Vite builds, Chromium
 | --- | --- | --- |
 | Manitoba | [Delta Marsh](https://en.wikipedia.org/wiki/Delta_Marsh) and [Oak Hammock](https://en.wikipedia.org/wiki/Oak_Hammock_Marsh) have long, low horizons, reed islands and broken lines of migrating birds. | Past Dakota, the shallow pockets merge into broader sky reflections. Two goose groups fly over open water near 316 s. The formation uses the existing migration slot and triggers no discovery, call or reward. The reed heads and floating leaves are simplified. |
 | Saskatchewan | The [aspen parkland](https://en.wikipedia.org/wiki/Aspen_parkland) and [Prince Albert](https://en.wikipedia.org/wiki/Prince_Albert_National_Park) views show closed stands on rolls with grass openings, contrasting trunks and small, still lakes. | Raised rolls and warm aspen crowns alternate with cooler birch. The strongest change is the long view between stands. Meadow margins can still look evenly planted. Existing rural buildings remain. |
-| Boreal | [Canadian boreal forest](https://en.wikipedia.org/wiki/Boreal_forest_of_Canada) shows uneven needles and narrow dark crowns standing above nearly black water. | Walk the eye from the fern and moss shoulder to spruce, pale birch and the lake. The shore opens first on the right, then on the left. Retained the existing moose, eagle and waterfowl encounter tables. Fog can flatten the back row. |
+| Boreal | [Canadian boreal forest](https://en.wikipedia.org/wiki/Boreal_forest_of_Canada) shows uneven needles and narrow dark crowns standing above nearly black water. | Follow the view from the fern and moss shoulder to spruce, pale birch and the lake. The shore opens first on the right, then on the left. Retained the existing moose, eagle and waterfowl encounter tables. Fog can flatten the back row. |
 | Foothills | [Alberta mountain forests](https://en.wikipedia.org/wiki/Alberta_Mountain_forests) and [Kananaskis](https://en.wikipedia.org/wiki/Kananaskis_Country) show lower timbered benches against much taller bedded faces. | A fast channel shifts between gravel shelves. The rolling shoulder rises toward a western exposure about 535 m into this reach. Tree height falls off with elevation. The first distant range remains visible on bends. |
 | Mountain | [Banff](https://en.wikipedia.org/wiki/Banff_National_Park), [Jasper](https://en.wikipedia.org/wiki/Jasper_National_Park), [Lake Louise](https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)), [Moraine Lake](https://en.wikipedia.org/wiki/Moraine_Lake) and the [Icefields Parkway](https://en.wikipedia.org/wiki/Icefields_Parkway) show pale opaque water, long structural ledges, dark cliff bands and snow concentrated in gullies. | At 429–432 s a rock wall and lake frame opposite sides. The later exposure changes sides, then a second open shore carries the view toward 450 s. No camera script, pause or finish trigger. The gravel shallows give way to glacial color, with the existing reflected horizon shared between sky and water. |
 
@@ -65,6 +79,26 @@ The most expensive fixed pose is now Parklands, 11,238 triangles below review. B
 
 The six moving pairs use seed 17. Each lasts three seconds. Start times were 314.5, 347, 379.5, 409.5, 429 and 453 s. Matching includes inputs, executed count and terminal simulation state. The candidate's 180 samples peak at 70 draws, 155,642 triangles, 70 geometries and 20 textures. Both builds peaked at 70 geometries in these six clips. In the Boreal clip textures rose from 16 to 20. Only the candidate recorded per-frame draws and triangles in these short takes.
 
+### What changes in motion
+
+[Frame costs with peak views](evidence/northern-frontier/costs.png) · [All intervals over review](evidence/northern-frontier/exceedances.json) · [Nine Endless views](evidence/northern-frontier/endless.jpg) · [Endless counters](evidence/northern-frontier/endless.json)
+
+The long run's median frame submitted 65 draws and 143,421 triangles. Its peaks were 81 draws, 199,700 triangles, 100 geometries, 18 textures and 32 programs. This stays within the 130 geometry and 34 texture ceilings. **63 of 1,650 frames (3.8%) exceed the Balanced triangle review level.** The longest continuous stretch is 367.5–369.3 s. None exceeded 100 draws. Sampling includes render work around streaming and encounters. Without per-mesh counters, the large submissions cannot be assigned to one cause. Absolute device timings remain unknown. The instrumented Mesa capture averaged 987.57 ms between presentations while sharing the machine with other checks.
+
+| Seed 31 interval | Peak draws | Peak triangles | Time of triangle peak | Frames above 180k |
+| --- | ---: | ---: | ---: | ---: |
+| Dakota entry | 68 | 153,201 | 299.7 s | 0 |
+| Manitoba | 73 | 162,150 | 313.2 s | 0 |
+| Parklands | 81 | 193,690 | 342.2 s | 15 |
+| Boreal | 79 | 199,700 | 368.2 s | 48 |
+| Foothills | 75 | 166,389 | 390.0 s | 0 |
+| Mountain | 71 | 163,179 | 420.0 s | 0 |
+| Endless | 69 | 141,869 | 450.9 s | 0 |
+
+In the Endless sheet the first two images use the normal production portal. The other seven use a separate local art-studio build for positions past the production portal's 482 s limit. These are fixed poses, sampled every 19 seconds from 461 to 613 s. At 556 s the first report recorded six tiles. A repeat with seven produced the same 132,008 triangles and is shown. The 613 s Subalpine meadow studio pose also exceeds triangle review at 186,930. The receding peaks remain recognizable between bands despite different near banks, cliff sides, weather, vegetation and approaches.
+
+The most artificial remaining foreground elements are the straight, bright encounter drifts and simplified fir beside the open Boreal lake around 372–374 s, upright posts in water and the pale end of the distant cliff near 405 s. The snowline encounter has its own visual cues. Keep its timing and clearance when refining it. Some open banks still read as parallel channels. Damp soil, reeds and pale seed heads suggest marsh plant communities without species-specific wild rice geometry. Snow uses pitch, height and exposure shading with selected clumps on branches. There is no separate simulated snowpack or snow physics.
+
 ## Physical iPhone acceptance and Assignment 16
 
 - [ ] Record phone model, iOS, Safari or installed mode, available space, build and manifest. Keep a recoverable build and backup of a test save. Verify cold setup, warm return, offline update, an older save and rollback before any release.
@@ -110,7 +144,10 @@ northern_capture restarts balanced restart-cycle cycles=3
 northern_capture context balanced context-check
 FIELD_QA_OUTPUT="$review/recover" node scripts/production-browser.mjs mesa small offline-only repair
 git show HEAD:docs/production/evidence/horizon/rockies.webp > "$review/horizon.webp"
-python scripts/northern-review.py "$review" compare score hunt journey
+northern_capture autotest auto soak offline precise fast clarity-auto seconds=20 seed=7
+node_modules/.bin/vite build --mode art-studio --outDir "$review/studio"
+FIELD_BUILD="$review/studio" northern_capture alps balanced frontier-pairs studio-passes only=alpine-{2..8}
+python scripts/northern-review.py "$review" compare score hunt journey performance climates
 ```
 
-The assembly script writes into this report's evidence directory. Use a disposable checkout for regeneration. `poses` and `studies` also consume the first working build's archived views (`pass` and `cycle`). The checked-in tables and sheets preserve those measurements and images. They are historical development samples and cannot be regenerated from the final code alone. A neutral start may be selected up to nine seconds past a request. Confirm the exact start in each take before comparing.
+The assembly script writes into this report's evidence directory. Use a disposable checkout for regeneration. `poses` and `studies` also require the intermediate working build's raw views (`pass` and `cycle`). The checked-in tables and sheets preserve those measurements and images. They are historical development samples and cannot be regenerated from the final code alone. A neutral start may be selected up to nine seconds past a request. Confirm the exact start in each take before comparing.

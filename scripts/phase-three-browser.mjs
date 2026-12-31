@@ -1211,7 +1211,7 @@ try {
     })
     for (let checkpoint = Math.min(from+15, duration);; checkpoint = Math.min(checkpoint + 15, duration)) {
       await page.waitForFunction(value => ['over', 'paused'].includes(window.retrieverDebug?.mode) ||
-        window.retrieverDebug?.elapsed >= value, checkpoint, { timeout: 240_000 })
+        window.retrieverDebug?.elapsed >= value, checkpoint, { timeout: autoTest && args.includes('mesa') ? 1_200_000 : 240_000 })
         .catch(async error => {
           if (autoTest) console.error(await page.evaluate(() => ({ elapsed:window.retrieverDebug?.elapsed,
             ticks:window.retrieverDebug?.ticks, input:window.phaseThreeQA.soak.next,
