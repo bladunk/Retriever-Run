@@ -235,3 +235,10 @@ if 'streams' in sys.argv:
             cells.append((f"Platte   /   Row {row}",f"{r['elapsed']:.1f} s    •    {r['weather']}",frame('platte17',i)))
     gallery('streams',cells,3)
     encode('streams','320x568',(frame('platte17',i) for start in (18,175) for i in range(start,start+24)))
+
+if 'inspect' in sys.argv:
+    issues = [('Gulf Coast','Triangle peak',9.7), ('Cypress','Fog and muted contrast',43.7),
+              ('Ozarks','Wet rock and crown density',129.9), ('Boreal','Straight drift edges',372),
+              ('Endless','Cabin in the lake',575.8), ('Endless','Pale cliff face',596.4)]
+    gallery('inspection',[(key,f"{t:.1f} s    •    {note}",frame(film,round(t*10)-1))
+                          for key,note,t in issues],3)
