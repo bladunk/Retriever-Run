@@ -1,0 +1,153 @@
+"""Assemble 10 Hz Chromium HUD frames, with no motion interpolation.
+Run from the repository root with the parent of the QA folders as argv[1].
+"""
+import json
+import statistics
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+root = Path(sys.argv[1])
+out = Path('docs/production/evidence/changing-seasons')
+out.mkdir(exist_ok=True, parents=True)
+film = 'migration16'
+font = ImageFont.truetype('DejaVuSans.ttf', 15)
+heading = ImageFont.truetype('DejaVuSans-Bold.ttf', 17)
+ink = '#102729'
+cream = '#fcf7eb'
+gold = '#efc786'
+keys = ['Gulf Coast', 'Cypress', 'Delta', 'Flooded Timber', 'Ozarks', 'Farm', 'Platte',
+        'Sandhills', 'Potholes', 'Northern Dakota', 'Manitoba', 'Parklands',
+        'Boreal', 'Foothills', 'Rockies', 'Endless']
+
+
+def load(folder, file='costs'):
+    return json.loads((root / folder / (file+'.json')).read_text())
+
+
+def write(file, obj):
+    (out/(file+'.json')).write_text(json.dumps(obj, indent=2)+'\n')
+
+
+def frame(folder, i):
+    with Image.open(root/folder/f'{i:04}.jpg') as source:
+        return source.convert('RGB')
+
+
+def label(sheet, x, y, text, bold=False):
+    ImageDraw.Draw(sheet).text((x,y), text, font=heading if bold else font, fill=cream if bold else gold)
+
+
+def gallery(name, cells, cols):
+    sheet = Image.new('RGB', (12+cols*332, 10+(len(cells)+cols-1)//cols*634), ink)
+    for i, (title, caption, img) in enumerate(cells):
+        x, y = 12+i%cols*332, 10+i//cols*634
+        label(sheet,x,y,title,True)
+        label(sheet,x,y+24,caption)
+        sheet.paste(img,(x,y+49))
+    sheet.save(out/(name+'.jpg'),quality=94)
+
+
+def encode(name, size, frames, crf=20):
+    command = ['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',size,
+               '-r','10','-i','-','-vcodec','libx264','-preset','veryfast','-threads','2','-crf',str(crf),
+               '-pix_fmt','yuv420p','-movflags','+faststart',str(out/(name+'.mp4'))]
+    with subprocess.Popen(command,stdin=subprocess.PIPE) as ff:
+        for img in frames:
+            ff.stdin.write(img.tobytes())
+        ff.stdin.close()
+        assert ff.wait()==0
+
+
+def costs(rows):
+    peak = max(rows,key=lambda r:r['triangles'])
+    return dict(frames=len(rows), medianTriangles=statistics.median(r['triangles'] for r in rows),
+                medianDraws=statistics.median(r['draws'] for r in rows),
+                over180k=sum(r['triangles']>180000 for r in rows),
+                over100=sum(r['draws']>100 for r in rows), peakAt=round(peak['elapsed'],1),
+                **{k:max(r[k] for r in rows) for k in ('draws','triangles','geometries','textures','programs')})
+
+
+def comparison():
+    # Main starts at a neutral pose, the candidate plays through from zero.
+    # Match by world clock, not by the nearest screenshot number.
+    record = []
+    for j,start in enumerate([26,56,86,116,141,176,206,236,266,296,321,356,386,416,446]):
+        folder = f'b{start}'
+        take = load(folder,'take')
+        data = load(folder)
+        assert take['seed']==31 and take['fps']==10
+        center = 30*(j+1)
+        first = max(0,min(len(data)-30,round((center-take['from'])*10)-15))
+        for i in range(first,first+30):
+            t = data[i]['elapsed']
+            at = round(t*10)-1
+            assert abs(rows[at]['elapsed']-t)<.002
+            assert abs(rows[at]['distance']-data[i]['distance'])<.05
+            sheet = Image.new('RGB',(676,642),ink)
+            label(sheet,12,7,keys[j]+'   /   '+keys[j+1],True)
+            label(sheet,436,9,f'Seed 31     •     {t:.1f} s')
+            label(sheet,12,34,'Main    325189e    •    local start')
+            label(sheet,344,34,'Changing Seasons    •    continuous')
+            sheet.paste(frame(folder,i),(12,61))
+            sheet.paste(frame(film,at),(344,61))
+            yield sheet
+        record.append(dict(to=keys[j+1],take=take,first=first,last=first+29,
+                           original=costs(data[first:first+30]),candidate=costs(rows[at-29:at+1])))
+    write('matched',record)
+
+
+def demonstration():
+    for folder in ['sun','rainbalanced','snowbalanced','aurora']:
+        data = load(folder)
+        for i in range(30):
+            yield frame(folder,i)
+
+
+if 'weather' in sys.argv:
+    samples = {}
+    cells = []
+    for weather in ['rain','snow']:
+        for tier in ['low','balanced','high','auto']:
+            folder = weather+tier
+            rows = load(folder)
+            samples[folder] = dict(take=load(folder,'take'), motion=load(folder,'motion'), costs=costs(rows))
+            row = rows[14]
+            cells.append((tier.title()+'   /   '+row['weather'],
+                          f"{row['elapsed']:.1f} s    •    {row['draws']} draws    •    {row['triangles']:,} tris",
+                          frame(folder,14)))
+            if weather=='rain':
+                trace=load(folder,'gl')
+                samples[folder]['gl'] = {k:v for k,v in trace['counts'].items() if
+                                         'Shader' in k or 'Program' in k or 'tex' in k.lower() or 'buffer' in k.lower()}
+                samples[folder]['slowest'] = sorted(trace['slow'],key=lambda r:-r['ms'])[:8]
+    gallery('tiers',cells,4)
+    write('tiers',samples)
+    encode('weather','320x568',demonstration())
+    cells = []
+    for folder in ['sun','rainbalanced','snowbalanced','aurora']:
+        r = load(folder)[14]
+        cells.append((r['weather'],f"Seed {load(folder,'take')['seed']}    •    {r['elapsed']:.1f} s",frame(folder,14)))
+    gallery('weather',cells,2)
+
+if 'run' in sys.argv:
+    rows = load(film)
+    motion = load(film,'motion')
+    assert len(rows)==6350 and motion['state']['ticks']==76200
+    assert motion['hunt']['discarded']==0 and motion['executed']==len(motion['inputs'])
+    assert all(r['ticks']==(i+1)*12 and (not i or r['distance']>rows[i-1]['distance']) for i,r in enumerate(rows))
+    write('run',dict(take=load(film,'take'),motion=motion,all=costs(rows),
+                     northern=costs(rows[2930:4580]),regions={key:costs(rows[j*300:(j+1)*300 if j<15 else None])
+                                                         for j,key in enumerate(keys)},frames=rows))
+    encode('migration','320x568',(frame(film,i) for i in range(4600)),24)
+    encode('endless','320x568',(frame(film,i) for i in range(4500,6350)),22)
+    moments=[9,40,60,98,129,148,180,215,244,274,311,340,368,402,447]
+    encode('highlights','320x568',(frame(film,i) for t in moments for i in range(t*10,t*10+60)))
+    encode('comparison','676x642',comparison())
+    cells=[]
+    for j,t in enumerate(moments+[470]):
+        i=t*10+29
+        cells.append((keys[j],f"{(i+1)/10:.1f} s    •    "+rows[i]['weather'],frame(film,i)))
+    gallery('passage',cells,4)

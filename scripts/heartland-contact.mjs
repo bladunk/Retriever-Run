@@ -10,7 +10,7 @@ import { offsets } from '../src/terrain-grid.js'
 const ray = new Ray(new Vector3(),new Vector3(0,-1,0))
 const a=new Vector3(), b=new Vector3(), c=new Vector3(), hit=new Vector3()
 const result=[]
-for (const seed of [7,17,31]) for (const region of expeditionRegions.filter(r=>process.argv.includes('--northern') ? r.index>=10 : r.heartland)) {
+for (const seed of [7,17,31]) for (const region of expeditionRegions.filter(r=>process.argv.includes('--migration') ? true : process.argv.includes('--northern') ? r.index>=10 : r.heartland)) {
   const counts={trees:0,crops:0,shoreGrass:0,reeds:0}
   let outside=0, gap=0, deepest=0
   // Stratify samples across each reach. The bend warp displaces z by up
