@@ -29,6 +29,8 @@ export function createLabradorRig(gltf, breed = 'lab', createPickup) {
     // Meshopt folds the uniform position dequantization into inverse bind
     // matrices. Recover the baked bind coordinates once for both garments
     // and coat details so fitting remains independent of the animated pose.
+    if (breed === 'boyd' && node.morphTargetDictionary?.Blink != null)
+      node.material.defines = { ...node.material.defines, BOYD_SCULPT: 1 }
     node.geometry.computeBoundingBox()
     const encoded = node.geometry.boundingBox
     const scale = (bounds.max.z - bounds.min.z) / (encoded.max.z - encoded.min.z)

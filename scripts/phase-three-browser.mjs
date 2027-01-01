@@ -668,7 +668,10 @@ try {
     await prestige.getByText('Locked · Level 100 and Master Hunter qualification').waitFor()
     await prestige.locator('img').first().evaluate(image => image.decode())
     await prestige.screenshot({ path: resolve(output, 'master-hunter.png'), scale: 'css' })
-    const last = page.locator('.kennel-items button').last()
+    // Gear variants are populated on the first expansion of their family.
+    const family = page.locator('.kennel-items .gear-family').first()
+    if (await family.getAttribute('open') === null) await family.locator('summary').tap()
+    const last = family.locator('button.gear-option').last()
     await last.scrollIntoViewIfNeeded()
     await last.tap()
     assert.ok(await page.locator('.kennel-selection').isVisible())

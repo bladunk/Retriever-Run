@@ -69,7 +69,7 @@ for loc, energy, size in [((4,-5,7),780,5),((-4,-2,4),350,4),((0,4,6),480,4)]:
     aim(lamp,(0,0,1.4))
 
 for name, loc, point, lens in [('Profile',(10,-.8,2.5),(0,0,1.42),56),
-                               ('Portrait',(1.64,-5.1,2.61),(-.11,-2,2.31),78)]:
+                               ('Portrait',(1.64,-5.1,2.61),(-.11,-2,2.31),68)]:
     bpy.ops.object.camera_add(location=loc)
     camera = bpy.context.object
     camera.name = name

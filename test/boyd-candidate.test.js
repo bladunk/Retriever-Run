@@ -24,7 +24,7 @@ test('17B retains the production fallback, joints, weights, UVs and clips',async
   const base = await model('../src/assets/boyd.glb')
   const next = await model('../tools/boyd/candidate.glb')
   assert.equal(base.hash,'ad8d6ac4c556a7169cd044f6d8e1c9605e56f8c2bc745a9f8bac027121183407')
-  assert.equal(next.hash,'393e7cdac4725e504e604833b594ee2cc358786a95ed1bb50ca9270998e51b54')
+  assert.equal(next.hash,'d041be52605ca6e74b3fbcd799e96dd4f078c51b90d89f4345e6a566a2ba3da2')
   const contract = ({skin,gltf})=>({
     bones:skin.skeleton.bones.map(bone=>bone.name),
     inverse:skin.skeleton.boneInverses.map(bind=>bind.elements),

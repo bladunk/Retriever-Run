@@ -37,15 +37,20 @@ def sculpt(points):
     # Round brow and cheeks, shorten ear drop, broaden the nasal leather.
     face = ramp(z, .6, .78)*ramp(y, .12, .26)
     ear = ramp(side, .09, .14)*bell(z, .692, .101)*ramp(y, .16, .26)
-    X += x*(face*(.021*bell(y, .405, .098)+.28*ramp(z, .898, .985))+.055*ear)
+    X += x*(face*(.021*bell(y, .405, .098)+.083*ramp(z, .896, .981))+.055*ear)
     Y += ear*(.475-y)*.32
     nose = ramp(z, .918, .98)
-    Y += nose*(.011+.26*(y-.335))
+    # Keep the bridge level. Deepen the lower edge, dropping the tip
+    # slightly below it and curving the wings back into the muzzle.
+    Y += nose*(-.001+.21*(y-.339))
+    Z -= nose*(.008+.004*ramp(side,.012,.029))
+    Y -= .003*nose*bell(side,0,.009)*bell(y,.321,.011)
     # Reduce gape toward the front, preserve the jaw hinge.
-    Y += ramp(z, .69, .885)*ramp(.329-y, 0, .123)*.027
+    Y += ramp(z, .69, .885)*ramp(.323-y, 0, .123)*.042
+    Z -= .024*bell(y,.254,.033)*bell(z,.91,.06)*bell(side,0,.043)
     eye = bell(side, .049, .032)*bell(z, .818, .042)*bell(y, .401, .029)
-    Y += (y-.401)*.48*eye
-    Z += .008*eye
+    Y += (y-.401)*.23*eye
+    Z += .004*eye
     return np.column_stack((X,Y,Z))
 
 
@@ -73,8 +78,15 @@ with open('bounds','w') as out:
 # Paint the existing UV atlas. Preserve the deepest creases and nostrils.
 rgb = np.asarray(Image.open('base.jpg'),dtype=np.float32)
 v,u = np.mgrid[:2048,:2048]/2048
-leather = bell(u,.739,.021)*bell(v,.452,.047)*ramp(120-rgb[:,:,0],0,65)
-rgb += (leather*ramp(rgb[:,:,0],11,36))[:,:,None]*[78,43,29]
+# Sample the atlas in the nose island. The central pad is warmer,
+# the crease, wing margins and recessed nostrils remain very dark.
+luma = rgb[:,:,0].copy()
+nose = bell(u,.739,.016)*bell(v,.452,.041)
+bridge = ramp(u,.723,.743)*ramp(.752-u,0,.006)
+wing = ramp(abs(v-.452),.049,.032)
+leather = ramp(108-luma,0,45)*ramp(luma,19,41)*wing
+rgb += ((.43*nose+.57*bridge)*leather)[:,:,None]*[76,39,31]
+rgb -= (nose*ramp(35-luma,0,18))[:,:,None]*[8,8,10]
 # Transfer low-frequency anatomical masks through UV seams. Only fur receives
 # directional grain. No source photograph or background pixels enter this bake.
 from scipy.spatial import cKDTree
@@ -102,7 +114,7 @@ x,y,z = p.T
 blink = ramp(abs(x),.015,.034)*ramp(abs(x),.092,.069)*ramp(z,.77,.803)*ramp(z,.873,.832)
 blink *= ramp(abs(y-.401),.05,.019)
 pant = ramp(z,.69,.875)*ramp(.33-y,.018,.108)
-for name,dy,dz in [('Blink',(.401-y)*1.32*blink,.002*blink),
+for name,dy,dz in [('Blink',(.401-y)*1.12*blink,.002*blink),
                    ('Pant',-.035*pant,.009*pant*bell(x,0,.033))]:
     data = write(name,np.column_stack((x*0,dy,dz)))
     with open(name+'.json','w') as out:
