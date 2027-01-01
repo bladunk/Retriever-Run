@@ -251,13 +251,13 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
         const moose = animal.family === 'moose'
         const alligator = animal.family === 'alligator'
         const cycle = pose.stride*2*Math.PI
-        limb.position.set(0,alligator?.12:moose?.71:.49,alligator?.258:.307)
-        limb.rotation.set(alligator?0:moose?.1:-1.72*pose.alert,
+        limb.position.set(0,alligator ? .12 : moose ? .71 : .49,alligator ? .258 : .307)
+        limb.rotation.set(alligator?0:moose ? .1:-1.72*pose.alert,
           alligator?(.085+.39*pose.gait)*Math.sin(cycle-.8):.24*Math.sin(time*6),0)
         limb.updateMatrix()
         art.tailMesh.setMatrixAt(bodies-1,matrix.multiplyMatrices(transform.matrix,limb.matrix))
         if (!alligator) {
-          limb.position.set(0,(moose?.855:.633)+.018*pose.alert,-.366)
+          limb.position.set(0,(moose ? .855 : .633)+.018*pose.alert,-.366)
           limb.rotation.set(-.28*(1-pose.alert)+.062*Math.sin(cycle)*pose.gait,
             Math.sign(pose.lateral)*(.26-.23*pose.gait)+.051*Math.sin(time*2),0)
           limb.updateMatrix()
@@ -275,9 +275,13 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
             : (side > 0 ? .075 : 0) + (end > 0 ? .48 : 0)))%1
           const swing = phase > .60 ? Math.sin((phase-.60)*Math.PI/.4) : 0
           const angle = pose.gait*(alligator ? .16 : moose ? .43 : .67)*Math.cos(phase*2*Math.PI)
-          const base = alligator ? .137 : moose ? .555 : .345
-          limb.position.set(side*(alligator?.138:moose ? .123 : .105),base*Math.cos(angle)+swing*pose.gait*(moose ? .097 : .113),end*.212)
-          limb.rotation.set(angle,0,side*(alligator?.49:.055))
+          // A swimming alligator paddles below the scutes. The ungulate
+          // recovery arc would lift the upper joint through the back.
+          const base = alligator ? .109 : moose ? .555 : .345
+          const lift = alligator ? .012 : moose ? .097 : .113
+          const hip = alligator ? .106 : moose ? .123 : .105
+          limb.position.set(side*hip,base*Math.cos(angle)+swing*pose.gait*lift,end*.212)
+          limb.rotation.set(angle,0,side*(alligator ? .49 : .055))
           limb.updateMatrix()
           art.legMesh.setMatrixAt(legs++,matrix.multiplyMatrices(transform.matrix,limb.matrix))
         }
@@ -291,8 +295,8 @@ export function createLivingWilderness(scene, call, prewarmSound, probe, sightPr
         if (art.legMesh) for (const side of [-1,1]) {
           if (pose.state === 'swim') break
           const long = animal.family==='wader'||animal.family==='crane'
-          limb.position.set(side*.062,-.075+pose.gait*(long?.029:.047),.043+pose.gait*.092)
-          limb.rotation.set(pose.state==='landing'?.52:-pose.gait*(long?1.61:1.85),0,side*.035)
+          limb.position.set(side*.062,-.075+pose.gait*(long ? .029 : .047),.043+pose.gait*.092)
+          limb.rotation.set(pose.state==='landing' ? .52:-pose.gait*(long?1.61 : 1.85),0,side*.035)
           limb.updateMatrix()
           art.legMesh.setMatrixAt(legs++,matrix.multiplyMatrices(transform.matrix,limb.matrix))
         }

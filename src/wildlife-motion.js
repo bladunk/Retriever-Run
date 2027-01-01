@@ -135,7 +135,7 @@ export function encounterPose(event, animal, ahead, elapsed, unit, out) {
     out.state = t > .03 ? 'ground' : 'rest'
     out.yaw = motionYaw(event.distance+out.along,out.lateral,
       move(t+interval,pace,.42)-move(t,pace,.42),bankLimit(side,start+side*move(t+interval,spread,.93)))
-    out.bounce = (family === 'deer' ? .095 : .021)*out.gait*Math.max(0,Math.sin(stride*tau))
+    out.bounce = (family === 'deer' ? .095 : family === 'alligator' ? 0 : .021)*out.gait*Math.max(0,Math.sin(stride*tau))
     out.height = (event.kind === 'studio' ? event.height : terrainElevation(event.distance+out.along,out.lateral)) + out.bounce
     if (family === 'alligator') {
       if (event.kind === 'studio') out.surface = .30
@@ -177,11 +177,11 @@ export function encounterPose(event, animal, ahead, elapsed, unit, out) {
     const diver = family.includes('diver') || family === 'merganser'
     waterDeparture(t,current,velocity,diver)
     waterDeparture(t+interval,next,velocity,diver)
-    out.height = out.surface + size*(wading?.332:diver?.052:.075) + current.lift
+    out.height = out.surface + size*(wading ? .332 : diver ? .052 : .075) + current.lift
     out.fold = 1-smooth(t,0,.19)
-    out.gait = smooth(t,diver?.39:.14,diver?.78:.53)
+    out.gait = smooth(t,diver ? .39 : .14,diver ? .78 : .53)
     out.state = age < 0 ? 'swim' : t < .48 ? 'takeoff' : 'powered'
-    out.wake = 1-smooth(t,diver?.42:.12,diver?.7:.48)
+    out.wake = 1-smooth(t,diver ? .42 : .12,diver ? .7 : .48)
     out.splash = smooth(t,0,.12)*out.wake
     if (age < 0) {
       // Approach the launch point at paddling speed. A subset settle on
@@ -238,7 +238,7 @@ export function encounterPose(event, animal, ahead, elapsed, unit, out) {
   // discovery sample are independent of these wing and body rotations.
   const broadWing = family === 'goose' || family === 'crane' || family === 'raptor'
   const stroke = phase + (broadWing ? .23 : .17)*Math.sin(phase)
-  out.elbow = (broadWing?.29:.41)*(.5+.5*Math.cos(stroke-.42))*(1-glide)
+  out.elbow = (broadWing ? .29 : .41)*(.5+.5*Math.cos(stroke-.42))*(1-glide)
   out.wing = (Math.sin(stroke)*amplitude + .10)*(1-glide) + glide*.055
   // Longer outer primaries flex behind the wrist on the recovery
   // stroke and flatten in a glide. No change to the encounter track.

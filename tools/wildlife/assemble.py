@@ -87,7 +87,7 @@ def studies():
             evidence(name,grid(title,[('finalmovie',id,labels[id.removeprefix('water')]) for id in ids]),15)
 def hunt():
     def images():
-        for folder,n in [('south',360),('platte',300),('north',240)]:
+        for folder,n in [('south',360),('platte',210),('north',330)]:
             for i in range(n):
                 yield work/folder/f'{i:04}.jpg'
     evidence('hunt',images(),10)

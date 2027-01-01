@@ -1,6 +1,6 @@
 # Wildlife studies
 
-Use Node 24 and the locked install. Serve the repository root locally with `python -m http.server 8044 --bind 127.0.0.1` and load `http://127.0.0.1:8044/tools/wildlife/`. Stop the server after review. This viewer uses the same unskinned encounter batches, pose solver and disposal path as gameplay. The camera follows the leader over a flat test surface. It doesn't award discoveries. Use the existing art studio for rigged leaders, real weather and the trail camera.
+Use Node 24 and the locked install. Serve the repository root locally with `python -m http.server 8044 --bind 127.0.0.1` and load `http://127.0.0.1:8044/tools/wildlife/`. Stop the server after review. This viewer uses the same encounter batches, pose solver and disposal path as gameplay. The camera follows the leader over a flat test surface. It doesn't award discoveries. Prefer available rig warms the production loader for mallard, eagle and deer. Use the existing art studio for real weather and the trail camera.
 
 * Profile holds the animal for inspection. Set angle and zoom, or compare dusk with daylight.
 * Approach starts before the reaction and runs four seconds. Pause and scrub around contact. Flight advances the ground species into their movement.
@@ -29,8 +29,8 @@ take() {
   FIELD_QA_OUTPUT="$work/$1" node scripts/phase-three-browser.mjs wildcard mesa small film-capture balanced hud cinematic-motion motion-costs film-fps=10 seed=31 from-seconds="$2" seconds="$3"
 }
 take south 39 36
-take platte 174 30
-take north 286 24
+take platte 174 21
+take north 280 33
 python tools/wildlife/assemble.py "$work" "$work/review" hunt
 ```
 

@@ -110,3 +110,21 @@ test('dive rendering stays on the solver presentation track through both cues an
     }
   }
 })
+
+test('alligator shoulder joints stay below the back through a full paddle cycle',()=>{
+  const scene=new Scene()
+  const update=createLivingWilderness(scene,()=>{},()=>{})
+  const camera=new PerspectiveCamera()
+  const event={...water,kind:'studio',id:'swim',species:'alligator',height:0,count:1,previewElapsed:10}
+  const matrix=new Matrix4()
+  for(let i=0;i<=90;i++) {
+    event.previewClock=i/30
+    update(i/30,event.distance-30,2,'studio',[event],camera,()=>{},false)
+    const legs=scene.children[0].children.find(part=>part.instanceMatrix.count===4)
+    assert.equal(legs.count,4)
+    for(let j=0;j<4;j++) {
+      legs.getMatrixAt(j,matrix)
+      assert.ok(matrix.elements[13]<.30,'joint cleared the water')
+    }
+  }
+})

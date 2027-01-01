@@ -94,17 +94,17 @@ function mammalArt(animal) {
     }
   } else {
     const y=.43+rise
-    append(parts,detail,body,0,y,0,heavy?.182:.141,heavy?.19:.144,.333)
-    append(parts,round,body,0,y+.022,-.194,heavy?.182:.135,heavy?.226:.174,.16)
-    append(parts,round,body,0,y+.006,.195,heavy?.165:.144,.158,.139)
-    append(parts,round,head,0,y+.122,-.273,heavy?.115:.082,.214,.094,-.55)
+    append(parts,detail,body,0,y,0,heavy ? .182 : .141,heavy ? .19 : .144,.333)
+    append(parts,round,body,0,y+.022,-.194,heavy ? .182 : .135,heavy ? .226 : .174,.16)
+    append(parts,round,body,0,y+.006,.195,heavy ? .165 : .144,.158,.139)
+    append(parts,round,head,0,y+.122,-.273,heavy ? .115 : .082,.214,.094,-.55)
     if(heavy) {
       append(parts,round,body,0,y+.174,-.147,.142,.112,.169,.24)
       append(parts,small,head,0,y+.063,-.364,.044,.125,.045,-.32)
     }
     append(face,detail,head,0,0,0,.092,.098,.129,.28)
-    append(face,round,head,0,-.052,-.118,heavy?.087:.058,heavy?.079:.046,heavy?.129:.081,-.41)
-    append(face,small,0x302822,0,-.073,heavy?-.215:-.181,heavy?.07:.05,.036,.036)
+    append(face,round,head,0,-.052,-.118,heavy ? .087 : .058,heavy ? .079 : .046,heavy ? .129 : .081,-.41)
+    append(face,small,0x302822,0,-.073,heavy?-.215:-.181,heavy ? .07 : .05,.036,.036)
     append(face,small,deer?0xd9bea6:body,0,-.095,-.097,.05,.023,.066)
     for(const side of [-1,1]) {
       append(face,small,0x251d14,side*.085,.013,-.043,.015,.016,.018)
@@ -146,9 +146,9 @@ function birdLegs({family,id}) {
   const long = family==='wader'||family==='crane'
   const feet = sculpture(true)
   const color = long||family==='goose' ? 0x35312c : id==='mallard' ? 0xdf7526 : 0x916447
-  const length = long?.48:.154
+  const length = long ? .48 : .154
   feet.oval(color,0,-length*.5,0,.014,length*.54,.014)
-  feet.oval(color,0,-length,-.026,long?.013:.035,.012,.065)
+  feet.oval(color,0,-length,-.026,long ? .013 : .035,.012,.065)
   return feet.finish()
 }
 

@@ -62,7 +62,7 @@ export function birdBody(animal,compact,hen=false) {
   const bib=hen?0xa28461:id==='mallard'||wood?0x743d2b:pin||id==='shoveler'?ivory:
     diver?0x292a2e:canada?0xb8a991:body
   const back=hen?0x624a37:speculum[id]?0x5c5147:snow||id==='egret'?ivory:canvas?0xb7b8b7:pin?0x6d6861:animal.wing
-  const width=pin||wader||crane?.125:diver?.177:.154
+  const width=pin||wader||crane ? .125 : diver ? .177 : .154
   const {loft,oval,panel,finish}=sculpture(compact)
   loft([[-.3,.016,.013,.02,bib],[-.263,0,.094,.096,bib],[-.173,-.007,width*.92,.138,bib],
     [-.094,-.008,width,.144,bib],[-.071,-.008,width,.143,body],[.08,.004,width,.134,body],
@@ -80,7 +80,7 @@ export function birdBody(animal,compact,hen=false) {
     }
   }
   for(let i=-3;i<=3;i++) {
-    const z=pin&&!i?.626:.416-.012*Math.abs(i)
+    const z=pin&&!i ? .626 : .416-.012*Math.abs(i)
     const tail=eagle||snow||id==='mallard'&&Math.abs(i)>1?ivory:pin||canada||id==='mallard'?ink:back
     panel([i*.02-.022,.036,.21],[i*.02+.022,.036,.21],[i*.031+.013,.055,z],[i*.031-.013,.055,z],tail,1-.04*Math.abs(i))
   }
@@ -98,33 +98,33 @@ function birdHead(animal,compact,hen,{loft,oval,finish}) {
   const eagle=id==='eagle', wood=id==='wood-duck', pin=id==='pintail', canvas=id==='canvasback'
   const head=hen?0xa88360:crane?0xb4b0a6:animal.head
   const bib=hen?0xa28461:id==='mallard'||wood?0x743d2b:body
-  const reach=crane?.56:goose?.39*neck:wader?.205:eagle?.147:.145*neck
-  const y=wader?.172:crane?.094:goose?.105:eagle?.088:.119
+  const reach=crane ? .56 : goose ? .39*neck:wader ? .205 : eagle ? .147 : .145*neck
+  const y=wader ? .172 : crane ? .094 : goose ? .105 : eagle ? .088 : .119
   const z=-.19-reach
-  const r=crane||wader?.054:goose?.067:eagle?.083:.088
+  const r=crane||wader ? .054 : goose ? .067 : eagle ? .083 : .088
   const throat=canada?head:pin?ivory:wader||crane?body:bib
   if(wader) {
     loft([[-.398,.174,.034,.034,body],[-.269,.153,.039,.041,body],[-.211,.11,.04,.053,body]])
     oval(body,0,.083,-.241,.051,.068,.08,.035)
     oval(body,0,.039,-.198,.066,.064,.107,-.008)
   } else {
-    const thin=crane?.032:goose?.045:pin?.049:.071
+    const thin=crane ? .032 : goose ? .045 : pin ? .049 : .071
     loft([[z-.016,y,.039,.042,head],[z+reach*.24,y-.017,thin,thin,crane?body:head],
       [z+reach*.47,y-.037,thin,thin,id==='mallard'?ivory:throat],
       [z+reach*.57,y-.04,thin*1.04,thin*1.05,id==='mallard'?ivory:throat],
-      [-.227,.054,crane?.042:.072,crane?.045:.079,throat],[-.14,.019,.091,.092,throat]])
+      [-.227,.054,crane ? .042 : .072,crane ? .045 : .079,throat],[-.14,.019,.091,.092,throat]])
   }
   const dark=hen?0x56422f:head
-  loft([[z-.114,y-.015,.024,.022,head],[z-.081,y,.69*r,canvas?.039:r*.74,head],
+  loft([[z-.114,y-.015,.024,.022,head],[z-.081,y,.69*r,canvas ? .039 : r*.74,head],
     [z-.026,y+.008,r,r,head],[z+.022,y+.008,r,r*.98,head],[z+.081,y,.68*r,r*.68,head],
     [z+.108,y-.009,.006,.01,head]])
   const billTint=hen?0xaa7343:bills[id]??ink
-  const length=(crane?.17:wader?.162:goose?.112:.136)*bill
-  const w=crane||wader||family==='merganser'?.019:goose?.032:.041
-  const h=goose||eagle?.036:wader||crane?.021:.019
+  const length=(crane ? .17 : wader ? .162 : goose ? .112 : .136)*bill
+  const w=crane||wader||family==='merganser' ? .019 : goose ? .032 : .041
+  const h=goose||eagle ? .036 : wader||crane ? .021 : .019
   const tip=z-.078-length
-  loft([[tip,y-(eagle?.065:.036),.003,.004,ink],
-    [tip+length*.13,y-.032,family==='spoon'?.069:wader||crane||eagle?.009:w*.86,h*.44,billTint],
+  loft([[tip,y-(eagle ? .065 : .036),.003,.004,ink],
+    [tip+length*.13,y-.032,family==='spoon' ? .069 : wader||crane||eagle ? .009 : w*.86,h*.44,billTint],
     [z-.117,y-.021,w*.92,h*.74,billTint],[z-.076,y-.012,w,h,billTint]])
   if(wood||family==='crest-diver'||family==='merganser')
     oval(id==='hooded-merganser'?ivory:dark,0,y+.049,z+.061,.074,.053,.124,-.039)
@@ -156,7 +156,7 @@ function birdHead(animal,compact,hen,{loft,oval,finish}) {
 export function pinions({family,wing,id,body},outer,compact) {
   const broad=['crane','wader','raptor','goose'].includes(family)
   const fan=family==='raptor'||family==='wader'||family==='crane'
-  const span=fan?.954:broad?.782:family==='pheasant'?.525:family==='teal'?.71:.665
+  const span=fan ? .954 : broad ? .782 : family==='pheasant' ? .525 : family==='teal' ? .71 : .665
   const hinge=span*.54
   const count=compact?5:9
   const {panel,finish}=sculpture(compact)
@@ -166,13 +166,13 @@ export function pinions({family,wing,id,body},outer,compact) {
   const patch=speculum[id]
   // A cambered leading edge and overlapping feather vanes share the wrist.
   function point(t,v,extension=0) {
-    const chord=(fan?.39:broad?.337:.28)*(1-.72*Math.pow(t,4))
+    const chord=(fan ? .39 : broad ? .337 : .28)*(1-.72*Math.pow(t,4))
     return [t*span-(outer?hinge:0)+extension,.036*Math.sin(t*3)+.035*Math.sin(v*Math.PI)-v*v*.035,
       -.12-.093*Math.sin(t*3.6)+v*chord]
   }
   for(let i=0;i<count;i++) {
-    const a=outer?.54:.0
-    const step=(outer?.46:.58)/count
+    const a=outer ? .54 : .0
+    const step=(outer ? .46 : .58)/count
     const t=a+i*step, u=t+step
     const shade=1-.13*(i%2)
     const band=(v,w,color)=>panel(point(t,v),point(u,v),point(u,w),point(t,w),color,shade)
@@ -180,7 +180,7 @@ export function pinions({family,wing,id,body},outer,compact) {
     band(.42,.54,patch&&!outer?ivory:outer?primary:cover)
     const mirror=patch&&!outer&&i>0
     band(.54,.82,mirror?patch:primary)
-    const reach=outer?(fan?.135:.054)*Math.sin((t-.54)*3.42):.012
+    const reach=outer?(fan ? .135 : .054)*Math.sin((t-.54)*3.42):.012
     const edge=outer&&fan?1.12+.12*Math.sin(i*.62):1
     panel(point(t,.81),point(u,.81),point(u-.002,edge,reach),point(t+.002,edge+.023,reach),
       mirror?ivory:primary,shade)
