@@ -1,0 +1,14 @@
+✔ water approaches slow down, meet the surface and leave without a position step (7.062926ms)
+✔ bank elevation is below the water plane and motion uses the right support (9.982958ms)
+✔ all subjects have finite indexed or triangle geometry with disposable local buffers (1285.559964ms)
+✔ Dakota and Manitoba flights are bounded and never sound or credit a discovery (107.999296ms)
+✔ dive rendering stays on the solver presentation track through both cues and exit (22.797364ms)
+✔ alligator shoulder joints stay below the back through a full paddle cycle (42.347019ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1548.683854

@@ -1,0 +1,112 @@
+{
+  "engine": "chromium",
+  "baseline": false,
+  "upgrade": false,
+  "disclosure": "30.67 MB to download · 30.82 MB total",
+  "interruptedAsset": "labrador.glb",
+  "injectedNetworkErrors": 0,
+  "interruption": "The download stopped. Retry to resume from your verified files.",
+  "coldReadyMsIncludingRetry": 56137,
+  "matchedSighting": {
+    "seen": 1,
+    "rare": 0,
+    "retrieves": 0,
+    "first": "2027-01-01T21:59:30.981Z",
+    "territory": "gulf",
+    "regions": {
+      "gulf": 1
+    }
+  },
+  "restartMs": 7756,
+  "wallFrameIntervals": {
+    "observations": 2,
+    "median": 499.90000000000873,
+    "p95": 499.90000000000873,
+    "slow": 2
+  },
+  "corruptFileRepaired": true,
+  "offlineReadyMs": 29673,
+  "offlineBuild": {
+    "version": "1.0.0-rc.14.0",
+    "id": "2a22e33"
+  },
+  "renderer": {
+    "ready": 56038,
+    "restart": 344,
+    "frames": 26,
+    "discarded": 0,
+    "draws": 61,
+    "triangles": 151875,
+    "textures": 24,
+    "geometries": 60,
+    "programs": 25,
+    "wildlifeModels": {
+      "resident": 1,
+      "preparing": null,
+      "loadMs": 4356.5,
+      "releasedBoneTextures": 0,
+      "hits": 0,
+      "misses": 2,
+      "evictions": 0,
+      "limit": 2,
+      "models": [
+        {
+          "id": "mallard",
+          "materialTextures": 7,
+          "boneTextures": 0,
+          "prepared": {
+            "textures": 0,
+            "skeletons": 0,
+            "shaders": 0,
+            "geometries": 0,
+            "geometryTotal": 8
+          }
+        }
+      ],
+      "rigEncounters": 0,
+      "fallbackEncounters": 2,
+      "proceduralEncounters": 0,
+      "fallbackReasons": {
+        "loading": 1,
+        "preparing": 1
+      },
+      "rigBySpecies": {
+        "mallard": {
+          "rig": 0,
+          "fallback": 2
+        }
+      }
+    }
+  },
+  "wildlifeOperations": [
+    {
+      "at": 105519.79999999999,
+      "hunt": 1,
+      "name": "wildlife-rig-setup",
+      "detail": "mallard",
+      "durationMs": 105.1
+    },
+    {
+      "at": 105944.39999999997,
+      "hunt": 2,
+      "name": "wildlife-art",
+      "detail": "mallard",
+      "durationMs": 31.1
+    },
+    {
+      "at": 105944.39999999997,
+      "hunt": 2,
+      "name": "wildlife-fallback",
+      "detail": {
+        "species": "mallard",
+        "reason": "preparing"
+      }
+    },
+    {
+      "at": 105944.39999999997,
+      "hunt": 2,
+      "name": "wildlife-visible",
+      "detail": "mallard"
+    }
+  ]
+}

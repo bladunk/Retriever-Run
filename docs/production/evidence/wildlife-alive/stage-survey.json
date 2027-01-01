@@ -1,0 +1,242 @@
+{
+  "scenarios": 960,
+  "seeds": 32,
+  "ticks": 664176,
+  "reactions": [
+    0.32,
+    0.38,
+    0.42,
+    0.45,
+    0.47
+  ],
+  "stageStats": [
+    {
+      "level": 1,
+      "territory": "Gulf Coast Marsh",
+      "scenarios": 32,
+      "generated": 288,
+      "transitions": 7
+    },
+    {
+      "level": 2,
+      "territory": "Gulf Coast Marsh",
+      "scenarios": 32,
+      "generated": 291,
+      "transitions": 15
+    },
+    {
+      "level": 3,
+      "territory": "Southern Cypress Swamp",
+      "scenarios": 32,
+      "generated": 342,
+      "transitions": 20
+    },
+    {
+      "level": 4,
+      "territory": "Southern Cypress Swamp",
+      "scenarios": 32,
+      "generated": 327,
+      "transitions": 11
+    },
+    {
+      "level": 5,
+      "territory": "Mississippi Delta",
+      "scenarios": 32,
+      "generated": 352,
+      "transitions": 9
+    },
+    {
+      "level": 6,
+      "territory": "Mississippi Delta",
+      "scenarios": 32,
+      "generated": 374,
+      "transitions": 13
+    },
+    {
+      "level": 7,
+      "territory": "Arkansas Flooded Timber",
+      "scenarios": 32,
+      "generated": 382,
+      "transitions": 13
+    },
+    {
+      "level": 8,
+      "territory": "Arkansas Flooded Timber",
+      "scenarios": 32,
+      "generated": 394,
+      "transitions": 14
+    },
+    {
+      "level": 9,
+      "territory": "Ozark River Country",
+      "scenarios": 32,
+      "generated": 403,
+      "transitions": 10
+    },
+    {
+      "level": 10,
+      "territory": "Ozark River Country",
+      "scenarios": 32,
+      "generated": 409,
+      "transitions": 10
+    },
+    {
+      "level": 11,
+      "territory": "Midwest Farm Country",
+      "scenarios": 32,
+      "generated": 410,
+      "transitions": 9
+    },
+    {
+      "level": 12,
+      "territory": "Midwest Farm Country",
+      "scenarios": 32,
+      "generated": 414,
+      "transitions": 13
+    },
+    {
+      "level": 13,
+      "territory": "Platte River Valley",
+      "scenarios": 32,
+      "generated": 424,
+      "transitions": 12
+    },
+    {
+      "level": 14,
+      "territory": "Platte River Valley",
+      "scenarios": 32,
+      "generated": 428,
+      "transitions": 11
+    },
+    {
+      "level": 15,
+      "territory": "Nebraska Sandhills",
+      "scenarios": 32,
+      "generated": 430,
+      "transitions": 11
+    },
+    {
+      "level": 16,
+      "territory": "Nebraska Sandhills",
+      "scenarios": 32,
+      "generated": 440,
+      "transitions": 8
+    },
+    {
+      "level": 17,
+      "territory": "Dakota Prairie Potholes",
+      "scenarios": 32,
+      "generated": 427,
+      "transitions": 11
+    },
+    {
+      "level": 18,
+      "territory": "Dakota Prairie Potholes",
+      "scenarios": 32,
+      "generated": 442,
+      "transitions": 27
+    },
+    {
+      "level": 19,
+      "territory": "Northern Dakota Wetlands",
+      "scenarios": 32,
+      "generated": 434,
+      "transitions": 10
+    },
+    {
+      "level": 20,
+      "territory": "Northern Dakota Wetlands",
+      "scenarios": 32,
+      "generated": 440,
+      "transitions": 9
+    },
+    {
+      "level": 21,
+      "territory": "Manitoba Marshlands",
+      "scenarios": 32,
+      "generated": 440,
+      "transitions": 12
+    },
+    {
+      "level": 22,
+      "territory": "Manitoba Marshlands",
+      "scenarios": 32,
+      "generated": 433,
+      "transitions": 11
+    },
+    {
+      "level": 23,
+      "territory": "Saskatchewan Parklands",
+      "scenarios": 32,
+      "generated": 432,
+      "transitions": 13
+    },
+    {
+      "level": 24,
+      "territory": "Saskatchewan Parklands",
+      "scenarios": 32,
+      "generated": 445,
+      "transitions": 11
+    },
+    {
+      "level": 25,
+      "territory": "Canadian Boreal Forest",
+      "scenarios": 32,
+      "generated": 418,
+      "transitions": 11
+    },
+    {
+      "level": 26,
+      "territory": "Canadian Boreal Forest",
+      "scenarios": 32,
+      "generated": 426,
+      "transitions": 9
+    },
+    {
+      "level": 27,
+      "territory": "Canadian Rocky Mountain Foothills",
+      "scenarios": 32,
+      "generated": 435,
+      "transitions": 10
+    },
+    {
+      "level": 28,
+      "territory": "Canadian Rocky Mountain Foothills",
+      "scenarios": 32,
+      "generated": 424,
+      "transitions": 14
+    },
+    {
+      "level": 29,
+      "territory": "Canadian Mountain Wilderness",
+      "scenarios": 32,
+      "generated": 436,
+      "transitions": 12
+    },
+    {
+      "level": 30,
+      "territory": "Canadian Mountain Wilderness",
+      "scenarios": 32,
+      "generated": 1285,
+      "transitions": 2
+    }
+  ],
+  "types": [
+    "branch",
+    "drift",
+    "fallen",
+    "fence",
+    "goose",
+    "leaning-tree",
+    "log",
+    "puddle",
+    "rock",
+    "root",
+    "snowmobile",
+    "stream",
+    "tractor",
+    "tree",
+    "washout"
+  ],
+  "wallSeconds": 84.58
+}

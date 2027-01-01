@@ -19,7 +19,8 @@ done
 for mode in sheet movie; do
   node tools/wildlife/capture.mjs "$work/final$mode" "$mode" 8044
 done
-python tools/wildlife/assemble.py "$work" "$work/review" sheet studies
+node tools/wildlife/capture.mjs "$work/finalviewrig" rig 8044
+python tools/wildlife/assemble.py "$work" "$work/review" sheet studies rigs
 ```
 
 For HUD footage run the existing production build first. These local practice takes use the fixed-step input traces. Check each take.json for the actual neutral start, motion.json for completion and costs.json for counters. The film is sampled at 10 frames per second. Render wall time is unrelated to playback time.
@@ -35,3 +36,21 @@ python tools/wildlife/assemble.py "$work" "$work/review" hunt
 ```
 
 The audit reports typed geometry, index and instance array bytes at full instance capacity. It excludes GPU copies, materials, program caches and rigs. Teal timings include the constructor and exclude disposal, rendering and asset IO. For each tier the first of 200 calls is included in the quantiles. Warm timings are sensitive to concurrent work and collection.
+
+The HUD timings collected for this review used a temporary harness copy with longer local browser timeouts. To reproduce the extra fields, extend the `motion-costs` return value inside the HUD capture loop of that copy. Capture the last art operation at each sample and deduplicate by `art.at` across the take.
+
+```js
+const {operations,wildlifeModels,migrationFlight}=window.retrieverPerformance()
+const art=operations.filter(o=>o.name==='wildlife-art').at(-1)
+return {ticks,elapsed,distance,draws,triangles,geometries,textures,programs,weather,art,
+  rigs:wildlifeModels.resident,birds:window.retrieverDebug.wildlife?.species,
+  migration:migrationFlight?.drawn}
+```
+
+The restart check used 27 ticks per callback for the short mode and a 360-second timeout in a disposable harness copy, following the Assignment 17 fixture. The repair check lengthened waits for software WebGL. These changes affect local automation only.
+
+```sh
+FIELD_QA_OUTPUT="$work/restarts" node scripts/phase-three-browser.mjs wildcard small fast balanced mesa restart-cycle cycles=10
+FIELD_QA_OUTPUT="$work/context" node scripts/phase-three-browser.mjs wildcard small fast balanced mesa context-check
+FIELD_QA_OUTPUT="$work/offline" npm run test:production -- repair offline-only small mesa journal journal-sighting
+```

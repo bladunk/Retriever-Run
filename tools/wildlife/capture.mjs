@@ -18,7 +18,7 @@ try {
   }
   if(mode==='rig') for(const id of ['mallard','deer','eagle']) {
     for(const action of ['Profile','Flight']) {
-      const params={id,action,rig:true,angle:100,zoom:.86}
+      const params={id,action,rig:true,angle:100,zoom:id==='eagle' ? .62 : .86}
       await page.waitForFunction(p=>window.study(p).model,params,{timeout:180000})
       for(let i=0;i<10;i++) await shot(id+action+i,{...params,time:i/24,angle:100-i*6})
     }

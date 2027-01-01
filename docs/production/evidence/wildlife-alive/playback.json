@@ -1,0 +1,104 @@
+{
+  "south": {
+    "fps": 10,
+    "seconds": 36,
+    "from": 41,
+    "inputs": 22,
+    "seed": 31,
+    "state": {
+      "ticks": 4320,
+      "mode": "running",
+      "elapsed": 77.00000298778293,
+      "distance": 1384.5442877700127
+    },
+    "renderer": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL 4.5)",
+    "samples": 360,
+    "draws": {
+      "median": 71,
+      "p95": 80,
+      "max": 83
+    },
+    "triangles": {
+      "median": 146869,
+      "p95": 171112,
+      "max": 180449
+    },
+    "geometries": {
+      "median": 79,
+      "p95": 87,
+      "max": 90
+    },
+    "textures": {
+      "median": 25,
+      "p95": 25,
+      "max": 25
+    },
+    "programs": {
+      "median": 28,
+      "p95": 30,
+      "max": 30
+    },
+    "rigs": {
+      "median": 2,
+      "p95": 2,
+      "max": 2
+    },
+    "over180k": [
+      43.7
+    ],
+    "over100": [],
+    "activeFrames": {
+      "absent": 31,
+      "mallard": 62,
+      "alligator": 44,
+      "hooded-merganser": 59,
+      "deer": 71,
+      "green-teal": 93
+    },
+    "maxMigration": 0,
+    "art": [
+      {
+        "at": 28987.100000000006,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "mallard",
+        "durationMs": 45.2
+      },
+      {
+        "at": 179381.3,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "alligator",
+        "durationMs": 89.8
+      },
+      {
+        "at": 302874.2,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "hooded-merganser",
+        "durationMs": 107.3
+      },
+      {
+        "at": 481890.3,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "deer",
+        "durationMs": 76.1
+      },
+      {
+        "at": 599879.4,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "green-teal",
+        "durationMs": 65.7
+      },
+      {
+        "at": 698029.6000000001,
+        "hunt": 1,
+        "name": "wildlife-art",
+        "detail": "green-teal",
+        "durationMs": 49.4
+      }
+    ]
+  }
+}

@@ -85,6 +85,14 @@ def studies():
             evidence(name,(frame('finalmovie','flock',i) for i in range(60)),15)
         else:
             evidence(name,grid(title,[('finalmovie',id,labels[id.removeprefix('water')]) for id in ids]),15)
+def rigs():
+    img=Image.new('RGB',(1524,1070),ink)
+    text(img,12,12,'Resident rigs    /    flat studio, warm playback',26,gold)
+    for i,id in enumerate(['mallard','eagle','deer']):
+        text(img,12,58+336*i,labels[id],18)
+        for j,pose in enumerate(['Profile2','Flight2','Flight7']):
+            img.paste(frame('finalviewrig',id+pose),(6+j*506,86+336*i))
+    img.save(out/'rigs.jpg',quality=95)
 def hunt():
     def images():
         for folder,n in [('south',360),('platte',210),('north',330)]:
@@ -92,4 +100,4 @@ def hunt():
                 yield work/folder/f'{i:04}.jpg'
     evidence('hunt',images(),10)
 for arg in sys.argv[3:]:
-    {'sheet':sheet,'studies':studies,'hunt':hunt}[arg]()
+    {'sheet':sheet,'studies':studies,'hunt':hunt,'rigs':rigs}[arg]()

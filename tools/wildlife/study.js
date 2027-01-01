@@ -41,6 +41,9 @@ window.study = function({id,action='Profile',time=0,angle=68,zoom=1,dusk=false,d
   placeOnTrail(target,event.distance+pose.along,pose.lateral,origin)
   if (flock) target.x+=6
   target.y=pose.height+size*({deer:.41,moose:.55,alligator:.13}[id] ?? .04)
+  // The authored airborne clips lift the breast above the rig's foot origin.
+  // Keep the same lens, but re-center for that offset once the rig is ready.
+  const aboveFeet = open ? ({mallard:.48,eagle:.74}[id] ?? 0) : 0
   const radius=(flock?62:size*(open||action==='Approach'&&!ground||id==='pheasant'?2.79 : id==='moose'?2.54 : id==='deer'?2.14 : 1.78))/zoom
   const theta=pose.yaw+angle*Math.PI/180
   camera.position.set(Math.sin(theta),flock ? .15 : .24,Math.cos(theta)).multiplyScalar(radius).add(target)
@@ -55,6 +58,10 @@ window.study = function({id,action='Profile',time=0,angle=68,zoom=1,dusk=false,d
   if(rig&&!flock) update.warmBreak(renderer,camera,'studio',detail,origin,[event])
   update(time,origin,detail,'studio',flock?[]:[event],camera,()=>{},rig,flock?event:null)
   const model=!!update.stamp()?.model
+  if(model && aboveFeet) {
+    camera.position.y+=aboveFeet*size
+    camera.updateMatrixWorld()
+  }
   renderer.render(scene,camera)
   const {calls,triangles}=renderer.info.render
   document.querySelector('output').value=(model?'Rig':'Procedural')+' · '+pose.state+' · '+calls+' draws · '+triangles+' tri'
