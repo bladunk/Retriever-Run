@@ -1,0 +1,29 @@
+{
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "d4c5cb4"
+  },
+  "offline": true,
+  "counts": [
+    {
+      "geometries": 26,
+      "textures": 17
+    },
+    {
+      "geometries": 25,
+      "textures": 16
+    },
+    {
+      "geometries": 25,
+      "textures": 16
+    },
+    {
+      "geometries": 27,
+      "textures": 17
+    },
+    {
+      "geometries": 24,
+      "textures": 17
+    }
+  ]
+}

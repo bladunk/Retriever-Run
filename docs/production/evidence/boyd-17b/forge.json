@@ -1,0 +1,90 @@
+[
+  {
+    "file": "src/assets/boyd.glb",
+    "sha256": "ad8d6ac4c556a7169cd044f6d8e1c9605e56f8c2bc745a9f8bac027121183407",
+    "bytes": 1433172,
+    "license_review": "verify against docs/production/ASSET_LICENSES.md",
+    "parts": [
+      {
+        "mesh": 0,
+        "vertices": 19726,
+        "triangles": 34298,
+        "local_dimensions": [
+          16490,
+          34180,
+          65534
+        ]
+      }
+    ],
+    "materials": 1,
+    "clips": [
+      "Gallop",
+      "Jump",
+      "Fail",
+      "Land",
+      "Walk",
+      "Low",
+      "Alert",
+      "Idle"
+    ],
+    "copyright": null,
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization"
+    ],
+    "triangles": 34298,
+    "images": [
+      {
+        "width": 2048,
+        "height": 2048,
+        "rgba8_bytes": 16777216
+      }
+    ],
+    "known_rgba8_bytes": 16777216,
+    "suggestions": []
+  },
+  {
+    "file": "tools/boyd/candidate.glb",
+    "sha256": "d041be52605ca6e74b3fbcd799e96dd4f078c51b90d89f4345e6a566a2ba3da2",
+    "bytes": 1487268,
+    "license_review": "verify against docs/production/ASSET_LICENSES.md",
+    "parts": [
+      {
+        "mesh": 0,
+        "vertices": 19726,
+        "triangles": 34298,
+        "local_dimensions": [
+          16624,
+          34180,
+          65272
+        ]
+      }
+    ],
+    "materials": 1,
+    "clips": [
+      "Gallop",
+      "Jump",
+      "Fail",
+      "Land",
+      "Walk",
+      "Low",
+      "Alert",
+      "Idle"
+    ],
+    "copyright": null,
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization"
+    ],
+    "triangles": 34298,
+    "images": [
+      {
+        "width": 2048,
+        "height": 2048,
+        "rgba8_bytes": 16777216
+      }
+    ],
+    "known_rgba8_bytes": 16777216,
+    "suggestions": []
+  }
+]
