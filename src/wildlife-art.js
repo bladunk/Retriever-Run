@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { gulfGeometry } from './gulf-models.js'
+import { birdBody, pinions, sculpture } from './wildlife-plumage.js'
 
 const plumage = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })
 const round = new T.SphereGeometry(1, 11, 7).toNonIndexed()
@@ -67,121 +67,6 @@ function pheasantBody(compact) {
   return bake(parts)
 }
 
-function birdBody(animal,compact) {
-  const { family, id, body, head, wing, neck, bill } = animal
-  if (id === 'pheasant') return pheasantBody(compact)
-  if (id === 'mallard') return gulfGeometry('MallardDrake').clone()
-  const long = ['goose','crane','wader'].includes(family)
-  const wader = family === 'wader' || family === 'crane'
-  const diver = family.includes('diver') || family === 'merganser'
-  const goose = family === 'goose'
-  const eagle = family === 'raptor'
-  const parts = []
-  const put = (shape, tint, ...pose) => append(parts, shape, tint, ...pose)
-  put(round, body, 0,0,.055, goose ? .217 : diver ? .213 : .183, goose ? .167 : .146,
-    wader ? .258 : .291)
-  const breast = id === 'mallard' ? 0x874937 : id === 'shoveler' ? 0xf1ede0 : body
-  put(small, breast, 0,-.034,-.125,.157,.118,.17)
-  put(small, eagle ? 0xf0e8d6 : wing, 0,.019,.30,.116,.037,
-    family === 'pintail' ? .215 : .137,-.12)
-  if (family === 'pintail') put(small, wing, 0,-.015,.47,.036,.016,.205,.19)
-  const headZ = family === 'crane' ? -.505 : goose ? -.36 : wader ? -.42 : -.275
-  const headY = family === 'crane' ? .18 : long ? .185 * neck : .143 + (neck - 1) * .12
-  const neckColor = wader || eagle ? body : head
-  if (family === 'crane') {
-    put(round, body,0,.063,-.278,.053,.053,.265,.27)
-    put(small,0x9b463c,0,headY+.062,headZ-.013,.048,.018,.062)
-  } else if (goose) {
-    put(round, neckColor, 0,headY*.48,-.224,.057,headY*.79,.071,.47)
-  } else if (wader && family !== 'crane') {
-    put(round, neckColor, 0,headY*.34,-.205,.057,headY*.49,.057,-.44)
-    put(round, neckColor, 0,headY*.68,-.326,.041,headY*.39,.046,-.42)
-  } else {
-    put(round, neckColor, 0,headY * .56,headZ * .68,long ? .059 : .081,headY * .71 + .054,.068,long ? -.41 : -.6)
-  }
-  put(small, head, 0,headY,headZ,long ? .064 : .081,
-    id === 'canvasback' ? .089 : .076,.102)
-  const billColor = ['pintail','canvasback','gadwall','bufflehead','canada-goose','cackling-goose','wood-duck'].includes(id) ? 0x4a4850 :
-    ['snow-goose','ross-goose','white-fronted-goose'].includes(id) ? 0xb7837a :
-      family === 'raptor' || wader ? 0xc7a64e : 0xb19446
-  put(small, billColor, 0,headY-.018,headZ-.121,
-    family === 'spoon' ? .071 : wader ? .019 : .045, wader ? .023 : .025,.087*bill)
-  if (family === 'crest' || family === 'crest-diver' || family === 'merganser') {
-    put(small, id === 'hooded-merganser' ? 0xe1ded0 : head,
-      0,headY+.062,headZ+.046,.058,.083,.081,.23)
-  }
-  if (id === 'mallard' || family === 'pintail')
-    put(small, 0xe4dfcb,0,headY*.61,headZ*.71,.084,.033,.082,-.58)
-  if (wader) for (const side of [-1, 1]) {
-    put(shaft, 0x525044, side*.065,-.12,family === 'crane' ? .38 : .24,.015,family === 'crane' ? .60 : .33,.018,1.38)
-  }
-  if (id === 'wood-duck') {
-    put(small, 0x775040, 0,-.022,-.140,.163,.104,.139)
-    put(small, 0xbe4f3b, 0,headY-.010,headZ-.109,.039,.021,.043)
-    put(small, 0x233c45, 0,headY+.052,headZ+.053,.058,.045,.137,.26)
-  }
-  if (eagle) {
-    put(small, 0xc99c42, 0,headY-.029,headZ-.168,.036,.042,.029,.26)
-  }
-  for (const side of [-1,1]) {
-    if (id === 'wood-duck') {
-      put(small, 0xeae8d9, side*.055,headY+.056,headZ+.056,.017,.009,.106,.24)
-      put(small, 0xeae8d9, side*.075,headY-.034,headZ+.029,.013,.011,.066,-.10)
-      put(small, 0xa92d26, side*.081,headY+.009,headZ-.030,.013,.014,.015)
-      put(small, 0x191616, side*.090,headY+.011,headZ-.033,.005,.007,.008)
-      put(small, 0xb9a180, side*.143,-.003,.068,.048,.077,.156)
-      continue
-    }
-    const whiteChin = id === 'canada-goose' || id === 'cackling-goose'
-    const mark = ['canada-goose','cackling-goose','goldeneye','bufflehead','blue-teal','wood-duck','white-fronted-goose'].includes(id) ? 0xe5dfce :
-      id === 'green-teal' ? 0x346d5c : head
-    put(small, mark, side * (long ? .051 : .068),headY - (whiteChin ? .043 : .009),
-      headZ+(id === 'white-fronted-goose' || id === 'blue-teal' ? -.046 : .015),.023,.032,.061)
-    put(small, id === 'goldeneye' ? 0xddb544 : 0x211d18, side*(long ? .063 : .080),headY+.018,headZ-.025,.013,.012,.015)
-    if (!long) put(small, wing, side*.144,.042,.068,.062,.07,.185)
-  }
-  return bake(parts)
-}
-
-function pinions(animal, outer, compact) {
-  const { family, wing, id } = animal
-  const wader = family === 'crane' || family === 'wader'
-  const raptor = family === 'raptor'
-  const span = wader || raptor ? .83 : family === 'goose' ? .73 : family === 'pheasant' ? .47 : .57
-  const hinge = span*.52
-  const first = outer ? .52 : 0
-  const last = outer ? 1 : .58
-  const count = compact ? 5 : 8
-  const blackWing = ['snow-goose','ross-goose','crane'].includes(id)
-  const positions = [], colors = []
-  const base = new T.Color(wing)
-  function fan(a, b, c, gain, tint = base) {
-    positions.push(...a,...b,...c)
-    for (const value of [gain,gain*.91,gain*.76]) shade.copy(tint).multiplyScalar(value).toArray(colors,colors.length)
-  }
-  const patch = new T.Color(id === 'gadwall' ? 0xebe1c8 : id === 'mallard' ? 0x41569c : id === 'blue-teal' ? 0x728c9c : wing)
-  const primary = new T.Color(0x2c2e2a)
-  const sweep = t => family === 'pheasant' ? -.12 + .105*t*t : -.14-.10*Math.sin(t*2.5)
-  const local = x => x - (outer ? hinge : 0)
-  for (let k = 0; k < count; k++) {
-    const t = first+(last-first)*k/count, u = first+(last-first)*(k+1)/count
-    const a = [local(t*span),.034*Math.sin(t*2.7),sweep(t)]
-    const b = [local(u*span),.034*Math.sin(u*2.7),sweep(u)]
-    const mid = [local((t+.035)*span),.059-.057*t,.026]
-    const finger = raptor && outer ? Math.sin((k+.3)*Math.PI/(count+1))*.085 : 0
-    const tip = [local((t+.05)*span+(.10+.08*Number(!compact))*t+finger),-.019,(family === 'pheasant' ? .217 : .185)-.15*t*t+finger*.64]
-    const feathers = blackWing && (outer || id === 'crane' && k >= count*.8) ? primary : base
-    fan(a,b,mid,1.16,k>2 && k<7 ? patch : feathers)
-    fan(a,mid,tip,.91,k<6 ? patch : feathers)
-    fan(mid,b,tip,1.10,feathers)
-  }
-  const geometry = new T.BufferGeometry()
-  geometry.setAttribute('position', new T.Float32BufferAttribute(positions,3))
-  geometry.setAttribute('color', new T.Float32BufferAttribute(colors,3))
-  geometry.computeVertexNormals()
-  return { geometry, hinge }
-}
-
 function mammalArt(animal) {
   const parts = []
   const { family, body, head, wing } = animal
@@ -189,70 +74,117 @@ function mammalArt(animal) {
   const deer = family === 'deer'
   const heavy = family === 'moose'
   const rise = heavy ? .24 : 0
-  append(parts, round, body, 0,low ? .13 : .43+rise,0,low ? .128 : heavy ? .202 : .169,low ? .104 : .185,heavy ? .38 : .32)
-  append(parts, round, body, 0,low ? .16 : .49+rise,-.21,heavy ? .204 : .145,low ? .055 : heavy ? .235 : .178,.181)
-  append(parts, round, head, 0,low ? .18 : .62+rise,-.37,heavy ? .118 : .098,low ? .061 : .112,heavy ? .205 : .175,low ? 0 : .31)
-  append(parts, small, wing,0,low ? .145 : .574+rise,-.51,heavy ? .102 : low ? .084 : .073,heavy ? .093 : .055,heavy ? .142 : .102)
+  const face=[], tail=[], ears=[]
   if (low) {
-    for (let n = 0; n < 7; n++) append(parts, small, n % 2 ? body : head,
-      n*n*.001,.124-n*.011,.31+n*.069,.108-n*.014,.048-n*.005,.124)
-  } else {
+    append(parts, round, body, 0,.112,0,.136,.094,.365)
+    append(parts, round, head, 0,.132,-.315,.136,.071,.178)
+    append(parts, round, head, 0,.122,-.487,.096,.044,.153)
+    append(parts, small, wing, 0,.091,-.485,.096,.024,.146)
     for (const side of [-1,1]) {
-      append(parts, small, head,side*.102,.734+rise,-.35,.035,.079,.049,.26)
-      if (deer) {
-        append(parts, small, 0xd9bea6, side*.123,.752,-.348,.013,.056,.034,.27)
-        append(parts, small, 0x302519, side*.091,.664,-.418,.017,.012,.017)
-        append(parts, small, 0xc5a98a, side*.10,.321,.107,.06,.046,.164)
-      }
-      if (heavy) {
-        append(parts, round,0x9a886a, side*.235,.742+rise,-.377,.165,.026,.091,-.31)
-        for (let tine=0; tine<3; tine++)
-          append(parts,small,0xa99470,side*(.168+tine*.077),.761+rise,-.403-tine*.022,.026,.063-tine*.007,.022,-.30)
+      append(parts, small, body, side*.069,.185,-.382,.04,.032,.055)
+      append(parts, small, 0xbea048, side*.089,.193,-.401,.018,.012,.016)
+      append(parts, small, 0x201d12, side*.096,.194,-.41,.009,.009,.008)
+      append(parts, small, wing, side*.038,.163,-.58,.013,.009,.018)
+      for(let i=0;i<9;i++)
+        append(parts,small,wing,side*.045,.202-i*i*.00075,-.223+i*.058,.024,.018,.038)
+    }
+    for(let i=0;i<7;i++) {
+      append(tail,round,body,0,-i*.009,i*.076,.115-i*.016,.077-i*.01,.129)
+      append(tail,small,wing,0,.072-i*.018,i*.076,.035-i*.004,.026,.047)
+    }
+  } else {
+    const y=.43+rise
+    append(parts,detail,body,0,y,0,heavy?.182:.141,heavy?.19:.144,.333)
+    append(parts,round,body,0,y+.022,-.194,heavy?.182:.135,heavy?.226:.174,.16)
+    append(parts,round,body,0,y+.006,.195,heavy?.165:.144,.158,.139)
+    append(parts,round,head,0,y+.122,-.273,heavy?.115:.082,.214,.094,-.55)
+    if(heavy) {
+      append(parts,round,body,0,y+.174,-.147,.142,.112,.169,.24)
+      append(parts,small,head,0,y+.063,-.364,.044,.125,.045,-.32)
+    }
+    append(face,detail,head,0,0,0,.092,.098,.129,.28)
+    append(face,round,head,0,-.052,-.118,heavy?.087:.058,heavy?.079:.046,heavy?.129:.081,-.41)
+    append(face,small,0x302822,0,-.073,heavy?-.215:-.181,heavy?.07:.05,.036,.036)
+    append(face,small,deer?0xd9bea6:body,0,-.095,-.097,.05,.023,.066)
+    for(const side of [-1,1]) {
+      append(face,small,0x251d14,side*.085,.013,-.043,.015,.016,.018)
+      append(face,small,0xe9d3b2,side*.097,.018,-.048,.005,.004,.005)
+      append(ears,round,head,0,.062,.026,.037,.096,.04,.44)
+      append(ears,small,0xc69c82,0,.069,.005,.023,.069,.021,.44)
+      append(parts,round,body,side*.102,y-.052,.193,.063,.146,.104,-.34)
+      if(heavy) {
+        append(face,shaft,0x998168,0,0,0,.029,.207,.026)
+        face.at(-1).rotateZ(-side*1.18).translate(side*.148,.093,.018)
+        append(face,round,0xa68d6d,side*.262,.151,.024,.107,.033,.123,.36)
+        for(let i=0;i<5;i++)
+          append(face,small,0xb59c78,side*(.266+.074*Math.sin(i*.72)),.19+i*.008,-.081+i*.047,.018,.076,.021,.31)
       }
     }
-    append(parts,small,0xdec9b1,0,.485,.327,.071,.068,.081,.66)
+    append(tail,round,body,0,-.049,.043,.045,.085,.04,-.7)
+    if(deer) append(tail,small,0xf6f0da,0,-.061,.029,.037,.082,.035,-.7)
   }
   const legParts = []
   if (deer) {
     append(legParts, shaft, head, 0,-.070,-.015,.045,.179,.045,-.31)
     append(legParts, small, body, 0,-.154,-.041,.031,.036,.026)
     append(legParts, shaft, 0x847260, 0,-.238,-.008,.023,.17,.021,.34)
-    append(legParts, small, 0x423a31, 0,-.322,.021,.030,.025,.041)
+    append(legParts, small, 0x423a31, 0,-.322,.006,.030,.025,.041)
+  } else if(low) {
+    append(legParts,round,body,0,-.036,0,.033,.071,.052,.59)
+    append(legParts,small,head,0,-.114,-.028,.044,.021,.072)
   } else {
-    append(legParts, shaft, head, 0,heavy ? -.18 : -.095,0,heavy ? .052 : low ? .046 : .033,heavy ? .37 : .25,.036,.19)
-    if (heavy) append(legParts,shaft,body,0,-.437,.019,.033,.19,.028,-.20)
-    append(legParts, small, wing, 0,heavy ? -.531 : -.22,.035,.039,.036,.07)
+    append(legParts,shaft,head,0,-.168,-.017,.052,.36,.041,.1)
+    append(legParts,small,head,0,-.33,-.034,.04,.043,.04)
+    append(legParts,shaft,body,0,-.431,-.014,.032,.226,.03,-.20)
+    append(legParts,small,0x302821,0,-.531,-.013,.039,.036,.061)
   }
-  return { body: bake(parts), appendage: bake(legParts), legs: true }
+  return { body: bake(parts), appendage: bake(legParts), legs:true, tail:bake(tail),
+    face:low?null:bake(face), ears:low?null:bake(ears) }
 }
 
-function birdLegs() {
-  const parts = []
-  append(parts,shaft,0xb28856,0,-.072,.019,.020,.16,.017,-.30)
-  append(parts,small,0x9e7950,0,-.172,-.010,.033,.014,.055,-.15)
-  return bake(parts)
+function birdLegs({family,id}) {
+  const long = family==='wader'||family==='crane'
+  const feet = sculpture(true)
+  const color = long||family==='goose' ? 0x35312c : id==='mallard' ? 0xdf7526 : 0x916447
+  const length = long?.48:.154
+  feet.oval(color,0,-length*.5,0,.014,length*.54,.014)
+  feet.oval(color,0,-length,-.026,long?.013:.035,.012,.065)
+  return feet.finish()
 }
 
-export function createEncounterArt(animal, count = 9, compact = false) {
+const foam = new T.MeshBasicMaterial({color:0xd2e7df,transparent:true,opacity:.32,depthWrite:false,side:T.DoubleSide})
+const shadeMaterial = new T.MeshBasicMaterial({color:0x1f2118,transparent:true,opacity:.32,depthWrite:false})
+export function createEncounterArt(animal, count = 9, compact = false, kind) {
   const mammal = ['deer','moose','alligator'].includes(animal.family)
-  const shapes = mammal ? mammalArt(animal) : { body:birdBody(animal,compact), legs:false }
+  const shapes = mammal ? mammalArt(animal) : { body:animal.id==='pheasant'?pheasantBody(compact):birdBody(animal,compact), legs:false }
   const root = new T.Group()
   const meshes = []
-  function batch(geometry, capacity) {
-    const mesh = new T.InstancedMesh(geometry,plumage,capacity)
+  function batch(geometry, capacity, material=plumage) {
+    const mesh = new T.InstancedMesh(geometry,material,capacity)
     mesh.frustumCulled = false
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
     meshes.push(mesh)
     root.add(mesh)
     return mesh
   }
-  const bodyMesh = batch(shapes.body,count)
+  const bodyMesh = batch(shapes.body.trunk ?? shapes.body,count)
+  const neckMesh = shapes.body.trunk ? batch(shapes.body.head.translate(0,-.04,.19),count) : null
+  const henMesh = !compact && count>1 && ['mallard','wood-duck','pintail','canvasback'].includes(animal.id)
+    ? batch(birdBody(animal,false,true),1) : null
+  const tailMesh = mammal ? batch(shapes.tail,count) : null
+  const faceMesh = shapes.face ? batch(shapes.face,count) : null
+  const earMesh = shapes.ears ? batch(shapes.ears,count*2) : null
   const legMesh = mammal ? batch(shapes.appendage,count*4) :
-    animal.family === 'pheasant' || animal.family === 'duck' ? batch(birdLegs(),count*2) : null
+    animal.family !== 'raptor' ? batch(birdLegs(animal),count*2) : null
   const shoulders = mammal ? null : pinions(animal,false,compact)
   const tipMesh = mammal ? null : batch(pinions(animal,true,compact).geometry,count*2)
   const wingMesh = shoulders ? batch(shoulders.geometry,count*2) : null
-  return { root, bodyMesh, legMesh, wingMesh, tipMesh, hinge:shoulders?.hinge, legs:mammal,
+  const wet = kind==='water'||kind==='bank'||animal.id==='alligator'
+  const wakeMesh = wet ? batch(new T.RingGeometry(.487,.50,32,1,.68,Math.PI*2-1.36)
+    .rotateX(-Math.PI/2).rotateY(-Math.PI/2).scale(.91,1,1.69).translate(0,0,.42),count,foam) : null
+  const dropMesh = wet ? batch(new T.OctahedronGeometry(1),count*6,foam) : null
+  const shadowMesh = mammal ? batch(new T.CircleGeometry(1,14).rotateX(-Math.PI/2),count,shadeMaterial) : null
+  return { root, neckMesh, wakeMesh, dropMesh, shadowMesh, henMesh, tailMesh, faceMesh, earMesh, bodyMesh, legMesh, wingMesh, tipMesh, hinge:shoulders?.hinge, legs:mammal,
     dispose() {
       root.removeFromParent()
       for (const mesh of meshes) {
