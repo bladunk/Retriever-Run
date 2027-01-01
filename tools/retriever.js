@@ -13,6 +13,7 @@ renderer.setSize(600,400)
 document.body.append(renderer.domElement)
 const scene = new T.Scene()
 scene.background = new T.Color(0x314744)
+const clay = new T.MeshStandardMaterial({ color:0xbdbbb4, roughness:.94 })
 const light = new T.DirectionalLight(0xffefd5,2)
 light.position.set(4,5,-3)
 scene.add(light,new T.HemisphereLight(0xfffaff,0xc1ab93,1.65),new T.GridHelper(40,80,0x809584,0x48615c))
@@ -43,10 +44,12 @@ const markers = ['FFL','FFR','FFBL','FFBR'].map(name => {
   scene.add(dot)
   return {name,dot}
 })
-let rig, skeleton, generation = 0
+let expressionMesh, rig, skeleton, generation = 0
 async function load(name) {
   const request = ++generation
-  const model = await loader.loadAsync('../src/assets/'+name+'.glb')
+  const candidate = name === 'candidate'
+  const model = await loader.loadAsync(candidate ? './boyd/candidate.glb' : '../src/assets/'+name+'.glb')
+  if (candidate) name = 'boyd'
   const next = createLabradorRig(model,name === 'labrador' ? 'lab' : name)
   if (request !== generation) return next.dispose()
   if (rig) {
@@ -55,6 +58,11 @@ async function load(name) {
     rig.dispose()
   }
   rig = next
+  expressionMesh = undefined
+  rig.root.traverse(node => {
+    if (node.morphTargetDictionary?.Blink != null) expressionMesh = node
+  })
+  ui.expression.disabled = !expressionMesh
   breed = name
   Object.assign(kit,defaultGear(name))
   for (const [key,items] of Object.entries(kennelCatalog)) {
@@ -72,7 +80,7 @@ async function load(name) {
 }
 ui.dog.onchange = () => load(ui.dog.value)
 await load(ui.dog.value)
-function frame(time,dt,mode=ui.mode.value,angle=+ui.angle.value,distance=4.9,speed=+ui.speed.value) {
+function frame(time,dt,mode=ui.mode.value,angle=+ui.angle.value,distance=ui.face.checked?2.38:4.9,speed=+ui.speed.value) {
   const t = time % 2
   const jump = mode === 'jump' ? Math.max(0,(t-.4)/.92) : 0
   const airborne = jump > 0 && jump < 1
@@ -83,6 +91,12 @@ function frame(time,dt,mode=ui.mode.value,angle=+ui.angle.value,distance=4.9,spe
   rig.pose({ time,dt,ground:0,speed,stride:time*2*Math.PI*Math.min(2.86,1.84+(speed-11)*.061),
     idle:mode==='idle'||mode==='walk',gait:mode,airborne,jumpPhase:airborne?jump:0,
     landing:jump>=1?Math.exp(-14*(jump-1)):0,turn,lateralSpeed:turn*10,sliding,wet:+ui.wet.checked })
+  if (expressionMesh && ui.expression.value !== 'Auto') {
+    const weights = expressionMesh.morphTargetInfluences
+    for (const key of ['Blink','Pant'])
+      weights[expressionMesh.morphTargetDictionary[key]] = Number(ui.expression.value === key)
+  }
+  scene.overrideMaterial = ui.clay.checked ? clay : null
   rig.root.position.y += height
   rig.root.updateMatrixWorld()
   skeleton.visible = ui.bones.checked
@@ -94,8 +108,11 @@ function frame(time,dt,mode=ui.mode.value,angle=+ui.angle.value,distance=4.9,spe
   light.intensity = +ui.sun.value
   const a = angle*Math.PI/180
   const y = (distance<4?1.23:.82)+height*.87
-  camera.position.set(distance*Math.sin(a),y+.46,distance*Math.cos(a))
-  camera.lookAt(0,y,distance<4?-.9:0)
+  const close = distance < 4
+  const targetZ = close ? -.98 : 0
+  const radius = close ? distance - .94 : distance
+  camera.position.set(radius*Math.sin(a),y+(close ? .18 : .46)+Number(ui.elevation.value),targetZ+radius*Math.cos(a))
+  camera.lookAt(0,y,targetZ)
   camera.updateProjectionMatrix()
   renderer.render(scene,camera)
 }

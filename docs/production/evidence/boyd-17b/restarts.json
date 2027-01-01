@@ -1,0 +1,122 @@
+{
+  "seed": 7,
+  "quality": "low",
+  "cycles": 3,
+  "medium": false,
+  "samples": [
+    {
+      "hunt": {
+        "id": 1,
+        "discarded": 0,
+        "peakTextures": 19,
+        "peakGeometries": 52,
+        "presentation": {
+          "samples": 14,
+          "maxMs": 6946.100000000093,
+          "over20": 13,
+          "over33_3": 13,
+          "over50": 13,
+          "over100": 13,
+          "averageMs": 2478.01
+        },
+        "cpu": {
+          "samples": 15,
+          "maxMs": 6454.899999999907,
+          "over20": 9,
+          "over33_3": 6,
+          "over50": 3,
+          "over100": 2,
+          "averageMs": 882.25
+        },
+        "averageFPS": 0.4
+      },
+      "final": {
+        "geometries": 52,
+        "textures": 19,
+        "programs": 21,
+        "tiles": 7,
+        "wildlife": 0,
+        "pool": {
+          "keys": 6,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 2,
+        "discarded": 0,
+        "peakTextures": 20,
+        "peakGeometries": 55,
+        "presentation": {
+          "samples": 14,
+          "maxMs": 6582.5,
+          "over20": 14,
+          "over33_3": 13,
+          "over50": 13,
+          "over100": 13,
+          "averageMs": 3232.65
+        },
+        "cpu": {
+          "samples": 15,
+          "maxMs": 69.5,
+          "over20": 6,
+          "over33_3": 4,
+          "over50": 4,
+          "over100": 0,
+          "averageMs": 25.09
+        },
+        "averageFPS": 0.3
+      },
+      "final": {
+        "geometries": 51,
+        "textures": 20,
+        "programs": 23,
+        "tiles": 6,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    },
+    {
+      "hunt": {
+        "id": 3,
+        "discarded": 0,
+        "peakTextures": 21,
+        "peakGeometries": 56,
+        "presentation": {
+          "samples": 14,
+          "maxMs": 4151.300000000047,
+          "over20": 12,
+          "over33_3": 12,
+          "over50": 12,
+          "over100": 12,
+          "averageMs": 1965.44
+        },
+        "cpu": {
+          "samples": 15,
+          "maxMs": 176.10000000009313,
+          "over20": 3,
+          "over33_3": 3,
+          "over50": 3,
+          "over100": 1,
+          "averageMs": 27.58
+        },
+        "averageFPS": 0.5
+      },
+      "final": {
+        "geometries": 52,
+        "textures": 21,
+        "programs": 23,
+        "tiles": 6,
+        "wildlife": 0,
+        "pool": {
+          "keys": 9,
+          "idle": 5
+        }
+      }
+    }
+  ]
+}

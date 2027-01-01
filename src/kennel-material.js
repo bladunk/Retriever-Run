@@ -126,6 +126,15 @@ export function tintLabradorCoat(material, modelToRest, breed = 'lab') {
         float eye = smoothstep(1.65,1.89,p.z) * (1. - smoothstep(2.11,2.32,p.z))
           * smoothstep(.21,.34,abs(p.x)) * smoothstep(2.18,2.37,p.y);
         ${breed === 'boyd' ? `
+          #ifdef BOYD_SCULPT
+            // 17B paints the nose and lips in the atlas. Exclude them from
+            // the cream tint and reduce repetitive grain on the short face.
+            float pigmentMask = smoothstep(2.18,2.33,p.z) * (1. - smoothstep(.16,.32,naturalCoat.r));
+            float mouthTint = smoothstep(.025,.10,naturalCoat.r-naturalCoat.g) * smoothstep(.0,.032,naturalCoat.b-naturalCoat.g);
+            pigmentMask = max(pigmentMask, mouthTint);
+            warmFur *= 1. - pigmentMask;
+            grainFade *= .23;
+          #endif
           float crown = smoothstep(2.24,2.61,p.y) * smoothstep(1.62,1.89,p.z);
           float creamChest = smoothstep(.78,1.48,p.z) * (1. - smoothstep(1.44,2.04,p.y));
           vec3 boydFur = mix(vec3(.80,.67,.49),vec3(.66,.43,.23),.31*crown + .69*ears);
@@ -136,7 +145,11 @@ export function tintLabradorCoat(material, modelToRest, breed = 'lab') {
           float tongue = smoothstep(.022,.11,naturalCoat.r-naturalCoat.g) *
             smoothstep(.018,.09,naturalCoat.b) * (1. - smoothstep(.26,.60,naturalCoat.g));
           diffuseColor.rgb *= mix(vec3(1.),vec3(.48,.36,.33),lip * max(enamel,.76*tongue));
-          diffuseColor.rgb += dark * nose * smoothstep(.017,.13,naturalCoat.r) * vec3(.130,.069,.054);
+          #ifdef BOYD_SCULPT
+            diffuseColor.rgb = mix(diffuseColor.rgb, naturalCoat * diffuse * mix(1.,.66,mouthTint), pigmentMask);
+          #else
+            diffuseColor.rgb += dark * nose * smoothstep(.017,.13,naturalCoat.r) * vec3(.130,.069,.054);
+          #endif
           diffuseColor.rgb += dark * eye * smoothstep(.018,.12,naturalCoat.r) * vec3(.043,.023,.010);
         ` : ''}
       `).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>

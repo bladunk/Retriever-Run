@@ -1,0 +1,126 @@
+{
+  "original": [
+    {
+      "breed": "lab",
+      "speed": 11,
+      "samples": 169,
+      "slipM": 5.064169863510127,
+      "slipMps": 6.616382874929207,
+      "poseCpuMs": 0.12602083333333333,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 14,
+      "samples": 167,
+      "slipM": 6.126025498887517,
+      "slipMps": 8.905113473712179,
+      "poseCpuMs": 0.08981666666666667,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 20,
+      "samples": 164,
+      "slipM": 7.753600581799872,
+      "slipMps": 13.553672041404802,
+      "poseCpuMs": 0.07775,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "boyd",
+      "speed": 11,
+      "samples": 168,
+      "slipM": 4.97967185443885,
+      "slipMps": 6.544711580119631,
+      "poseCpuMs": 0.10686666666666667,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 14,
+      "samples": 167,
+      "slipM": 6.1061300491988515,
+      "slipMps": 8.876192399661756,
+      "poseCpuMs": 0.125475,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 20,
+      "samples": 164,
+      "slipM": 7.739178929043008,
+      "slipMps": 13.528462288890546,
+      "poseCpuMs": 0.12041666666666667,
+      "bones": 54,
+      "vertices": 19726
+    }
+  ],
+  "candidate": [
+    {
+      "breed": "lab",
+      "speed": 11,
+      "samples": 169,
+      "slipM": 5.064169863510127,
+      "slipMps": 6.616382874929207,
+      "poseCpuMs": 0.10736041666666667,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 14,
+      "samples": 167,
+      "slipM": 6.126025498887517,
+      "slipMps": 8.905113473712179,
+      "poseCpuMs": 0.093675,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "lab",
+      "speed": 20,
+      "samples": 164,
+      "slipM": 7.753600581799872,
+      "slipMps": 13.553672041404802,
+      "poseCpuMs": 0.09342291666666666,
+      "bones": 54,
+      "vertices": 14568
+    },
+    {
+      "breed": "boyd",
+      "speed": 11,
+      "samples": 162,
+      "slipM": 4.876880609082609,
+      "slipMps": 6.647007644971852,
+      "poseCpuMs": 0.15076041666666667,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 14,
+      "samples": 162,
+      "slipM": 5.990597755724145,
+      "slipMps": 8.977021673948109,
+      "poseCpuMs": 0.16444166666666668,
+      "bones": 54,
+      "vertices": 19726
+    },
+    {
+      "breed": "boyd",
+      "speed": 20,
+      "samples": 156,
+      "slipM": 7.473989512562091,
+      "slipMps": 13.734893035008334,
+      "poseCpuMs": 0.15389583333333334,
+      "bones": 54,
+      "vertices": 19726
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "state": {
+    "ticks": 7200,
+    "mode": "running",
+    "elapsed": 60,
+    "distance": 1021.7879999999997
+  },
+  "executed": 40,
+  "hunt": {
+    "id": 1,
+    "discarded": 0,
+    "peakTextures": 20,
+    "peakGeometries": 88,
+    "presentation": {
+      "samples": 608,
+      "maxMs": 7782.800000000047,
+      "over20": 608,
+      "over33_3": 607,
+      "over50": 607,
+      "over100": 607,
+      "averageMs": 1818.04
+    },
+    "cpu": {
+      "samples": 609,
+      "maxMs": 873.6000000000931,
+      "over20": 53,
+      "over33_3": 43,
+      "over50": 12,
+      "over100": 5,
+      "averageMs": 10.83
+    },
+    "averageFPS": 0.6
+  },
+  "build": {
+    "version": "1.0.0-rc.14.0",
+    "id": "d4c5cb4"
+  },
+  "inputs": [
+    {
+      "at": 2.816666666666667,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 3.8333333333333335,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 5.491666666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 5.658333333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 7.158333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 10.441666666666666,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 12.025,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 13.583333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 15.208333333333334,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 16.85,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 18.4,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 18.566666666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 21.541666666666668,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 21.708333333333332,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 23.058333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 24.55,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 26.15,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 26.316666666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 27.758333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 29.283333333333335,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 30.8,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 31.308333333333334,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 33.68333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 35.13333333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 38.416666666666664,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 39.38333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 40.858333333333334,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 41.025,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 44.30833333333333,
+      "key": "ArrowDown"
+    },
+    {
+      "at": 45.708333333333336,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 47.2,
+      "key": "ArrowUp"
+    },
+    {
+      "at": 49.59166666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 49.75833333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 50.958333333333336,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 51.125,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 52.36666666666667,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 52.53333333333333,
+      "key": "ArrowLeft"
+    },
+    {
+      "at": 55.18333333333333,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 58.016666666666666,
+      "key": "ArrowRight"
+    },
+    {
+      "at": 59.916666666666664,
+      "key": "ArrowDown"
+    }
+  ]
+}
