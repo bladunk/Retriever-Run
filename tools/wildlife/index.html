@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Retriever Run · Wildlife study</title>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+<style>
+body{max-width:960px;margin:4vh auto;background:#142321;color:#f0e7cc;font:16px system-ui}
+canvas{display:block;width:100%;margin:20px auto}select,input,button{accent-color:#ebb357;padding:6px}
+</style>
+<h2>Wildlife study · procedural models</h2>
+<select id="species" aria-label="Species"></select>
+<select id="action" aria-label="Behavior"><option>Profile</option><option>Approach</option><option>Flight</option><option>Migration</option></select>
+<label>Angle <input id="angle" type="range" min="-180" max="180" value="68"></label>
+<label>Zoom <input id="zoom" type="range" min=".5" max="3" step=".1" value="1"></label>
+<label><input id="slow" type="checkbox">¼ speed</label>
+<label><input id="dusk" type="checkbox">Dusk</label>
+<button id="pause">Pause</button>
+<canvas></canvas>
+<input id="step" aria-label="Seconds" style="width:75%" type="range" min="0" max="4" step=".005" value="0">
+<output></output>
+<script type="module" src="./study.js"></script>
