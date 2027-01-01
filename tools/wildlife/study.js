@@ -40,7 +40,7 @@ window.study = function({id,action='Profile',time=0,angle=68,zoom=1,dusk=false,d
   const origin=event.distance-ahead
   placeOnTrail(target,event.distance+pose.along,pose.lateral,origin)
   if (flock) target.x+=6
-  target.y=pose.height+size*({deer:.41,moose:.55,alligator:.13}[id]? ? .04)
+  target.y=pose.height+size*({deer:.41,moose:.55,alligator:.13}[id] ?? .04)
   const radius=(flock?62:size*(open||action==='Approach'&&!ground||id==='pheasant'?2.79 : id==='moose'?2.54 : id==='deer'?2.14 : 1.78))/zoom
   const theta=pose.yaw+angle*Math.PI/180
   camera.position.set(Math.sin(theta),flock ? .15 : .24,Math.cos(theta)).multiplyScalar(radius).add(target)

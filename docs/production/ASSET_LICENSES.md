@@ -295,3 +295,20 @@ The [review](NORTHERN_FRONTIER.md) links the photographic studies. They informed
 ## Assignment 16 · Operation Changing Seasons
 
 The front schedule, seasonal tints, cloud shade, precipitation motion and visibility code are original project work. No new art, dependencies, fonts, audio or network requests ship with the game. Existing terrain maps, regional forest and crop meshes, needle atlas, water stamp and shared horizon plate retain their recorded sources and terms. Review media use local game captures. The silent edits contain no external footage or recordings. DejaVu Sans labels are rasterized only in the review sheets and comparison film. [Font license](https://dejavu-fonts.github.io/License.html)
+
+## Assignment 18 · Wildlife Alive
+
+The lofts, wing panels, field marks, limb forms, wakes and motion edits in
+[wildlife-plumage.js](../../src/wildlife-plumage.js), [wildlife-art.js](../../src/wildlife-art.js),
+[wildlife-motion.js](../../src/wildlife-motion.js), [living-wilderness.js](../../src/living-wilderness.js)
+and [wildlife.js](../../src/wildlife.js) are original project code. Git retains the editable
+source at 648f8a6 with the alligator correction at 7ebbcaa. No new model, map, font, audio,
+dependency, paid service or reference media enters the game. The older Gulf drake mesh
+remains available to the environment. The new procedural encounter drake has its own mesh.
+
+The review media are silent captures of the game and local studies. Existing GLBs
+retain their source terms above, including the edited [vinish.dev birds](https://vinish.dev/free-3d-models/birds)
+(CC BY 4.0), CDmir and TinyWorlds doe (CC0), and the adapted Labrador by kenchoo
+and all of life via 3DPets (CC BY 4.0) with CC0 Quaternius motion. [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/).
+Existing environment credits continue to apply. [Observation references](WILDLIFE_ALIVE.md#references-and-review-method)
+were consulted independently and are excluded from the repository.

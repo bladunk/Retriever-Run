@@ -1,0 +1,5 @@
+
+> retriever-run@1.0.0-rc.14.0 verify:production
+> node scripts/verify-production.mjs
+
+{"version":"4208bdd0842425a9ea87","files":326,"buildBytes":80214364,"requiredFiles":321,"requiredBytes":30820494,"uniqueRequiredBytes":30820494,"shellBytes":146809,"uniqueShellBytes":146809}
