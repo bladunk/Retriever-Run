@@ -93,7 +93,11 @@ export function playerFrame(frame, run, origin = 0, local, reference) {
 export function hazardFrame(frame, entity, distance, origin = 0, local, reference) {
   if (entity.type === 'goose') return diveFrame(frame, entity, distance, origin, 0, Boolean(reference))
   const offset = obstacleOffset(entity)
-  frame.angle = local ? placeOnTrail(frame, entity.distance, offset, origin, local, reference)
+  // Fixed props use the same stationary cross section as their terrain tile.
+  // Sweeps supply the historical course bases. Animated pickups keep their
+  // original approach, as does the independently scheduled dive above.
+  frame.angle = local || entity.hazard
+    ? placeOnTrail(frame, entity.distance, offset, origin, local, reference)
     : placeInView(frame, entity.distance, offset, origin)
   frame.y = trailHeight(entity.distance, offset, local)
   return frame

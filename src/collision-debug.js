@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { distanceAtTime, primaryDuration, speedAtTime } from './difficulty.js'
-import { courseCenter, courseSlope, headingAt, laneWidth } from './trail.js'
+import { displayedPlayer } from './contact-pose.js'
+import { centerAt, courseCenter, courseSlope, headingAt, laneWidth } from './trail.js'
 import { diveAge, diveWarning } from './dive.js'
 import { hazardFrame, isWaterHazard, obstacleVolumes, playerFrame, playerVolumes, volumeY } from './collision.js'
 
@@ -133,12 +134,14 @@ export function collisionDebug(scene) {
       count = 0
       marker.visible = showVolumes && Boolean(death)
       if (marker.visible) {
-        const angle = headingAt(run.distance) + Math.atan(courseSlope(run.distance))
-        const x = death.contactX + courseCenter(death.origin) - courseCenter(run.distance)
-        const z = death.contactZ + run.distance - death.origin
-        marker.position.set(Math.cos(angle)*x + Math.sin(angle)*z, death.contactY, Math.cos(angle)*z - Math.sin(angle)*x)
+        const at = death.type === 'goose' ? run.distance : death.obstacleDistance
+        const angle = headingAt(at) + Math.atan(courseSlope(at))
+        const x = death.contactX + courseCenter(death.origin) - courseCenter(at)
+        const z = death.contactZ + at - death.origin
+        marker.position.set(centerAt(at)-centerAt(run.distance) + Math.cos(angle)*x + Math.sin(angle)*z,
+          death.contactY, run.distance-at + Math.cos(angle)*z - Math.sin(angle)*x)
       }
-      playerFrame(transform, run, run.distance)
+      displayedPlayer(transform, run, entities)
       for (const part of playerVolumes()) draw(part, transform, death?.part === part.name ? 'hit' : 'dog', transform.depth)
       for (const part of playerVolumes(true)) draw(part, transform, death?.part === part.name ? 'hit' : 'water', transform.depth)
       let closest = null

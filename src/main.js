@@ -27,6 +27,7 @@ import { createAtmosphere } from './atmosphere.js'
 import { discoveryStrength, planDiscoveries, skyDiscovery } from './environment-discoveries.js'
 import { createSound } from './audio.js'
 import { cameraLayout, newCameraState, updateFollow } from './camera.js'
+import { displayedPlayer } from './contact-pose.js'
 import { firstContact, hazardFrame, isWaterHazard, playerFrame } from './collision.js'
 import { createCampfire } from './campfire.js'
 import { createFixedClock, samplePose } from './timing.js'
@@ -732,7 +733,9 @@ function initialize() {
       const distance = display.distance
       const turn = display.lane * laneWidth - display.x
       const ground = trailHeight(distance, display.x)
-      const body = playerFrame(dogPosition, display, distance)
+      const visibleEntities = playback?.hazards ?? entities
+      const body = idle || inspecting ? playerFrame(dogPosition, display, distance)
+        : displayedPlayer(dogPosition, display, visibleEntities)
       const comfort = profile.comfort || reduceMotion()
       if (idle && diagnosticsRequested) {
         if (layout.portrait) {
@@ -853,7 +856,6 @@ function initialize() {
         sound.ambience(weather, visualTime, runningSurface() === 'mud', !display.jump && !display.slide)
       }
       spray.update(distance, visualTime, weather)
-      const visibleEntities = playback?.hazards ?? entities
       positionEntities(visualTime, distance, visibleEntities)
       diving(visibleEntities, distance, visualTime, preset.detail === 0)
       frozen = false
