@@ -1,0 +1,62 @@
+{
+  "sessions": 100,
+  "guided": 61,
+  "freePlay": 39,
+  "deaths": 38,
+  "survived": 62,
+  "ticks": 778714,
+  "pickups": 10218,
+  "jumps": 957,
+  "slides": 813,
+  "pauses": 466,
+  "longest": [
+    {
+      "seed": 0,
+      "seconds": 465,
+      "distance": 12023
+    },
+    {
+      "seed": 1,
+      "seconds": 600,
+      "distance": 15938
+    },
+    {
+      "seed": 2,
+      "seconds": 1200,
+      "distance": 33335
+    },
+    {
+      "seed": 3,
+      "seconds": 1800,
+      "distance": 50732
+    }
+  ],
+  "fromSeed": 0,
+  "hazards": [
+    "branch",
+    "drift",
+    "fallen",
+    "fence",
+    "goose",
+    "leaning-tree",
+    "log",
+    "puddle",
+    "rock",
+    "root",
+    "snowmobile",
+    "stream",
+    "tractor",
+    "tree",
+    "washout"
+  ],
+  "deathsBy": {
+    "stream": 31,
+    "drift": 1,
+    "log": 2,
+    "puddle": 1,
+    "tree": 1,
+    "fence": 1,
+    "fallen": 1
+  },
+  "wallSeconds": 44.98
+}

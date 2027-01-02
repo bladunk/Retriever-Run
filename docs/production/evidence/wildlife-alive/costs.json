@@ -1,0 +1,756 @@
+{
+  "mallard": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 1062,
+        "state": "swim"
+      },
+      {
+        "calls": 4,
+        "triangles": 1324,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1076,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "powered"
+      }
+    ]
+  },
+  "wood-duck": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 1274,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 1368,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1444,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1666,
+        "state": "powered"
+      }
+    ]
+  },
+  "pintail": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 938,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 1032,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1108,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1330,
+        "state": "powered"
+      }
+    ]
+  },
+  "wigeon": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 4,
+        "triangles": 1088,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1124,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1346,
+        "state": "powered"
+      }
+    ]
+  },
+  "gadwall": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 4,
+        "triangles": 1088,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1076,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "powered"
+      }
+    ]
+  },
+  "green-teal": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1140,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1362,
+        "state": "powered"
+      }
+    ]
+  },
+  "blue-teal": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1332,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1554,
+        "state": "powered"
+      }
+    ]
+  },
+  "shoveler": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1076,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "powered"
+      }
+    ]
+  },
+  "canvasback": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1044,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1266,
+        "state": "powered"
+      }
+    ]
+  },
+  "redhead": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1044,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1266,
+        "state": "powered"
+      }
+    ]
+  },
+  "ringneck": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 882,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 976,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1092,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1314,
+        "state": "powered"
+      }
+    ]
+  },
+  "scaup": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1044,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1266,
+        "state": "powered"
+      }
+    ]
+  },
+  "goldeneye": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1076,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "powered"
+      }
+    ]
+  },
+  "bufflehead": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 826,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1076,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "powered"
+      }
+    ]
+  },
+  "hooded-merganser": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 882,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 976,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1092,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1314,
+        "state": "powered"
+      }
+    ]
+  },
+  "common-merganser": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 882,
+        "state": "swim"
+      },
+      {
+        "calls": 3,
+        "triangles": 976,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1092,
+        "state": "swim"
+      },
+      {
+        "calls": 5,
+        "triangles": 1314,
+        "state": "powered"
+      }
+    ]
+  },
+  "canada-goose": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      },
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "glide"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "glide"
+      }
+    ]
+  },
+  "snow-goose": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      },
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1266,
+        "state": "glide"
+      },
+      {
+        "calls": 5,
+        "triangles": 1266,
+        "state": "glide"
+      }
+    ]
+  },
+  "ross-goose": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      },
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1266,
+        "state": "glide"
+      },
+      {
+        "calls": 5,
+        "triangles": 1266,
+        "state": "glide"
+      }
+    ]
+  },
+  "white-fronted-goose": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      },
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "glide"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "glide"
+      }
+    ]
+  },
+  "cackling-goose": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      },
+      {
+        "calls": 3,
+        "triangles": 808,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "glide"
+      },
+      {
+        "calls": 5,
+        "triangles": 1298,
+        "state": "glide"
+      }
+    ]
+  },
+  "pheasant": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 2986,
+        "state": "rest"
+      },
+      {
+        "calls": 5,
+        "triangles": 3082,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 3,
+        "triangles": 2882,
+        "state": "rest"
+      },
+      {
+        "calls": 5,
+        "triangles": 3170,
+        "state": "glide"
+      }
+    ]
+  },
+  "crane": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "glide"
+      },
+      {
+        "calls": 3,
+        "triangles": 920,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 5,
+        "triangles": 1314,
+        "state": "glide"
+      },
+      {
+        "calls": 5,
+        "triangles": 1314,
+        "state": "glide"
+      }
+    ]
+  },
+  "heron": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 902,
+        "state": "rest"
+      },
+      {
+        "calls": 3,
+        "triangles": 996,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 6,
+        "triangles": 1176,
+        "state": "wade"
+      },
+      {
+        "calls": 5,
+        "triangles": 1334,
+        "state": "powered"
+      }
+    ]
+  },
+  "egret": {
+    "main": [
+      {
+        "calls": 2,
+        "triangles": 902,
+        "state": "rest"
+      },
+      {
+        "calls": 3,
+        "triangles": 996,
+        "state": "powered"
+      }
+    ],
+    "18": [
+      {
+        "calls": 6,
+        "triangles": 1144,
+        "state": "wade"
+      },
+      {
+        "calls": 5,
+        "triangles": 1302,
+        "state": "powered"
+      }
+    ]
+  },
+  "eagle": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 976,
+        "state": "glide"
+      },
+      {
+        "calls": 3,
+        "triangles": 976,
+        "state": "glide"
+      }
+    ],
+    "18": [
+      {
+        "calls": 4,
+        "triangles": 1202,
+        "state": "glide"
+      },
+      {
+        "calls": 4,
+        "triangles": 1202,
+        "state": "glide"
+      }
+    ]
+  },
+  "deer": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 1630,
+        "state": "rest"
+      },
+      {
+        "calls": 3,
+        "triangles": 1630,
+        "state": "ground"
+      }
+    ],
+    "18": [
+      {
+        "calls": 7,
+        "triangles": 3332,
+        "state": "rest"
+      },
+      {
+        "calls": 7,
+        "triangles": 3332,
+        "state": "ground"
+      }
+    ]
+  },
+  "moose": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 1670,
+        "state": "rest"
+      },
+      {
+        "calls": 3,
+        "triangles": 1670,
+        "state": "ground"
+      }
+    ],
+    "18": [
+      {
+        "calls": 7,
+        "triangles": 4344,
+        "state": "rest"
+      },
+      {
+        "calls": 7,
+        "triangles": 4344,
+        "state": "ground"
+      }
+    ]
+  },
+  "alligator": {
+    "main": [
+      {
+        "calls": 3,
+        "triangles": 1182,
+        "state": "rest"
+      },
+      {
+        "calls": 3,
+        "triangles": 1182,
+        "state": "ground"
+      }
+    ],
+    "18": [
+      {
+        "calls": 6,
+        "triangles": 4106,
+        "state": "rest"
+      },
+      {
+        "calls": 6,
+        "triangles": 4106,
+        "state": "ground"
+      }
+    ]
+  }
+}

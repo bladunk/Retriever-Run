@@ -1,5 +1,7 @@
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { fieldSpecies } from './wildlife-catalog.js'
+import { birdBody, pinions } from './wildlife-plumage.js'
 import { regionAt } from './expedition.js'
 import { centerAt } from './trail.js'
 import { diveAge, diveApproach, diveExit, diveFrame, diveScale } from './dive.js'
@@ -89,6 +91,16 @@ function featherPanel(base, outer) {
 }
 
 function flockBatch(scene, info, capacity = info.count) {
+  if (info.name === 'goose' && !flockGeometry.has(info.name)) {
+    // Fit the existing dive span, wrist and scale. All three instances still
+    // use diveFrame, including the companion peel and the warning window.
+    const goose = fieldSpecies['canada-goose']
+    flockGeometry.set(info.name, {
+      body: birdBody(goose,true).scale(1.32,1.26,.94),
+      inner: pinions(goose,false,false).geometry.scale(1.16,1,1.15),
+      outer: pinions(goose,true,false).geometry.scale(1.28,1,1.15),
+    })
+  }
   if (!flockGeometry.has(info.name)) flockGeometry.set(info.name, {
     body: buildBird(info), inner: featherPanel(info.wing, false), outer: featherPanel(info.wing, true),
   })
@@ -132,17 +144,18 @@ function animateBird() {
     const frequency = goose ? 3.2 : info.name === 'teal' ? 7.9 : 5.5
     const phase = time*2*Math.PI*frequency*(1+.052*Math.sin(wingCycle*8.37)) + wingCycle*1.87
     const inGlide = goose ? T.MathUtils.smoothstep(Math.sin(time * .74 + wingCycle * .06), .58, .89) * .83 : .06
-    const flap = Math.sin(phase) * (1 - inGlide) * (goose ? .60 : .83)
+    const flap = Math.sin(phase + .21*Math.sin(phase)) * (1 - inGlide) * (goose ? .60 : .83)
     for (const side of [-1, 1]) {
       const index = n * 2 + Number(side > 0)
       wing.position.set(.12 * side, .051, .009)
-      wing.rotation.set(-.08, side * .042 * Math.cos(phase), side * (flap + .071) + (side < 0 ? Math.PI : 0))
-      wing.scale.set(info.span, 1, 1.09)
+      const recovery = .5*(1+Math.cos(phase-.37))*(1-inGlide)
+      wing.rotation.set(-.08-.11*recovery, -side*.13*recovery, side*(flap+.071))
+      wing.scale.set(side*info.span, 1, 1.09)
       wing.updateMatrix()
       wingMatrix.multiplyMatrices(body.matrix, wing.matrix)
       wings.setMatrixAt(index, wingMatrix)
-      tip.position.set(.49, .018, -.043)
-      tip.rotation.set(0, -.12, side * (.24 * Math.sin(phase - .94) * (1 - inGlide) - .053))
+      tip.position.set(.49, .018, goose ? 0 : -.043)
+      tip.rotation.set(.14*recovery, -.16*recovery, .38*Math.sin(phase-1.14)*(1-inGlide)-.053)
       tip.updateMatrix()
       tipMatrix.multiplyMatrices(wingMatrix, tip.matrix)
       tips.setMatrixAt(index, tipMatrix)

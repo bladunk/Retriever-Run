@@ -1,0 +1,506 @@
+{
+  "green-teal": {
+    "placement": [
+      "gulf/U",
+      "cypress/U",
+      "flyway/C",
+      "timber/R"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3,
+      "ms": {
+        "first": 98.22676799999999,
+        "p50": 6.812968000000183,
+        "p95": 37.039298000000144,
+        "p99": 59.59767499999998,
+        "max": 98.22676799999999
+      }
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3,
+      "ms": {
+        "first": 4.662340999999742,
+        "p50": 4.64061700000002,
+        "p95": 11.76574599999958,
+        "p99": 28.414479999999912,
+        "max": 41.31403199999977
+      }
+    }
+  },
+  "mallard": {
+    "placement": [
+      "gulf/C",
+      "cypress/C",
+      "flyway/C",
+      "timber/C",
+      "ozark/C",
+      "farm/U",
+      "platte/C",
+      "prairie/C",
+      "manitoba/C",
+      "parklands/C",
+      "foothills/U"
+    ],
+    "full": {
+      "bytes": 70880,
+      "meshes": 4
+    },
+    "compact": {
+      "bytes": 68936,
+      "meshes": 4
+    }
+  },
+  "wood-duck": {
+    "placement": [
+      "cypress/C",
+      "flyway/U",
+      "timber/C",
+      "ozark/C"
+    ],
+    "full": {
+      "bytes": 174048,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 172104,
+      "meshes": 3
+    }
+  },
+  "pintail": {
+    "placement": [
+      "flyway/U",
+      "farm/U",
+      "platte/C",
+      "sandhills/R",
+      "prairie/U",
+      "dakota/C",
+      "parklands/U"
+    ],
+    "full": {
+      "bytes": 129696,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 127752,
+      "meshes": 3
+    }
+  },
+  "wigeon": {
+    "placement": [
+      "farm/U",
+      "platte/U",
+      "sandhills/U",
+      "parklands/C"
+    ],
+    "full": {
+      "bytes": 126384,
+      "meshes": 4
+    },
+    "compact": {
+      "bytes": 124440,
+      "meshes": 4
+    }
+  },
+  "gadwall": {
+    "placement": [
+      "gulf/U",
+      "flyway/C",
+      "timber/C",
+      "prairie/C",
+      "dakota/C"
+    ],
+    "full": {
+      "bytes": 126384,
+      "meshes": 4
+    },
+    "compact": {
+      "bytes": 124440,
+      "meshes": 4
+    }
+  },
+  "blue-teal": {
+    "placement": [
+      "gulf/C",
+      "sandhills/C",
+      "prairie/C",
+      "dakota/C"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3
+    }
+  },
+  "shoveler": {
+    "placement": [
+      "gulf/C",
+      "sandhills/U",
+      "prairie/C"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3
+    }
+  },
+  "canvasback": {
+    "placement": [
+      "prairie/R",
+      "dakota/U",
+      "manitoba/U"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3
+    }
+  },
+  "redhead": {
+    "placement": [
+      "prairie/U",
+      "dakota/R",
+      "manitoba/U"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3
+    }
+  },
+  "ringneck": {
+    "placement": [
+      "timber/R",
+      "manitoba/C",
+      "parklands/U",
+      "boreal/C"
+    ],
+    "full": {
+      "bytes": 122304,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 120360,
+      "meshes": 3
+    }
+  },
+  "scaup": {
+    "placement": [
+      "dakota/U",
+      "manitoba/C",
+      "boreal/C",
+      "mountain/U"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3
+    }
+  },
+  "goldeneye": {
+    "placement": [
+      "ozark/R",
+      "parklands/U",
+      "boreal/C",
+      "foothills/C",
+      "mountain/C"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3
+    }
+  },
+  "bufflehead": {
+    "placement": [
+      "ozark/E",
+      "manitoba/U",
+      "parklands/C",
+      "boreal/C",
+      "foothills/U",
+      "mountain/U"
+    ],
+    "full": {
+      "bytes": 114912,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 112968,
+      "meshes": 3
+    }
+  },
+  "hooded-merganser": {
+    "placement": [
+      "cypress/U",
+      "timber/U",
+      "ozark/U"
+    ],
+    "full": {
+      "bytes": 122304,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 120360,
+      "meshes": 3
+    }
+  },
+  "common-merganser": {
+    "placement": [
+      "ozark/U",
+      "boreal/U",
+      "foothills/U",
+      "mountain/C"
+    ],
+    "full": {
+      "bytes": 122304,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 120360,
+      "meshes": 3
+    }
+  },
+  "canada-goose": {
+    "placement": [
+      "farm/C",
+      "platte/C",
+      "sandhills/C",
+      "dakota/C",
+      "manitoba/C",
+      "boreal/U",
+      "foothills/C",
+      "mountain/C"
+    ],
+    "full": {
+      "bytes": 100768,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 98824,
+      "meshes": 3
+    }
+  },
+  "snow-goose": {
+    "placement": [
+      "flyway/R",
+      "farm/R",
+      "platte/R",
+      "prairie/R",
+      "dakota/R",
+      "manitoba/R",
+      "boreal/E"
+    ],
+    "full": {
+      "bytes": 100768,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 98824,
+      "meshes": 3
+    }
+  },
+  "ross-goose": {
+    "placement": [
+      "platte/E",
+      "prairie/E",
+      "dakota/E",
+      "parklands/R"
+    ],
+    "full": {
+      "bytes": 100768,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 98824,
+      "meshes": 3
+    }
+  },
+  "white-fronted-goose": {
+    "placement": [
+      "gulf/R",
+      "flyway/C",
+      "farm/R"
+    ],
+    "full": {
+      "bytes": 100768,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 98824,
+      "meshes": 3
+    }
+  },
+  "cackling-goose": {
+    "placement": [
+      "platte/U",
+      "sandhills/E",
+      "dakota/R",
+      "parklands/U",
+      "mountain/E"
+    ],
+    "full": {
+      "bytes": 100768,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 98824,
+      "meshes": 3
+    }
+  },
+  "pheasant": {
+    "placement": [
+      "farm/C",
+      "platte/U",
+      "sandhills/C",
+      "prairie/U",
+      "dakota/U"
+    ],
+    "full": {
+      "bytes": 388432,
+      "meshes": 4
+    },
+    "compact": {
+      "bytes": 250792,
+      "meshes": 4
+    }
+  },
+  "crane": {
+    "placement": [
+      "platte/R",
+      "sandhills/R",
+      "foothills/E"
+    ],
+    "full": {
+      "bytes": 116832,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 114888,
+      "meshes": 3
+    }
+  },
+  "heron": {
+    "placement": [
+      "gulf/U",
+      "cypress/C",
+      "flyway/R",
+      "timber/U",
+      "ozark/C"
+    ],
+    "full": {
+      "bytes": 124304,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 122360,
+      "meshes": 3
+    }
+  },
+  "egret": {
+    "placement": [
+      "gulf/C",
+      "cypress/U",
+      "flyway/E"
+    ],
+    "full": {
+      "bytes": 124304,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 122360,
+      "meshes": 3
+    }
+  },
+  "eagle": {
+    "placement": [
+      "gulf/E",
+      "cypress/E",
+      "timber/E",
+      "ozark/R",
+      "farm/E",
+      "manitoba/E",
+      "parklands/E",
+      "boreal/R",
+      "foothills/R",
+      "mountain/R"
+    ],
+    "full": {
+      "bytes": 121664,
+      "meshes": 3
+    },
+    "compact": {
+      "bytes": 119720,
+      "meshes": 3
+    }
+  },
+  "deer": {
+    "placement": [
+      "cypress/R",
+      "flyway/U",
+      "timber/U",
+      "ozark/U",
+      "farm/C",
+      "sandhills/U",
+      "parklands/C",
+      "foothills/C"
+    ],
+    "full": {
+      "bytes": 148688,
+      "meshes": 2
+    },
+    "compact": {
+      "bytes": 148688,
+      "meshes": 2
+    }
+  },
+  "moose": {
+    "placement": [
+      "manitoba/R",
+      "parklands/R",
+      "boreal/R",
+      "foothills/R",
+      "mountain/R"
+    ],
+    "full": {
+      "bytes": 176144,
+      "meshes": 2
+    },
+    "compact": {
+      "bytes": 176144,
+      "meshes": 2
+    }
+  },
+  "alligator": {
+    "placement": [
+      "gulf/R",
+      "cypress/R"
+    ],
+    "full": {
+      "bytes": 122816,
+      "meshes": 2
+    },
+    "compact": {
+      "bytes": 122816,
+      "meshes": 2
+    }
+  }
+}
